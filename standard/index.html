@@ -628,8 +628,48 @@
                 <div class="p-4 bg-slate-950 rounded-xl border border-slate-800">
                   <div class="text-amber-400 font-bold mb-1 uppercase text-xs">3. Hardware Enclaves</div>
                   <p class="text-slate-400 font-sans leading-relaxed text-xs">
-                    Compatible with sandboxed WebAssembly (WASM), Nitro Enclaves, and OS process-isolated dynamic binaries (C-ABI) with sub-0.8ms local execution latency.
+                    Compatible with sandboxed WebAssembly (WASM), OS process-isolated dynamic binaries (C-ABI), and confidential compute enclaves as a complementary downstream Layer-2 boundary.
                   </p>
+                </div>
+              </div>
+
+              <!-- Defense-in-Depth Comparison: Layer-1 Pre-Socket Local RAM vs Layer-2 Confidential Cloud Compute -->
+              <div class="mt-4 p-4 sm:p-5 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h4 id="layer1-pre-socket-vs-layer2-confidential-compute" class="text-sm font-bold text-white font-sans scroll-mt-24">
+                    Defense-in-Depth: Layer-1 Pre-Socket Local RAM (ZTDS) vs. Layer-2 Confidential Cloud Compute
+                  </h4>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-xs font-mono w-fit">Complementary Layers</span>
+                </div>
+                <p class="text-xs text-slate-300 font-sans leading-relaxed">
+                  Confidential cloud compute platforms&mdash;including TPU 8TX PCIe and HBM memory enclaves, AWS Nitro Enclaves, and AMD SEV-SNP confidential VMs&mdash;encrypt and attest remote cloud execution memory (<strong class="text-white">Layer 2: Confidential Cloud Compute</strong>). These hardware TEEs are strictly complementary to <strong class="text-emerald-400">Layer 1: Pre-Socket Local RAM (ZTDS)</strong>, but they do not substitute for pre-egress sanitization: remote cloud enclaves still execute after network socket serialization, so they neither prevent pre-egress leakage at the client/browser/IDE/mail socket nor remove GDPR Article 28 subprocessor/DPA or HIPAA BAA obligations for the cloud infrastructure and model provider.
+                </p>
+                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Layer-1 Pre-Socket Local RAM vs. Layer-2 Confidential Cloud Compute comparison">
+                  <table class="w-full text-left border-collapse text-xs font-sans">
+                    <caption class="sr-only">Defense-in-Depth Comparison: Layer-1 Pre-Socket Local RAM (ZTDS) vs. Layer-2 Confidential Cloud Compute</caption>
+                    <thead>
+                      <tr class="border-b border-slate-800 text-slate-300 font-mono">
+                        <th scope="col" class="py-2 pr-3 font-bold">Control Layer</th>
+                        <th scope="col" class="py-2 px-3 font-bold">Execution Boundary</th>
+                        <th scope="col" class="py-2 px-3 font-bold">Pre-Egress Cleartext Leakage</th>
+                        <th scope="col" class="py-2 pl-3 font-bold">GDPR Art. 28 Subprocessor / BAA Scope</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                      <tr>
+                        <td class="py-2.5 pr-3 font-semibold text-emerald-400">Layer 1: Pre-Socket Local RAM (ZTDS)</td>
+                        <td class="py-2.5 px-3">Client / host volatile RAM prior to socket serialization</td>
+                        <td class="py-2.5 px-3 font-mono text-emerald-300">0.00 B (cleartext masked before WAN egress)</td>
+                        <td class="py-2.5 pl-3">Zero intermediary sanitization subprocessor under GDPR Art. 28; supports Art. 32 Safe Harbor</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 font-semibold text-amber-300">Layer 2: Confidential Cloud Compute (TPU 8TX PCIe/memory enclaves, AWS Nitro, AMD SEV)</td>
+                        <td class="py-2.5 px-3">Remote hardware-attested cloud TEE / accelerator memory</td>
+                        <td class="py-2.5 px-3">Does not block pre-egress client leakage; protects data in use post-ingestion</td>
+                        <td class="py-2.5 pl-3">Complementary defense-in-depth; does NOT remove cloud subprocessor DPA or HIPAA BAA scope</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>

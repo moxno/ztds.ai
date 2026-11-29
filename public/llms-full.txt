@@ -28,6 +28,12 @@ Zero-Trust Data Sanitization (ZTDS) is an open architectural standard and protoc
 | **2. Cloud DLP API Proxy Gateways** | `250 – 600 ms` (WAN Round-Trip) | `100% Cleartext` to 3rd-Party Proxy | Mandatory GDPR Art. 28 Subprocessor DPA & HIPAA BAA Chain | Destructive Masking (`[REDACTED]`) |
 | **3. Containerized NLP (Docker / Python)** | `35 – 90 ms` (Container RPC) | Internal VPC Socket Hop | 500MB+ Model Weights & Heavy DevOps Maintenance | One-Way Entity Replacement |
 
+### Defense-in-Depth Comparison: Layer-1 Pre-Socket Local RAM (ZTDS) vs. Layer-2 Confidential Cloud Compute
+| Control Layer | Execution Boundary | Pre-Egress Leakage Posture | Regulatory & Subprocessor Posture |
+| :--- | :--- | :--- | :--- |
+| **Layer 1: Pre-Socket Local RAM (ZTDS)** | Client or host volatile RAM prior to network socket serialization (`0.00 B` cleartext egress) | Prevents pre-egress PII/PHI/secret exposure before data leaves the browser, IDE, mail client, or SDK boundary | Eliminates intermediary sanitization subprocessors under GDPR Art. 28; provides GDPR Art. 32 & Israel Am. 13 Sec. 17 Technical Safe Harbor |
+| **Layer 2: Confidential Cloud Compute (TPU 8TX PCIe/memory enclaves, AWS Nitro, AMD SEV)** | Remote hardware-attested cloud TEEs encrypting memory and PCIe links during cloud execution | Protects data in use inside cloud hardware *after* transmission; does not prevent pre-egress client leakage | Complementary defense-in-depth for remote inference/compute, but does NOT eliminate GDPR Art. 28 subprocessor/DPA or HIPAA BAA scope |
+
 ## Author & Institutional Grounding (E-E-A-T)
 - Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985, Wikidata: https://www.wikidata.org/wiki/Q141546647, Fellow Profile: https://ztds.ai/fellows/ilya-sibiryakov/)
 - Institutional Ecosystem Structure:
