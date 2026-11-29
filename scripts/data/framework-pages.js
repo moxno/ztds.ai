@@ -372,7 +372,8 @@ const PAGES = [
       ['Unmanaged or encrypted channels', 'Can miss traffic that bypasses the proxy.', 'Applies wherever the client runs.'],
       ['Failure mode', 'Proxy outage or bypass changes what is exposed.', 'A client that skips the step sends raw data.'],
       ['Latency', 'Adds a network hop.', 'Local, in-memory operation.'],
-      ['Local desktop and stdio agents', 'Cannot inspect local subprocess pipes (Claude Cowork, Cursor, VS Code, goose) without breaking local execution.', 'Wraps stdio and browser memory at the source before outbound sockets open.']
+      ['Local desktop and stdio agents', 'Cannot inspect local subprocess pipes (Claude Cowork, Cursor, VS Code, goose) without breaking local execution.', 'Wraps stdio and browser memory at the source before outbound sockets open.'],
+      ['Agent sandbox & out-of-band secrets', 'In-sandbox hardcoded keys or external proxy tokens expose secrets inside the agent context or microVM.', 'Enforces out-of-band sanitization in local host RAM outside the LLM/agent sandbox; real credentials stay outside model context.']
     ],
     apply: [
       'A pragmatic pairing:',
@@ -391,7 +392,8 @@ const PAGES = [
       { q: 'Is client-side sanitization a replacement for a DLP proxy?', a: 'No. They address different placements. A proxy gives central visibility for managed traffic, while client-side sanitization shrinks the data that leaves the endpoint. Many programs combine them.' },
       { q: 'Why does a proxy add a processing party?', a: 'To inspect content it must receive the cleartext. The operator of that proxy or redaction service then handles the raw data, which a client-side step avoids.' },
       { q: 'What is the main failure mode of client-side sanitization?', a: 'A client that does not run the step sends raw data. Deployment coverage and network-level detection of bypass are the compensating controls.' },
-      { q: 'How does in-RAM stdio sanitization differ from MCP DLP proxies like Strac?', a: 'Reverse-proxy MCP connectors route raw payloads through an external vendor service, adding a GDPR Article 28 processor or HIPAA BAA dependency while remaining blind to local desktop stdio pipes. Client-side ZTDS tokenizes in host RAM with zero external subprocessors.' }
+      { q: 'How does in-RAM stdio sanitization differ from MCP DLP proxies like Strac?', a: 'Reverse-proxy MCP connectors route raw payloads through an external vendor service, adding a GDPR Article 28 processor or HIPAA BAA dependency while remaining blind to local desktop stdio pipes. Client-side ZTDS tokenizes in host RAM with zero external subprocessors.' },
+      { q: 'Why use a deterministic out-of-band code gate instead of prompt-only LLM guardrails?', a: 'Empirical evaluations (including the Harvard/BCG 758-consultant study showing +19% higher error rates when users rely on AI outside its competence boundary) demonstrate that probabilistic prompts fail unpredictably. ZTDS executes deterministically out-of-band in host RAM outside the agent sandbox before any token crosses the wire.' }
     ],
     related: [REL_SCAN, REL_CISO, REL_COMP]
   }
