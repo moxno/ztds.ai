@@ -3,6 +3,8 @@
 [![Specification](https://img.shields.io/badge/RFC-v1.0_Proposed_Standard-059669.svg)](https://ztds.ai/standard/)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05_Stdio-2563eb.svg)](https://modelcontextprotocol.io)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![OpenSSF Best Practices (ztds-mcp)](https://www.bestpractices.dev/projects/17285/badge)](https://www.bestpractices.dev/en/projects/17285)
+[![OpenSSF Best Practices (ztds-python)](https://www.bestpractices.dev/projects/17286/badge)](https://www.bestpractices.dev/en/projects/17286)
 [![NPM Downloads: ztds-mcp](https://img.shields.io/npm/dm/ztds-mcp.svg?color=6366f1&label=ztds-mcp%20downloads)](https://www.npmjs.com/package/ztds-mcp)
 [![NPM Downloads: ztds-audit](https://img.shields.io/npm/dm/ztds-audit.svg?color=0ea5e9&label=ztds-audit%20downloads)](https://www.npmjs.com/package/ztds-audit)
 [![GitHub Stars](https://img.shields.io/github/stars/moxno/ztds.ai.svg?style=social&label=Star)](https://github.com/moxno/ztds.ai)
