@@ -40,6 +40,10 @@ if (!chrome.includes('ztds-sticky-header')) {
   throw new Error('compliance/index.html header must include ztds-sticky-header');
 }
 chrome = chrome
+  .replace('<a href="/frameworks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Frameworks</a>',
+    '<a href="/frameworks/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap">Frameworks</a>')
+  .replace('<a href="/compliance/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap">Compliance</a>',
+    '<a href="/compliance/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Compliance</a>')
   .replace('class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70">Global Regulatory Compliance Matrix</a>',
     'class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Global Regulatory Compliance Matrix</a>')
   .replace('<a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, NIST, EU AI Act)</a>',
@@ -395,7 +399,7 @@ for (const pg of PAGES) {
       h1: HUB.h1,
       lead: HUB.lead
     }) +
-    section('mappings-index', 'Framework Mappings Index', `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">\n        ${cards}\n      </div>`, true) +
+    section('mappings-index', 'Framework Mappings Index', `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">\n        ${cards}\n      </div>`, true) +
     section('method', 'Mapping Method', HUB.method.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + '\n        ' + SCOPE_NOTICE, false) +
     faqSection(HUB.faq) +
     related(HUB.related) +

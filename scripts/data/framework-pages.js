@@ -7,12 +7,15 @@
  * Neutrality guard: no prices, no internal mechanism terms, no third-party library names.
  */
 
-const REL_STD = { name: 'ZTDS RFC v1.0 Specification', url: '/standard/', note: 'The four invariants referenced on this page.' };
+const REL_STD = { name: 'Zero-Trust Data Sanitization (ZTDS RFC v1.0)', url: '/standard/', note: 'The four invariants referenced on this page.' };
 const REL_COMP = { name: 'Global Regulatory Compliance Matrix', url: '/compliance/', note: 'Cross-framework statutory mapping.' };
 const REL_SCAN = { name: 'Perimeter Scanner', url: '/scanner/', note: 'Browser-based egress audit with local receipts.' };
 const REL_MCP = { name: 'MCP Security Architecture', url: '/mcp/', note: 'In-RAM gateway for Model Context Protocol traffic.' };
-const REL_BLUE = { name: 'AI and RAG Blueprints', url: '/blueprints/', note: 'Integration recipes for agent and retrieval stacks.' };
-const REL_CISO = { name: 'CISO Procurement Pack', url: '/ciso/', note: 'Vendor-questionnaire and safe harbor material.' };
+const REL_BLUE = { name: 'LangChain PII Redaction & RAG Blueprints', url: '/blueprints/', note: 'Integration recipes for LangChain, agent, and retrieval stacks.' };
+const REL_CISO = { name: 'Shadow AI Governance Framework & CISO Pack', url: '/ciso/', note: 'Vendor-questionnaire and safe harbor material.' };
+const REL_BENCH = { name: 'AI DLP Latency Benchmark (2026)', url: '/benchmarks/', note: 'In-RAM surrogate latency vs. cloud DLP proxy benchmarks.' };
+const REL_SDK = { name: 'LLM PII Tokenization SDK', url: '/sdk/', note: 'Node.js, Python, and WASM connectors for pre-egress tokenization.' };
+const REL_WP = { name: 'Zero-Egress AI Architecture Whitepaper', url: '/whitepaper/', note: 'Formal data-plane proofs, entropy bounds, and breach analysis.' };
 
 const INVARIANTS = [
   '<strong>Invariant 1 &mdash; Zero cleartext egress:</strong> identifiers are replaced before any network socket call leaves the host boundary.',
@@ -63,7 +66,7 @@ const PAGES = [
       { q: 'Does ZTDS stop an LLM from leaking training data?', a: 'No. ZTDS operates before data leaves the client. It cannot control what a model memorized during training or what it generates; output filtering and provider assurances address that path.' },
       { q: 'How is the control evidenced to an auditor?', a: 'The sanitization step can emit a local SHA-256 compliance receipt listing entity categories and counts. The receipt contains no original values, so it can be shared with auditors without creating a new disclosure.' }
     ],
-    related: [REL_STD, REL_SCAN, REL_COMP]
+    related: [REL_STD, REL_BENCH, REL_WP, REL_SCAN, REL_COMP]
   },
   {
     slug: 'nist-ai-rmf-generative-ai-profile-pii',
@@ -81,7 +84,7 @@ const PAGES = [
       'The AI RMF is voluntary. It organizes risk work into GOVERN, MAP, MEASURE, and MANAGE, and the Generative AI Profile applies those functions to risks that are new or amplified by generative systems, including data privacy.',
       'ZTDS is a technical control that sits mostly in MANAGE, produces evidence for MEASURE, and depends on data-flow knowledge from MAP and policy from GOVERN. It does not make an organization NIST compliant, because the framework is not a certification scheme.'
     ],
-    mapTitle: 'Function-Level Mapping',
+    mapTitle: 'NIST AI RMF Generative AI Profile PII Control Map',
     mapHeaders: ['AI RMF function', 'What the organization does', 'ZTDS contribution'],
     mapRows: [
       ['GOVERN', 'Sets policy on what data may be sent to external models and who owns the decision.', 'Gives policy a concrete enforcement point: sanitization before egress is testable and auditable.'],
@@ -108,7 +111,7 @@ const PAGES = [
       { q: 'Which AI RMF function does client-side sanitization support most directly?', a: 'MANAGE, because tokenizing identifiers before egress is a risk treatment. It also supports MEASURE through local receipts and MAP through entity category counts.' },
       { q: 'Does AI 600-1 mention data privacy?', a: 'Yes. The Generative AI Profile identifies data privacy as one of its generative AI risk categories, covering concerns such as personal data in training and inputs and unintended disclosure.' }
     ],
-    related: [REL_STD, REL_COMP, REL_CISO]
+    related: [REL_STD, REL_COMP, REL_CISO, REL_WP]
   },
   {
     slug: 'eu-ai-act-article-10-data-governance',
@@ -152,7 +155,7 @@ const PAGES = [
       { q: 'Can sanitization make a system compliant with the EU AI Act?', a: 'No. Sanitization supports one area, data handling. Compliance requires a full assessment of the system classification and every applicable obligation.' },
       { q: 'Why use reversible tokens instead of deleting identifiers?', a: 'Reversible surrogates keep text coherent for annotation and model use, and the controller can restore original values locally when a legitimate need arises, while the external party never holds them.' }
     ],
-    related: [REL_STD, REL_COMP, REL_BLUE]
+    related: [REL_STD, REL_COMP, REL_BLUE, REL_WP, REL_CISO]
   },
   {
     slug: 'gdpr-article-25-32-ai-prompts',
@@ -199,7 +202,7 @@ const PAGES = [
       { q: 'Does pre-egress sanitization remove the need for a data processing agreement?', a: 'Not automatically. It reduces the personal data a provider receives, which can change the analysis, but the controller must make that determination with counsel for its own facts.' },
       { q: 'Which GDPR articles does client-side sanitization support?', a: 'It supports the minimisation principle in Article 5(1)(c), data protection by design in Article 25, and the security of processing in Article 32, which names pseudonymisation as an example of an appropriate measure.' }
     ],
-    related: [REL_COMP, REL_CISO, REL_STD]
+    related: [REL_COMP, REL_CISO, REL_WP, REL_STD]
   },
   {
     slug: 'hipaa-safe-harbor-llm-prompts',
@@ -269,7 +272,7 @@ const PAGES = [
       'A ZTDS gateway wraps that boundary. Tool results that flow back toward the model are tokenized before the client forwards them, and tool arguments that come back from the model are restored locally. The model sees surrogates; the local tools operate on real values.',
       'Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code <= 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.'
     ],
-    mapTitle: 'Message Flow and Sanitization Points',
+    mapTitle: 'MCP Server Security & stdio PII Control Map',
     mapHeaders: ['Flow', 'Content', 'Gateway action'],
     mapRows: [
       ['Server to client (tool result)', 'Records, file contents, and query results that may include PII or secrets.', 'Tokenize before the result is placed into model context.'],
@@ -298,7 +301,7 @@ const PAGES = [
       { q: 'Does stdio sanitization protect against malicious tool output?', a: 'No. It reduces personal data exposure. Injection and tool authorization risks need separate controls.' },
       { q: 'Does stdio sanitization stop CVE-2026-120779 or Unit 42 cascading-trust attacks?', a: 'CVE-2026-120779 is an IDE command-injection flaw in VS Code 1.145.2 and earlier that requires updating to 1.145.3+. ZTDS addresses the data-exposure side of untrusted or cascading MCP chains (78.3% success across five servers in Unit 42 testing) so external tools and prompts only see surrogate tokens.' }
     ],
-    related: [REL_MCP, REL_BLUE, REL_STD]
+    related: [REL_MCP, REL_BLUE, REL_SDK, REL_STD]
   },
   {
     slug: 'rag-pipeline-pii-sanitization',
@@ -345,7 +348,7 @@ const PAGES = [
       { q: 'Does sanitizing before embedding hurt retrieval?', a: 'It can for queries that depend on the removed values, for example searching by a specific name. Measure retrieval quality on your own corpus and decide per collection.' },
       { q: 'Can the token map be shared across users?', a: 'It should not be. Scope the mapping to a session or tenant and keep it in volatile memory so one user can never restore another user values.' }
     ],
-    related: [REL_BLUE, REL_STD, REL_SCAN]
+    related: [REL_BLUE, REL_SDK, REL_STD, REL_SCAN]
   },
   {
     slug: 'client-side-sanitization-vs-proxy-dlp',
@@ -395,7 +398,7 @@ const PAGES = [
       { q: 'How does in-RAM stdio sanitization differ from MCP DLP proxies like Strac?', a: 'Reverse-proxy MCP connectors route raw payloads through an external vendor service, adding a GDPR Article 28 processor or HIPAA BAA dependency while remaining blind to local desktop stdio pipes. Client-side ZTDS tokenizes in host RAM with zero external subprocessors.' },
       { q: 'Why use a deterministic out-of-band code gate instead of prompt-only LLM guardrails?', a: 'Empirical evaluations (including the Harvard/BCG 758-consultant study showing +19% higher error rates when users rely on AI outside its competence boundary) demonstrate that probabilistic prompts fail unpredictably. ZTDS executes deterministically out-of-band in host RAM outside the agent sandbox before any token crosses the wire.' }
     ],
-    related: [REL_SCAN, REL_CISO, REL_COMP]
+    related: [REL_SCAN, REL_BENCH, REL_WP, REL_CISO, REL_COMP]
   },
   {
     slug: 'ai-agent-credential-leakage-prevention',
@@ -446,7 +449,16 @@ const PAGES = [
       { q: 'Does sanitizing tool output break agent debugging or code generation?', a: 'No. Because ZTDS replaces keys with deterministic typed surrogates such as [API_KEY_1] or [DSN_1], the LLM sees valid config structure, line offsets, and variable references without needing the raw secret entropy.' },
       { q: 'Does this control replace secret scanning or IAM policies?', a: 'No. It complements repository secret scanning, short-lived OIDC credentials, and least-privilege IAM by ensuring sensitive values discovered in runtime context never leave the local machine unredacted.' }
     ],
-    related: [REL_MCP, REL_BLUE, REL_SCAN, { name: 'AI Breach Post-Mortems & Counterfactuals', url: '/incidents/', note: 'Counterfactual analyses of real agent trace and boundary incidents.' }]
+    related: [
+      { name: 'Cursor Agent Trace & IDE Credential Pivot Post-Mortem', url: '/incidents/cursor-coding-agent-trace-credential-pivot/', note: 'Counterfactual on historical coding-agent trace exposure.' },
+      { name: 'WorkOS Escaped AI Agent Boundary Post-Mortem', url: '/incidents/workos-escaped-ai-agent-boundary-failure/', note: 'Counterfactual on autonomous agent boundary containment.' },
+      REL_MCP,
+      REL_BLUE,
+      REL_SDK,
+      REL_BENCH,
+      REL_SCAN,
+      { name: 'AI Breach Post-Mortems Hub', url: '/incidents/', note: 'Counterfactual analyses of all verified vendor incidents.' }
+    ]
   }
 ];
 
@@ -472,7 +484,7 @@ const HUB = {
     { q: 'Do these mappings certify compliance?', a: 'No. They describe how a technical control supports a framework as a risk minimization measure. Certification, where a scheme exists, is issued by the framework owner or a regulator.' },
     { q: 'Where is the normative specification?', a: 'The normative text is ZTDS RFC v1.0 at the Standard page, with the IETF draft series linked from the IETF hub.' }
   ],
-  related: [REL_STD, REL_COMP, { name: 'IETF Standards Track Hub', url: '/ietf/', note: 'Draft series for the ZTDS protocol.' }, REL_SCAN, REL_BLUE]
+  related: [REL_STD, REL_COMP, REL_BENCH, REL_WP, REL_SDK, { name: 'IETF Standards Track Hub', url: '/ietf/', note: 'Draft series for the ZTDS protocol.' }, REL_SCAN, REL_BLUE, REL_CISO]
 };
 
 module.exports = { PAGES, HUB };

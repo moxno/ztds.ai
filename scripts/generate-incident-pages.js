@@ -471,12 +471,16 @@ function renderHubMain(HUB, INCIDENTS) {
           <span class="font-semibold">ZTDS RFC v1.0 Specification</span>
           <span class="text-emerald-700">Normative &rarr;</span>
         </a>
+        <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold">AI Agent Credential Leakage Prevention</span>
+          <span class="text-emerald-700">Controls &rarr;</span>
+        </a>
         <a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
           <span class="font-semibold">Client-Side RAM vs. Cloud Proxy DLP</span>
           <span class="text-emerald-700">Comparison &rarr;</span>
         </a>
         <a href="/ciso/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">CISO Zero-DPA Procurement Pack</span>
+          <span class="font-semibold">Shadow AI Governance Framework &amp; CISO Pack</span>
           <span class="text-emerald-700">Governance &rarr;</span>
         </a>
         <a href="/registry/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
@@ -484,7 +488,7 @@ function renderHubMain(HUB, INCIDENTS) {
           <span class="text-emerald-700">Directory &rarr;</span>
         </a>
         <a href="/sdk/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Headless SDK &amp; Python Reference</span>
+          <span class="font-semibold">LLM PII Tokenization SDK &amp; Python Reference</span>
           <span class="text-emerald-700">Developers &rarr;</span>
         </a>
         <a href="/case-studies/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
