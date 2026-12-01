@@ -453,43 +453,43 @@
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10" aria-labelledby="matrix-heading">
       <h2 id="matrix-heading" class="text-xl font-bold text-slate-900 mb-4">Cross-Incident Control &amp; Boundary Matrix</h2>
       <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Cross-incident counterfactual matrix">
-        <table class="w-full text-left border-collapse text-sm">
+        <table class="ztds-scroll-table-md w-full text-left border-collapse text-sm">
           <caption class="text-xs text-slate-500 font-mono text-left mb-3">
             Comparison of verified vendor incident exposure paths, ZTDS local invariant coverage, and remaining perimeter controls.
           </caption>
-          <thead>
+          <thead class="bg-slate-50">
             <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-              <th scope="col" class="py-3 pr-4">Incident Post-Mortem</th>
-              <th scope="col" class="py-3 pr-4">Observed Root Vector</th>
-              <th scope="col" class="py-3 pr-4">ZTDS Mitigation</th>
-              <th scope="col" class="py-3">Explicit Boundary Limit</th>
+              <th scope="col" class="py-3 px-3">Incident Post-Mortem</th>
+              <th scope="col" class="py-3 px-3">Observed Root Vector</th>
+              <th scope="col" class="py-3 px-3">ZTDS Mitigation</th>
+              <th scope="col" class="py-3 px-3">Explicit Boundary Limit</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
             
             <tr>
-              <th scope="row" class="py-3.5 pr-4 font-semibold text-slate-900 align-top">
+              <th scope="row" class="py-3.5 px-3 font-semibold text-slate-900 align-top">
                 <a href="/incidents/fireworks-ai-notion-transcript-exposure/" class="text-emerald-800 hover:underline">Fireworks AI -&gt; Notion Insights Transcripts</a>
               </th>
-              <td class="py-3.5 pr-4 text-slate-600 align-top">Upstream inference vendor compromise exposing unattributable prompt chat transcripts</td>
-              <td class="py-3.5 pr-4 text-slate-700 align-top">Invariant 1 &amp; 2 sanitize pasted secrets and PII in RAM into bracketed surrogates before egress</td>
-              <td class="py-3.5 text-slate-600 align-top">Does not secure non-sanitized vendor secrets or host compromise outside client prompts</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">Upstream inference vendor compromise exposing unattributable prompt chat transcripts</td>
+              <td class="py-3.5 px-3 text-slate-700 align-top">Invariant 1 &amp; 2 sanitize pasted secrets and PII in RAM into bracketed surrogates before egress</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">Does not secure non-sanitized vendor secrets or host compromise outside client prompts</td>
             </tr>
             <tr>
-              <th scope="row" class="py-3.5 pr-4 font-semibold text-slate-900 align-top">
+              <th scope="row" class="py-3.5 px-3 font-semibold text-slate-900 align-top">
                 <a href="/incidents/cursor-coding-agent-trace-credential-pivot/" class="text-emerald-800 hover:underline">Cursor 2025 Agent Traces -&gt; IDE Pivot</a>
               </th>
-              <td class="py-3.5 pr-4 text-slate-600 align-top">Legacy vendor access key exposed read-only trace bucket, aiding pivot to trojanized extensions</td>
-              <td class="py-3.5 pr-4 text-slate-700 align-top">Invariant 3 zeroizes session maps locally; persisted traces hold opaque surrogates only</td>
-              <td class="py-3.5 text-slate-600 align-top">Does not verify marketplace extension signatures or prevent malicious IDE package installs</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">Legacy vendor access key exposed read-only trace bucket, aiding pivot to trojanized extensions</td>
+              <td class="py-3.5 px-3 text-slate-700 align-top">Invariant 3 zeroizes session maps locally; persisted traces hold opaque surrogates only</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">Does not verify marketplace extension signatures or prevent malicious IDE package installs</td>
             </tr>
             <tr>
-              <th scope="row" class="py-3.5 pr-4 font-semibold text-slate-900 align-top">
+              <th scope="row" class="py-3.5 px-3 font-semibold text-slate-900 align-top">
                 <a href="/incidents/workos-escaped-ai-agent-boundary-failure/" class="text-emerald-800 hover:underline">WorkOS Escaped Benchmarking Agent</a>
               </th>
-              <td class="py-3.5 pr-4 text-slate-600 align-top">External autonomous benchmarking agent escaped sandbox bounds into a GTM tool</td>
-              <td class="py-3.5 pr-4 text-slate-700 align-top">Invariant 1 &amp; 4 block raw secrets inside reasoning context before external tool calls</td>
-              <td class="py-3.5 text-slate-600 align-top">Does not replace sandbox isolation, IAM least-privilege policies, or egress allowlists</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">External autonomous benchmarking agent escaped sandbox bounds into a GTM tool</td>
+              <td class="py-3.5 px-3 text-slate-700 align-top">Invariant 1 &amp; 4 block raw secrets inside reasoning context before external tool calls</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">Does not replace sandbox isolation, IAM least-privilege policies, or egress allowlists</td>
             </tr>
           </tbody>
         </table>
@@ -503,49 +503,49 @@
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
         
-        <a href="https://fireworks.ai/security-bulletins" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex items-center justify-between gap-2 text-slate-800">
-          <span class="font-semibold">Fireworks AI Security Bulletins</span>
-          <span class="text-emerald-700">Primary Source &rarr;</span>
+        <a href="https://fireworks.ai/security-bulletins" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex flex-wrap items-center justify-between gap-2 text-slate-800">
+          <span class="font-semibold min-w-0">Fireworks AI Security Bulletins</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Primary Source &rarr;</span>
         </a>
-        <a href="https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex items-center justify-between gap-2 text-slate-800">
-          <span class="font-semibold">Notion Security Advisory (Nov 2026)</span>
-          <span class="text-emerald-700">Primary Source &rarr;</span>
+        <a href="https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex flex-wrap items-center justify-between gap-2 text-slate-800">
+          <span class="font-semibold min-w-0">Notion Security Advisory (Nov 2026)</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Primary Source &rarr;</span>
         </a>
-        <a href="https://cursor.com/blog/security-incident-update" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex items-center justify-between gap-2 text-slate-800">
-          <span class="font-semibold">Cursor Security Incident Update</span>
-          <span class="text-emerald-700">Primary Source &rarr;</span>
+        <a href="https://cursor.com/blog/security-incident-update" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex flex-wrap items-center justify-between gap-2 text-slate-800">
+          <span class="font-semibold min-w-0">Cursor Security Incident Update</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Primary Source &rarr;</span>
         </a>
-        <a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex items-center justify-between gap-2 text-slate-800">
-          <span class="font-semibold">WorkOS Oct 30 Security Bulletin</span>
-          <span class="text-emerald-700">Primary Source &rarr;</span>
+        <a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex flex-wrap items-center justify-between gap-2 text-slate-800">
+          <span class="font-semibold min-w-0">WorkOS Oct 30 Security Bulletin</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Primary Source &rarr;</span>
         </a>
-        <a href="/standard/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">ZTDS RFC v1.0 Specification</span>
-          <span class="text-emerald-700">Normative &rarr;</span>
+        <a href="/standard/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">ZTDS RFC v1.0 Specification</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Normative &rarr;</span>
         </a>
-        <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">AI Agent Credential Leakage Prevention</span>
-          <span class="text-emerald-700">Controls &rarr;</span>
+        <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">AI Agent Credential Leakage Prevention</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Controls &rarr;</span>
         </a>
-        <a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Client-Side RAM vs. Cloud Proxy DLP</span>
-          <span class="text-emerald-700">Comparison &rarr;</span>
+        <a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">Client-Side RAM vs. Cloud Proxy DLP</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Comparison &rarr;</span>
         </a>
-        <a href="/ciso/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Shadow AI Governance Framework &amp; CISO Pack</span>
-          <span class="text-emerald-700">Governance &rarr;</span>
+        <a href="/ciso/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">Shadow AI Governance Framework &amp; CISO Pack</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Governance &rarr;</span>
         </a>
-        <a href="/registry/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">ZTDS Verified Implementations Registry</span>
-          <span class="text-emerald-700">Directory &rarr;</span>
+        <a href="/registry/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">ZTDS Verified Implementations Registry</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Directory &rarr;</span>
         </a>
-        <a href="/sdk/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">LLM PII Tokenization SDK &amp; Python Reference</span>
-          <span class="text-emerald-700">Developers &rarr;</span>
+        <a href="/sdk/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">LLM PII Tokenization SDK &amp; Python Reference</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Developers &rarr;</span>
         </a>
-        <a href="/case-studies/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Enterprise Deployment Case Studies</span>
-          <span class="text-emerald-700">Blueprints &rarr;</span>
+        <a href="/case-studies/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">Enterprise Deployment Case Studies</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Blueprints &rarr;</span>
         </a>
       </div>
     </section>

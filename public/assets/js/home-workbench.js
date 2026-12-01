@@ -634,7 +634,7 @@
       }, profileOptions);
 
       const actionCard = el('div', { className: 'p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 overflow-hidden min-w-0' }, [
-        el('div', { className: 'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-w-0' }, [
+        el('div', { className: 'flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 min-w-0' }, [
           el('div', { className: 'flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 min-w-0 w-full sm:w-auto' }, [
             el('label', { for: 'heroIndustrySelect', className: 'text-xs font-mono font-bold text-slate-700 uppercase shrink-0', textContent: 'Sector:' }),
             industrySelect

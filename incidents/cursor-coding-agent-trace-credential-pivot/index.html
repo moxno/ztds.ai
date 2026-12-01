@@ -375,38 +375,38 @@
         </div>
 
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Verified primary advisory timeline">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
             <caption class="text-xs text-slate-500 font-mono text-left mb-2">
               Chronology grounded exclusively in published vendor security bulletins.
             </caption>
-            <thead>
+            <thead class="bg-slate-50">
               <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-                <th scope="col" class="py-2.5 pr-4">Verified Window</th>
-                <th scope="col" class="py-2.5 pr-4">Milestone</th>
-                <th scope="col" class="py-2.5">Confirmed Bulletin Record</th>
+                <th scope="col" class="py-2.5 px-3">Verified Window</th>
+                <th scope="col" class="py-2.5 px-3">Milestone</th>
+                <th scope="col" class="py-2.5 px-3">Confirmed Bulletin Record</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">2025 (Historical Traces)</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Non-Privacy-Mode coding agent traces retained</td>
-                <td class="py-3 text-slate-600 align-top">Historical 2025 agent execution traces captured context under non-Privacy-Mode configuration and resided in a read-only bucket.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">2025 (Historical Traces)</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Non-Privacy-Mode coding agent traces retained</td>
+                <td class="py-3 px-3 text-slate-600 align-top">Historical 2025 agent execution traces captured context under non-Privacy-Mode configuration and resided in a read-only bucket.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Oct 2026</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Vendor access key leveraged from Fireworks AI compromise</td>
-                <td class="py-3 text-slate-600 align-top">Cursor confirmed an access key previously issued to Fireworks AI allowed unauthorized read access to that historical trace bucket and supported pivoting into internal tools.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Oct 2026</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Vendor access key leveraged from Fireworks AI compromise</td>
+                <td class="py-3 px-3 text-slate-600 align-top">Cursor confirmed an access key previously issued to Fireworks AI allowed unauthorized read access to that historical trace bucket and supported pivoting into internal tools.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Oct 29, 2026 (~11h window)</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Trojanized IDE extension versions distributed</td>
-                <td class="py-3 text-slate-600 align-top">Attacker-controlled access pushed trojanized Anthropic.claude-code IDE extension versions 2.1.312 and 2.1.313 during an approximately 11-hour window before removal.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Oct 29, 2026 (~11h window)</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Trojanized IDE extension versions distributed</td>
+                <td class="py-3 px-3 text-slate-600 align-top">Attacker-controlled access pushed trojanized Anthropic.claude-code IDE extension versions 2.1.312 and 2.1.313 during an approximately 11-hour window before removal.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Nov 2026</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Disclosure, key revocation &amp; advisory</td>
-                <td class="py-3 text-slate-600 align-top">Cursor published the security incident update detailing the trace bucket chain, remediation steps, and extension cleanup guidance.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Nov 2026</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Disclosure, key revocation &amp; advisory</td>
+                <td class="py-3 px-3 text-slate-600 align-top">Cursor published the security incident update detailing the trace bucket chain, remediation steps, and extension cleanup guidance.</td>
               </tr>
             </tbody>
           </table>
@@ -415,11 +415,12 @@
 
       
       <figure class="my-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-        <figcaption class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-3">
+        <figcaption class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-2">
           Trust Boundary Architecture Comparison
         </figcaption>
-        <div class="overflow-x-auto">
-          <svg viewBox="0 0 880 310" class="w-full min-w-[620px] h-auto" role="img" aria-labelledby="diag-cursor-trace-title diag-cursor-trace-desc">
+        <p class="text-xs font-mono text-slate-400 sm:hidden mb-2">Swipe diagram horizontally to inspect &rarr;</p>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Trust Boundary Comparison: Unmasked Agent Trace Buckets vs. ZTDS Ephemeral Memory diagram">
+          <svg viewBox="0 0 880 310" class="ztds-diagram-svg" role="img" aria-labelledby="diag-cursor-trace-title diag-cursor-trace-desc">
             <title id="diag-cursor-trace-title">Trust Boundary Comparison: Unmasked Agent Trace Buckets vs. ZTDS Ephemeral Memory</title>
             <desc id="diag-cursor-trace-desc">Flow comparing unmasked developer traces persisted into cloud object storage against ZTDS local tokenization where trace artifacts contain only surrogate identifiers.</desc>
 
@@ -430,21 +431,21 @@
             </text>
 
             <rect x="28" y="58" width="382" height="58" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.2" />
-            <text x="42" y="82" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Local Context &amp; Input</text>
-            <text x="42" y="102" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Coding agent captures env files &amp; debug traces</text>
+            <text x="42" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Local Context &amp; Input</text>
+            <text x="42" y="102" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Coding agent captures env files &amp; debug traces</text>
 
             <line x1="219" y1="116" x2="219" y2="140" stroke="#e11d48" stroke-width="2" />
             <polygon points="214,136 224,136 219,144" fill="#e11d48" />
 
             <rect x="28" y="146" width="382" height="58" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.2" />
-            <text x="42" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. WAN Socket Egress</text>
-            <text x="42" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#475569">2025 non-Privacy-Mode trace synced to vendor bucket</text>
+            <text x="42" y="168" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. WAN Socket Egress</text>
+            <text x="42" y="183" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569"><tspan x="42" dy="0">2025 non-Privacy-Mode trace synced to vendor</tspan><tspan x="42" dy="14">bucket</tspan></text>
 
             <line x1="219" y1="204" x2="219" y2="228" stroke="#e11d48" stroke-width="2" />
             <polygon points="214,224 224,224 219,232" fill="#e11d48" />
 
             <rect x="28" y="234" width="382" height="50" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" />
-            <text x="42" y="264" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#881337">Key compromise unlocks pivot to IDE extension pipeline</text>
+            <text x="42" y="255" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#881337"><tspan x="42" dy="0">Key compromise unlocks pivot to IDE extension</tspan><tspan x="42" dy="15">pipeline</tspan></text>
 
             <!-- Right Column: With ZTDS -->
             <rect x="454" y="12" width="414" height="286" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
@@ -453,21 +454,21 @@
             </text>
 
             <rect x="470" y="58" width="382" height="58" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
-            <text x="484" y="82" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Pre-Egress Volatile RAM Gate</text>
-            <text x="484" y="102" font-family="system-ui, sans-serif" font-size="12" fill="#475569">ZTDS + ztds-audit scrub code context in local RAM</text>
+            <text x="484" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Pre-Egress Volatile RAM Gate</text>
+            <text x="484" y="102" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">ZTDS + ztds-audit scrub code context in local RAM</text>
 
             <line x1="661" y1="116" x2="661" y2="140" stroke="#059669" stroke-width="2" />
             <polygon points="656,136 666,136 661,144" fill="#059669" />
 
             <rect x="470" y="146" width="382" height="58" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
-            <text x="484" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sanitized Transport Only</text>
-            <text x="484" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Only structural surrogates ([IPV4_1], [EMAIL_1]) cross WAN</text>
+            <text x="484" y="168" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sanitized Transport Only</text>
+            <text x="484" y="183" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569"><tspan x="484" dy="0">Only structural surrogates ([IPV4_1], [EMAIL_1])</tspan><tspan x="484" dy="14">cross WAN</tspan></text>
 
             <line x1="661" y1="204" x2="661" y2="228" stroke="#059669" stroke-width="2" />
             <polygon points="656,224 666,224 661,232" fill="#059669" />
 
             <rect x="470" y="234" width="382" height="50" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" />
-            <text x="484" y="264" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#064e3b">Zeroized session map leaves archived trace buckets empty of raw secrets</text>
+            <text x="484" y="255" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#064e3b"><tspan x="484" dy="0">Zeroized session map leaves archived trace</tspan><tspan x="484" dy="15">buckets empty of raw secrets</tspan></text>
           </svg>
         </div>
       </figure>
@@ -475,38 +476,38 @@
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="invariants-heading">
         <h2 id="invariants-heading" class="text-xl font-bold text-slate-900 mb-4">ZTDS RFC v1.0 Counterfactual Mapping</h2>
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="ZTDS RFC v1.0 counterfactual invariant mapping">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
             <caption class="text-xs text-slate-500 font-mono text-left mb-2">
               How ZTDS RFC v1.0 invariants alter upstream exposure when applied locally prior to dispatch.
             </caption>
-            <thead>
+            <thead class="bg-slate-50">
               <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-                <th scope="col" class="py-2.5 pr-4">ZTDS Invariant</th>
-                <th scope="col" class="py-2.5 pr-4">Protocol Enforcement</th>
-                <th scope="col" class="py-2.5">Counterfactual Outcome</th>
+                <th scope="col" class="py-2.5 px-3">ZTDS Invariant</th>
+                <th scope="col" class="py-2.5 px-3">Protocol Enforcement</th>
+                <th scope="col" class="py-2.5 px-3">Counterfactual Outcome</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 1 (Pre-Egress Code Hygiene)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Intercepts AI coding prompts, MCP stdio tool outputs, and trace payloads locally before developer telemetry leaves the workstation.</td>
-                <td class="py-3 text-slate-700 align-top">Repository secrets, internal IPs, and developer emails never populate remote debugging or vendor trace buckets.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 1 (Pre-Egress Code Hygiene)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Intercepts AI coding prompts, MCP stdio tool outputs, and trace payloads locally before developer telemetry leaves the workstation.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Repository secrets, internal IPs, and developer emails never populate remote debugging or vendor trace buckets.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 2 (Syntactic Token Fidelity)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Preserves config syntax ([IPV4_1], [EMAIL_1]) so coding agents debug network routes or auth logic without raw values.</td>
-                <td class="py-3 text-slate-700 align-top">Engineering velocity continues without leaking internal staging hosts or customer fixtures into cloud archives.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 2 (Syntactic Token Fidelity)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Preserves config syntax ([IPV4_1], [EMAIL_1]) so coding agents debug network routes or auth logic without raw values.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Engineering velocity continues without leaking internal staging hosts or customer fixtures into cloud archives.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 3 (Volatile Session Destruction)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Enforces automatic RAM zeroization at context exit so neither local swap nor remote telemetry stores reversible maps.</td>
-                <td class="py-3 text-slate-700 align-top">Eliminates delayed &quot;harvest now, decrypt later&quot; risk on multi-year cloud S3 or GCS trace buckets.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 3 (Volatile Session Destruction)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Enforces automatic RAM zeroization at context exit so neither local swap nor remote telemetry stores reversible maps.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Eliminates delayed &quot;harvest now, decrypt later&quot; risk on multi-year cloud S3 or GCS trace buckets.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 4 (CI/CD Leak Gate)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Runs npx ztds-audit --dir ./src --json inside pre-commit hooks and CI pipelines to catch residual hardcoded tokens before release.</td>
-                <td class="py-3 text-slate-700 align-top">Prevents secret-bearing telemetry pipelines from silently persisting developer environment data upstream.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 4 (CI/CD Leak Gate)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Runs npx ztds-audit --dir ./src --json inside pre-commit hooks and CI pipelines to catch residual hardcoded tokens before release.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Prevents secret-bearing telemetry pipelines from silently persisting developer environment data upstream.</td>
               </tr>
             </tbody>
           </table>
@@ -547,7 +548,7 @@ with ztds.session() as s:
     # Bucket retains: Deploy check failed on host [IPV4_1]; notify [EMAIL_1] (fallback [IPV4_2])
     print(&quot;Restored locally:&quot;, s.reveal(safe_trace))</code></pre>
         </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-900">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-900 overflow-x-auto break-words">
           Verified Egress Output: Trace logged: Deploy check failed on host [IPV4_1]; notify [EMAIL_1] (fallback [IPV4_2])
         </div>
       </section>

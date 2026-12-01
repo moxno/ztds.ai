@@ -693,7 +693,7 @@ async function ingestDocument(patientDoc: string) {
         const box = document.createElement('div');
         box.className = 'p-3 bg-rose-950/90 border border-rose-700 rounded-lg text-rose-200 font-mono text-xs space-y-1.5';
         const top = document.createElement('div');
-        top.className = 'flex items-center justify-between border-b border-rose-800 pb-1';
+        top.className = 'flex flex-wrap items-center justify-between gap-2 border-b border-rose-800 pb-1';
         const tStrong = document.createElement('strong');
         tStrong.className = 'text-rose-300 uppercase tracking-wider text-xs';
         tStrong.textContent = 'INVARIANT 1 POLICY ENFORCEMENT:';
@@ -1117,16 +1117,16 @@ async function ingestDocument(patientDoc: string) {
         tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
         if (isSelected) {
           tab.className = isUnified
-            ? "auditor-mode-tab py-2.5 px-3 rounded-xl text-xs font-mono font-semibold transition-all text-center flex items-center justify-center gap-1.5 bg-slate-900 text-white shadow-xs border border-slate-900 shrink-0"
-            : "auditor-mode-tab flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs font-mono font-semibold transition-all text-center flex items-center justify-center gap-1.5 bg-slate-900 text-white shadow-xs border border-slate-900";
+            ? "auditor-mode-tab whitespace-nowrap py-2.5 px-3 rounded-xl text-xs font-mono font-semibold transition-all text-center flex items-center justify-center gap-1.5 bg-slate-900 text-white shadow-xs border border-slate-900 shrink-0"
+            : "auditor-mode-tab whitespace-nowrap flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs font-mono font-semibold transition-all text-center flex items-center justify-center gap-1.5 bg-slate-900 text-white shadow-xs border border-slate-900";
           if (dot) dot.className = "auditor-mode-dot w-2 h-2 rounded-full bg-emerald-400";
           if (typeof tab.scrollIntoView === 'function') {
             tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
           }
         } else {
           tab.className = isUnified
-            ? "auditor-mode-tab py-2.5 px-3 rounded-xl text-xs font-mono font-medium transition-all text-center flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0"
-            : "auditor-mode-tab flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs font-mono font-medium transition-all text-center flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900";
+            ? "auditor-mode-tab whitespace-nowrap py-2.5 px-3 rounded-xl text-xs font-mono font-medium transition-all text-center flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0"
+            : "auditor-mode-tab whitespace-nowrap flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs font-mono font-medium transition-all text-center flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900";
           if (dot) dot.className = "auditor-mode-dot w-2 h-2 rounded-full bg-slate-300";
         }
       });
@@ -1799,7 +1799,7 @@ Public Verification: https://ztds.ai/verify/`;
         // LEVEL 1: VERDICT & PERIMETER SCOPE
         const verdictBar = mk('div', 'p-4 rounded-xl bg-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5');
         const verdictLeft = mk('div');
-        const verdictTopRow = mk('div', 'flex items-center gap-2.5');
+        const verdictTopRow = mk('div', 'flex flex-wrap items-center gap-2.5');
         verdictTopRow.append(
           mk('span', 'font-mono text-base font-bold text-white', currentDomain),
           mk('span', `px-2.5 py-0.5 rounded text-xs font-mono font-bold ${badgeClass}`, badgeLabel)
@@ -1896,8 +1896,8 @@ Public Verification: https://ztds.ai/verify/`;
         m0Frag.appendChild(indBar);
 
         // Role Switcher
-        const roleBar = mk('div', 'flex items-center justify-between border-b border-slate-200 mb-4 pb-3');
-        const tabList = mk('div', 'tablist-scroll inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs');
+        const roleBar = mk('div', 'flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 mb-4 pb-3');
+        const tabList = mk('div', 'tablist-scroll inline-flex max-w-full p-1 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs');
         tabList.setAttribute('role', 'tablist');
         tabList.setAttribute('aria-label', 'Blueprint Audience');
         const rBtnCiso = mk('button', 'min-h-[44px] sm:min-h-[34px] inline-flex items-center px-3.5 py-1.5 rounded-lg font-bold transition-all bg-white text-slate-900 shadow-xs cursor-pointer', 'Executive & CISO Brief');
@@ -1991,7 +1991,7 @@ Public Verification: https://ztds.ai/verify/`;
         vdTop.append(vdTopLeft, fwTabs);
 
         const instBar = mk('div', 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-slate-900 border border-slate-800 mb-3 text-xs font-mono');
-        const instLeft = mk('div', 'flex items-center gap-2 text-slate-300 truncate');
+        const instLeft = mk('div', 'flex items-center gap-2 text-slate-300 truncate min-w-0');
         const instCmd = mk('span', '', (ev.blueprints && ev.blueprints[ev.recommendedVector]?.installCommand) || 'npm i @privacyscrubber/sdk');
         instCmd.id = 'm0InstallCmd';
         instLeft.append(mk('span', 'text-emerald-400 font-bold', '$'), instCmd);
@@ -2000,7 +2000,7 @@ Public Verification: https://ztds.ai/verify/`;
         instBar.append(instLeft, btnCopyInst);
 
         const codeWrap = mk('div', 'relative');
-        const codeHdr = mk('div', 'flex items-center justify-between px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-t-lg text-xs font-mono text-slate-400');
+        const codeHdr = mk('div', 'flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-t-lg text-xs font-mono text-slate-400');
         const fnDisp = mk('span', '', (ev.blueprints && ev.blueprints[ev.recommendedVector]?.filename) || 'middleware.ts');
         fnDisp.id = 'm0FilenameDisplay';
         const latDisp = mk('span', 'text-emerald-400', (ev.blueprints && ev.blueprints[ev.recommendedVector]?.latencyImpact) || '< 0.65 ms in volatile RAM');
@@ -2038,8 +2038,8 @@ Public Verification: https://ztds.ai/verify/`;
         detailsBody.appendChild(dagElement);
 
         const cicdBox = mk('div', 'p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white');
-        const cicdLeft = mk('div');
-        const cliCodeEl = mk('code', 'text-xs font-mono text-emerald-300 mt-0.5 block', `npx ztds-audit https://${currentDomain}`);
+        const cicdLeft = mk('div', 'min-w-0');
+        const cliCodeEl = mk('code', 'text-xs font-mono text-emerald-300 mt-0.5 block break-all', `npx ztds-audit https://${currentDomain}`);
         cliCodeEl.id = 'm0CliCmd';
         cicdLeft.append(mk('div', 'text-xs font-mono text-slate-400 uppercase font-bold', 'Local & CI/CD Zero-Egress Terminal Audit:'), cliCodeEl);
         const btnCopyCicd = mk('button', 'min-h-[44px] sm:min-h-[34px] inline-flex items-center text-xs font-mono text-emerald-400 hover:text-emerald-300 underline shrink-0 cursor-pointer', 'Copy CI/CD Command');

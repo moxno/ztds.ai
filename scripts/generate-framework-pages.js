@@ -215,7 +215,7 @@ function hero({ crumbs, badge, h1, lead }) {
         <div class="max-w-4xl mx-auto">
           ${breadcrumbHtml(crumbs)}
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold mb-3">
-            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
             ${esc(badge)}
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight mb-3">${h1}</h1>
@@ -256,7 +256,7 @@ function table(headers, rows, caption = 'Framework control mapping table') {
     )
     .join('\n          ');
   return `<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white" tabindex="0" role="region" aria-labelledby="${capId}">
-        <table class="min-w-full">
+        <table class="ztds-scroll-table w-full">
           <caption id="${capId}" class="ztds-sr-only">${esc(caption)}</caption>
           <thead class="bg-slate-50"><tr>${th}</tr></thead>
           <tbody>
@@ -269,7 +269,7 @@ function table(headers, rows, caption = 'Framework control mapping table') {
 const UL = (items) =>
   `<ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 
-function faqSection(faq) {
+function faqSection(faq, alt = false) {
   const items = faq
     .map(
       (f, i) => `<details id="faq-${i + 1}" class="group rounded-xl border border-slate-200 bg-white p-4 mb-3">
@@ -278,10 +278,10 @@ function faqSection(faq) {
         </details>`
     )
     .join('\n        ');
-  return section('frequently-asked-questions', 'Frequently Asked Questions', items, false);
+  return section('frequently-asked-questions', 'Frequently Asked Questions', items, alt);
 }
 
-function related(links) {
+function related(links, alt = true) {
   const items = links
     .map((l) => `<li><a href="${l.url}" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">${esc(l.name)}</a> &mdash; ${esc(l.note)}</li>`)
     .join('');
@@ -289,7 +289,7 @@ function related(links) {
     'related-resources',
     'Related Specifications and Tools',
     `<ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">${items}</ul>`,
-    true
+    alt
   );
 }
 
@@ -343,8 +343,8 @@ for (const pg of PAGES) {
     section('control-mapping', pg.mapTitle, table(pg.mapHeaders, pg.mapRows), false) +
     section('how-ztds-applies', 'How ZTDS Applies', pg.apply.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        '), true) +
     section('limits', 'What This Control Does Not Cover', UL(pg.limits), false) +
-    faqSection(pg.faq) +
-    related(relatedLinks) +
+    faqSection(pg.faq, true) +
+    related(relatedLinks, false) +
     '  </main>\n\n  ' +
     footer;
 
@@ -397,8 +397,8 @@ for (const pg of PAGES) {
     }) +
     section('mappings-index', 'Framework Mappings Index', `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">\n        ${cards}\n      </div>`, true) +
     section('method', 'Mapping Method', HUB.method.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + '\n        ' + SCOPE_NOTICE, false) +
-    faqSection(HUB.faq) +
-    related(HUB.related) +
+    faqSection(HUB.faq, true) +
+    related(HUB.related, false) +
     '  </main>\n\n  ' +
     footer;
   const html =

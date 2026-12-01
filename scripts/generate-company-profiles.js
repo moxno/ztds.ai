@@ -478,9 +478,9 @@ ${simulationBannerHtml}
     <!-- Header Section Card -->
     <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-8 sm:p-10 mb-8 relative overflow-hidden">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-5 border-b border-slate-100">
-        <div class="flex items-center gap-5">
+        <div class="flex items-center gap-5 min-w-0">
           ${logoBoxHtml}
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-3 flex-wrap">
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(name)}</h1>
               <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold">
@@ -493,31 +493,31 @@ ${simulationBannerHtml}
           </div>
         </div>
 
-        <div class="flex items-center gap-3 w-full md:w-auto">
-          <a href="${websiteUrl}" target="_blank" rel="noopener" class="w-full md:w-auto text-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-mono font-semibold transition-all">
+        <div class="flex items-center gap-3 w-full md:w-auto shrink-0">
+          <a href="${websiteUrl}" target="_blank" rel="noopener" class="w-full md:w-auto text-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-mono font-semibold transition-all whitespace-nowrap">
             ${escapeHtml(websiteDomain)} &rarr;
           </a>
         </div>
       </div>
 
       <!-- Verification Specs Grid -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-4 text-xs font-mono">
-        <div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-4 text-xs font-mono">
+        <div class="min-w-0">
           <div class="text-slate-400 mb-1">CONFORMANCE STATUS</div>
           <div class="text-emerald-700 font-bold flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
             100% Zero-Egress Verified
           </div>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="text-slate-400 mb-1">VERIFICATION DATE</div>
           <div class="text-slate-800 font-semibold">${escapeHtml(verifiedDate)} (RFC v1.0)</div>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="text-slate-400 mb-1">CERTIFICATE ID</div>
-          <div class="text-slate-800 font-semibold">${escapeHtml(certId)}</div>
+          <div class="text-slate-800 font-semibold break-all">${escapeHtml(certId)}</div>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="text-slate-400 mb-1">AUDIT ATTESTATION</div>
           <div class="text-slate-800 font-semibold truncate" title="${escapeHtml(auditHash)}">
             ${escapeHtml(auditHash.slice(0, 16))}...
@@ -563,8 +563,8 @@ ${simulationBannerHtml}
 
         <!-- Production Case Study Section -->
         <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-6 sm:p-8">
-          <div class="flex items-center gap-3 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold">CASE STUDY</span>
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold shrink-0">CASE STUDY</span>
             <span class="text-xs text-slate-400 font-mono">${escapeHtml(caseStudy.statutory_basis)}</span>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-4">${escapeHtml(caseStudy.headline)}</h3>
@@ -582,7 +582,7 @@ ${simulationBannerHtml}
 
           <!-- Code Snippet -->
           <div class="mb-6">
-            <div class="flex items-center justify-between bg-slate-900 text-slate-400 text-xs px-4 py-2 rounded-t-xl font-mono">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-slate-400 text-xs px-4 py-2 rounded-t-xl font-mono">
               <span>Reference Architecture Snippet</span>
               <span>Volatile RAM Execution</span>
             </div>
@@ -596,29 +596,29 @@ ${simulationBannerHtml}
 
           <!-- Metrics Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 text-center font-mono">
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
               <div class="text-xs text-slate-400">WAN EGRESS</div>
               <div class="text-lg font-bold text-slate-900">${escapeHtml(caseStudy.metrics.egress)}</div>
             </div>
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
               <div class="text-xs text-slate-400">DPA OVERHEAD</div>
               <div class="text-lg font-bold text-emerald-700">${escapeHtml(caseStudy.metrics.dpa_days)}</div>
             </div>
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
               <div class="text-xs text-slate-400">IN-RAM LATENCY</div>
               <div class="text-lg font-bold text-slate-900">${escapeHtml(caseStudy.metrics.latency)}</div>
             </div>
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 min-w-0">
               <div class="text-xs text-slate-400">STATUTORY ROI</div>
-              <div class="text-xs font-bold text-blue-700 truncate" title="${escapeHtml(caseStudy.metrics.roi)}">${escapeHtml(caseStudy.metrics.roi)}</div>
+              <div class="text-xs font-bold text-blue-700 break-words leading-snug" title="${escapeHtml(caseStudy.metrics.roi)}">${escapeHtml(caseStudy.metrics.roi)}</div>
             </div>
           </div>
         </div>
 
         <!-- Accredited Implementation Partner Banner -->
         <div class="bg-gradient-to-br from-emerald-50 to-slate-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div class="flex items-center gap-3 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-mono font-bold">ACCREDITED PARTNER</span>
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-mono font-bold shrink-0">ACCREDITED PARTNER</span>
             <span class="text-xs text-slate-500 font-mono">Independent Verification</span>
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Accredited Implementation &amp; Security Audit Partner</h3>

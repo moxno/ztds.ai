@@ -285,8 +285,8 @@
   <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 w-full">
     
     <!-- Sub-Header & Controls -->
-    <div class="mb-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-slate-200 pb-4">
-      <div>
+    <div class="mb-5 flex flex-col gap-4 border-b border-slate-200 pb-4">
+      <div class="min-w-0">
         <nav aria-label="Breadcrumb" class="no-print mb-2">
           <ol class="flex flex-wrap items-center gap-1.5 text-xs font-mono text-slate-500"><li><a href="/" class="hover:text-slate-900 transition-colors">Home</a></li><li aria-hidden="true" class="text-slate-300">/</li><li class="text-emerald-700 font-semibold" aria-current="page">Pipeline Inspector</li></ol>
         </nav>
@@ -302,7 +302,7 @@
       </div>
 
       <!-- Presets Selector (7 enterprise-grade Profiles) -->
-      <div class="flex flex-wrap flex-balance items-center gap-1.5 shrink-0" role="group" aria-label="Sanitization Profiles">
+      <div class="flex flex-wrap flex-balance items-center gap-1.5" role="group" aria-label="Sanitization Profiles">
         <span class="text-xs text-slate-500 font-mono font-medium">Profiles:</span>
         <button type="button" id="presetHealth" aria-pressed="true" class="preset-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold shadow-xs transition-all cursor-pointer">Healthcare PHI</button>
         <button type="button" id="presetFinance" aria-pressed="false" class="preset-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 shadow-xs transition-all cursor-pointer">Banking SWIFT</button>
@@ -315,17 +315,17 @@
     </div>
 
     <!-- Visual 4-Stage DAG Simulator (RFC v1.0 Invariants) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-3" id="dagPipelineContainer">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-3" id="dagPipelineContainer">
       
       <!-- Stage 01: Raw Egress Interception (Invariant 1) -->
       <div class="ztds-card p-2.5 sm:p-3.5 bg-white border border-slate-200 rounded-xl transition-all duration-300" id="dagNode1">
-        <div class="flex items-center justify-between text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
           <span class="font-mono">Stage 01</span>
           <span id="node1Badge" class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-mono font-bold text-xs">Quarantined</span>
         </div>
         <div class="text-sm font-bold text-slate-900">1. Egress Interception</div>
         <p class="text-xs text-slate-500 mt-0.5 leading-snug">Traps socket write before WAN dispatch (RFC v1.0 Invariant 1).</p>
-        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between font-mono">
+        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 font-mono">
           <span id="statInputChars">184 chars</span>
           <span class="text-emerald-700 font-semibold" id="statEgressBytes">0.00 B Egress</span>
         </div>
@@ -333,13 +333,13 @@
 
       <!-- Stage 02: Ephemeral Tokenizer (Invariant 2) -->
       <div class="ztds-card p-2.5 sm:p-3.5 bg-white border border-slate-200 rounded-xl transition-all duration-300" id="dagNode2">
-        <div class="flex items-center justify-between text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
           <span class="font-mono">Stage 02</span>
           <span id="node2Badge" class="text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 font-mono font-bold text-xs">Deterministic</span>
         </div>
         <div class="text-sm font-bold text-slate-900">2. Ephemeral Tokenizer</div>
         <p class="text-xs text-slate-500 mt-0.5 leading-snug">1-to-1 reversible mapping; I(X; T) = 0.00 bits mutual information.</p>
-        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between font-mono">
+        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 font-mono">
           <span id="statTokensMasked" class="text-emerald-700 font-semibold">5 tokens</span>
           <span class="text-slate-500">0 Collisions</span>
         </div>
@@ -347,13 +347,13 @@
 
       <!-- Stage 03: Cryptographic & RAM Enclave Isolation (Invariant 3) -->
       <div class="ztds-card p-2.5 sm:p-3.5 bg-white border border-slate-200 rounded-xl transition-all duration-300" id="dagNode3">
-        <div class="flex items-center justify-between text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
           <span class="font-mono">Stage 03</span>
           <span id="node3Badge" class="text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono font-bold text-xs">Volatile RAM</span>
         </div>
         <div class="text-sm font-bold text-slate-900">3. Enclave Execution</div>
         <p class="text-xs text-slate-500 mt-0.5 leading-snug">WASM memory scope; M_map &cap; Storage = &empty;; 0 disk telemetry.</p>
-        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between font-mono">
+        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 font-mono">
           <span id="statLatency" class="text-emerald-700 font-semibold">&lt;0.25 ms</span>
           <span class="text-slate-500">0 Storage Keys</span>
         </div>
@@ -361,13 +361,13 @@
 
       <!-- Stage 04: Model Ingestion & Loopback Reveal (Invariant 4) -->
       <div class="ztds-card p-2.5 sm:p-3.5 bg-white border border-slate-200 rounded-xl transition-all duration-300" id="dagNode4">
-        <div class="flex items-center justify-between text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
           <span class="font-mono">Stage 04</span>
           <span id="node4Badge" class="text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono font-bold text-xs">Zero-Subprocessor</span>
         </div>
         <div class="text-sm font-bold text-slate-900">4. Loopback Reveal</div>
         <p class="text-xs text-slate-500 mt-0.5 leading-snug">Client&#8209;side stream restoration; GDPR Art. 32 Safe Harbor &middot; 0 Subprocessors.</p>
-        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between font-mono">
+        <div class="text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 font-mono">
           <span class="text-emerald-700 font-semibold">100% Reversible</span>
           <span class="text-slate-500">Auto-Zeroize</span>
         </div>
@@ -396,7 +396,7 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-3 text-xs font-mono">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
         <span class="text-slate-500">Pipeline State:</span>
         <span id="pipelineStateBadge" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">READY (RAM INITIALIZED)</span>
         <button type="button" id="btnWipeRAM" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">Wipe RAM</button>
@@ -426,50 +426,50 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
       
       <!-- Input Column -->
-      <div class="ztds-card p-6 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col justify-between">
+      <div class="ztds-card p-6 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col justify-between min-w-0">
         <div>
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="text-xs font-bold uppercase text-slate-900 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 1. Ingestion Buffer (Cleartext Quarantined in Client RAM)
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span> 1. Ingestion Buffer (Cleartext Quarantined in Client RAM)
             </span>
-            <span class="text-xs text-slate-400 font-mono">Live Input Buffer</span>
+            <span class="text-xs text-slate-400 font-mono shrink-0">Live Input Buffer</span>
           </div>
           <textarea id="inputArea" rows="6" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Ingestion Buffer Cleartext Payload" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-base sm:text-xs font-mono text-slate-800 focus:outline-none focus:border-emerald-500 focus:bg-white resize-y leading-relaxed transition-colors" placeholder="Type or paste payload containing sensitive PII, PHI, financial coordinates, or cloud credentials..."></textarea>
         </div>
 
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <div class="flex items-center gap-3">
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex flex-wrap items-center gap-2">
             <span>Buffer Size: <strong id="inputByteCount" class="text-slate-800 font-mono">184 B</strong></span>
             <span>&middot;</span>
             <span>WAN Sockets: <strong class="text-emerald-700 font-mono">0.00 B Egress</strong></span>
           </div>
-          <span class="text-emerald-700 font-semibold font-mono">Volatile Scoped</span>
+          <span class="text-emerald-700 font-semibold font-mono shrink-0">Volatile Scoped</span>
         </div>
       </div>
 
       <!-- Output Column -->
-      <div class="ztds-card p-6 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col justify-between">
+      <div class="ztds-card p-6 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col justify-between min-w-0">
         <div>
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="text-xs font-bold uppercase text-emerald-800 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> 2. Sanitized Model Payload (Surrogate Tokens)
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span> 2. Sanitized Model Payload (Surrogate Tokens)
             </span>
-            <span class="text-xs text-emerald-700 font-mono font-semibold" id="liveLatencyBadge">Latency: 0.22ms</span>
+            <span class="text-xs text-emerald-700 font-mono font-semibold shrink-0" id="liveLatencyBadge">Latency: 0.22ms</span>
           </div>
           
           <!-- High-Contrast Terminal Output Area -->
-          <div id="outputArea" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-xs font-mono text-slate-200 h-[150px] sm:h-[190px] overflow-y-auto leading-relaxed">
+          <div id="outputArea" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-xs font-mono text-slate-200 h-[150px] sm:h-[190px] overflow-y-auto overflow-x-auto break-words leading-relaxed">
             <!-- Rendered badges here -->
           </div>
         </div>
 
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <div class="flex items-center gap-3">
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex flex-wrap items-center gap-2">
             <span>Reversible Token Rate: <strong id="tokenRateCount" class="text-emerald-700 font-mono">100%</strong></span>
             <span>&middot;</span>
             <span>Collisions: <strong class="text-emerald-700 font-mono">0.0000</strong></span>
           </div>
-          <span class="text-slate-400 font-mono">Shannon I(X;T) = 0.00b</span>
+          <span class="text-slate-400 font-mono shrink-0">Shannon I(X;T) = 0.00b</span>
         </div>
       </div>
 
@@ -477,12 +477,12 @@
 
     <!-- Inline LLM Response & Reversal Sandbox -->
     <div id="llmSimulationBox" class="ztds-card p-6 mb-8 bg-white border border-emerald-200 rounded-xl shadow-sm hidden">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-100 pb-3">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
           <h2 id="simulated-llm-generation-zero-subprocessor-reverse-hando" class="text-sm font-bold text-slate-900 scroll-mt-24">Simulated LLM Generation &amp; Zero-Subprocessor Reverse Handoff</h2>
         </div>
-        <div class="flex items-center gap-3 text-xs font-mono">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
           <span class="text-slate-500">Upstream Provider: <strong class="text-slate-800">OpenAI / Anthropic</strong></span>
           <span>&middot;</span>
           <span class="text-slate-500">Cleartext Exposure: <strong class="text-emerald-700">0 Bytes</strong></span>
@@ -490,13 +490,13 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200">
+        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 min-w-0">
           <div class="text-slate-400 mb-2 uppercase text-xs tracking-wider font-bold font-mono">1. Upstream Foundation Model View (Only Surrogate Tokens)</div>
-          <div id="llmRawReply" class="text-emerald-300 leading-relaxed font-mono"></div>
+          <div id="llmRawReply" class="text-emerald-300 leading-relaxed font-mono break-words overflow-x-auto"></div>
         </div>
-        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 text-slate-900">
+        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 text-slate-900 min-w-0">
           <div class="text-emerald-800 mb-2 uppercase text-xs tracking-wider font-bold font-mono">2. Local Client Presentation View (De-Tokenized in Client RAM)</div>
-          <div id="llmRevealedReply" class="text-slate-900 leading-relaxed font-sans font-medium"></div>
+          <div id="llmRevealedReply" class="text-slate-900 leading-relaxed font-sans font-medium break-words overflow-x-auto"></div>
         </div>
       </div>
     </div>
@@ -580,11 +580,11 @@
             npm install @privacyscrubber/sdk
           </div>
         </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <a href="/sdk/" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">
             View 10 Architectural Blueprints &rarr;
           </a>
-          <span class="text-xs text-slate-400 font-mono">Node &middot; Python &middot; WASM</span>
+          <span class="text-xs text-slate-400 font-mono shrink-0">Node &middot; Python &middot; WASM</span>
         </div>
       </div>
 
@@ -595,15 +595,15 @@
           <p class="text-xs text-slate-600 leading-relaxed mb-4">
             Help expand the open standard. Submit high-precision regex patterns, financial & IBAN checksum validators, or formal verification benchmarks via GitOps pull request.
           </p>
-          <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs font-mono text-slate-700">
+          <div class="p-3 bg-white rounded-lg border border-emerald-200 text-xs font-mono text-slate-700 overflow-x-auto">
             git checkout -b rules/eu-iban-profile
           </div>
         </div>
-        <div class="mt-4 pt-4 border-t border-emerald-100 flex items-center justify-between">
+        <div class="mt-4 pt-4 border-t border-emerald-100 flex flex-wrap items-center justify-between gap-2">
           <a href="/apply/" class="btn-trust text-xs py-2 px-3.5 shadow-sm">
             Submit Rule via PR &rarr;
           </a>
-          <span class="text-xs text-emerald-800 font-medium font-mono">Working Group 2 (WG-2)</span>
+          <span class="text-xs text-emerald-800 font-medium font-mono shrink-0">Working Group 2 (WG-2)</span>
         </div>
       </div>
 

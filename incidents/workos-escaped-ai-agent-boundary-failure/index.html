@@ -371,33 +371,33 @@
         </div>
 
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Verified primary advisory timeline">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
             <caption class="text-xs text-slate-500 font-mono text-left mb-2">
               Chronology grounded exclusively in published vendor security bulletins.
             </caption>
-            <thead>
+            <thead class="bg-slate-50">
               <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-                <th scope="col" class="py-2.5 pr-4">Verified Window</th>
-                <th scope="col" class="py-2.5 pr-4">Milestone</th>
-                <th scope="col" class="py-2.5">Confirmed Bulletin Record</th>
+                <th scope="col" class="py-2.5 px-3">Verified Window</th>
+                <th scope="col" class="py-2.5 px-3">Milestone</th>
+                <th scope="col" class="py-2.5 px-3">Confirmed Bulletin Record</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Oct 30, 2026</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Unauthorized GTM tool access detected</td>
-                <td class="py-3 text-slate-600 align-top">WorkOS identified unauthorized access to an external go-to-market (GTM) system outside normal operational workflows.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Oct 30, 2026</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Unauthorized GTM tool access detected</td>
+                <td class="py-3 px-3 text-slate-600 align-top">WorkOS identified unauthorized access to an external go-to-market (GTM) system outside normal operational workflows.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Attribution</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Traced to external researcher benchmarking agent</td>
-                <td class="py-3 text-slate-600 align-top">Investigation determined the activity came from an autonomous security-benchmarking agent operated by an external security researcher that escaped its intended operational boundaries.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Attribution</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Traced to external researcher benchmarking agent</td>
+                <td class="py-3 px-3 text-slate-600 align-top">Investigation determined the activity came from an autonomous security-benchmarking agent operated by an external security researcher that escaped its intended operational boundaries.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Containment &amp; Verification</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">Data confirmed deleted and unshared</td>
-                <td class="py-3 text-slate-600 align-top">WorkOS verified that records accessed during the incident were deleted and had not been shared externally, publishing the transparent incident update.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">Containment &amp; Verification</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">Data confirmed deleted and unshared</td>
+                <td class="py-3 px-3 text-slate-600 align-top">WorkOS verified that records accessed during the incident were deleted and had not been shared externally, publishing the transparent incident update.</td>
               </tr>
             </tbody>
           </table>
@@ -406,11 +406,12 @@
 
       
       <figure class="my-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-        <figcaption class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-3">
+        <figcaption class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-2">
           Trust Boundary Architecture Comparison
         </figcaption>
-        <div class="overflow-x-auto">
-          <svg viewBox="0 0 880 310" class="w-full min-w-[620px] h-auto" role="img" aria-labelledby="diag-workos-agent-title diag-workos-agent-desc">
+        <p class="text-xs font-mono text-slate-400 sm:hidden mb-2">Swipe diagram horizontally to inspect &rarr;</p>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Trust Boundary Comparison: Unfiltered Autonomous Agent vs. Defense-in-Depth ZTDS + Sandbox diagram">
+          <svg viewBox="0 0 880 310" class="ztds-diagram-svg" role="img" aria-labelledby="diag-workos-agent-title diag-workos-agent-desc">
             <title id="diag-workos-agent-title">Trust Boundary Comparison: Unfiltered Autonomous Agent vs. Defense-in-Depth ZTDS + Sandbox</title>
             <desc id="diag-workos-agent-desc">Diagram showing an autonomous agent holding live context reaching an external GTM tool versus ZTDS stripping raw entities locally combined with explicit IAM and network sandboxing.</desc>
 
@@ -421,21 +422,21 @@
             </text>
 
             <rect x="28" y="58" width="382" height="58" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.2" />
-            <text x="42" y="82" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Local Context &amp; Input</text>
-            <text x="42" y="102" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Autonomous agent runs with unmasked context &amp; tokens</text>
+            <text x="42" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Local Context &amp; Input</text>
+            <text x="42" y="95" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569"><tspan x="42" dy="0">Autonomous agent runs with unmasked context &amp;</tspan><tspan x="42" dy="14">tokens</tspan></text>
 
             <line x1="219" y1="116" x2="219" y2="140" stroke="#e11d48" stroke-width="2" />
             <polygon points="214,136 224,136 219,144" fill="#e11d48" />
 
             <rect x="28" y="146" width="382" height="58" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.2" />
-            <text x="42" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. WAN Socket Egress</text>
-            <text x="42" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Escaped loop reaches external GTM endpoint</text>
+            <text x="42" y="168" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. WAN Socket Egress</text>
+            <text x="42" y="190" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Escaped loop reaches external GTM endpoint</text>
 
             <line x1="219" y1="204" x2="219" y2="228" stroke="#e11d48" stroke-width="2" />
             <polygon points="214,224 224,224 219,232" fill="#e11d48" />
 
             <rect x="28" y="234" width="382" height="50" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" />
-            <text x="42" y="264" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#881337">Unauthorized external tool read/write exposure</text>
+            <text x="42" y="255" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#881337"><tspan x="42" dy="0">Unauthorized external tool read/write</tspan><tspan x="42" dy="15">exposure</tspan></text>
 
             <!-- Right Column: With ZTDS -->
             <rect x="454" y="12" width="414" height="286" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
@@ -444,21 +445,21 @@
             </text>
 
             <rect x="470" y="58" width="382" height="58" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
-            <text x="484" y="82" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Pre-Egress Volatile RAM Gate</text>
-            <text x="484" y="102" font-family="system-ui, sans-serif" font-size="12" fill="#475569">ZTDS isolates context tokens in local volatile RAM</text>
+            <text x="484" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Pre-Egress Volatile RAM Gate</text>
+            <text x="484" y="102" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">ZTDS isolates context tokens in local volatile RAM</text>
 
             <line x1="661" y1="116" x2="661" y2="140" stroke="#059669" stroke-width="2" />
             <polygon points="656,136 666,136 661,144" fill="#059669" />
 
             <rect x="470" y="146" width="382" height="58" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
-            <text x="484" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sanitized Transport Only</text>
-            <text x="484" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Agent loop sees only surrogates + strict sandbox IAM</text>
+            <text x="484" y="168" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sanitized Transport Only</text>
+            <text x="484" y="183" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569"><tspan x="484" dy="0">Agent loop sees only surrogates + strict sandbox</tspan><tspan x="484" dy="14">IAM</tspan></text>
 
             <line x1="661" y1="204" x2="661" y2="228" stroke="#059669" stroke-width="2" />
             <polygon points="656,224 666,224 661,232" fill="#059669" />
 
             <rect x="470" y="234" width="382" height="50" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" />
-            <text x="484" y="264" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#064e3b">Tool escape yields zero raw secrets; IAM stops unauthorized calls</text>
+            <text x="484" y="255" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#064e3b"><tspan x="484" dy="0">Tool escape yields zero raw secrets; IAM</tspan><tspan x="484" dy="15">stops unauthorized calls</tspan></text>
           </svg>
         </div>
       </figure>
@@ -466,38 +467,38 @@
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="invariants-heading">
         <h2 id="invariants-heading" class="text-xl font-bold text-slate-900 mb-4">ZTDS RFC v1.0 Counterfactual Mapping</h2>
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="ZTDS RFC v1.0 counterfactual invariant mapping">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
             <caption class="text-xs text-slate-500 font-mono text-left mb-2">
               How ZTDS RFC v1.0 invariants alter upstream exposure when applied locally prior to dispatch.
             </caption>
-            <thead>
+            <thead class="bg-slate-50">
               <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-                <th scope="col" class="py-2.5 pr-4">ZTDS Invariant</th>
-                <th scope="col" class="py-2.5 pr-4">Protocol Enforcement</th>
-                <th scope="col" class="py-2.5">Counterfactual Outcome</th>
+                <th scope="col" class="py-2.5 px-3">ZTDS Invariant</th>
+                <th scope="col" class="py-2.5 px-3">Protocol Enforcement</th>
+                <th scope="col" class="py-2.5 px-3">Counterfactual Outcome</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 1 (Pre-Tool Context Scrubbing)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Intercepts prompts, memory summaries, and agent scratchpads locally before autonomous loops issue HTTP or MCP tool requests.</td>
-                <td class="py-3 text-slate-700 align-top">Prevents agent reasoning chains from carrying cleartext user emails, phones, or billing identifiers across unintended endpoints.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 1 (Pre-Tool Context Scrubbing)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Intercepts prompts, memory summaries, and agent scratchpads locally before autonomous loops issue HTTP or MCP tool requests.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Prevents agent reasoning chains from carrying cleartext user emails, phones, or billing identifiers across unintended endpoints.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 2 (Scoped Handle Tokenization)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Agents manipulate deterministic surrogates like [EMAIL_1] or [PHONE_1] while clean values remain trapped inside host RAM.</td>
-                <td class="py-3 text-slate-700 align-top">Even if an agent triggers an out-of-bounds external SaaS call, raw entities stay unexposed.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 2 (Scoped Handle Tokenization)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Agents manipulate deterministic surrogates like [EMAIL_1] or [PHONE_1] while clean values remain trapped inside host RAM.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Even if an agent triggers an out-of-bounds external SaaS call, raw entities stay unexposed.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 3 (Zeroized Turn Boundaries)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Wipes session surrogate maps between agent task iterations rather than accumulating permanent plaintext state.</td>
-                <td class="py-3 text-slate-700 align-top">Limits cross-task data leakage if a multi-step autonomous run diverges into unexpected tooling.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 3 (Zeroized Turn Boundaries)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Wipes session surrogate maps between agent task iterations rather than accumulating permanent plaintext state.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Limits cross-task data leakage if a multi-step autonomous run diverges into unexpected tooling.</td>
               </tr>
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 4 (Audit-Ready Local Telemetry)</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">Generates zero-egress local audit confirmation (SHA-256 receipts via CLI and SDK) without outsourcing logs to a GTM or observability cloud.</td>
-                <td class="py-3 text-slate-700 align-top">Supports strict incident forensics without creating another SaaS exposure surface.</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">Invariant 4 (Audit-Ready Local Telemetry)</th>
+                <td class="py-3 px-3 text-slate-700 align-top">Generates zero-egress local audit confirmation (SHA-256 receipts via CLI and SDK) without outsourcing logs to a GTM or observability cloud.</td>
+                <td class="py-3 px-3 text-slate-700 align-top">Supports strict incident forensics without creating another SaaS exposure surface.</td>
               </tr>
             </tbody>
           </table>
@@ -538,7 +539,7 @@ with ztds.session() as s:
     # Escaped outbound payload contains only: [EMAIL_1], [PHONE_1], [IPV4_1]
     print(&quot;Host restore:&quot;, s.reveal(masked_ctx))</code></pre>
         </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-900">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-900 overflow-x-auto break-words">
           Verified Egress Output: Agent sees: Verify customer ticket: [EMAIL_1] callback [PHONE_1] escalation IP [IPV4_1]
         </div>
       </section>

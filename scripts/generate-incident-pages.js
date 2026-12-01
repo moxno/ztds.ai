@@ -58,16 +58,48 @@ function loadChrome(badgeText) {
   return { header, footer };
 }
 
+function wrapSvgText(text, maxChars = 48) {
+  const words = String(text || '').trim().split(/\s+/);
+  if (words.length <= 1 || String(text || '').length <= maxChars) return [String(text || '')];
+  const lines = [];
+  let current = '';
+  for (const w of words) {
+    if (!current) {
+      current = w;
+    } else if ((current + ' ' + w).length <= maxChars) {
+      current += ' ' + w;
+    } else {
+      lines.push(current);
+      current = w;
+    }
+  }
+  if (current) lines.push(current);
+  if (lines.length <= 2) return lines;
+  return [lines[0], lines.slice(1).join(' ')];
+}
+
+function renderSvgBoxText(x, singleY, twoLineY, lineStep, fontSize, fontWeight, fill, text, maxChars) {
+  const lines = wrapSvgText(text, maxChars);
+  const weightAttr = fontWeight ? ` font-weight="${fontWeight}"` : '';
+  if (lines.length === 1) {
+    return `<text x="${x}" y="${singleY}" font-family="system-ui, sans-serif" font-size="${fontSize}"${weightAttr} fill="${fill}">${escHtml(lines[0])}</text>`;
+  }
+  return `<text x="${x}" y="${twoLineY}" font-family="system-ui, sans-serif" font-size="${fontSize}"${weightAttr} fill="${fill}">${lines
+    .map((line, i) => `<tspan x="${x}" dy="${i === 0 ? 0 : lineStep}">${escHtml(line)}</tspan>`)
+    .join('')}</text>`;
+}
+
 function buildDiagramSvg(diagram) {
   const titleId = `${diagram.id}-title`;
   const descId = `${diagram.id}-desc`;
   return `
       <figure class="my-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-        <figcaption class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-3">
+        <figcaption class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-2">
           Trust Boundary Architecture Comparison
         </figcaption>
-        <div class="overflow-x-auto">
-          <svg viewBox="0 0 880 310" class="w-full min-w-[620px] h-auto" role="img" aria-labelledby="${escHtml(titleId)} ${escHtml(descId)}">
+        <p class="text-xs font-mono text-slate-400 sm:hidden mb-2">Swipe diagram horizontally to inspect &rarr;</p>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="${escHtml(diagram.title)} diagram">
+          <svg viewBox="0 0 880 310" class="ztds-diagram-svg" role="img" aria-labelledby="${escHtml(titleId)} ${escHtml(descId)}">
             <title id="${escHtml(titleId)}">${escHtml(diagram.title)}</title>
             <desc id="${escHtml(descId)}">${escHtml(diagram.desc)}</desc>
 
@@ -78,21 +110,21 @@ function buildDiagramSvg(diagram) {
             </text>
 
             <rect x="28" y="58" width="382" height="58" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.2" />
-            <text x="42" y="82" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Local Context &amp; Input</text>
-            <text x="42" y="102" font-family="system-ui, sans-serif" font-size="12" fill="#475569">${escHtml(diagram.topLeft)}</text>
+            <text x="42" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Local Context &amp; Input</text>
+            ${renderSvgBoxText(42, 102, 95, 14, '11.5', '', '#475569', diagram.topLeft, 50)}
 
             <line x1="219" y1="116" x2="219" y2="140" stroke="#e11d48" stroke-width="2" />
             <polygon points="214,136 224,136 219,144" fill="#e11d48" />
 
             <rect x="28" y="146" width="382" height="58" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.2" />
-            <text x="42" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. WAN Socket Egress</text>
-            <text x="42" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#475569">${escHtml(diagram.midLeft)}</text>
+            <text x="42" y="168" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. WAN Socket Egress</text>
+            ${renderSvgBoxText(42, 190, 183, 14, '11.5', '', '#475569', diagram.midLeft, 50)}
 
             <line x1="219" y1="204" x2="219" y2="228" stroke="#e11d48" stroke-width="2" />
             <polygon points="214,224 224,224 219,232" fill="#e11d48" />
 
             <rect x="28" y="234" width="382" height="50" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" />
-            <text x="42" y="264" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#881337">${escHtml(diagram.botLeft)}</text>
+            ${renderSvgBoxText(42, 264, 255, 15, '12', '700', '#881337', diagram.botLeft, 45)}
 
             <!-- Right Column: With ZTDS -->
             <rect x="454" y="12" width="414" height="286" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
@@ -101,21 +133,21 @@ function buildDiagramSvg(diagram) {
             </text>
 
             <rect x="470" y="58" width="382" height="58" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
-            <text x="484" y="82" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Pre-Egress Volatile RAM Gate</text>
-            <text x="484" y="102" font-family="system-ui, sans-serif" font-size="12" fill="#475569">${escHtml(diagram.topRight)}</text>
+            <text x="484" y="80" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Pre-Egress Volatile RAM Gate</text>
+            ${renderSvgBoxText(484, 102, 95, 14, '11.5', '', '#475569', diagram.topRight, 50)}
 
             <line x1="661" y1="116" x2="661" y2="140" stroke="#059669" stroke-width="2" />
             <polygon points="656,136 666,136 661,144" fill="#059669" />
 
             <rect x="470" y="146" width="382" height="58" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" />
-            <text x="484" y="170" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sanitized Transport Only</text>
-            <text x="484" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#475569">${escHtml(diagram.midRight)}</text>
+            <text x="484" y="168" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sanitized Transport Only</text>
+            ${renderSvgBoxText(484, 190, 183, 14, '11.5', '', '#475569', diagram.midRight, 50)}
 
             <line x1="661" y1="204" x2="661" y2="228" stroke="#059669" stroke-width="2" />
             <polygon points="656,224 666,224 661,232" fill="#059669" />
 
             <rect x="470" y="234" width="382" height="50" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" />
-            <text x="484" y="264" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#064e3b">${escHtml(diagram.botRight)}</text>
+            ${renderSvgBoxText(484, 264, 255, 15, '12', '700', '#064e3b', diagram.botRight, 45)}
           </svg>
         </div>
       </figure>`;
@@ -421,16 +453,16 @@ function renderHubMain(HUB, INCIDENTS) {
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10" aria-labelledby="matrix-heading">
       <h2 id="matrix-heading" class="text-xl font-bold text-slate-900 mb-4">Cross-Incident Control &amp; Boundary Matrix</h2>
       <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Cross-incident counterfactual matrix">
-        <table class="w-full text-left border-collapse text-sm">
+        <table class="ztds-scroll-table-md w-full text-left border-collapse text-sm">
           <caption class="text-xs text-slate-500 font-mono text-left mb-3">
             Comparison of verified vendor incident exposure paths, ZTDS local invariant coverage, and remaining perimeter controls.
           </caption>
-          <thead>
+          <thead class="bg-slate-50">
             <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-              <th scope="col" class="py-3 pr-4">Incident Post-Mortem</th>
-              <th scope="col" class="py-3 pr-4">Observed Root Vector</th>
-              <th scope="col" class="py-3 pr-4">ZTDS Mitigation</th>
-              <th scope="col" class="py-3">Explicit Boundary Limit</th>
+              <th scope="col" class="py-3 px-3">Incident Post-Mortem</th>
+              <th scope="col" class="py-3 px-3">Observed Root Vector</th>
+              <th scope="col" class="py-3 px-3">ZTDS Mitigation</th>
+              <th scope="col" class="py-3 px-3">Explicit Boundary Limit</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
@@ -438,12 +470,12 @@ function renderHubMain(HUB, INCIDENTS) {
               .map(
                 row => `
             <tr>
-              <th scope="row" class="py-3.5 pr-4 font-semibold text-slate-900 align-top">
+              <th scope="row" class="py-3.5 px-3 font-semibold text-slate-900 align-top">
                 <a href="${escHtml(row.link)}" class="text-emerald-800 hover:underline">${escHtml(row.incident)}</a>
               </th>
-              <td class="py-3.5 pr-4 text-slate-600 align-top">${escHtml(row.rootVector)}</td>
-              <td class="py-3.5 pr-4 text-slate-700 align-top">${escHtml(row.ztdsControl)}</td>
-              <td class="py-3.5 text-slate-600 align-top">${escHtml(row.boundaryLimit)}</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">${escHtml(row.rootVector)}</td>
+              <td class="py-3.5 px-3 text-slate-700 align-top">${escHtml(row.ztdsControl)}</td>
+              <td class="py-3.5 px-3 text-slate-600 align-top">${escHtml(row.boundaryLimit)}</td>
             </tr>`
               )
               .join('')}
@@ -461,39 +493,39 @@ function renderHubMain(HUB, INCIDENTS) {
         ${HUB.primarySources
           .map(
             s => `
-        <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex items-center justify-between gap-2 text-slate-800">
-          <span class="font-semibold">${escHtml(s.label)}</span>
-          <span class="text-emerald-700">Primary Source &rarr;</span>
+        <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 flex flex-wrap items-center justify-between gap-2 text-slate-800">
+          <span class="font-semibold min-w-0">${escHtml(s.label)}</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Primary Source &rarr;</span>
         </a>`
           )
           .join('')}
-        <a href="/standard/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">ZTDS RFC v1.0 Specification</span>
-          <span class="text-emerald-700">Normative &rarr;</span>
+        <a href="/standard/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">ZTDS RFC v1.0 Specification</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Normative &rarr;</span>
         </a>
-        <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">AI Agent Credential Leakage Prevention</span>
-          <span class="text-emerald-700">Controls &rarr;</span>
+        <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">AI Agent Credential Leakage Prevention</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Controls &rarr;</span>
         </a>
-        <a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Client-Side RAM vs. Cloud Proxy DLP</span>
-          <span class="text-emerald-700">Comparison &rarr;</span>
+        <a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">Client-Side RAM vs. Cloud Proxy DLP</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Comparison &rarr;</span>
         </a>
-        <a href="/ciso/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Shadow AI Governance Framework &amp; CISO Pack</span>
-          <span class="text-emerald-700">Governance &rarr;</span>
+        <a href="/ciso/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">Shadow AI Governance Framework &amp; CISO Pack</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Governance &rarr;</span>
         </a>
-        <a href="/registry/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">ZTDS Verified Implementations Registry</span>
-          <span class="text-emerald-700">Directory &rarr;</span>
+        <a href="/registry/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">ZTDS Verified Implementations Registry</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Directory &rarr;</span>
         </a>
-        <a href="/sdk/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">LLM PII Tokenization SDK &amp; Python Reference</span>
-          <span class="text-emerald-700">Developers &rarr;</span>
+        <a href="/sdk/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">LLM PII Tokenization SDK &amp; Python Reference</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Developers &rarr;</span>
         </a>
-        <a href="/case-studies/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex items-center justify-between gap-2 text-slate-900">
-          <span class="font-semibold">Enterprise Deployment Case Studies</span>
-          <span class="text-emerald-700">Blueprints &rarr;</span>
+        <a href="/case-studies/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-emerald-300 flex flex-wrap items-center justify-between gap-2 text-slate-900">
+          <span class="font-semibold min-w-0">Enterprise Deployment Case Studies</span>
+          <span class="text-emerald-700 shrink-0 whitespace-nowrap">Blueprints &rarr;</span>
         </a>
       </div>
     </section>
@@ -585,15 +617,15 @@ function renderIncidentMain(inc, idx, allIncidents) {
         </div>
 
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Verified primary advisory timeline">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
             <caption class="text-xs text-slate-500 font-mono text-left mb-2">
               Chronology grounded exclusively in published vendor security bulletins.
             </caption>
-            <thead>
+            <thead class="bg-slate-50">
               <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-                <th scope="col" class="py-2.5 pr-4">Verified Window</th>
-                <th scope="col" class="py-2.5 pr-4">Milestone</th>
-                <th scope="col" class="py-2.5">Confirmed Bulletin Record</th>
+                <th scope="col" class="py-2.5 px-3">Verified Window</th>
+                <th scope="col" class="py-2.5 px-3">Milestone</th>
+                <th scope="col" class="py-2.5 px-3">Confirmed Bulletin Record</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -601,9 +633,9 @@ function renderIncidentMain(inc, idx, allIncidents) {
                 .map(
                   row => `
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">${escHtml(row.window)}</th>
-                <td class="py-3 pr-4 font-semibold text-slate-900 align-top">${escHtml(row.event)}</td>
-                <td class="py-3 text-slate-600 align-top">${escHtml(row.verifiedDetail)}</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-slate-900 whitespace-nowrap align-top">${escHtml(row.window)}</th>
+                <td class="py-3 px-3 font-semibold text-slate-900 align-top">${escHtml(row.event)}</td>
+                <td class="py-3 px-3 text-slate-600 align-top">${escHtml(row.verifiedDetail)}</td>
               </tr>`
                 )
                 .join('')}
@@ -617,15 +649,15 @@ function renderIncidentMain(inc, idx, allIncidents) {
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="invariants-heading">
         <h2 id="invariants-heading" class="text-xl font-bold text-slate-900 mb-4">ZTDS RFC v1.0 Counterfactual Mapping</h2>
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="ZTDS RFC v1.0 counterfactual invariant mapping">
-          <table class="w-full text-left border-collapse text-sm">
+          <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
             <caption class="text-xs text-slate-500 font-mono text-left mb-2">
               How ZTDS RFC v1.0 invariants alter upstream exposure when applied locally prior to dispatch.
             </caption>
-            <thead>
+            <thead class="bg-slate-50">
               <tr class="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
-                <th scope="col" class="py-2.5 pr-4">ZTDS Invariant</th>
-                <th scope="col" class="py-2.5 pr-4">Protocol Enforcement</th>
-                <th scope="col" class="py-2.5">Counterfactual Outcome</th>
+                <th scope="col" class="py-2.5 px-3">ZTDS Invariant</th>
+                <th scope="col" class="py-2.5 px-3">Protocol Enforcement</th>
+                <th scope="col" class="py-2.5 px-3">Counterfactual Outcome</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -633,9 +665,9 @@ function renderIncidentMain(inc, idx, allIncidents) {
                 .map(
                   inv => `
               <tr>
-                <th scope="row" class="py-3 pr-4 font-mono text-xs font-bold text-emerald-800 align-top">${escHtml(inv.id)}</th>
-                <td class="py-3 pr-4 text-slate-700 align-top">${escHtml(inv.howItHelps)}</td>
-                <td class="py-3 text-slate-700 align-top">${escHtml(inv.outcome)}</td>
+                <th scope="row" class="py-3 px-3 font-mono text-xs font-bold text-emerald-800 align-top">${escHtml(inv.id)}</th>
+                <td class="py-3 px-3 text-slate-700 align-top">${escHtml(inv.howItHelps)}</td>
+                <td class="py-3 px-3 text-slate-700 align-top">${escHtml(inv.outcome)}</td>
               </tr>`
                 )
                 .join('')}
@@ -667,7 +699,7 @@ function renderIncidentMain(inc, idx, allIncidents) {
           <div class="text-xs font-mono font-bold text-slate-500 uppercase mb-1.5">2. Python Reference Replay (pip install ztds)</div>
           <pre class="overflow-x-auto rounded-xl bg-slate-900 text-slate-100 p-4 text-xs font-mono"><code>${escHtml(inc.replay.pythonCode)}</code></pre>
         </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-900">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-900 overflow-x-auto break-words">
           Verified Egress Output: ${escHtml(inc.replay.sampleOutput)}
         </div>
       </section>

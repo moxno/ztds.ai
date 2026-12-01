@@ -220,11 +220,11 @@
 
       const grid = mk('div', 'grid grid-cols-1 md:grid-cols-2 gap-3 pt-1');
 
-      const legCard = mk('div', 'p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 text-rose-950');
-      const legHead = mk('div', 'font-bold text-xs mb-2 flex items-center justify-between');
+      const legCard = mk('div', 'p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 text-rose-950 min-w-0');
+      const legHead = mk('div', 'font-bold text-xs mb-2 flex flex-wrap items-center justify-between gap-2');
       const legTitleWrap = mk('span', 'flex items-center gap-1.5');
-      legTitleWrap.append(mk('span', 'w-2 h-2 rounded-full bg-rose-500'), mk('span', '', dag.legacy?.title || 'Legacy Cloud Proxy Route'));
-      legHead.append(legTitleWrap, mk('span', 'text-xs text-rose-700 font-bold px-1.5 py-0.5 rounded bg-rose-100 border border-rose-200', dag.legacy?.latencyOverhead || '+450ms WAN'));
+      legTitleWrap.append(mk('span', 'w-2 h-2 rounded-full bg-rose-500 shrink-0'), mk('span', '', dag.legacy?.title || 'Legacy Cloud Proxy Route'));
+      legHead.append(legTitleWrap, mk('span', 'text-xs text-rose-700 font-bold px-1.5 py-0.5 rounded bg-rose-100 border border-rose-200 shrink-0', dag.legacy?.latencyOverhead || '+450ms WAN'));
 
       const legFlow = mk('div', 'p-2 bg-white border border-rose-200 rounded-lg mb-2.5 flex items-center gap-1 overflow-x-auto');
       (dag.legacy?.flow || []).forEach((step, idx, arr) => {
@@ -232,15 +232,15 @@
         if (idx < arr.length - 1) legFlow.appendChild(mk('span', 'text-rose-400 font-bold text-xs shrink-0', '\u2192'));
       });
 
-      const legMeta = mk('div', 'flex items-center justify-between text-xs font-bold text-rose-800 mb-1');
+      const legMeta = mk('div', 'flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-800 mb-1');
       legMeta.append(mk('span', '', 'Subprocessors: +' + String(dag.legacy?.subprocessorsCount || 3) + ' Entities'), mk('span', '', 'DPA: Mandatory (Art. 28)'));
       legCard.append(legHead, legFlow, legMeta, mk('p', 'text-xs text-slate-600 font-sans leading-relaxed', 'Honeypot risk: ' + (dag.legacy?.honeypotRisk || 'Unmasked customer tokens reside in third-party cloud RAM and remote log stores.')));
 
-      const ztdsCard = mk('div', 'p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-300 text-emerald-950 shadow-xs');
-      const ztdsHead = mk('div', 'font-bold text-xs mb-2 flex items-center justify-between');
+      const ztdsCard = mk('div', 'p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-300 text-emerald-950 shadow-xs min-w-0');
+      const ztdsHead = mk('div', 'font-bold text-xs mb-2 flex flex-wrap items-center justify-between gap-2');
       const ztdsTitleWrap = mk('span', 'flex items-center gap-1.5');
-      ztdsTitleWrap.append(mk('span', 'w-2 h-2 rounded-full bg-emerald-500'), mk('span', '', dag.ztds?.title || 'ZTDS In-RAM Enclave Route'));
-      ztdsHead.append(ztdsTitleWrap, mk('span', 'text-xs text-emerald-700 font-bold px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200', dag.ztds?.latencyOverhead || '< 0.8ms In-RAM'));
+      ztdsTitleWrap.append(mk('span', 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'), mk('span', '', dag.ztds?.title || 'ZTDS In-RAM Enclave Route'));
+      ztdsHead.append(ztdsTitleWrap, mk('span', 'text-xs text-emerald-700 font-bold px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200 shrink-0', dag.ztds?.latencyOverhead || '< 0.8ms In-RAM'));
 
       const ztdsFlow = mk('div', 'p-2 bg-white border border-emerald-200 rounded-lg mb-2.5 flex items-center gap-1 overflow-x-auto shadow-xs');
       (dag.ztds?.flow || []).forEach((step, idx, arr) => {
@@ -249,7 +249,7 @@
         if (idx < arr.length - 1) ztdsFlow.appendChild(mk('span', 'text-emerald-500 font-bold text-xs shrink-0', '\u2192'));
       });
 
-      const ztdsMeta = mk('div', 'flex items-center justify-between text-xs font-bold text-emerald-800 mb-1');
+      const ztdsMeta = mk('div', 'flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-emerald-800 mb-1');
       ztdsMeta.append(mk('span', '', 'Subprocessors: 0 (Disapplied)'), mk('span', '', 'DPA: Exempt (Recital 26)'));
       ztdsCard.append(ztdsHead, ztdsFlow, ztdsMeta, mk('p', 'text-xs text-slate-600 font-sans leading-relaxed', 'Lossless attention: Bijective cryptographic tokens preserve full LLM reasoning without sending cleartext data off-device.'));
 

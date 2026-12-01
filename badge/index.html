@@ -327,16 +327,16 @@
           </div>
 
           <!-- Preview Stage Container -->
-          <div id="badgePreviewContainer" class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white transition-colors duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-inner">
-            <div class="overflow-x-auto py-1">
+          <div id="badgePreviewContainer" class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white transition-colors duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-inner">
+            <div class="overflow-x-auto py-1 min-w-0 flex-1">
               <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Live Dynamic SVG Output:</div>
-              <a id="badgePreviewLink" href="https://ztds.ai/registry/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 p-2.5 rounded-lg border border-transparent hover:border-emerald-500/50 transition-all group" title="Click to verify cryptographic receipt in ZTDS Registry">
-                <div id="badgeSvgMount" class="transition-transform origin-left"></div>
+              <a id="badgePreviewLink" href="https://ztds.ai/registry/" target="_blank" rel="noopener" class="inline-flex flex-col items-start gap-2 p-2.5 rounded-lg border border-transparent hover:border-emerald-500/50 transition-all group" title="Click to verify cryptographic receipt in ZTDS Registry">
+                <div id="badgeSvgMount" class="transition-transform origin-top-left"></div>
                 <span id="badgePreviewHelper" class="text-xs font-mono text-emerald-600 font-semibold group-hover:underline hidden sm:inline">&rarr; Verify in Registry</span>
               </a>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 lg:shrink-0">
               <button type="button" id="btnDownloadBadgeSvg" class="btn-outline text-xs py-2 px-3.5 shadow-sm flex items-center gap-1.5 touch-target min-h-[44px]">
                 <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 Download Badge (.svg)
@@ -412,7 +412,7 @@
 
         <!-- Badge Visual Theme Switcher -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <span id="labelBadgeVisualTheme" class="block text-xs font-bold text-slate-900 uppercase tracking-wider">
               Badge Visual Theme
             </span>
@@ -461,11 +461,11 @@
 
         <!-- Custom Label Override with Quick Preset Chips -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <label for="customLabelInput" class="block text-xs font-bold text-slate-900 uppercase tracking-wider">
               Custom Right-Wing Text <span class="text-slate-400 font-normal normal-case">(Optional Override)</span>
             </label>
-            <button type="button" id="clearCustomLabelBtn" class="text-xs text-slate-400 hover:text-slate-600 hidden font-mono">Reset to default</button>
+            <button type="button" id="clearCustomLabelBtn" class="text-xs text-slate-400 hover:text-slate-600 hidden font-mono shrink-0">Reset to default</button>
           </div>
           <input 
             type="text" 
@@ -494,33 +494,33 @@
         <!-- Copy Snippets (Markdown, HTML, Raw SVG, React) -->
         <div class="pt-5 border-t border-slate-100 space-y-4 min-w-0 max-w-full overflow-hidden">
           <div class="min-w-0 max-w-full">
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <span class="text-xs text-slate-500 uppercase font-semibold">GitHub Markdown (README.md)</span>
-              <button type="button" id="copyMdBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target">Copy Markdown</button>
+              <button type="button" id="copyMdBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target shrink-0">Copy Markdown</button>
             </div>
             <pre class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs font-mono text-emerald-400 select-all overflow-x-auto max-w-full break-all whitespace-pre-wrap"><code id="codeMd">[![ZTDS Verified](https://ztds.ai/badge/privacyscrubber-web.svg)](https://ztds.ai/registry/)</code></pre>
           </div>
 
           <div class="min-w-0 max-w-full">
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <span class="text-xs text-slate-500 uppercase font-semibold">HTML Embed</span>
-              <button type="button" id="copyHtmlBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target">Copy HTML</button>
+              <button type="button" id="copyHtmlBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target shrink-0">Copy HTML</button>
             </div>
             <pre class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs font-mono text-slate-300 select-all overflow-x-auto max-w-full break-all whitespace-pre-wrap"><code id="codeHtml">&lt;a href="https://ztds.ai/registry/"&gt;&lt;img src="https://ztds.ai/badge/privacyscrubber-web.svg" alt="ZTDS Verified"&gt;&lt;/a&gt;</code></pre>
           </div>
 
           <div class="min-w-0 max-w-full">
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <span class="text-xs text-slate-500 uppercase font-semibold">Raw SVG XML (Direct Embedding)</span>
-              <button type="button" id="copySvgBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target">Copy SVG</button>
+              <button type="button" id="copySvgBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target shrink-0">Copy SVG</button>
             </div>
             <pre class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs font-mono text-sky-400 select-all overflow-x-auto max-w-full break-all whitespace-pre-wrap"><code id="codeSvg"></code></pre>
           </div>
 
           <div class="min-w-0 max-w-full">
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <span class="text-xs text-slate-500 uppercase font-semibold">React / Next.js Component (JSX)</span>
-              <button type="button" id="copyReactBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target">Copy JSX</button>
+              <button type="button" id="copyReactBtn" class="text-xs text-emerald-700 hover:text-emerald-800 font-bold touch-target shrink-0">Copy JSX</button>
             </div>
             <pre class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs font-mono text-amber-300 select-all overflow-x-auto max-w-full break-all whitespace-pre-wrap"><code id="codeReact"></code></pre>
           </div>
@@ -533,25 +533,25 @@
     <div class="mb-4">
       <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Pioneer Reference Implementations</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs font-sans">
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="privacyscrubber-web">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-web">
           <div class="text-slate-900 font-bold mb-1">Web Platform</div>
-          <div class="text-slate-400 font-mono text-xs">privacyscrubber-web</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-web</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="privacyscrubber-extension">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-extension">
           <div class="text-slate-900 font-bold mb-1">Chrome Extension</div>
-          <div class="text-slate-400 font-mono text-xs">privacyscrubber-extension</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-extension</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="privacyscrubber-wp-guard">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-wp-guard">
           <div class="text-slate-900 font-bold mb-1">WordPress Guard</div>
-          <div class="text-slate-400 font-mono text-xs">privacyscrubber-wp-guard</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-wp-guard</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="privacyscrubber-mcp">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-mcp">
           <div class="text-slate-900 font-bold mb-1">MCP Gateway</div>
-          <div class="text-slate-400 font-mono text-xs">privacyscrubber-mcp</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-mcp</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="privacyscrubber-sdk">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-sdk">
           <div class="text-slate-900 font-bold mb-1">Developer SDK</div>
-          <div class="text-slate-400 font-mono text-xs">privacyscrubber-sdk</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-sdk</div>
         </button>
       </div>
     </div>
@@ -682,9 +682,9 @@
         <!-- Verified Implementation Seal -->
         <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">RFC v1.0 &middot; Invariant 1</span>
-              <span class="text-xs font-mono text-slate-400">280 &times; 56px</span>
+              <span class="text-xs font-mono text-slate-400 shrink-0">280 &times; 56px</span>
             </div>
             <div class="text-sm font-bold text-slate-900">Verified Implementation Seal</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -692,7 +692,7 @@
             </p>
           </div>
           <div class="flex items-center justify-center p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
-            <img src="/badge/seal-verified.svg" alt="ZTDS Verified Implementation Seal" width="280" height="56" class="h-14" decoding="async" loading="lazy">
+            <img src="/badge/seal-verified.svg" alt="ZTDS Verified Implementation Seal" width="280" height="56" class="w-full max-w-[280px] h-auto" decoding="async" loading="lazy">
           </div>
           <div class="space-y-2 pt-2 border-t border-slate-200/60">
             <button type="button" class="copy-seal-btn w-full btn-outline text-xs py-2 touch-target" data-url="https://ztds.ai/badge/seal-verified.svg">
@@ -708,9 +708,9 @@
         <!-- Sovereign Enclave Seal -->
         <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">RFC v1.0 &middot; Invariant 3</span>
-              <span class="text-xs font-mono text-slate-400">280 &times; 56px</span>
+              <span class="text-xs font-mono text-slate-400 shrink-0">280 &times; 56px</span>
             </div>
             <div class="text-sm font-bold text-slate-900">Air-Gapped Sovereign Seal</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -718,7 +718,7 @@
             </p>
           </div>
           <div class="flex items-center justify-center p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
-            <img src="/badge/seal-sovereign.svg" alt="ZTDS Air-Gapped Sovereign Seal" width="280" height="56" class="h-14" decoding="async" loading="lazy">
+            <img src="/badge/seal-sovereign.svg" alt="ZTDS Air-Gapped Sovereign Seal" width="280" height="56" class="w-full max-w-[280px] h-auto" decoding="async" loading="lazy">
           </div>
           <div class="space-y-2 pt-2 border-t border-slate-200/60">
             <button type="button" class="copy-seal-btn w-full btn-outline text-xs py-2 touch-target" data-url="https://ztds.ai/badge/seal-sovereign.svg">
@@ -734,9 +734,9 @@
         <!-- Zero-Subprocessor Utility Seal -->
         <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">RFC v1.0 &middot; Invariant 4</span>
-              <span class="text-xs font-mono text-slate-400">280 &times; 56px</span>
+              <span class="text-xs font-mono text-slate-400 shrink-0">280 &times; 56px</span>
             </div>
             <div class="text-sm font-bold text-slate-900">Zero-Subprocessor Conformance Seal</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -744,7 +744,7 @@
             </p>
           </div>
           <div class="flex items-center justify-center p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
-            <img src="/badge/seal-dpa.svg" alt="ZTDS Zero-Subprocessor Conformance Seal" width="280" height="56" class="h-14" decoding="async" loading="lazy">
+            <img src="/badge/seal-dpa.svg" alt="ZTDS Zero-Subprocessor Conformance Seal" width="280" height="56" class="w-full max-w-[280px] h-auto" decoding="async" loading="lazy">
           </div>
           <div class="space-y-2 pt-2 border-t border-slate-200/60">
             <button type="button" class="copy-seal-btn w-full btn-outline text-xs py-2 touch-target" data-url="https://ztds.ai/badge/seal-dpa.svg">

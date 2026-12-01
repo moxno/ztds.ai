@@ -351,8 +351,8 @@
 
     <!-- Dynamic Target Entity Accreditation Banner (Shown when ?target=... is in URL) -->
     <div id="targetEntityBanner" class="hidden mb-8 p-5 sm:p-6 rounded-2xl bg-white border border-emerald-300 shadow-sm transition-all" role="region" aria-label="Verified Entity Certificate Summary">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
             <span id="targetEntitySector" class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
@@ -371,7 +371,7 @@
             <div class="text-emerald-800">Authorized staff unlock inquiries locally via isolated, zero-server <code class="font-mono">#ztds_seal</code> cryptographic envelopes without exposing raw records to third-party trackers or external AI clouds.</div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 lg:shrink-0">
           <button id="bannerDownloadCertPdf" type="button" class="btn-navy text-xs py-2 px-3.5 whitespace-nowrap inline-flex items-center gap-1.5 font-semibold shadow-sm cursor-pointer">
             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Official A4 Certificate (PDF)</span>
@@ -494,28 +494,28 @@
               <button
                 id="btnLoadValid"
                 type="button"
-                class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 text-xs transition-colors flex items-center justify-between text-slate-700 hover:text-emerald-900"
+                class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 text-xs transition-colors flex items-center justify-between gap-2 text-slate-700 hover:text-emerald-900"
               >
                 <span class="font-medium">PrivacyScrubber Web &middot; Valid Cert</span>
-                <span class="font-mono text-xs text-emerald-600 font-bold bg-emerald-100/60 px-1.5 py-0.5 rounded">AUTHENTIC</span>
+                <span class="font-mono text-xs text-emerald-600 font-bold bg-emerald-100/60 px-1.5 py-0.5 rounded shrink-0">AUTHENTIC</span>
               </button>
 
               <button
                 id="btnLoadTampered"
                 type="button"
-                class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-rose-50/70 border border-slate-200 hover:border-rose-300 text-xs transition-colors flex items-center justify-between text-slate-700 hover:text-rose-900"
+                class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-rose-50/70 border border-slate-200 hover:border-rose-300 text-xs transition-colors flex items-center justify-between gap-2 text-slate-700 hover:text-rose-900"
               >
                 <span class="font-medium">Tampered Payload &middot; Invalid Signature</span>
-                <span class="font-mono text-xs text-rose-700 font-bold bg-rose-100/60 px-1.5 py-0.5 rounded">MUTATED</span>
+                <span class="font-mono text-xs text-rose-700 font-bold bg-rose-100/60 px-1.5 py-0.5 rounded shrink-0">MUTATED</span>
               </button>
 
               <button
                 id="btnLoadExpired"
                 type="button"
-                class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 text-xs transition-colors flex items-center justify-between text-slate-700 hover:text-amber-900"
+                class="w-full text-left px-3 py-2 rounded-lg bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-300 text-xs transition-colors flex items-center justify-between gap-2 text-slate-700 hover:text-amber-900"
               >
                 <span class="font-medium">Legacy RAG Pipeline &middot; Expired Cert</span>
-                <span class="font-mono text-xs text-amber-600 font-bold bg-amber-100/60 px-1.5 py-0.5 rounded">EXPIRED</span>
+                <span class="font-mono text-xs text-amber-600 font-bold bg-amber-100/60 px-1.5 py-0.5 rounded shrink-0">EXPIRED</span>
               </button>
             </div>
           </div>
@@ -564,7 +564,7 @@
           <div id="statusBanner" class="p-6 rounded-2xl border transition-all">
             <div class="flex items-start gap-4">
               <div id="statusIconMount" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
-              <div class="flex-1">
+              <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h2 id="statusTitle" class="text-lg font-extrabold tracking-tight"></h2>
                   <span id="statusPill" class="text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border"></span>
@@ -576,11 +576,11 @@
 
           <!-- Subject & Metadata Metrics Grid -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
               <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">
                 Audited Subject &amp; Conformance Scope
               </span>
-              <button id="btnCopyReport" type="button" class="text-xs text-emerald-700 hover:text-emerald-800 font-semibold transition-colors">
+              <button id="btnCopyReport" type="button" class="text-xs text-emerald-700 hover:text-emerald-800 font-semibold transition-colors shrink-0">
                 Copy Verification Report
               </button>
             </div>
@@ -619,9 +619,9 @@
 
             <!-- Target Audit SHA-256 Hash Card -->
             <div class="mt-4 p-3 bg-slate-900 text-slate-300 rounded-xl border border-slate-800">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 mb-1">
                 <span class="uppercase tracking-wider font-bold text-slate-300">Target Audit SHA-256 Digest</span>
-                <span id="metaFilesCount" class="text-slate-400"></span>
+                <span id="metaFilesCount" class="text-slate-400 shrink-0"></span>
               </div>
               <div id="metaHash" class="text-xs font-mono text-emerald-400 select-all break-all"></div>
             </div>
@@ -685,12 +685,12 @@
             <button
               id="btnToggleJson"
               type="button"
-              class="w-full p-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"
+              class="w-full p-4 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition-colors"
             >
               <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">
                 Inspect Raw Canonical JSON (RFC 8785)
               </span>
-              <span id="jsonToggleIcon" class="text-slate-400 font-mono text-xs">+ Expand</span>
+              <span id="jsonToggleIcon" class="text-slate-400 font-mono text-xs shrink-0 whitespace-nowrap">+ Expand</span>
             </button>
             <div id="jsonContainer" class="hidden p-4 border-t border-slate-100 bg-slate-950">
               <div class="flex justify-end mb-2">
@@ -704,30 +704,30 @@
 
           <!-- Verified Trust Seal & Badge Showcase Card (Shown on Valid Cryptographic Attestation) -->
           <div id="badgeShowcaseCard" class="hidden bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 overflow-hidden relative">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-5 border-b border-slate-800">
-              <div class="space-y-1">
+            <div class="flex flex-col gap-5 pb-5 border-b border-slate-800">
+              <div class="space-y-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                   <span class="text-xs font-mono uppercase font-bold text-emerald-400 tracking-wider">Official Verified Trust Seal</span>
                 </div>
                 <h3 id="cryptographically-certified-vector-badge" class="text-base font-bold text-white tracking-tight scroll-mt-24">Cryptographically Certified Vector Badge</h3>
-                <p class="text-xs text-slate-400 max-w-lg leading-relaxed">
+                <p class="text-xs text-slate-400 max-w-2xl leading-relaxed">
                   Generated directly from verified Ed25519 signature payload. Embed this vector seal in your GitHub README, documentation, and enterprise trust portal.
                 </p>
               </div>
 
               <!-- Live Badge Mount & Quick Download Buttons -->
-              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
-                <div id="verifiedBadgeMount" class="p-2 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-center shadow-inner min-h-[44px]">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="verifiedBadgeMount" class="p-2 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-center shadow-inner min-h-[44px] shrink-0">
                   <!-- SVG dynamically rendered here -->
                 </div>
-                <div class="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto">
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto">
                   <button
                     id="btnDownloadBadgeSvg"
                     type="button"
-                    class="min-h-[44px] touch-target px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold font-mono transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    class="min-h-[44px] touch-target px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold font-mono transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
                     <span>Download SVG</span>
@@ -735,9 +735,9 @@
                   <button
                     id="btnDownloadCertJson"
                     type="button"
-                    class="min-h-[44px] touch-target px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono font-medium transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    class="min-h-[44px] touch-target px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono font-medium transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
                     <span>Download JSON</span>
@@ -745,9 +745,9 @@
                   <button
                     id="btnDownloadCertPdf"
                     type="button"
-                    class="min-h-[44px] touch-target px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-bold transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    class="min-h-[44px] touch-target px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-bold transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
                     <span>Download PDF</span>
@@ -757,12 +757,12 @@
             </div>
 
             <!-- Embed Code Snippets -->
-            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="mt-5 grid grid-cols-1 xl:grid-cols-2 gap-4">
               <!-- Markdown Snippet -->
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
                   <span>Markdown Embed (GitHub / GitLab)</span>
-                  <button id="btnCopyBadgeMd" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer">
+                  <button id="btnCopyBadgeMd" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap">
                     Copy Markdown
                   </button>
                 </div>
@@ -778,10 +778,10 @@
               </div>
 
               <!-- HTML Snippet -->
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
                   <span>HTML Embed (Trust Center / Docs)</span>
-                  <button id="btnCopyBadgeHtml" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer">
+                  <button id="btnCopyBadgeHtml" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap">
                     Copy HTML
                   </button>
                 </div>
@@ -799,17 +799,17 @@
           </div>
 
           <!-- Social Attestation & Shareable Status Bar -->
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div class="space-y-1">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col gap-4">
+            <div class="space-y-1 min-w-0">
               <div class="text-xs font-bold text-slate-900 flex items-center gap-2 font-mono">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
                 <span>Signal Zero-Trust Readiness to Enterprise Buyers</span>
               </div>
               <p class="text-xs text-slate-600 leading-relaxed max-w-xl">
                 Broaden network trust: share this immutable cryptographic verification on LinkedIn or X, or embed your verified badge in your repository.
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2">
               <a id="btnShareX" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-mono font-semibold transition-colors inline-flex items-center gap-1.5 shadow-sm">
                 <span>Post to X</span>
               </a>
@@ -867,18 +867,18 @@
               </a>
             </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <a href="/companies/" class="text-xs font-mono font-bold text-slate-900 hover:text-emerald-700 transition-colors">Browse All Companies &rarr;</a>
-            <a href="/apply/" class="text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800">Apply for Level 3 &nearr;</a>
+            <a href="/apply/" class="text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 shrink-0">Apply for Level 3 &nearr;</a>
           </div>
         </div>
 
         <!-- Level 2: Software & SDK Registry (/registry/) -->
         <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">Level 2 &middot; Software &amp; SDKs</span>
-              <a href="/registry/" class="text-xs font-mono font-semibold text-sky-700 hover:text-sky-900">/registry/ &rarr;</a>
+              <a href="/registry/" class="text-xs font-mono font-semibold text-sky-700 hover:text-sky-900 shrink-0">/registry/ &rarr;</a>
             </div>
             <h3 id="tier-level-2-software-engines" class="text-base font-bold text-slate-900 mb-1.5 scroll-mt-24">Verified Software &amp; SDK Engines</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
@@ -886,33 +886,33 @@
             </p>
             <div class="space-y-2 mb-5">
               <a href="https://privacyscrubber.com/sdk/" target="_blank" rel="noopener" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-colors">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
                   <span>@privacyscrubber/sdk &amp; mcp-server</span>
-                  <span class="font-mono text-sky-700">Level 2 &nearr;</span>
+                  <span class="font-mono text-sky-700 shrink-0">Level 2 &nearr;</span>
                 </div>
                 <div class="text-xs text-slate-500 mt-0.5">30 Industry Profiles &middot; Headless Node/Python &amp; MCP</div>
               </a>
               <a href="https://wordpress.org/plugins/privacyscrubber-ztds-guard/" target="_blank" rel="noopener" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-colors">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
                   <span>PrivacyScrubber WordPress Guard</span>
-                  <span class="font-mono text-sky-700">WordPress.org &nearr;</span>
+                  <span class="font-mono text-sky-700 shrink-0">WordPress.org &nearr;</span>
                 </div>
                 <div class="text-xs text-slate-500 mt-0.5">Plane 6 RAM Guard &middot; Zero-PII MySQL &amp; 1-Tap #ztds_seal</div>
               </a>
             </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <a href="/registry/" class="text-xs font-mono font-bold text-slate-900 hover:text-emerald-700 transition-colors">Explore Software Registry &rarr;</a>
-            <a href="/sdk/" class="text-xs font-mono font-semibold text-sky-700 hover:text-sky-800">SDK Docs &nearr;</a>
+            <a href="/sdk/" class="text-xs font-mono font-semibold text-sky-700 hover:text-sky-800 shrink-0">SDK Docs &nearr;</a>
           </div>
         </div>
 
         <!-- Level 1: Protected Web Domains (Plane 6 Installations) -->
         <div class="p-6 bg-white rounded-2xl border-2 border-emerald-500/70 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Level 1 &middot; Protected Domains</span>
-              <span class="text-xs font-mono font-semibold text-emerald-700">Plane 6 Form Guard</span>
+              <span class="text-xs font-mono font-semibold text-emerald-700 shrink-0">Plane 6 Form Guard</span>
             </div>
             <h3 id="tier-level-1-protected-domains" class="text-base font-bold text-slate-900 mb-1.5 scroll-mt-24">Verified Web Form Intake Domains</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
@@ -920,9 +920,9 @@
             </p>
             <div class="space-y-2 mb-5">
               <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
                   <a href="https://barrelswood.com/contact-us/" target="_blank" rel="noopener" class="hover:text-emerald-700 underline decoration-slate-300 underline-offset-2">barrelswood.com &nearr;</a>
-                  <a href="/verify/?domain=barrelswood.com" class="font-mono text-emerald-700 hover:text-emerald-900 font-bold">Verify Cert &rarr;</a>
+                  <a href="/verify/?domain=barrelswood.com" class="font-mono text-emerald-700 hover:text-emerald-900 font-bold shrink-0">Verify Cert &rarr;</a>
                 </div>
                 <div class="text-xs text-slate-600 mt-0.5">BarrelsWood B2B Intake &middot; Smart CRM + Zero-PII MySQL + #ztds_seal</div>
               </div>
@@ -932,9 +932,9 @@
               </div>
             </div>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <a href="https://wordpress.org/plugins/privacyscrubber-ztds-guard/" target="_blank" rel="noopener" class="text-xs font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors">WordPress.org Plugin &nearr;</a>
-            <a href="https://privacyscrubber.com/integrations/wordpress/" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-slate-600 hover:text-slate-900">Docs &nearr;</a>
+            <a href="https://privacyscrubber.com/integrations/wordpress/" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 shrink-0">Docs &nearr;</a>
           </div>
         </div>
       </div>
@@ -1254,7 +1254,7 @@
                   </div>
                   <div>
                     <span class="text-xs font-mono uppercase text-slate-400 block">Certificate Identifier</span>
-                    <span id="certModalId" class="font-mono font-bold text-slate-800 text-xs">--</span>
+                    <span id="certModalId" class="font-mono font-bold text-slate-800 text-xs break-all">--</span>
                   </div>
                   <div>
                     <span class="text-xs font-mono uppercase text-slate-400 block">Conformance Level</span>

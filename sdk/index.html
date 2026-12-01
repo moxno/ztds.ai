@@ -614,7 +614,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
 
         <!-- Token Box -->
         <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between text-xs pb-1.5 border-b border-slate-800 font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-1.5 border-b border-slate-800 font-mono">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span class="text-slate-300 font-semibold">Offline Asymmetric License Token (RFC 8032)</span>
@@ -749,32 +749,32 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
 
     <!-- Implementation Tier Demarcation (Vendor-Neutral Standard vs. Production Engine) -->
     <div class="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 text-white border border-slate-800 shadow-lg">
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div class="xl:col-span-5 space-y-2 min-w-0">
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-xs font-mono text-emerald-300 uppercase tracking-wider">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Dual-Tier Implementation Architecture
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Dual-Tier Implementation Architecture
           </div>
           <h2 id="open-reference-engine-enterprise-hardened-runtime" class="text-xl font-bold text-white tracking-tight scroll-mt-24">Open Reference Engine &amp; Enterprise Hardened Runtime</h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
             The ZTDS standard operates on a strictly demarcated two-tier model: choose between the community-governed open-source baseline tools (<code class="text-emerald-300 font-mono">ztds-audit</code>, <code class="text-emerald-300 font-mono">ztds-mcp</code>, <code class="text-emerald-300 font-mono">packages/ztds-core</code> &middot; Apache-2.0) and the enterprise-grade production runtime (<code class="text-emerald-300 font-mono">@privacyscrubber/sdk</code> &middot; 30 Commercial Profiles).
           </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:shrink-0">
-          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/40 transition-colors">
+        <div class="xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/40 transition-colors min-w-0">
             <div class="text-xs font-mono text-emerald-400 font-bold uppercase">Open Source (Apache-2.0)</div>
             <div class="text-sm font-bold text-white mt-0.5">ztds-audit / ztds-mcp &amp; ztds</div>
             <div class="text-xs text-slate-400 mt-1">Free community CLI, MCP server &amp; in-repo TS spec (<code>packages/ztds-core</code>).</div>
-            <code class="block text-xs text-slate-300 font-mono mt-2 bg-black/30 p-1.5 rounded">npx ztds-audit &amp;&amp; npx ztds-mcp</code>
+            <code class="block text-xs text-slate-300 font-mono mt-2 bg-black/30 p-1.5 rounded overflow-x-auto whitespace-nowrap">npx ztds-audit &amp;&amp; npx ztds-mcp</code>
             <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-mono">
               <a href="https://www.bestpractices.dev/en/projects/17285" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:text-white transition-colors">OpenSSF Passing &middot; ztds-mcp (#17285)</a>
               <a href="https://www.bestpractices.dev/en/projects/17286" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:text-white transition-colors">OpenSSF Passing &middot; ztds-python (#17286)</a>
             </div>
           </div>
-          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/40 transition-colors">
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/40 transition-colors min-w-0">
             <div class="text-xs font-mono text-blue-400 font-bold uppercase">Enterprise Engine</div>
             <div class="text-sm font-bold text-white mt-0.5">@privacyscrubber/sdk</div>
             <div class="text-xs text-slate-400 mt-1">SIMD WebAssembly, 30 sector profiles, offline air-gap node licensing.</div>
-            <code class="block text-xs text-slate-300 font-mono mt-2 bg-black/30 p-1.5 rounded">npm i @privacyscrubber/sdk</code>
+            <code class="block text-xs text-slate-300 font-mono mt-2 bg-black/30 p-1.5 rounded overflow-x-auto whitespace-nowrap">npm i @privacyscrubber/sdk</code>
           </div>
         </div>
       </div>
@@ -1676,9 +1676,9 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
 
       <!-- Statutory Compliance & Safe Harbor Crosswalk -->
       <div class="rounded-xl border border-slate-200 overflow-hidden">
-        <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-800">
+        <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-800">
           <span>Statutory Compliance &amp; Safe Harbor Crosswalk (GDPR Art. 32 &amp; Art. 28)</span>
-          <span class="text-xs font-mono text-emerald-700 font-semibold">Safe Harbor Certified</span>
+          <span class="text-xs font-mono text-emerald-700 font-semibold shrink-0">Safe Harbor Certified</span>
         </div>
         <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="sdk-table-caption-1">
           <table class="min-w-full text-xs text-left text-slate-600">
@@ -1757,17 +1757,17 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
               Executes in-memory directly on the end-user device before data leaves the browser window. Zero cleartext hits web servers, reverse proxies, or external clouds.
             </p>
             <div class="space-y-2 text-xs border-t border-slate-200 pt-3 text-slate-700">
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Target:</span>
-                <span class="font-semibold text-slate-900">SPAs, SaaS Portals, CRM UI</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">SPAs, SaaS Portals, CRM UI</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Distribution:</span>
-                <span class="font-semibold text-slate-900">V8 / WebWorker / WASM</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">V8 / WebWorker / WASM</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Perimeter:</span>
-                <span class="font-semibold text-emerald-700">Client Device RAM</span>
+                <span class="font-semibold text-emerald-700 text-right break-words min-w-0">Client Device RAM</span>
               </div>
             </div>
           </div>
@@ -1788,17 +1788,17 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
               Manifest V3 content scripts intercepting user prompts directly inside ChatGPT, Claude, and Gemini before network packet serialization.
             </p>
             <div class="space-y-2 text-xs border-t border-slate-200 pt-3 text-slate-700">
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Target:</span>
-                <span class="font-semibold text-slate-900">Chrome, Edge, Brave, Opera</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">Chrome, Edge, Brave, Opera</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Distribution:</span>
-                <span class="font-semibold text-slate-900">Chrome Web Store (MV3)</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">Chrome Web Store (MV3)</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Perimeter:</span>
-                <span class="font-semibold text-emerald-700">Isolated DOM Context</span>
+                <span class="font-semibold text-emerald-700 text-right break-words min-w-0">Isolated DOM Context</span>
               </div>
             </div>
           </div>
@@ -1819,23 +1819,23 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
               Model Context Protocol stdio daemon for AI IDEs and desktop agents. Strips code secrets, tokens, and DB credentials over local stdio JSON-RPC pipes.
             </p>
             <div class="space-y-2 text-xs border-t border-slate-200 pt-3 text-slate-700">
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Target:</span>
-                <span class="font-semibold text-slate-900">Cursor, Windsurf, Claude Desktop</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">Cursor, Windsurf, Claude Desktop</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Distribution:</span>
-                <span class="font-semibold text-slate-900">npx ztds-mcp / @privacyscrubber/mcp-server</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">npx ztds-mcp / @privacyscrubber/mcp-server</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Perimeter:</span>
-                <span class="font-semibold text-emerald-700">Stdio Process Sandbox</span>
+                <span class="font-semibold text-emerald-700 text-right break-words min-w-0">Stdio Process Sandbox</span>
               </div>
             </div>
           </div>
-          <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between font-mono text-xs text-slate-500">
+          <div class="mt-5 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-500">
             <code>JSON-RPC 2.0 stdio</code>
-            <a href="#mcp" class="text-blue-700 font-sans font-semibold hover:underline">Config &rarr;</a>
+            <a href="#mcp" class="text-blue-700 font-sans font-semibold hover:underline shrink-0">Config &rarr;</a>
           </div>
         </div>
 
@@ -1851,17 +1851,17 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
               Embedded privacy fiduciary for backend microservices, LangChain/LlamaIndex RAG pipelines, and automated pre-merge CI/CD audit gates.
             </p>
             <div class="space-y-2 text-xs border-t border-slate-200 pt-3 text-slate-700">
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Target:</span>
-                <span class="font-semibold text-slate-900">Node.js, Python, RAG Ingestion</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">Node.js, Python, RAG Ingestion</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Distribution:</span>
-                <span class="font-semibold text-slate-900">npm / npx ztds-audit</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">npm / npx ztds-audit</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Perimeter:</span>
-                <span class="font-semibold text-emerald-700">Host Runtime RAM</span>
+                <span class="font-semibold text-emerald-700 text-right break-words min-w-0">Host Runtime RAM</span>
               </div>
             </div>
           </div>
@@ -1882,17 +1882,17 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
               Hardware-attested sovereign execution in AWS Nitro Enclaves, military SCIF networks, and Proxy-WASM filters (Envoy/Istio) with offline Ed25519 token licensing.
             </p>
             <div class="space-y-2 text-xs border-t border-emerald-200 pt-3 text-slate-700">
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Target:</span>
-                <span class="font-semibold text-slate-900">Defense, Banks, SCIF, Private VPC</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">Defense, Banks, SCIF, Private VPC</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Distribution:</span>
-                <span class="font-semibold text-slate-900">Nitro Enclaves / Proxy-WASM</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">Nitro Enclaves / Proxy-WASM</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Perimeter:</span>
-                <span class="font-semibold text-emerald-700">Hardware Enclave Boundary</span>
+                <span class="font-semibold text-emerald-700 text-right break-words min-w-0">Hardware Enclave Boundary</span>
               </div>
             </div>
           </div>
@@ -1913,17 +1913,17 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
               Official WordPress.org DOM capture interceptor masking high-risk inputs in visitor RAM prior to POST, storing 100% Zero-PII MySQL records, and sealing 1-Tap <code class="font-mono">#ztds_seal</code> Lead Cards.
             </p>
             <div class="space-y-2 text-xs border-t border-slate-200 pt-3 text-slate-700">
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Target:</span>
-                <span class="font-semibold text-slate-900">WordPress, CF7, WPForms, Elementor</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">WordPress, CF7, WPForms, Elementor</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Distribution:</span>
-                <span class="font-semibold text-slate-900">WordPress.org Directory</span>
+                <span class="font-semibold text-slate-900 text-right break-words min-w-0">WordPress.org Directory</span>
               </div>
-              <div class="flex justify-between font-mono text-xs">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 font-mono text-xs">
                 <span class="text-slate-500">Perimeter:</span>
-                <span class="font-semibold text-emerald-700">Browser RAM &amp; Zero-PII MySQL</span>
+                <span class="font-semibold text-emerald-700 text-right break-words min-w-0">Browser RAM &amp; Zero-PII MySQL</span>
               </div>
             </div>
           </div>
@@ -2025,8 +2025,8 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
       <div class="px-4 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-slate-100 space-y-6">
         <span id="compatibility" class="scroll-mt-24 pointer-events-none block h-0"></span>
 
-      <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="sdk-table-caption-2">
-        <table class="min-w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
+      <div class="overflow-x-auto rounded-xl border border-slate-200" tabindex="0" role="region" aria-labelledby="sdk-table-caption-2">
+        <table class="min-w-full text-xs text-left">
           <caption id="sdk-table-caption-2" class="ztds-sr-only">AI Agent and RAG Framework Compatibility and Latency Matrix</caption>
           <thead class="bg-slate-100 text-slate-700 uppercase font-mono font-bold text-xs">
             <tr>
@@ -2112,9 +2112,9 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
         <p class="text-xs text-slate-500">Prevent regression by failing pull requests that transmit unmasked PII or introduce network egress prior to sanitization.</p>
 
       <div class="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden font-mono text-xs">
-        <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-slate-400 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-slate-900 border-b border-slate-800 text-slate-400 text-xs">
           <span>.github/workflows/ztds-audit.yml</span>
-          <button type="button" id="copyGhActionBtn" class="text-emerald-400 hover:text-emerald-300 font-sans text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 transition-colors touch-target">
+          <button type="button" id="copyGhActionBtn" class="text-emerald-400 hover:text-emerald-300 font-sans text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 transition-colors touch-target shrink-0">
             Copy Workflow YAML
           </button>
         </div>
@@ -2180,9 +2180,9 @@ jobs:
         <p class="text-xs text-slate-600 leading-relaxed">
           Verify whether your existing codebase satisfies the ZTDS specification before applying for certification. Executes in &lt;10ms with zero network calls:
         </p>
-        <div class="p-3 bg-slate-900 text-emerald-400 rounded-lg font-mono text-xs flex items-center justify-between">
+        <div class="p-3 bg-slate-900 text-emerald-400 rounded-lg font-mono text-xs flex flex-wrap items-center justify-between gap-2">
           <span>npx ztds-audit --dir ./src</span>
-          <span class="text-slate-400 text-xs">Free CLI</span>
+          <span class="text-slate-400 text-xs shrink-0">Free CLI</span>
         </div>
         <div>
           <a href="/scanner/" class="inline-flex items-center min-h-[44px] sm:min-h-[32px] py-1.5 text-xs font-semibold text-emerald-700 hover:underline">
@@ -2484,20 +2484,20 @@ jobs:
         <!-- PANE 1: Commercial Gateway Handoff -->
         <div id="paneCheckoutBuy" role="tabpanel" aria-labelledby="tabCheckoutBuy" class="space-y-4">
           <!-- Plan / Tier Selector -->
-          <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <button type="button" id="btnTierDeveloper" class="p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 text-left transition-all cursor-pointer">
-              <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="font-bold text-slate-900 font-mono text-xs">Developer Pro SDK</span>
-                <span id="dotTierDeveloper" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="dotTierDeveloper" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
               </div>
               <div class="text-xs text-slate-600">5 Nodes &middot; Headless &middot; MCP</div>
               <div class="text-xs font-bold font-mono text-emerald-800 mt-1" id="labelPriceDeveloper">Certified via PrivacyScrubber</div>
             </button>
 
             <button type="button" id="btnTierTeams" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-left transition-all cursor-pointer">
-              <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="font-bold text-slate-900 font-mono text-xs">ZTDS TEAMS</span>
-                <span id="dotTierTeams" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span id="dotTierTeams" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
               </div>
               <div class="text-xs text-slate-600">10 Nodes &middot; 5 Seats &middot; Team Sync</div>
               <div class="text-xs font-bold font-mono text-slate-700 mt-1" id="labelPriceTeams">Certified via PrivacyScrubber</div>
@@ -2533,12 +2533,12 @@ jobs:
 
           <!-- Feature Recap Pill -->
           <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-            <div class="font-bold text-slate-800 flex items-center justify-between">
+            <div class="font-bold text-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.707-9.293a1 1 0 0 0-1.414-1.414L9 10.586 7.707 9.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.707-9.293a1 1 0 0 0-1.414-1.414L9 10.586 7.707 9.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z" clip-rule="evenodd"/></svg>
                 <span>Fulfillment via PrivacyScrubber.com</span>
               </div>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold uppercase">Pioneer #001</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold uppercase shrink-0">Pioneer #001</span>
             </div>
             <p class="text-xs leading-relaxed">Commercial SDK distribution and multi-seat TEAMS licensing are fulfilled exclusively via PrivacyScrubber (ZTDS Implementation #001), including 100% offline Ed25519 token issuance and developer dashboard access.</p>
           </div>
@@ -2551,7 +2551,7 @@ jobs:
 
           <div class="pt-2 text-center">
             <span class="text-xs text-slate-500">Need corporate wire transfer or PO?</span>
-            <a href="https://privacyscrubber.com/sdk/" target="_blank" rel="noopener" class="text-xs text-emerald-700 font-semibold hover:underline ml-1">
+            <a href="https://privacyscrubber.com/sdk/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs text-emerald-700 font-semibold hover:underline ml-1">
               View Licensing on PrivacyScrubber.com &rarr;
             </a>
           </div>
@@ -2594,7 +2594,7 @@ jobs:
 
           <!-- Generated Token Container -->
           <div id="trialResultBox" class="hidden space-y-3 pt-2">
-            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center justify-between">
+            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span id="trialLicenseId">ZTDS-2026-EVAL-XXXX</span>
@@ -2635,7 +2635,7 @@ jobs:
             </a>
           </div>
 
-          <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 flex items-center justify-between gap-3">
+          <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <strong class="block text-emerald-900 font-bold">Direct Corporate Procurement:</strong>
               <span>Contact Chief Architect Ilya Sibiryakov for turn-key custom order processing.</span>

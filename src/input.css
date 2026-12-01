@@ -97,6 +97,14 @@ main {
   box-sizing: border-box;
 }
 
+main .grid > * {
+  min-width: 0;
+}
+
+:where(main a:not([class*="btn-"]):not(.whitespace-nowrap), main :not(pre) > code) {
+  overflow-wrap: anywhere;
+}
+
 :where(a, button, summary, input, select, textarea, [role="button"], [role="tab"], [role="switch"]) {
   touch-action: manipulation;
 }
@@ -1189,6 +1197,7 @@ main .overflow-x-auto:has(> table) {
   container-type: inline-size;
 }
 
+main .overflow-x-auto:has(> svg),
 main .overflow-x-auto:has(> table:not(.table-responsive-cards)) {
   background-image:
     linear-gradient(to right, var(--bg-surface) 30%, rgba(255, 255, 255, 0)),
@@ -1199,6 +1208,25 @@ main .overflow-x-auto:has(> table:not(.table-responsive-cards)) {
   background-repeat: no-repeat;
   background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
   background-attachment: local, local, scroll, scroll;
+}
+
+.ztds-diagram-svg {
+  inline-size: 100%;
+  min-inline-size: 620px;
+  block-size: auto;
+  display: block;
+}
+
+.ztds-scroll-table {
+  min-inline-size: 540px;
+}
+
+.ztds-scroll-table-md {
+  min-inline-size: 600px;
+}
+
+.ztds-scroll-table-lg {
+  min-inline-size: 760px;
 }
 
 main table td,
@@ -1220,6 +1248,9 @@ main .overflow-x-auto > table > thead {
     z-index: 1;
     background-color: var(--bg-surface);
   }
+  main .overflow-x-auto > table > tbody > tr.bg-emerald-50\/40 > th[scope="row"] {
+    background-color: #ecfdf5;
+  }
 }
 
 @supports not (container-type: inline-size) {
@@ -1229,6 +1260,9 @@ main .overflow-x-auto > table > thead {
       inset-inline-start: 0;
       z-index: 1;
       background-color: var(--bg-surface);
+    }
+    main .overflow-x-auto > table > tbody > tr.bg-emerald-50\/40 > th[scope="row"] {
+      background-color: #ecfdf5;
     }
   }
 }
@@ -1686,6 +1720,7 @@ nav[aria-label="Page Sections"] a {
   }
 
   :is(main, [role="dialog"], header.no-print) a:is(.flex, .inline-flex):not(.ztds-card),
+  aside a:is(.flex, .inline-flex):not(.ztds-card),
   :is(main, [role="dialog"]) div.border-t.flex.justify-between > a:not(.ztds-card) {
     display: inline-flex;
     align-items: center;
@@ -1745,7 +1780,7 @@ nav[aria-label="breadcrumb"] {
     row-gap: 0.25rem;
   }
 
-  main table:not(.ears) {
+  main :not(.overflow-x-auto) > table:not(.ears) {
     max-inline-size: 100%;
   }
 
