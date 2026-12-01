@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LangChain, MCP &amp; RAG PII Sanitization Blueprints | ZTDS.ai</title>
+  <title>LangChain, MCP &amp; RAG PII Redaction Blueprints | ZTDS.ai</title>
   <meta name="description" content="10 canonical ZTDS RFC v1.0 blueprints for in-RAM PII sanitization in LangChain, LlamaIndex, CrewAI, Pinecone, Ollama, and MCP stdio pipelines." />
   <link rel="canonical" href="https://ztds.ai/blueprints/" />
   <link rel="alternate" hreflang="en" href="https://ztds.ai/blueprints/">
@@ -15,7 +15,7 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="LangChain, MCP &amp; RAG PII Sanitization Blueprints | ZTDS.ai" />
+  <meta property="og:title" content="LangChain, MCP &amp; RAG PII Redaction Blueprints | ZTDS.ai" />
   <meta property="og:description" content="Deploy sub-millisecond in-RAM PII/PHI/Secret sanitization across LangChain, LlamaIndex, CrewAI, Pinecone, Ollama, and MCP stdio pipelines with 0.00 bytes cleartext egress." />
   <meta property="og:url" content="https://ztds.ai/blueprints/" />
   <meta property="og:site_name" content="ZTDS.ai — Zero-Trust Data Sanitization Standard" />
@@ -28,7 +28,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LangChain, MCP &amp; RAG PII Sanitization Blueprints | ZTDS.ai" />
+  <meta name="twitter:title" content="LangChain, MCP &amp; RAG PII Redaction Blueprints | ZTDS.ai" />
   <meta name="twitter:description" content="10 reference architectures for deterministic in-RAM surrogate tokenization and local response restoration across enterprise RAG and agent workflows." />
   <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-blueprints.png">
   <meta name="twitter:image:alt" content="AI &amp; RAG Privacy Blueprints (LangChain, MCP) | ZTDS.ai">
@@ -414,7 +414,7 @@
               10 CANONICAL PRODUCTION RECIPES &middot; ZTDS RFC v1.0
             </div>
             <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              LangChain, MCP &amp; RAG PII Sanitization Blueprints
+              LangChain, MCP &amp; RAG PII Redaction &amp; Sanitization Blueprints
               <span class="block text-emerald-700 hero-display-line mt-0.5">10 ZTDS&trade; Reference Architectures for AI Agents</span>
             </h1>
             <p class="hero-lead mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -496,9 +496,9 @@
               <span class="px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-xs font-bold">BLUEPRINT 01 &middot; LANGCHAIN LCEL</span>
               <span class="text-xs font-mono text-slate-500">TypeScript / Python</span>
             </div>
-            <h3 id="langchain-runnablesequence-bijective-sanitizatio" class="text-lg font-bold text-slate-900 mb-2 scroll-mt-24">LangChain RunnableSequence Bijective Sanitization Middleware</h3>
+            <h3 id="langchain-runnablesequence-bijective-sanitizatio" class="text-lg font-bold text-slate-900 mb-2 scroll-mt-24">LangChain RunnableSequence PII Redaction &amp; Bijective Sanitization Middleware</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
-              Wraps any LangChain Expression Language (LCEL) chain in a stateful volatile closure. Raw user variables are sanitized in local process RAM prior to <code class="font-mono bg-slate-100 px-1 rounded">ChatOpenAI</code> or <code class="font-mono bg-slate-100 px-1 rounded">ChatAnthropic</code> invocation and restored locally before returning to the caller.
+              Wraps any LangChain Expression Language (LCEL) chain in a stateful volatile closure performing reversible PII redaction and sanitization in local process RAM prior to <code class="font-mono bg-slate-100 px-1 rounded">ChatOpenAI</code> or <code class="font-mono bg-slate-100 px-1 rounded">ChatAnthropic</code> invocation and restoring values locally before returning to the caller.
             </p>
             <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
               <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
@@ -913,7 +913,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <span class="text-xs font-mono uppercase tracking-wider text-emerald-700 font-bold">Implementation &amp; Audit Guides</span>
             <h2 id="normative-framework-control-mappings" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight scroll-mt-24">Normative Framework &amp; Pipeline Control Mappings</h2>
           </div>
-          <a href="/frameworks/" class="text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">View All 8 Control Mappings &rarr;</a>
+          <a href="/frameworks/" class="text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">View All 9 Control Mappings &rarr;</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <a href="/frameworks/owasp-llm02-sensitive-information-disclosure/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
@@ -948,6 +948,10 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <div class="font-mono font-bold text-emerald-800 mb-1">Architecture Trade-Offs</div>
             <div class="font-semibold text-slate-900">Client-Side RAM vs. Cloud Proxy DLP</div>
           </a>
+          <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
+            <div class="font-mono font-bold text-emerald-800 mb-1">Agent Secret Hygiene</div>
+            <div class="font-semibold text-slate-900">AI Agent Credential Leakage Prevention</div>
+          </a>
         </div>
       </div>
     </section>
@@ -967,19 +971,19 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" data-ztds-copy-llm="# LangChain, MCP & RAG PII Sanitization Blueprints&#10;Canonical URL: https://ztds.ai/blueprints/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# LangChain, MCP & RAG PII Redaction Blueprints&#10;Canonical URL: https://ztds.ai/blueprints/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>
-        <a href="https://chatgpt.com/?q=Summarize%20%22LangChain%2C%20MCP%20%26%20RAG%20PII%20Sanitization%20Blueprints%22%20%28https%3A%2F%2Fztds.ai%2Fblueprints%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+        <a href="https://chatgpt.com/?q=Summarize%20%22LangChain%2C%20MCP%20%26%20RAG%20PII%20Redaction%20Blueprints%22%20%28https%3A%2F%2Fztds.ai%2Fblueprints%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
           <span>Ask ChatGPT</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
-        <a href="https://www.perplexity.ai/search/new?q=Summarize%20%22LangChain%2C%20MCP%20%26%20RAG%20PII%20Sanitization%20Blueprints%22%20%28https%3A%2F%2Fztds.ai%2Fblueprints%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+        <a href="https://www.perplexity.ai/search/new?q=Summarize%20%22LangChain%2C%20MCP%20%26%20RAG%20PII%20Redaction%20Blueprints%22%20%28https%3A%2F%2Fztds.ai%2Fblueprints%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
           <span>Ask Perplexity</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
-        <a href="https://claude.ai/new?q=Summarize%20%22LangChain%2C%20MCP%20%26%20RAG%20PII%20Sanitization%20Blueprints%22%20%28https%3A%2F%2Fztds.ai%2Fblueprints%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+        <a href="https://claude.ai/new?q=Summarize%20%22LangChain%2C%20MCP%20%26%20RAG%20PII%20Redaction%20Blueprints%22%20%28https%3A%2F%2Fztds.ai%2Fblueprints%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
           <span>Ask Claude</span>
           <span aria-hidden="true">&nearr;</span>
         </a>

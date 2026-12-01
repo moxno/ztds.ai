@@ -396,6 +396,57 @@ const PAGES = [
       { q: 'Why use a deterministic out-of-band code gate instead of prompt-only LLM guardrails?', a: 'Empirical evaluations (including the Harvard/BCG 758-consultant study showing +19% higher error rates when users rely on AI outside its competence boundary) demonstrate that probabilistic prompts fail unpredictably. ZTDS executes deterministically out-of-band in host RAM outside the agent sandbox before any token crosses the wire.' }
     ],
     related: [REL_SCAN, REL_CISO, REL_COMP]
+  },
+  {
+    slug: 'ai-agent-credential-leakage-prevention',
+    crumb: 'AI Agent Credential Leakage Prevention',
+    tag: 'Autonomous Agents & Secrets',
+    blurb: 'Controls for preventing API keys, tokens, and session credentials from leaking through AI coding agents, MCP tools, and telemetry traces.',
+    title: 'AI Agent Credential Leakage Prevention: In-RAM Secret Controls',
+    desc: 'How pre-egress in-RAM tokenization prevents API keys, OAuth tokens, and secrets from leaking across AI coding agents, MCP tool loops, and provider traces.',
+    keywords: 'AI agent credential leakage prevention, coding agent secrets, MCP credential hygiene, agent trace exposure, out-of-band secret isolation, zero egress, ZTDS',
+    headline: 'Preventing credential leakage in autonomous AI agents and coding IDEs with out-of-band in-RAM sanitization',
+    badge: 'AUTONOMOUS AGENTS · CREDENTIAL HYGIENE',
+    h1: 'AI Agent Credential Leakage Prevention: <span class="block text-emerald-700 hero-display-line mt-0.5">Keeping Secrets Out of Prompts, Traces &amp; Tool Loops</span>',
+    lead: 'Pre-egress in-RAM sanitization replaces live API keys, OAuth tokens, and secrets with reversible surrogates before coding agents or MCP tools transmit payloads upstream.',
+    summary: [
+      'AI agent credential leakage occurs whenever an assistant, coding IDE, or Model Context Protocol (MCP) tool ingests live API keys, bearer tokens, private keys, or database URIs from workspace files, terminal output, or third-party integrations and transmits them upstream to a foundation model or external telemetry bucket. Once raw credentials leave the local process boundary, retention logs, trace replay stores, and indirect prompt injection can expose every environment that secret authorizes.',
+      'Under ZTDS RFC v1.0, credential leakage prevention operates as a deterministic, out-of-band gate in volatile host RAM outside the agent sandbox. Secrets are matched and replaced with structural surrogates such as <code>[API_KEY_1]</code> and <code>[BEARER_TOKEN_1]</code> prior to socket egress, preserving file syntax and debugging clarity while keeping real credentials physically isolated from the LLM context window and remote logs.'
+    ],
+    mapTitle: 'Agent Leakage Surface to ZTDS Control Map',
+    mapHeaders: ['Leakage surface', 'Failure mode in agent runtimes', 'ZTDS in-RAM control'],
+    mapRows: [
+      ['IDE context &amp; open workspace files', 'Coding agents index open <code>.env</code> files, local config blobs, and stack traces directly into outbound chat prompts.', 'Interceptor scans workspace snippets in volatile memory before upload and substitutes format-preserving secret surrogates (Invariant 1 &amp; 2).'],
+      ['Historical agent traces &amp; telemetry buckets', 'Server-side prompt caching, debug traces, and evaluation logs persist raw credentials months after a session ends.', 'Zero cleartext secret egress means trace stores and upstream telemetry record only ephemeral surrogate tokens, never raw keys.'],
+      ['MCP stdio tool outputs &amp; cascading trust', 'Tool responses from Git, CRM, CI, or issue trackers embed tokens that pivot across chained MCP servers.', 'Local stdio wrapper sanitizes JSON-RPC tool arguments and responses in host RAM without introducing an external proxy subprocessor (Invariant 4).'],
+      ['Multi-agent shared memory &amp; scratchpads', 'Researcher or planner subagents write fetched secrets into shared vector stores or conversation handoff buffers.', 'Pre-persistence gate strips secrets before chunks enter shared memory or embeddings and zeroizes the host lookup map on session end (Invariant 3).'],
+      ['In-sandbox environment variables &amp; tokens', 'Placing raw API credentials inside the microVM or agent container allows prompt-injected shell commands to read or exfiltrate them.', 'Out-of-band proxy executes in host RAM outside the LLM sandbox; the agent operates on surrogate handles without direct access to raw secrets.'],
+      ['Pre-commit &amp; CI/CD artifact checks', 'Hardcoded tokens, auth headers, or unredacted session dumps enter commits or LLM context files silently.', 'Headless pre-merge CLI auditor flags cleartext egress vectors and secret strings in milliseconds prior to commit or release.']
+    ],
+    apply: [
+      'Teams implement AI agent credential leakage prevention in four concrete layers using the ZTDS invariants:',
+      INVARIANTS,
+      'Recommended rollout sequence for engineering and security teams:',
+      [
+        'Enforce pre-commit scanning on every developer workstation and CI runner so hardcoded keys never reach repository history.',
+        'Wrap local IDE and desktop agent MCP servers with a stdio sanitization gateway so JSON-RPC tool outputs cannot inject secrets into model context.',
+        'Move live API credentials out of agent container sandboxes into an out-of-band host RAM boundary that injects real headers only at final verified execution.',
+        'Verify zero cleartext secret egress across test prompts using an offline network inspector before permitting external provider endpoints.'
+      ]
+    ],
+    limits: [
+      'In-RAM credential sanitization does not replace least-privilege IAM, short-lived ephemeral tokens, or automated secret rotation after a suspected exposure.',
+      'It does not constrain what an agent executes locally if the host runtime grants unguarded filesystem or shell write privileges.',
+      'Custom proprietary token formats without predictable prefixes or entropy signatures require explicit pattern registration in the local ruleset.',
+      'If a credential was already committed to remote git history or external logs prior to enabling pre-egress controls, it must still be revoked and rotated.'
+    ],
+    faq: [
+      { q: 'Why are prompt-only instructions insufficient for preventing agent credential leaks?', a: 'Probabilistic system prompt rules ("never print .env secrets") operate inside the same model context exposed to indirect prompt injection and multi-turn tool outputs. A deterministic code gate in host RAM physically strips credentials before bytes cross any outbound network socket.' },
+      { q: 'How does out-of-band sanitization protect credentials in coding agents?', a: 'Instead of placing raw tokens inside the agent sandbox or context window, the sanitization boundary holds the surrogate mapping in isolated host RAM outside the sandbox and restores values only for approved local operations.' },
+      { q: 'Does sanitizing tool output break agent debugging or code generation?', a: 'No. Because ZTDS replaces keys with deterministic typed surrogates such as [API_KEY_1] or [DSN_1], the LLM sees valid config structure, line offsets, and variable references without needing the raw secret entropy.' },
+      { q: 'Does this control replace secret scanning or IAM policies?', a: 'No. It complements repository secret scanning, short-lived OIDC credentials, and least-privilege IAM by ensuring sensitive values discovered in runtime context never leave the local machine unredacted.' }
+    ],
+    related: [REL_MCP, REL_BLUE, REL_SCAN, { name: 'AI Breach Post-Mortems & Counterfactuals', url: '/incidents/', note: 'Counterfactual analyses of real agent trace and boundary incidents.' }]
   }
 ];
 
