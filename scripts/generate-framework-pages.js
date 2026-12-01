@@ -40,14 +40,10 @@ if (!chrome.includes('ztds-sticky-header')) {
   throw new Error('compliance/index.html header must include ztds-sticky-header');
 }
 chrome = chrome
-  .replace('<a href="/frameworks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Frameworks</a>',
-    '<a href="/frameworks/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap">Frameworks</a>')
-  .replace('<a href="/compliance/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap">Compliance</a>',
-    '<a href="/compliance/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Compliance</a>')
-  .replace('class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70">Global Regulatory Compliance Matrix</a>',
-    'class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Global Regulatory Compliance Matrix</a>')
-  .replace('<a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, NIST, EU AI Act)</a>',
-    '<a href="/frameworks/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70">Framework Mappings (OWASP, NIST, EU AI Act)</a>')
+  .replace('<a href="/compliance/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">GDPR, HIPAA &amp; NIST Matrix</a>',
+    '<a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>')
+  .replace('<a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, AI Act, GDPR)</a>',
+    '<a href="/frameworks/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">Framework Mappings (OWASP, AI Act, GDPR)</a>')
   .replace(/<div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50[\s\S]*?<\/div>\s*<\/div>\s*<!-- Navigation Links/,
     `<div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
           <span class="pulse-dot"></span>

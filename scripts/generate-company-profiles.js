@@ -375,13 +375,12 @@ function generateProfileHtml(company) {
       </a>
 
       <!-- Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-sm font-medium text-slate-600" id="desktop-nav">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-600" id="desktop-nav" aria-label="Primary Navigation">
         <a href="/standard/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Standard</a>
         <a href="/mcp/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">MCP</a>
         <a href="/sdk/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">SDK</a>
-        <a href="/scanner/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Scanner</a>
         <a href="/frameworks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Frameworks</a>
-        <a href="/compliance/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Compliance</a>
+        <a href="/benchmarks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Benchmarks</a>
         <a href="/ciso/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">CISO &amp; Trust</a>
       </nav>
 

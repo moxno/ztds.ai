@@ -121,8 +121,8 @@ console.log('\n--> Test 3: Institutional Authority Anchors & Key Content');
   console.log('    [PASS] IETF draft, WIPO patent, WIPO trademark, CAB governance, audit report, and 4 invariants validated.');
 }
 
-// Test 4: Desktop Navigation Invariant (7 Canonical Links)
-console.log('\n--> Test 4: Desktop Navigation Invariant (7 Canonical Links)');
+// Test 4: Desktop Navigation Invariant (6 Canonical Links)
+console.log('\n--> Test 4: Desktop Navigation Invariant (6 Canonical Links)');
 {
   const html = fs.readFileSync(CERTIFICATION_HTML_PATH, 'utf8');
   const navMatch = html.match(/<nav[^>]*id="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/i);
@@ -130,15 +130,14 @@ console.log('\n--> Test 4: Desktop Navigation Invariant (7 Canonical Links)');
 
   const navContent = navMatch[1];
   const linkMatches = [...navContent.matchAll(/<a\s+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
-  assert.strictEqual(linkMatches.length, 7, 'Desktop navigation must contain exactly 7 links');
+  assert.strictEqual(linkMatches.length, 6, 'Desktop navigation must contain exactly 6 links');
 
   const expectedLinks = [
     { href: '/standard/', label: 'Standard' },
     { href: '/mcp/', label: 'MCP' },
     { href: '/sdk/', label: 'SDK' },
-    { href: '/scanner/', label: 'Scanner' },
     { href: '/frameworks/', label: 'Frameworks' },
-    { href: '/compliance/', label: 'Compliance' },
+    { href: '/benchmarks/', label: 'Benchmarks' },
     { href: '/ciso/', label: 'CISO & Trust' }
   ];
 
@@ -148,7 +147,7 @@ console.log('\n--> Test 4: Desktop Navigation Invariant (7 Canonical Links)');
     assert(actual[0].includes('whitespace-nowrap'), `Nav link ${expected.href} must have whitespace-nowrap class`);
   });
 
-  console.log('    [PASS] Exactly 7 canonical desktop navigation links verified in strict order.');
+  console.log('    [PASS] Exactly 6 canonical desktop navigation links verified in strict order.');
 }
 
 // Test 5: Static Documentation Artifacts Physical Existence

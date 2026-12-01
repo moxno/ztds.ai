@@ -215,9 +215,8 @@ const canonicalNavLinks = [
   '/standard/',
   '/mcp/',
   '/sdk/',
-  '/scanner/',
   '/frameworks/',
-  '/compliance/',
+  '/benchmarks/',
   '/ciso/'
 ];
 
@@ -225,12 +224,18 @@ for (const relPath of prodPages) {
   const fullPath = path.join(rootDir, relPath);
   const html = fs.readFileSync(fullPath, 'utf8');
 
-  // Verify desktop navigation 7 canonical links in exact order with whitespace-nowrap
+  // Verify desktop navigation 6 canonical links in exact order with whitespace-nowrap
   const desktopNavMatch = html.match(/<nav[^>]*id=["']desktop-nav["'][^>]*>([\s\S]*?)<\/nav>/i);
   if (desktopNavMatch) {
     const navContent = desktopNavMatch[1];
     const linkMatches = [...navContent.matchAll(/<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
     const hrefs = linkMatches.map(m => m[1]);
+
+    assert.strictEqual(
+      hrefs.length,
+      canonicalNavLinks.length,
+      `Desktop nav in ${relPath} must have ${canonicalNavLinks.length} links, found ${hrefs.length}`
+    );
 
     canonicalNavLinks.forEach((expectedHref, idx) => {
       assert(
