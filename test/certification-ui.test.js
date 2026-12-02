@@ -100,8 +100,8 @@ console.log('\n--> Test 3: Institutional Authority Anchors & Key Content');
   assert(html.includes('24-Hour Emergency Zero-Day Revocation') || html.includes('24-Hour Zero-Day Revocation') || html.includes('24 hours'), 'Must specify emergency revocation protocol');
   assert(html.includes('/docs/legal/ZTDS_Conformity_Assessment_Policy.txt'), 'Must link to CAB conformity assessment policy');
 
-  // Independent Security Audit
-  assert(html.includes('Independent Security Audit') || html.includes('Clean Bill of Health'), 'Must reference Independent Security Audit');
+  // Consortium White-Box Security & Conformance Assessment
+  assert(html.includes('Consortium White-Box Assessment') || html.includes('Security &amp; Conformance Assessment'), 'Must reference Consortium White-Box Security Assessment');
   assert(html.includes('0 Critical') || html.includes('Zero Critical'), 'Must cite 0 Critical findings');
   assert(html.includes('0 High') || html.includes('Zero High'), 'Must cite 0 High findings');
   assert(html.includes('/docs/security/ZTDS_Independent_Security_Audit_Report.txt'), 'Must link to Security Audit Report');

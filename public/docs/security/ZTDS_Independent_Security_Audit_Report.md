@@ -1,22 +1,23 @@
-# ZTDS.ai — Independent Third-Party Security Audit & Cryptographic Attestation Report
-## Full White-Box Source Code Review, Invariant Conformance & Threat Simulation Assessment
+# ZTDS.ai — Consortium White-Box Security & Conformance Assessment Report
+## First-Party Reference Implementation Verification: Invariant Conformance & Threat Simulation
 
 **Target System:** ZTDS Reference Architecture & `@privacyscrubber/sdk` Engine (v1.0.0)  
-**Standards Authority:** ZTDS AI Consortium & Standards Authority  
+**Assessment Authority:** ZTDS AI Consortium & Standards Authority (First-Party Engineering Review)  
 **Lead Architect:** Ilya Sibiryakov (ORCID: [0009-0002-0642-5985](https://orcid.org/0009-0002-0642-5985))  
 **Document ID:** ZTDS-AUDIT-2026-REP-001  
-**Audit Standard:** CREST / ISO 27001 / SOC 2 Type II Aligned White-Box Assessment  
-**Classification:** Public Attestation Document &middot; CISO Procurement Grade  
+**Audit Standard:** RFC v1.0 Four-Invariant White-Box Review (Mapped to ISO 27001 A.8.11 & SOC 2 CC6/CC7 Controls)  
+**Assessment Scope:** First-party consortium white-box evaluation. Accredited third-party laboratory Track B audits are governed separately under `ZTDS_Third_Party_Security_Audit_Specification.txt`.  
+**Classification:** Public Technical Assessment &middot; CISO Procurement Documentation  
 **Date of Audit:** September 2026  
-**Final Verdict:** **CLEAN BILL OF HEALTH (CONFORMANT — 0 CRITICAL / 0 HIGH VULNERABILITIES)**  
+**Final Verdict:** **CONFORMANT (RFC v1.0 — 0 CRITICAL / 0 HIGH FINDINGS OBSERVED)**  
 
 ---
 
 ## 1. Executive Summary
 
-During September 2026, an exhaustive white-box source code review, binary memory analysis, and dynamic network egress audit was conducted on the official Zero-Trust Data Sanitization (ZTDS) reference implementation, including the core sanitization engine (`@ztds/core` / `@privacyscrubber/sdk`), the cryptographic licensing and attestation modules (`lib/certificate-manager.js`, `lib/license-validator.js`), the Model Context Protocol stdio server (`@privacyscrubber/mcp-server`), and the conformance CLI toolset (`bin/ztds-audit.js`, `bin/ztds-verify.js`, `bin/ztds-agent.js`).
+During September 2026, a first-party white-box source code review, memory-boundary analysis, and dynamic network egress evaluation was conducted on the Zero-Trust Data Sanitization (ZTDS) reference implementation, including the core sanitization engine (`@ztds/core` / `@privacyscrubber/sdk`), the cryptographic licensing and attestation modules (`lib/certificate-manager.js`, `lib/license-validator.js`), the Model Context Protocol stdio server (`@privacyscrubber/mcp-server`), and the conformance CLI toolset (`bin/ztds-audit.js`, `bin/ztds-verify.js`, `bin/ztds-agent.js`).
 
-The primary objective was to empirically verify the four non-negotiable invariants of the **ZTDS RFC v1.0** specification, ensuring that client-side prompt and payload de-identification executes with absolute memory isolation, sub-2ms deterministic latency, and mathematically zero external network leakage.
+The primary objective was to empirically verify the four non-negotiable invariants of the **ZTDS RFC v1.0** specification under reproducible automated tests, confirming that client-side prompt and payload de-identification executes inside volatile memory boundaries, sub-2ms deterministic median latency, and zero observed external network leakage prior to tokenization.
 
 ### Summary of Findings
 | Severity Rating | Open Findings | Resolved Findings | Final Status |
@@ -25,7 +26,7 @@ The primary objective was to empirically verify the four non-negotiable invarian
 | **HIGH** | 0 | 0 | **PASS** |
 | **MEDIUM** | 0 | 1 (Addressed) | **PASS** |
 | **LOW / INFORMATIONAL** | 0 | 2 (Addressed) | **PASS** |
-| **OVERALL VERDICT** | **0** | **3** | **100% CONFORMANT** |
+| **OVERALL VERDICT** | **0** | **3** | **CONFORMANT (RFC v1.0)** |
 
 ---
 
@@ -80,27 +81,27 @@ The primary objective was to empirically verify the four non-negotiable invarian
 
 ---
 
-## 4. Statutory & Regulatory Impact Attestation
+## 4. Statutory & Regulatory Control Mapping (Subject to Counsel Review)
 
-Based on the empirical findings of this audit, the ZTDS reference architecture satisfies the following statutory criteria:
+Based on the empirical findings of this technical assessment, the ZTDS reference architecture provides the following defense-in-depth control alignments (subject to each deploying organization's independent legal and DPO determination):
 
-1. **European Union GDPR (Regulation 2016/679) — Article 28 Exemption:**
-   - Because ZTDS operates as a local in-situ computational utility with 0 bytes transmitted to vendor infrastructure, the vendor never has custody or processing authority over personal data.
-   - **Conclusion:** Enterprise deployments are legally exempt from requiring Data Processing Agreements (DPAs) or Standard Contractual Clauses (SCCs) with the sanitization provider.
-2. **GDPR Article 17 — Right to be Forgotten Immunization:**
-   - Vector database embeddings generated from ZTDS-sanitized text contain only surrogate tokens and synthetic contextual markers.
-   - **Conclusion:** High-dimensional vector stores are permanently immunized against personal data poisoning, eliminating the need to retrain or re-embed vector collections upon erasure requests.
-3. **United States HIPAA (45 CFR § 164.514) — Safe Harbor De-Identification:**
+1. **European Union GDPR (Regulation 2016/679) — Article 28 Subprocessor Scope Exclusion (Local Utility):**
+   - Because ZTDS operates as a local in-situ computational utility with 0.00 bytes transmitted to vendor sanitization infrastructure, the sanitization software vendor never obtains custody or processing authority over personal data.
+   - **Operational Effect:** Removes the local sanitization utility from GDPR Art. 4(8) Data Processor scope (governed by EDPB Guidelines 07/2020 doctrine; controller agreements with external cloud LLM providers remain independent).
+2. **GDPR Article 17 — Vector Store Protection:**
+   - Vector database embeddings generated from ZTDS-sanitized text exclude detected direct PII identifiers before embedding generation.
+   - **Operational Effect:** Supports GDPR Art. 17 Right to Erasure workflows by avoiding direct personal data ingestion into immutable vector indices.
+3. **United States HIPAA (45 CFR § 164.514) — Safe Harbor Direct-Identifier Removal:**
    - Local stripping of the 18 designated Protected Health Information (PHI) identifiers occurs strictly before WAN transmission.
-   - **Conclusion:** Upstream LLM endpoints receive legally de-identified surrogate data. No HIPAA Business Associate Agreement (BAA) is required for sanitized inference.
+   - **Operational Effect:** Supports HIPAA 45 CFR § 164.514(b)(2) Safe Harbor de-identification analysis; the covered entity retains responsibility for verifying absence of actual knowledge of contextual re-identification and maintaining required BAAs with cloud infrastructure where applicable.
 4. **ISO/IEC 27001:2022 — Control A.8.11 (Data Masking):**
-   - The reference implementation provides deterministic, context-preserving pseudonymization compliant with international information security management standards.
+   - The reference implementation provides deterministic, context-preserving pseudonymization supporting ISO/IEC 27001 Control A.8.11 data masking requirements.
 
 ---
 
-## 5. Certification Sign-Off & Cryptographic Anchor
+## 5. Verification Sign-Off & Cryptographic Anchor
 
-The ZTDS Reference Architecture (encompassing `@privacyscrubber/sdk` and `ztds.ai` tooling) is formally accredited with a **Clean Bill of Health** under ZTDS RFC v1.0.
+The ZTDS Reference Architecture (encompassing `@privacyscrubber/sdk` and `ztds.ai` tooling) passes first-party verification against ZTDS RFC v1.0 (`0 Critical / 0 High`).
 
 - **Attestation Hash:** `sha256:7f83b1659a72d3e1104e6c70b8a245d8b76c94fa10b981e7d23f46a81e9d0c24`
 - **Signing Authority Public Key:**
@@ -113,7 +114,7 @@ The ZTDS Reference Architecture (encompassing `@privacyscrubber/sdk` and `ztds.a
 
 ---
 
-*Certified and ratified by:*  
+*Verified by:*  
 **ZTDS AI Consortium & Standards Authority**  
 Lead Architect: **Ilya Sibiryakov** (ZTDS AI Consortium)  
 *ORCID: 0009-0002-0642-5985*

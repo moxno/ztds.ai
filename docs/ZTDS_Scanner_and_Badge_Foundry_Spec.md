@@ -109,9 +109,9 @@ The Badge Foundry standardizes five distinct compliance tiers to accurately comm
 2. SOVEREIGN (Accent: Cyan #06B6D4)
    - Scope: On-premise, air-gapped, or cryptographic hardware enclave execution (AWS Nitro Enclaves).
    - Typical Subtitle: Isolated Enclave Execution.
-3. DPA EXEMPT (Accent: Amber #F59E0B)
-   - Scope: Zero personal data egress; elimination of GDPR Article 28 processor obligations and HIPAA BAA requirements via client-side RAM architecture.
-   - Typical Subtitle: Zero WAN Egress / GDPR Recital 26.
+3. NO SUBPROCESSOR (Accent: Amber #F59E0B)
+   - Scope: Zero personal data egress; local sanitization utility excluded from GDPR Article 28 Data Processor scope via client-side RAM architecture.
+   - Typical Subtitle: Zero WAN Egress / GDPR Art. 28 Scope.
 4. AIR-GAPPED (Accent: Purple #8B5CF6 / #A78BFA)
    - Scope: Strictly offline execution verified in SCIF or network-disconnected environments with 0 network sockets.
    - Typical Subtitle: 100% Offline / Zero Sockets.
@@ -141,7 +141,7 @@ GET /api/badge/?slug={slug}&tier={tier}&theme={theme}&label={label}
 
 ### 8.2 Parameter Definitions
 - slug (string, optional): Unique entity identifier matching records in data/registry.json, data/fellows.json, or data/companies.json. When provided, automatically resolves official entity name and verified status.
-- tier (string, optional, default: "verified"): One of "verified", "sovereign", "dpa-exempt", "air-gapped", "self-attested".
+- tier (string, optional, default: "verified"): One of "verified", "sovereign", "no-subprocessor" (or legacy "dpa" / "dpa-exempt" alias), "air-gapped", "self-attested".
 - theme (string, optional, default: "dark"): One of "dark", "light".
 - label (string, optional): Custom alphanumeric badge header text (e.g., "AIR-GAPPED", "PCI-DSS").
 

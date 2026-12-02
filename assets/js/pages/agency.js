@@ -173,7 +173,7 @@ BrandMeWeb: Ilya Sibiryakov, Chief Architect (brandmeweb.com)`;
 ## Core Solutions & Architecture
 - https://${domain}/: Main portal and product platform.
 - https://${domain}/security: Security posture, zero unmitigated AI prompt egress, and local RAM sanitization.
-- https://${domain}/compliance: ${ind.regulation} and GDPR Article 28 DPA exemption doctrine.
+- https://${domain}/compliance: ${ind.regulation} and GDPR Article 28 subprocessor scope exclusion doctrine.
 
 ## AI Data Governance & Privacy Invariants
 1. Local Host Memory Execution: Sensitive user and enterprise entities de-identified inside client process RAM before network transmission.

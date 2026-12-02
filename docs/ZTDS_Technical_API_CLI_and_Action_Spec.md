@@ -97,7 +97,7 @@ npx ztds-audit [path] [flags]
 | `--exclude` | Array | `node_modules,dist` | Glob patterns to ignore during scan. |
 
 ### 2.3 Process Exit Codes (CI/CD Determinism)
-- **Exit Code 0:** All scanned files are 100% compliant with ZTDS v1.0. Zero leaks detected.
+- **Exit Code 0:** All scanned files conform with ZTDS v1.0 checks. Zero direct leaks detected.
 - **Exit Code 1:** Unmasked PII, unredacted API secrets, or unshielded LLM calls detected.
 - **Exit Code 2:** Execution error (invalid CLI arguments, missing files, or syntax error).
 

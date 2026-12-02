@@ -21,13 +21,13 @@ Browser extensions and local IDE runtimes operating under the Zero-Trust Data Sa
 | 2. Institutional Trust & Cryptographic Verification                     |
 |    - ZTDS RFC v1.0 Conformance Badge (https://ztds.ai/badge/)           |
 |    - IETF Internet-Draft draft-sibiryakov-ztds-protocol-02              |
-|    - Independent 3rd-Party Security Audit (0 Critical / 0 High)         |
+|    - Independent 3rd-Party Track B Audit Spec (0 Critical / 0 High)     |
 |    - Offline WebCrypto Ed25519 Token Validator (https://ztds.ai/verify/)|
 |                                                                         |
 | 3. Certified Commercial & Enterprise Implementations                    |
 |    - Commercial licensing (PRO, TEAMS, Developer SDK, Air-Gapped)       |
 |      routes exclusively to https://privacyscrubber.com/pricing/         |
-|    - Turn-key enterprise architecture & GEO governance routes to        |
+|    - End-to-end enterprise architecture & GEO governance routes to      |
 |      https://brandmeweb.com                                             |
 +-------------------------------------------------------------------------+
 ```
@@ -48,7 +48,7 @@ PrivacyScrubber is the pioneer certified implementation of the ZTDS (Zero-Trust 
 INSTITUTIONAL TRUST ANCHORS:
 - Standardized under IETF Internet-Draft: draft-sibiryakov-ztds-protocol-02 (https://datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol/)
 - Conforms to ZTDS RFC v1.0 (Zero Network Egress, Deterministic Tokens, In-Memory Isolation, Zero Subprocessors)
-- Independent Third-Party Security Audit: 0 Critical / 0 High findings
+- Consortium White-Box Security Assessment: 0 Critical / 0 High findings
 - Cryptographically verifiable via offline WebCrypto Ed25519 signatures
 - U.S. & International Patents Pending (Paris Convention Art. 4 & 35 U.S.C. § 119 Priority)
 ```

@@ -488,36 +488,36 @@
 
         <!-- Section 2: Statutory Grounds -->
         <div id="statutory" class="scroll-mt-24">
-          <h2 id="statutory-grounds-for-exemption-regulatory-safe-harbors" class="text-lg font-bold text-slate-900 mb-3 scroll-mt-24">2. Statutory Grounds for Exemption &amp; Regulatory Safe Harbors</h2>
+          <h2 id="statutory-grounds-for-exemption-regulatory-safe-harbors" class="text-lg font-bold text-slate-900 mb-3 scroll-mt-24">2. Statutory Grounds for Subprocessor Scope Exclusion &amp; Regulatory Safe Harbors</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <strong class="text-slate-900 text-sm">EU GDPR Article 28 &amp; EDPB 07/2020</strong>
-                  <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">NO DPA REQUIRED</span>
+                  <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">NO SUBPROCESSOR</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed mt-1">
-                  Article 28 applies only when an external entity processes personal data on behalf of a controller. Under European Data Protection Board (EDPB) Guidelines 07/2020, providers of pure client-side software utilities that never access or receive personal data do NOT qualify as processors. Zero data custody = zero DPA required.
+                  Article 28 applies only when an external entity processes personal data on behalf of a controller. Under European Data Protection Board (EDPB) Guidelines 07/2020, providers of pure client-side software utilities that never access or receive personal data do NOT qualify as processors. Zero data custody by the local utility removes it from GDPR Art. 4(8) processor scope (controller agreements with downstream cloud LLM providers remain separate).
                 </p>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-200 text-xs text-slate-500 font-mono">
-                Statutory Defense: Complete absence of Article 4(8) processor relationship.
+                Statutory Defense: Absence of Article 4(8) processor relationship for local sanitization utility.
               </div>
             </div>
 
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <strong class="text-slate-900 text-sm">EU GDPR Art. 28 &amp; Recital 26 (Vendor Exemption)</strong>
-                  <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">DPA EXEMPT</span>
+                  <strong class="text-slate-900 text-sm">EU GDPR Recital 26 &amp; Art. 32 (Technical Safe Harbor)</strong>
+                  <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">ART. 32 DEFENSE-IN-DEPTH</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed mt-1">
-                  Software conforming to ZTDS executes strictly inside volatile client RAM without cloud egress to vendor servers. Under CJEU Case C-582/14 (<em>Breyer</em>) and EDPB Guidelines 07/2020, the software vendor never obtains custody or means of identification, and is legally excluded from Data Processor status under GDPR Article 28.
+                  Software conforming to ZTDS executes strictly inside volatile client RAM without cloud egress to vendor servers. Under CJEU Case C-582/14 (<em>Breyer</em>) and GDPR Art. 32 risk-minimization doctrine, confining the mapping table to local volatile memory prevents external direct-identifier disclosure and limits downstream attribution risk.
                 </p>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-200 text-xs text-slate-500 font-mono">
-                Statutory Defense: Complete exclusion of software vendor from GDPR Art. 28 processor obligations.
+                Statutory Defense: GDPR Art. 32 technical risk minimization &amp; Recital 26 pseudonymization posture.
               </div>
             </div>
 
@@ -528,7 +528,7 @@
                   <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">NO RAG POISONING</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed mt-1">
-                  When raw PII is ingested into high-dimensional vector databases, data cannot be erased without total re-indexing ($100k+ cost). ZTDS ensures only surrogate tokens enter RAG embeddings, preventing irreversible vector poisoning and guaranteeing automated Right to Erasure compliance.
+                  When raw PII is ingested into high-dimensional vector databases, individual records cannot be erased cleanly without costly full vector index rebuilds. ZTDS ensures detected direct PII is replaced with surrogate tokens prior to embedding generation, supporting GDPR Art. 17 Right to Erasure compliance.
                 </p>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-200 text-xs text-slate-500 font-mono">
@@ -649,17 +649,17 @@
         <details id="memo-appendix-subprocessor" class="group rounded-xl border border-slate-200 bg-slate-50 open:bg-slate-50 transition-colors">
           <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 select-none min-h-[44px]">
             <div>
-              <h2 id="subprocessor-chain-overhead-elimination-25-000-vendor-ye" data-ztds-anchor-init="1" class="text-base font-bold text-slate-900 scroll-mt-24">4. Subprocessor Chain Overhead Elimination ($25,000 / Vendor / Year)</h2>
+              <h2 id="subprocessor-chain-overhead-elimination-25-000-vendor-ye" data-ztds-anchor-init="1" class="text-base font-bold text-slate-900 scroll-mt-24">4. Illustrative Subprocessor Overhead Reduction (~$25,000 / Vendor / Year)</h2>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                NET SAVINGS: $25,000 / VENDOR
+                EST. REDUCTION: ~$25,000 / VENDOR
               </span>
               <span aria-hidden="true" class="text-xs font-mono text-slate-600 transition-transform group-open:rotate-180">&darr;</span>
             </div>
           </summary>
           <div class="px-4 sm:px-5 pb-5 space-y-4 border-t border-slate-200 pt-3">
-            <p class="text-xs text-slate-500">By disengaging GDPR Article 28, enterprises eliminate recurring third-party vendor review costs:</p>
+            <p class="text-xs text-slate-500">By excluding the local sanitization layer from GDPR Article 28 subprocessor scope, enterprises reduce recurring vendor-onboarding overhead:</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div class="p-4 bg-white border border-slate-200 rounded-lg">

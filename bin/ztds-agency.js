@@ -37,8 +37,8 @@ Usage:
   node bin/ztds-agency.js [options]
 
 Options:
-  --client <name>        Client company name (e.g., "Apex Healthcare", "FinScale")
-  --domain <domain>      Client web domain (e.g., "apexhealth.co.il", "finscale.io")
+  --client <name>        Client company name (e.g., "Example Health", "FinScale")
+  --domain <domain>      Client web domain (e.g., "example-health.example", "finscale.example")
   --contact <name>       Decision maker name / title (optional)
   --industry <type>      Industry vertical: healthcare, fintech, legal, enterprise (default: enterprise)
   --output <file>        Output file path (prints to stdout if omitted)

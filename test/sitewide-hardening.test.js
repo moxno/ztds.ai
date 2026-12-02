@@ -797,17 +797,48 @@ console.log('--> Test 10: Certificate Anti-Forgery, Rate-Limit Spoofing, Constan
     'DPAs legally moot',
     'high-DR backlink',
     'AICPA SOC 2 TYPE II',
-    '1,000,000+ Sensitive Entities'
+    '1,000,000+ Sensitive Entities',
+    'Web-Ring 2.0 Backlinks',
+    'Zero Custody &middot; Zero Liability',
+    'SOC 2 Type II trust center',
+    'SOC 2 Type II Compliance & Trust Center',
+    'NO DPA REQUIRED',
+    'DPA EXEMPT',
+    'DPA-EXEMPT',
+    'Independent Third-Party Security Audit',
+    'Aegis FinTech',
+    'Apex Health',
+    'Lex Veritas'
   ];
+  const certHtml = fs.readFileSync(path.join(ROOT, 'certification/index.html'), 'utf8');
+  const soc2Html = fs.readFileSync(path.join(ROOT, 'soc2/index.html'), 'utf8');
+  const applyHtml = fs.readFileSync(path.join(ROOT, 'apply/index.html'), 'utf8');
+  const deckHtml = fs.readFileSync(path.join(ROOT, 'deck/index.html'), 'utf8');
+  const whitepaperHtml = fs.readFileSync(path.join(ROOT, 'whitepaper/index.html'), 'utf8');
+  const privacyHtml = fs.readFileSync(path.join(ROOT, 'privacy/index.html'), 'utf8');
+  const auditRepMd = fs.readFileSync(path.join(ROOT, 'docs/security/ZTDS_Independent_Security_Audit_Report.md'), 'utf8');
+  const auditRepTxt = fs.readFileSync(path.join(ROOT, 'docs/security/ZTDS_Independent_Security_Audit_Report.txt'), 'utf8');
+  const agencyCliSrc = fs.readFileSync(path.join(ROOT, 'bin/ztds-agency.js'), 'utf8');
+  const ogGenSrc = fs.readFileSync(path.join(ROOT, 'scripts/generate-og-images.js'), 'utf8');
   for (const [label, content] of [
     ['api/scan-domain.js', scanDomainSrc],
     ['assets/js/scanner-engine.js', scannerJsSrc],
     ['bin/ztds-ciso.js', cisoCliSrc],
+    ['bin/ztds-agency.js', agencyCliSrc],
+    ['scripts/generate-og-images.js', ogGenSrc],
     ['docs/security/ZTDS_Third_Party_Security_Audit_Specification.md', secSpecMd],
     ['docs/security/ZTDS_Third_Party_Security_Audit_Specification.txt', secSpecTxt],
+    ['docs/security/ZTDS_Independent_Security_Audit_Report.md', auditRepMd],
+    ['docs/security/ZTDS_Independent_Security_Audit_Report.txt', auditRepTxt],
     ['llms-full.txt', llmsFullTxt],
     ['ciso/index.html', cisoHtml],
-    ['companies/index.html', companiesHtml]
+    ['companies/index.html', companiesHtml],
+    ['certification/index.html', certHtml],
+    ['soc2/index.html', soc2Html],
+    ['apply/index.html', applyHtml],
+    ['deck/index.html', deckHtml],
+    ['whitepaper/index.html', whitepaperHtml],
+    ['privacy/index.html', privacyHtml]
   ]) {
     for (const phrase of forbiddenClaims) {
       assert(!content.includes(phrase), `${label} must use Statutory Risk Minimization phrasing instead of "${phrase}"`);

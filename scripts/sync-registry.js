@@ -245,8 +245,7 @@ function syncRegistry(options = { checkOnly: false }) {
       } else {
         const verification = verifyCertificate(comp.certificate.token);
         const compAuthStr = (verification && verification.payload && verification.payload.authority) || '';
-        const needsBlueprintLevel = comp.tier === 'Sandbox Blueprint' && comp.certificate.level !== 'Reference Architecture Blueprint (Composite Simulation)';
-        if (!verification.valid || /BrandMeWeb/i.test(compAuthStr) || needsBlueprintLevel) {
+        if (!verification.valid || /BrandMeWeb/i.test(compAuthStr)) {
           needsCert = true;
         }
       }
@@ -264,9 +263,7 @@ function syncRegistry(options = { checkOnly: false }) {
           ? 'Level 3: Founding Corporate Member'
           : (comp.tier === 'Canonical Reference Implementation'
             ? 'Level 2: Verified Reference Implementation'
-            : (comp.tier === 'Sandbox Blueprint'
-              ? 'Reference Architecture Blueprint (Composite Simulation)'
-              : 'Level 2: Verified Corporate Adopter'));
+            : 'Level 2: Verified Corporate Adopter');
 
         const minted = mintCertificate({
           applicant: comp.name,

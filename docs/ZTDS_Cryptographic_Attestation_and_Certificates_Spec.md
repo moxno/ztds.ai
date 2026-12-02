@@ -90,7 +90,7 @@ The web verifier at `https://ztds.ai/verify/` executes 100% locally inside clien
    );
    ```
 6. Expiry Audit: Evaluates `expires_at` against current client system time.
-7. Trust Seal Delivery: For authentic, unexpired tokens, dynamically renders the official vector SVG badge with 1-click SVG/JSON download and turnkey embed codes.
+7. Trust Seal Delivery: For authentic, unexpired tokens, dynamically renders the official vector SVG badge with 1-click SVG/JSON download and ready-to-embed codes.
 
 ## 8. Air-Gapped Terminal & CI/CD Verification (npx ztds-verify)
 In automated CI/CD deployment pipelines or air-gapped SCIF environments, tokens are verified without browser involvement:

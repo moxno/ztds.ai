@@ -109,23 +109,8 @@ function generateProfileHtml(company) {
             ${escapeHtml(monogram)}
           </div>`;
 
-  const isBlueprint = tier === 'Sandbox Blueprint';
-  const pageTitle = isBlueprint
-    ? `${escapeHtml(name)} — ZTDS Sandbox Reference Blueprint`
-    : `${escapeHtml(name)} — ZTDS ${escapeHtml(tier)} &amp; Case Study`;
-  const metaDesc = isBlueprint
-    ? `Composite Reference Simulation for ${escapeHtml(name)}. Illustrative ZTDS RFC v1.0 zero-egress SDK blueprint and compliance model (non-endorsement).`
-    : `Official ZTDS verification profile for ${escapeHtml(name)}. Verified zero-retention, client-side data sanitization and enterprise AI deployment.`;
-  const simulationBannerHtml = isBlueprint
-    ? `
-    <!-- Composite Reference Architecture Simulation Banner -->
-    <div class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 leading-relaxed shadow-xs" role="note" aria-label="Composite Reference Architecture Simulation Notice">
-      <div class="font-mono font-bold uppercase tracking-wider text-amber-900 mb-1">Composite Reference Architecture Simulation &middot; Non-Endorsement Model</div>
-      <p>
-        <strong>${escapeHtml(name)}</strong> is an illustrative <strong>ZTDS RFC v1.0 Sandbox Blueprint</strong> modeling client-side zero-egress architecture for the <strong>${escapeHtml(industry)}</strong> sector. It represents a composite reference engineering simulation rather than a commercial customer testimonial or third-party corporate endorsement. For live production deployments, see <a href="/companies/brandmeweb/" class="underline font-semibold text-amber-900">BrandMeWeb</a>, <a href="/companies/privacyscrubber/" class="underline font-semibold text-amber-900">PrivacyScrubber</a>, and <a href="/companies/learningcenterusa/" class="underline font-semibold text-amber-900">LearningCenterUsa.net</a>.
-      </p>
-    </div>`
-    : '';
+  const pageTitle = `${escapeHtml(name)} — ZTDS ${escapeHtml(tier)} &amp; Case Study`;
+  const metaDesc = `Official ZTDS verification profile for ${escapeHtml(name)}. Verified zero-retention, client-side data sanitization and enterprise AI deployment.`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -137,7 +122,7 @@ function generateProfileHtml(company) {
   <link rel="canonical" href="https://ztds.ai/companies/${slug}/">
   <link rel="alternate" hreflang="en" href="https://ztds.ai/companies/${slug}/">
   <link rel="alternate" hreflang="x-default" href="https://ztds.ai/companies/${slug}/">
-  <meta name="robots" content="${isBlueprint ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f8fafc">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="ZTDS LLM Knowledge Base">
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="ZTDS Full Normative LLM Compendium">
@@ -352,7 +337,6 @@ function generateProfileHtml(company) {
       <span class="text-slate-300">/</span>
       <span class="text-emerald-700 font-semibold">${escapeHtml(name)}</span>
     </nav>
-${simulationBannerHtml}
 
     <!-- Header Section Card -->
     <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-5 sm:p-7 mb-6 relative overflow-hidden">

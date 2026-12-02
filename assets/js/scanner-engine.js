@@ -294,7 +294,7 @@ Deploying the **ZTDS In-RAM Enclave** at the **${bp.framework || 'Edge'}** bound
 
 ---
 
-## 2. Statutory Legal Grounds (${ind.dpaStatus || 'DPA-Exemption Doctrine'})
+## 2. Statutory Legal Grounds (${ind.dpaStatus || 'Art. 28 Subprocessor Scope Exclusion'})
 1. **${statute}:**
    ${citation}
 
@@ -316,7 +316,7 @@ ${entitiesList}
 - **Invariant 1 (Zero External Egress):** ${ev.invariantStatus?.invariant1?.status || 'VERIFIED'}
 - **Invariant 2 (Bijective Tokenization):** ${ev.invariantStatus?.invariant2?.status || 'REQUIRED'}
 - **Invariant 3 (In-RAM Isolation):** ${ev.invariantStatus?.invariant3?.status || 'COMPLIANT_TARGET'}
-- **Invariant 4 (Complete Subprocessor Exclusion):** ${ev.invariantStatus?.invariant4?.status || 'DPA-EXEMPT'}
+- **Invariant 4 (Complete Subprocessor Exclusion):** ${ev.invariantStatus?.invariant4?.status || 'ZERO-SUBPROCESSOR'}
 
 ---
 

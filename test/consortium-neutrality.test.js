@@ -347,7 +347,7 @@ console.log('\n--> Test 6: Ed25519 Certificate Authority Neutrality & Registry C
 
   console.log(`    [PASS] Verified ${certCount} Ed25519 certificates carry neutral consortium authority & commercial URLs are isolated.`);
 
-  // Ratchet against promotional SEO spam, fake share widgets, and false AICPA audit stamps
+  // Ratchet against promotional SEO spam, fake share widgets, and false AICPA/audit claims
   const livePurityFiles = [
     'verify/index.html',
     'registry/index.html',
@@ -355,14 +355,26 @@ console.log('\n--> Test 6: Ed25519 Certificate Authority Neutrality & Registry C
     'sdk/index.html',
     'ciso/memo/index.html',
     'docs/legal/order-form/index.html',
-    'deck/index.html'
+    'deck/index.html',
+    'certification/index.html',
+    'soc2/index.html',
+    'apply/index.html',
+    'ciso/index.html'
   ];
   for (const rel of livePurityFiles) {
     const txt = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert(!/high-DR\s+backlink/i.test(txt), `${rel} must not contain SEO backlink spam copy`);
+    assert(!/Web-Ring\s+2\.0\s+Backlinks/i.test(txt), `${rel} must not contain Web-Ring backlink spam copy`);
     assert(!/Conversion\s+Flywheel/i.test(txt), `${rel} must not contain internal Conversion Flywheel growth-hack heading`);
     assert(!/Signal\s+Zero-Trust\s+Readiness/i.test(txt), `${rel} must not contain promotional social share card`);
     assert(!/AICPA\s+SOC\s*2\s+TYPE\s*II/i.test(txt), `${rel} must not display misleading AICPA SOC 2 TYPE II stamp/claim`);
+    assert(!/SOC\s*2\s+Type\s+II\s+trust\s+center/i.test(txt), `${rel} must not claim a SOC 2 Type II trust center`);
+    assert(!/SOC\s*2\s+Type\s+II\s+Compliance\s*&\s*Trust\s+Center/i.test(txt), `${rel} must not claim SOC 2 Type II Compliance & Trust Center`);
+    assert(!/Zero\s+Custody\s*&middot;\s*Zero\s+Liability/i.test(txt), `${rel} must not claim Zero Liability`);
+    assert(!/\bNO\s+DPA\s+REQUIRED\b/.test(txt), `${rel} must not display NO DPA REQUIRED badge`);
+    assert(!/\bDPA\s+EXEMPT\b/.test(txt), `${rel} must not display DPA EXEMPT badge`);
+    assert(!/\bDPA-EXEMPT\b/.test(txt), `${rel} must not display DPA-EXEMPT badge`);
+    assert(!/Independent\s+Third-Party\s+Security\s+Audit/i.test(txt), `${rel} must not misrepresent first-party assessment as Independent Third-Party Security Audit`);
   }
 }
 

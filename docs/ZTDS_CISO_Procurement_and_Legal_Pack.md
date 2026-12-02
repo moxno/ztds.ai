@@ -16,25 +16,25 @@ This memorandum establishes the formal technical and regulatory basis under whic
 
 Because ZTDS executes de-identification and re-identification strictly within the volatile RAM of the user workstation or private internal host node, **zero bytes of cleartext sensitive data are transmitted to or processed by external vendor servers**. 
 
-Consequently, ZTDS software is **legally exempt from Data Processing Agreement (DPA) requirements under GDPR Article 28, Business Associate Agreement (BAA) requirements under HIPAA, and third-party vendor risk assessment burdens**.
+Consequently, local ZTDS utilities support **GDPR Article 28 Subprocessor Scope Exclusion (local utility doctrine)**, **HIPAA 45 CFR § 164.514(b) Safe Harbor direct-identifier removal**, and reduced sanitization-vendor onboarding risk (subject to deploying organization legal/DPO review and required cloud AI provider agreements).
 
 ---
 
 ### Regulatory Defense & Legal Citations
 
-#### 1. European Union GDPR (Regulation 2016/679) — Article 28 Exemption
+#### 1. European Union GDPR (Regulation 2016/679) — Article 28 Subprocessor Scope Exclusion
 - **Statutory Requirement:** Article 28(3) mandates a binding contract (DPA) whenever personal data is processed by a third party on behalf of the controller.
-- **ZTDS Exemption Basis:** In a ZTDS architecture, the software provider maintains zero processing infrastructure, zero data ingress endpoints, and zero storage mechanisms. Cleartext data never leaves the client endpoint. The transformation occurs strictly in local host memory prior to network transmission. Under European Data Protection Board (EDPB) doctrine, the provision of local client software that does not transmit personal data to the vendor does not constitute "processing by a processor."
-- **Conclusion:** No GDPR Data Processing Agreement (DPA) or Standard Contractual Clauses (SCCs) are required.
+- **ZTDS Architectural Basis:** In a ZTDS architecture, the sanitization software provider maintains zero processing infrastructure, zero data ingress endpoints, and zero storage mechanisms. Cleartext data never leaves the client endpoint. The transformation occurs strictly in local host memory prior to network transmission. Under European Data Protection Board (EDPB) Guidelines 07/2020, the provision of local client software that does not transmit personal data to the vendor does not qualify as processing by a processor.
+- **Conclusion:** No sanitization-vendor GDPR Data Processing Agreement (DPA) is triggered for the local utility (controller agreements with downstream external cloud LLM providers remain separate).
 
 #### 2. GDPR Article 17 — Prevention of RAG Vector Poisoning
 - **Statutory Requirement:** Article 17 grants data subjects the unconditional Right to Erasure ("Right to be Forgotten").
-- **ZTDS Exemption Basis:** When cleartext PII is embedded into high-dimensional vector embeddings, the data cannot be isolated or deleted without full vector index re-computation. By substituting sensitive entities with surrogate tokens ([NAME_1], [SSN_1]) before embedding generation, vector databases are mathematically immunized against PII ingestion, ensuring permanent GDPR Art. 17 compliance.
+- **ZTDS Architectural Basis:** When cleartext PII is embedded into high-dimensional vector embeddings, the data cannot be isolated or deleted without costly full vector index rebuilds. By substituting detected direct PII with surrogate tokens ([NAME_1], [SSN_1]) before embedding generation, vector indices avoid direct personal data ingestion, supporting GDPR Art. 17 erasure workflows.
 
-#### 3. United States HIPAA (45 CFR § 164.514) — Safe Harbor Compliance
+#### 3. United States HIPAA (45 CFR § 164.514) — Safe Harbor Direct-Identifier Removal
 - **Statutory Requirement:** 45 CFR § 164.502(e) requires a Business Associate Agreement (BAA) when Protected Health Information (PHI) is disclosed to a vendor.
-- **ZTDS Exemption Basis:** Under the Safe Harbor method (45 CFR § 164.514(b)), clinical text stripped of the 18 designated personal identifiers is legally classified as de-identified and ceases to be PHI. Because the de-identification occurs locally inside client RAM before transmission, the cloud AI provider receives only legally de-identified surrogate tokens. 
-- **Conclusion:** No BAA is required with the ZTDS software provider or cloud AI endpoints for sanitized workflows.
+- **ZTDS Architectural Basis:** Under the Safe Harbor method (45 CFR § 164.514(b)(2)), clinical text stripped of all 18 designated identifiers satisfies the Safe Harbor removal step when the covered entity lacks actual knowledge of residual re-identification risk. Because local sanitization strips the 18 designated identifiers inside client RAM prior to transmission, it provides defense-in-depth technical Safe Harbor support.
+- **Conclusion:** The local sanitization utility does not receive PHI on vendor servers; covered entities retain legal responsibility for contextual re-identification review and required cloud endpoint BAAs where applicable.
 
 #### 4. European Union AI Act (Regulation (EU) 2024/1689) — Phase 2 & Article 10 Data Governance
 - **Statutory Requirement:** Article 10 mandates strict data governance, bias prevention, and training data protection for high-risk and General-Purpose AI (GPAI) systems. Phase 2 (August 2026+) imposes direct liability on deployers of agentic systems for unmanaged data egress.
@@ -59,7 +59,7 @@ Consequently, ZTDS software is **legally exempt from Data Processing Agreement (
 | **How are session token maps protected?** | Scoped strictly to the active browser tab or memory process. Automatically wiped on tab reload or process exit. | Isolated RAM boundary; zero persistence to localStorage or IndexedDB. |
 | **How does collaborative unmasking work across teams?** | Token maps are encrypted client-side using Argon2id (RFC 9106) and XChaCha20-Poly1305 (24-byte CSPRNG nonce). | Cryptographic source audit (RFC 9106 / RFC 8439 compliance). |
 | **Does the vendor have access to customer encryption keys?** | **No.** Keys are derived ephemeral passphrases held exclusively by authorized team members. | Zero-knowledge architecture; central relays act as blind conduits. |
-| **What third-party sub-processors have access to customer data?** | **None.** Zero sub-processors are involved in data sanitization. | DPA exemption doctrine; self-contained engine. |
+| **What third-party sub-processors have access to customer data?** | **None.** Zero sub-processors are involved in data sanitization. | Art. 28 Subprocessor Scope Exclusion; self-contained engine. |
 | **How does ZTDS satisfy EU AI Act Phase 2 AI Agent Governance?** | Enforces deterministic pre-egress sanitization across agentic tool loops and MCP servers, preventing unauthorized customer data extraction or unmasked LLM transmission. | Technical Invariants 1–3; SHA-256 verifiable receipts. |
 | **How does ZTDS map to NIST AI RMF 600-1 (Generative AI)?** | Directly mitigates Risk 12 (Sensitive Data Disclosure) via RAM-only execution and context-preserving tokenization (GOVERN-1.2, MAP-1.5, MANAGE-2.4). | In-process execution telemetry; 0 byte WAN egress audit. |
 | **How is ISO/IEC 42001 (AIMS) and ISO 27001 A.8.11 supported?** | Satisfies Annex A.6 (AI Data Lifecycle), A.7 (AI Security), and A.8 (AI Supplier Risk) by isolating external frontier model providers from cleartext data. | ISO/IEC 42001 cross-mapping matrix; Control A.8.11 presentation-layer masking. |

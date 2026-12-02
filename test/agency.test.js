@@ -60,7 +60,7 @@ assert(agencyHtml.includes('Zero-Egress Code &amp; Network Scan Report') || agen
 assert(agencyHtml.includes('CISO DPA Exemption Legal Memorandum') || agencyHtml.includes('CISO Procurement &amp; Legal Pack'), 'Must include CISO memo deliverable');
 assert(agencyHtml.includes('llms.txt'), 'Must include llms.txt deliverable');
 assert(agencyHtml.includes('badge.svg') || agencyHtml.includes('Verification Badge'), 'Must include Trust Badge deliverable');
-console.log('    [PASS] Two-phase commercial matrix and 4 turn-key deliverables verified.');
+console.log('    [PASS] Two-phase commercial matrix and 4 standardized deliverables verified.');
 
 // Test 4: Proposal & SOW Workbench DOM Elements
 console.log('--> Test 4: Interactive Proposal & SOW Workbench DOM Elements');

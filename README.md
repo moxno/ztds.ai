@@ -188,7 +188,7 @@ Every AI pipeline protected by `ztds-mcp` and audited by `ztds-audit` is verifie
 1. **Invariant 1: Zero External Egress Prior to Sanitization**: Raw sensitive cleartext (PII, PHI, API secrets, private financial numbers) must never cross the local execution boundary prior to reversible surrogate tokenization.
 2. **Invariant 2: Deterministic Reversible Tokenization**: Semantic, syntactic, and structural context must be preserved for LLM reasoning while de-identification lookup tables remain strictly in local host volatile memory.
 3. **Invariant 3: Cryptographic & In-Memory Isolation**: Operations run in volatile heap or hardware-attested enclaves (WASM, Nitro Enclaves, C-ABI) with zero unencrypted disk spill and immediate memory zeroization.
-4. **Invariant 4: Continuous Subprocessor Exclusion**: Local client-side execution eliminates third-party transmission, legally exempting deployments from GDPR Article 28 data processing agreements (Zero-DPA).
+4. **Invariant 4: Continuous Subprocessor Exclusion**: Local client-side execution eliminates third-party sanitization transmission, excluding the local sanitization utility from GDPR Article 28 Data Processor scope.
 
 ---
 

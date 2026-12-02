@@ -275,7 +275,7 @@ const INDUSTRY_PROFILES = {
       'SEC Central Index Keys (CIK)',
       'Account Routing & Wire Numbers'
     ],
-    dpaStatus: 'PCI SCOPE REDUCTION / DPA-EXEMPT (PCI-DSS v4.0 Req 3)',
+    dpaStatus: 'PCI SCOPE REDUCTION / ART. 28 SCOPE EXCLUSION (PCI-DSS v4.0 Req 3)',
     cisoCitation: 'Adheres to PCI-DSS v4.0 Requirement 3 and GLBA Standards for Safeguarding Customer Information by isolating cardholder data and financial account identifiers within local RAM, preventing SaaS LLM exposure.',
     tierGuidance: 'Baseline Open Standard (Apache 2.0); 30 Specialized Industry Profiles via Certified Implementations (PrivacyScrubber.com)'
   },
@@ -293,7 +293,7 @@ const INDUSTRY_PROFILES = {
       'Escrow & Retainer Account Numbers',
       'Settlement & Damages Amounts'
     ],
-    dpaStatus: 'PRIVILEGE NON-WAIVER / DPA-EXEMPT (FRE 502)',
+    dpaStatus: 'PRIVILEGE NON-WAIVER / ART. 28 SCOPE EXCLUSION (FRE 502)',
     cisoCitation: 'Protects against inadvertent waiver of Attorney-Client Privilege and Work-Product protections under Federal Rule of Evidence 502 (FRE 502) by executing bijective de-identification before prompts enter external LLM infrastructure.',
     tierGuidance: 'Baseline Open Standard (Apache 2.0); 30 Specialized Industry Profiles via Certified Implementations (PrivacyScrubber.com)'
   },
@@ -311,7 +311,7 @@ const INDUSTRY_PROFILES = {
       'Curriculum Vitae / LinkedIn Profiles',
       'Compensation & Salary Bands'
     ],
-    dpaStatus: 'SPECIAL CATEGORY SHIELD / DPA-EXEMPT (GDPR Art. 9)',
+    dpaStatus: 'SPECIAL CATEGORY SHIELD / ART. 28 SCOPE EXCLUSION (GDPR Art. 9)',
     cisoCitation: 'Prevents GDPR Article 9 special category personal data and confidential personnel records from being processed by external model training pipelines, fulfilling European Works Council and EEOC requirements.',
     tierGuidance: 'Baseline Open Standard (Apache 2.0); 30 Specialized Industry Profiles via Certified Implementations (PrivacyScrubber.com)'
   },
@@ -329,7 +329,7 @@ const INDUSTRY_PROFILES = {
       'Common Vulnerabilities & Exposures (CVE)',
       'Internal Subnet & Hostname Addresses'
     ],
-    dpaStatus: 'SUBPROCESSOR DISAPPLICATION / DPA-EXEMPT (SOC 2 / GDPR Art. 28)',
+    dpaStatus: 'SUBPROCESSOR SCOPE EXCLUSION / ZERO-SUBPROCESSOR (SOC 2 / GDPR Art. 28)',
     cisoCitation: 'Satisfies SOC 2 Type II confidentiality criteria and ISO 27001 Control A.8.24 by ensuring architectural air-gapping: raw secrets, tokens, and corporate network topology never reach cloud AI vendors.',
     tierGuidance: 'Baseline Open Standard (Apache 2.0); 30 Specialized Industry Profiles via Certified Implementations (PrivacyScrubber.com)'
   },
@@ -347,7 +347,7 @@ const INDUSTRY_PROFILES = {
       'Financial & Transactional Records',
       'Free-Text Unstructured PII'
     ],
-    dpaStatus: 'DPA-EXEMPT ELIGIBLE (GDPR Recital 26)',
+    dpaStatus: 'ART. 28 SCOPE EXCLUSION (GDPR Recital 26)',
     cisoCitation: 'Excludes sanitization subprocessor scope under GDPR Article 28 and establishes GDPR Article 32 technical safe harbor by sanitizing personal identifiers inside volatile RAM prior to egress, rendering recipient data anonymous under GDPR Recital 26.',
     tierGuidance: '100% Free Core Engine; Advanced Specialized Profiles on TEAMS & Developer tiers'
   }
@@ -645,9 +645,9 @@ function evaluateZtdsConformance(findings, domain, requestedProfile = null, dete
       details: 'Zero disk persistence required for token mapping tables (in-RAM volatile lifecycle).'
     },
     invariant4: {
-      name: 'Complete Subprocessor Exclusion (DPA-Exempt)',
+      name: 'Complete Subprocessor Exclusion (Zero Subprocessor Chain)',
       status: 'OPTIMIZABLE',
-      details: `Eliminates vendor processor role under GDPR Article 28 and ${profileConfig.statute}.`
+      details: `Excludes the local sanitization utility from GDPR Article 28 processor scope under ${profileConfig.statute}.`
     }
   };
 

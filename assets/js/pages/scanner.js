@@ -1898,7 +1898,7 @@ Public Verification: https://ztds.ai/verify/`;
         const indRight = mk('div', 'flex flex-wrap items-center gap-2 text-xs font-mono min-w-0');
         const statSpan = mk('span', 'text-emerald-400 font-semibold', ind.statute || 'GDPR Recital 26');
         statSpan.id = 'm0ProfileStatute';
-        const dpaSpan = mk('span', 'px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-bold', ind.dpaStatus || 'DPA-EXEMPT');
+        const dpaSpan = mk('span', 'px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-bold', ind.dpaStatus || 'ZERO-SUBPROCESSOR');
         dpaSpan.id = 'm0DpaPill';
         indRight.append(statSpan, dpaSpan);
         indBar.append(indLeft, indRight);

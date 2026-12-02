@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Turnkey 3-Boundary Empirical MITM & Local LLM Benchmark Harness
+ * Reproducible 3-Boundary Empirical MITM & Local LLM Benchmark Harness
  * Study: "Preserving Data Sovereignty in Decentralized Storage:
  *         Client-Side Ephemeral Sanitization for Solid Pod AI Ingestion"
  *

@@ -401,7 +401,7 @@ if (findings.length === 0) {
 
   console.log('\x1b[1mNext Steps for Builders & Maintainers:\x1b[0m');
   console.log(`1. Include this audit hash in your pull request: \x1b[36mhttps://ztds.ai/apply/\x1b[0m`);
-  console.log(`2. Embed your Verified Trust Badge in README.md to claim your registry backlink:`);
+  console.log(`2. Embed your Verified Trust Badge in README.md to link directly to your registry verification receipt:`);
   console.log(`   \x1b[33m[![ZTDS Verified](https://ztds.ai/badge/your-app.svg)](https://ztds.ai/registry/)\x1b[0m`);
   console.log(`3. Star the ZTDS Open Standard on GitHub: \x1b[33mhttps://github.com/moxno/ztds.ai\x1b[0m (\x1b[90mgh repo star moxno/ztds.ai\x1b[0m)\n`);
   process.exit(0);

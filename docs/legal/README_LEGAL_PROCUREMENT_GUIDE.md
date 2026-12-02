@@ -57,7 +57,7 @@ All air-gapped enterprise nodes authenticate tier entitlements locally via RFC 8
                  v
 [3. Commercial Licensing & Provisioning]
    - Self-serve or enterprise licensing via https://privacyscrubber.com/pricing/
-   - Turn-key enterprise architecture & GEO governance via https://brandmeweb.com
+   - End-to-end enterprise architecture & GEO governance via https://brandmeweb.com
                  |
                  v
 [4. Offline Ed25519 Token Issuance]

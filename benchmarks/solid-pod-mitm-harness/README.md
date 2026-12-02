@@ -23,7 +23,7 @@
 
 W3C Solid Pods provide granular authorization at rest via **Web Access Control (WAC)** and **Access Control Policy (ACP)**. However, once an authorized client application extracts RDF/Turtle (`text/turtle`) or JSON-LD (`application/ld+json`) triples to run a Retrieval-Augmented Generation (RAG) query against an LLM, WAC/ACP enforcement terminates at the Pod boundary.
 
-This turnkey benchmark harness empirically measures cleartext sensitive entity availability across **three distinct architectural inspection points** during an active **Man-in-the-Middle (MITM)** wire interception:
+This reproducible benchmark harness empirically measures cleartext sensitive entity availability across **three distinct architectural inspection points** during an active **Man-in-the-Middle (MITM)** wire interception:
 
 1. **Boundary 1 — Client Pod Memory (`Client_RAM`):**
    - Measures authorized W3C Solid Pod triples loaded into volatile client memory (`N = 61` synthetic sensitive entities across 12 Solid Pod resources spanning Healthcare, Financial, Legal, and Identity domains).
@@ -38,7 +38,7 @@ This turnkey benchmark harness empirically measures cleartext sensitive entity a
 
 ---
 
-## Quick Start (15-Minute Turnkey Execution on Personal Workstation)
+## Quick Start (15-Minute Reproducible Execution on Personal Workstation)
 
 No manual `mitmproxy`, Wireshark, or custom certificate configuration is required. The harness provisions its own local HTTP wire-tap proxy and supports both deterministic offline execution and live local **Ollama** inference.
 

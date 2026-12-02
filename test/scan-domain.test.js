@@ -170,7 +170,7 @@ async function runTests() {
     assert.ok(ev.invariantStatus.invariant3);
     assert.ok(ev.invariantStatus.invariant4);
     assert.ok(ev.recommendedBlueprint.codeSnippet.length > 50);
-    assert.ok(ev.recommendedBlueprint.dpaStatus.includes('EXEMPT'));
+    assert.ok(ev.recommendedBlueprint.dpaStatus.includes('ART. 28 SCOPE EXCLUSION'));
     assert.ok(ev.cisoExecutiveSummary.includes('google.com'));
 
     // Multi-Framework Blueprints (Sprint 3)

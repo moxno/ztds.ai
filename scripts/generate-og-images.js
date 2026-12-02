@@ -179,19 +179,19 @@ const CARDS = [
     accent: '#10b981',
     accentSecondary: '#38bdf8',
     title: 'ZTDS Verified Registry & Enterprise Adopters',
-    subtitle: 'Cryptographically Attested Implementations, Pioneer Commercial Engines & Reference Case Studies Across FinTech, Healthcare, Defense & Legal.',
+    subtitle: 'Cryptographically Attested Implementations, Pioneer Commercial Engines & Production Case Studies Across Engineering, Privacy & Telephony.',
     metrics: [
       { value: 'Ed25519', label: 'Signed Conformance Seals' },
-      { value: '8 Sectors', label: 'Enterprise Case Studies' },
+      { value: 'Real Only', label: 'Production Case Studies' },
       { value: 'GitOps', label: 'Public Reproducible Audits' }
     ],
     diagramTitle: 'ACCREDITED REGISTRY MANIFEST // ED25519',
     diagramRows: [
       { badge: 'GOLD', code: 'PrivacyScrubber (Web / SDK / MCP)', status: 'PIONEER REF', statusColor: '#10b981' },
       { badge: 'R&D', code: 'BrandMeWeb Digital Engineering', status: 'FOUNDING LAB', statusColor: '#38bdf8' },
-      { badge: 'FIN', code: 'Aegis FinTech · PCI-DSS & SWIFT', status: 'VERIFIED', statusColor: '#10b981' },
-      { badge: 'MED', code: 'Apex Health AI · HIPAA Safe Harbor', status: 'VERIFIED', statusColor: '#10b981' },
-      { badge: 'LAW', code: 'Lex Veritas Legal · FRE 502 Shield', status: 'VERIFIED', statusColor: '#a78bfa' }
+      { badge: 'PROD', code: 'LearningCenterUsa.net · PSTN Voice', status: 'VERIFIED', statusColor: '#10b981' },
+      { badge: 'CORE', code: '@ztds/core & ztds Python Engine', status: 'RFC v1.0', statusColor: '#38bdf8' },
+      { badge: 'AUDIT', code: 'Ed25519 Signature & Zero-Egress', status: 'VERIFIED', statusColor: '#a78bfa' }
     ]
   },
   {

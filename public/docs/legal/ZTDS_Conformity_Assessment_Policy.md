@@ -66,7 +66,7 @@ Conformity assessment is structured across three distinct accreditation tracks:
 | Track | Target Audience | Registry Endpoint | Badge Label | Attestation Artifact |
 | :--- | :--- | :--- | :--- | :--- |
 | **Track A** | Software, RAG Pipelines, AI Agents, IDE Extensions, SDKs | `/registry/` | `VERIFIED` | Cryptographic Certificate (`ZTDS-CERT-v1`) |
-| **Track B** | Enterprises, Law Firms, Healthcare Systems, Agencies | `/companies/` | `VERIFIED` / `PIONEER` | CISO Attestation & DPA Exemption Memo |
+| **Track B** | Enterprises, Law Firms, Healthcare Systems, Agencies | `/companies/` | `VERIFIED` / `PIONEER` | CISO Attestation & Subprocessor Scope Memo |
 | **Track C** | Cryptographers, CISOs, Legal Counsel, Security Auditors | `/fellows/` | `FELLOW` / `COUNCIL` | ORCID / Zenodo Fellow Accreditation |
 
 ---

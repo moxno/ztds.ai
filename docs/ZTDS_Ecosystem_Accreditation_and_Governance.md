@@ -51,7 +51,7 @@ Track B showcases corporations, law firms, healthcare systems, and agencies that
 
 ### Corporate Adopter Benefits
 1. Verified profile in the ZTDS corporate catalog.
-2. 1-Click CISO Procurement & DPA Exemption Memos.
+2. 1-Click CISO Procurement & Subprocessor Scope Memos.
 3. Priority inclusion in the federated `llms.txt` knowledge base.
 4. Demonstration of proactive AI governance to enterprise clients.
 

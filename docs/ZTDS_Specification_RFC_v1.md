@@ -103,13 +103,13 @@ synthesizes clinical logic, contraindications, and formatting identically to cle
 ## 5. Regulatory Compliance Mappings
 
 ### 5.1 European Union GDPR (Regulation 2016/679)
-- Article 28 (Data Processor Status Exemption): Under GDPR, transmitting personal data to a cloud DLP proxy classifies the vendor as a Data Processor, mandating a formal Data Processing Agreement (DPA) and Technical and Organizational Measures (TOMs) audits. Because ZTDS executes strictly inside host RAM, zero personal data is transferred. The ZTDS tool is an in-situ computational utility, legally exempting the enterprise from requiring a DPA.
-- Article 17 (Right to Erasure / "Right to be Forgotten"): Cleartext PII embedded into high-dimensional vector representations (RAG embeddings) cannot be deleted without re-embedding the entire corpus. Sanitizing data via ZTDS prior to embedding generation guarantees that vectors contain zero extractable personal data.
-- Article 25 (Data Protection by Design and by Default): ZTDS represents the state-of-the-art manifestation of client-side privacy by design.
+- Article 28 (Data Processor Scope Exclusion): Under GDPR, transmitting personal data to a cloud DLP proxy classifies the vendor as a Data Processor, mandating a formal Data Processing Agreement (DPA) and Technical and Organizational Measures (TOMs) audits. Because ZTDS executes strictly inside host RAM, zero personal data is transferred to sanitization vendor servers. Under EDPB 07/2020 doctrine, a purely local utility does not trigger vendor processor scope under Article 28.
+- Article 17 (Right to Erasure / "Right to be Forgotten"): Cleartext PII embedded into high-dimensional vector representations (RAG embeddings) cannot be deleted cleanly without re-embedding the entire corpus. Sanitizing direct identifiers via ZTDS prior to embedding generation prevents direct PII ingestion into vector stores.
+- Article 25 & Article 32 (Data Protection by Design and Security of Processing): ZTDS enforces client-side privacy by design and technical risk minimization.
 
 ### 5.2 United States HIPAA (45 CFR § 164.514)
-- Safe Harbor De-Identification: Local extraction and removal of all 18 specified Protected Health Information (PHI) identifiers renders clinical text legally de-identified prior to cloud transmission.
-- Business Associate Agreement (BAA) Exemption: Because cloud AI endpoints receive only de-identified surrogate tokens, healthcare providers do not require a BAA with AI vendors for sanitized workflows.
+- Safe Harbor Direct-Identifier Removal: Local extraction and removal of all 18 specified Protected Health Information (PHI) identifiers supports HIPAA 45 CFR § 164.514(b)(2) Safe Harbor de-identification workflows prior to cloud transmission.
+- Covered Entity Governance: Covered entities retain responsibility for validating absence of actual knowledge of contextual re-identification and maintaining required Business Associate Agreements (BAAs) with downstream infrastructure where applicable.
 
 ### 5.3 European Union AI Act (Regulation (EU) 2024/1689)
 - Article 50 (Transparency and Traceability): ZTDS engines generate cryptographically verifiable audit receipts (anchored by SHA-256 digests and Ed25519 signatures) confirming the entity types sanitized and regulatory frameworks triggered, without persisting or recording cleartext.
