@@ -493,9 +493,9 @@
       if (isCurrent) {
         if (appFormContainer && b.id) appFormContainer.setAttribute('aria-labelledby', b.id);
         const accent = btnTrack === 'company' ? 'border-blue-600 bg-blue-50/70' : (btnTrack === 'fellow' ? 'border-purple-600 bg-purple-50/70' : 'border-emerald-600 bg-emerald-50/70');
-        b.className = `track-btn text-left p-3 rounded-xl border-2 ${accent} text-slate-900 shadow-xs min-h-[56px] touch-target transition-all flex flex-col justify-center`;
+        b.className = `track-btn text-left p-3 rounded-xl border-2 ${accent} text-slate-900 shadow-xs min-h-[56px] touch-target transition-all flex flex-col items-start justify-center`;
       } else {
-        b.className = 'track-btn text-left p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 min-h-[56px] touch-target transition-all flex flex-col justify-center';
+        b.className = 'track-btn text-left p-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 min-h-[56px] touch-target transition-all flex flex-col items-start justify-center';
       }
     });
 
@@ -756,7 +756,7 @@
     const banner = document.createElement('div');
     banner.className = 'mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-mono flex flex-wrap items-center justify-between gap-2 shadow-xs';
     const leftWrap = document.createElement('div');
-    leftWrap.className = 'flex items-center gap-2';
+    leftWrap.className = 'flex items-center gap-2 min-w-0 break-words';
     const dotEl = document.createElement('span');
     dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
     const labelSpan = document.createElement('span');

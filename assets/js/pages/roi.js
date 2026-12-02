@@ -644,7 +644,7 @@ Generated via ZTDS CISO Actuarial Engine: https://ztds.ai/roi/
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(md).then(() => {
             if (targetSpan) {
-              targetSpan.textContent = 'Copied to Clipboard!';
+              targetSpan.textContent = 'Copied!';
               setTimeout(() => { targetSpan.textContent = defaultLabel; }, 2500);
             }
           }).catch(() => {

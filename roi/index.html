@@ -275,7 +275,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -391,7 +391,7 @@
       <!-- LEFT COLUMN: Parameter Inputs (5 Cols) -->
       <div class="lg:col-span-5 space-y-6">
         
-        <div class="ztds-card p-6 bg-white space-y-6 shadow-sm border border-slate-200">
+        <div class="ztds-card p-4 sm:p-6 bg-white space-y-6 shadow-sm border border-slate-200">
           <div class="border-b border-slate-100 pb-3">
             <h2 id="pipeline-model-parameters" class="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono scroll-mt-24">1. Pipeline &amp; Model Parameters</h2>
             <p class="text-xs text-slate-500 mt-0.5">Configure your organization&#39;s actual or projected AI ingestion rate.</p>
@@ -404,7 +404,7 @@
               <span id="labelCalls" class="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded shrink-0">500,000</span>
             </div>
             <input type="range" id="inputCalls" min="10000" max="5000000" step="10000" value="500000" class="ztds-slider">
-            <div class="flex justify-between text-xs text-slate-400 font-mono mt-1">
+            <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-400 font-mono mt-1">
               <span>10K / mo</span>
               <span>1M / mo</span>
               <span>5M / mo</span>
@@ -426,10 +426,10 @@
               <span id="labelRatio" class="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded shrink-0">25%</span>
             </div>
             <input type="range" id="inputRatio" min="5" max="80" step="1" value="25" class="ztds-slider">
-            <div class="flex justify-between text-xs text-slate-400 font-mono mt-1">
-              <span>5% (Low)</span>
-              <span>25% (Average)</span>
-              <span>80% (High Density)</span>
+            <div class="flex justify-between gap-2 text-xs text-slate-400 font-mono mt-1">
+              <span>5% <span class="hidden sm:inline">(Low)</span></span>
+              <span>25% <span class="hidden sm:inline">(Average)</span></span>
+              <span>80% <span class="hidden sm:inline">(High Density)</span></span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 mt-2">
               <span class="text-xs text-slate-400 font-mono">Quick Set:</span>
@@ -448,9 +448,9 @@
             </div>
             <input type="range" id="inputRecords" min="1" max="20" step="1" value="3" class="ztds-slider">
             <div class="flex justify-between gap-2 text-xs text-slate-400 font-mono mt-1">
-              <span>1 (Single)</span>
-              <span>3 (Typical)</span>
-              <span>20 (Batch)</span>
+              <span>1 <span class="hidden sm:inline">(Single)</span></span>
+              <span>3 <span class="hidden sm:inline">(Typical)</span></span>
+              <span>20 <span class="hidden sm:inline">(Batch)</span></span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 mt-2">
               <span class="text-xs text-slate-400 font-mono">Quick Set:</span>
@@ -482,7 +482,7 @@
           </div>
         </div>
 
-        <div class="ztds-card p-6 bg-white space-y-5 shadow-sm border border-slate-200">
+        <div class="ztds-card p-4 sm:p-6 bg-white space-y-5 shadow-sm border border-slate-200">
           <div class="border-b border-slate-100 pb-3">
             <h2 id="governance-regulatory-regime" class="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono scroll-mt-24">2. Governance &amp; Regulatory Regime</h2>
             <p class="text-xs text-slate-500 mt-0.5">Actuarial enforcement metrics under European and American privacy statutes.</p>
@@ -545,7 +545,7 @@
       <div class="lg:col-span-7 space-y-6">
 
         <!-- Top Hero Impact Card -->
-        <div class="ztds-card p-6 sm:p-8 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl border border-slate-700 shadow-lg">
+        <div class="ztds-card p-4 sm:p-6 lg:p-8 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl border border-slate-700 shadow-lg">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700/60 pb-6">
             <div>
               <div class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Net Enterprise Financial Impact</div>
@@ -557,7 +557,7 @@
               <div class="text-xs font-mono uppercase text-slate-400 font-semibold">Calculated ROI</div>
               <div class="text-3xl font-extrabold text-emerald-400 font-mono mt-0.5" id="dispRoiMultiple">46.7x</div>
               <div class="text-xs text-slate-400 mt-0.5">Return on investment multiple</div>
-              <a id="heroRoiAgencyLink" href="/agency/" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold underline block mt-2">Book Architecture Audit &rarr;</a>
+              <a id="heroRoiAgencyLink" href="/agency/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs text-emerald-400 hover:text-emerald-300 font-semibold underline mt-2">Book Architecture Audit &rarr;</a>
             </div>
           </div>
 
@@ -584,45 +584,53 @@
         <!-- Metric Details Cards (2x2 Grid) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           
-          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
-              <span>Annual Ingested Records</span>
-              <span class="font-mono text-emerald-700 font-bold text-xs shrink-0">DATA VOLUME</span>
+          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium sm:min-h-[2rem]">
+                <span>Annual Ingested Records</span>
+                <span class="font-mono text-emerald-700 font-bold text-xs shrink-0">DATA VOLUME</span>
+              </div>
+              <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispAnnualRecords">4,500,000</div>
             </div>
-            <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispAnnualRecords">4,500,000</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
               Sensitive PII/PHI entities traversing local pipeline before ZTDS Invariant 1 in-RAM de-identification.
             </p>
           </div>
 
-          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
-              <span>Actuarial Breach Liability</span>
-              <span class="font-mono text-rose-700 font-bold text-xs shrink-0">IBM 2025 MODEL</span>
+          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium sm:min-h-[2rem]">
+                <span>Actuarial Breach Liability</span>
+                <span class="font-mono text-rose-700 font-bold text-xs shrink-0">IBM 2025 MODEL</span>
+              </div>
+              <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispBreachCost">$435,250</div>
             </div>
-            <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispBreachCost">$435,250</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
               Statistical incidence (~7.8%) across LLM model caches &amp; logs multiplied by per-record notification and remediation cost.
             </p>
           </div>
 
-          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
-              <span>Subprocessor Chain Overhead</span>
-              <span class="font-mono text-emerald-700 font-bold text-xs shrink-0">GDPR ART. 28</span>
+          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium sm:min-h-[2rem]">
+                <span>Subprocessor Chain Overhead</span>
+                <span class="font-mono text-emerald-700 font-bold text-xs shrink-0">GDPR ART. 28</span>
+              </div>
+              <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispVendorOverhead">$75,000</div>
             </div>
-            <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispVendorOverhead">$75,000</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
               Annual legal counsel, TPRM SIG Lite reviews, and SOC 2 subprocessor audits eliminated via GDPR Art. 28 subprocessor scope exclusion.
             </p>
           </div>
 
-          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
-              <span>Statutory Fine Exposure</span>
-              <span class="font-mono text-amber-700 font-bold text-xs shrink-0" id="statutoryLabelBadge">REGULATORY CAP</span>
+          <div class="ztds-card p-5 bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium sm:min-h-[2rem]">
+                <span>Statutory Fine Exposure</span>
+                <span class="font-mono text-amber-700 font-bold text-xs shrink-0" id="statutoryLabelBadge">REGULATORY CAP</span>
+              </div>
+              <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispRegulatoryFine">$50,000</div>
             </div>
-            <div class="text-2xl font-bold text-slate-900 font-mono mt-2" id="dispRegulatoryFine">$50,000</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed" id="dispRegulatoryFineSub">
               Actuarial risk-weighted liability calculated against statutory caps under GDPR Art. 83 and EU AI Act Art. 99.
             </p>
@@ -675,20 +683,26 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col justify-between">
               <div class="text-slate-500 font-medium">Legal DPA Contract Review</div>
-              <div class="text-sm font-bold text-slate-900 font-mono mt-1" id="dispSubLegal">$24,000 / yr</div>
-              <div class="text-xs text-slate-400 mt-0.5">$8,000 / vendor annually</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 font-mono mt-1" id="dispSubLegal">$24,000 / yr</div>
+                <div class="text-xs text-slate-400 mt-0.5">$8,000 / vendor annually</div>
+              </div>
             </div>
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col justify-between">
               <div class="text-slate-500 font-medium">TPRM &amp; SIG Lite Audits</div>
-              <div class="text-sm font-bold text-slate-900 font-mono mt-1" id="dispSubTprm">$27,000 / yr</div>
-              <div class="text-xs text-slate-400 mt-0.5">$9,000 / vendor annually</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 font-mono mt-1" id="dispSubTprm">$27,000 / yr</div>
+                <div class="text-xs text-slate-400 mt-0.5">$9,000 / vendor annually</div>
+              </div>
             </div>
-            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col justify-between">
               <div class="text-slate-500 font-medium">SOC 2 Continuous Monitoring</div>
-              <div class="text-sm font-bold text-slate-900 font-mono mt-1" id="dispSubSoc2">$24,000 / yr</div>
-              <div class="text-xs text-slate-400 mt-0.5">$8,000 / vendor annually</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900 font-mono mt-1" id="dispSubSoc2">$24,000 / yr</div>
+                <div class="text-xs text-slate-400 mt-0.5">$8,000 / vendor annually</div>
+              </div>
             </div>
           </div>
 
@@ -701,7 +715,7 @@
         <div class="ztds-card p-6 bg-white border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
             <span class="font-bold text-slate-900 uppercase font-mono tracking-wider">Risk vs. Protection Cost Distribution</span>
-            <a href="/ciso/#battlecards" class="text-emerald-700 hover:text-emerald-800 font-mono text-xs font-semibold shrink-0">Battle Cards vs. Cloud DLP &rarr;</a>
+            <a href="/ciso/#battlecards" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 hover:text-emerald-800 font-mono text-xs font-semibold shrink-0">Battle Cards vs. Cloud DLP &rarr;</a>
           </div>
 
           <div class="space-y-3">
@@ -960,17 +974,17 @@
   <!-- 5-Column Institutional Light Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# CISO ROI & Risk Exposure Calculator &amp;middot; ZTDS.ai&#10;Canonical URL: https://ztds.ai/roi/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -994,7 +1008,7 @@
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -1084,7 +1098,7 @@
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>
@@ -1097,7 +1111,7 @@
 
   <!-- CISO Executive Memorandum Live Preview Modal -->
   <div id="memoPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="memoModalTitle">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full p-4 sm:p-8 space-y-5 my-auto text-left relative max-h-[92dvh] flex flex-col">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full p-4 sm:p-8 space-y-5 my-auto text-left relative max-h-[92dvh] flex flex-col overflow-hidden">
       <!-- Header -->
       <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-200 shrink-0">
         <div class="space-y-1">
@@ -1140,7 +1154,7 @@
       </div>
 
       <!-- Scrollable Memorandum Content -->
-      <div class="overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-xs text-slate-800 leading-relaxed max-h-[50dvh] select-all whitespace-pre-wrap" id="memoPreviewText">
+      <div class="overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-5 font-mono text-xs text-slate-800 leading-relaxed flex-1 min-h-0 select-all whitespace-pre-wrap" id="memoPreviewText">
         Loading executive memorandum...
       </div>
 
@@ -1149,7 +1163,7 @@
         <span class="text-slate-500 font-mono text-xs">
           Standard: ZTDS RFC v1.0 &middot; Zenodo DOI: 10.5281/zenodo.22058770
         </span>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center justify-end gap-3 w-full sm:w-auto">
           <button type="button" id="memoModalCloseBtnBottom" class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
             Close Preview
           </button>

@@ -359,7 +359,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -632,7 +632,7 @@
                   Confidential cloud compute platforms&mdash;including TPU 8TX PCIe and HBM memory enclaves, AWS Nitro Enclaves, and AMD SEV-SNP confidential VMs&mdash;encrypt and attest remote cloud execution memory (<strong class="text-white">Layer 2: Confidential Cloud Compute</strong>). These hardware TEEs are strictly complementary to <strong class="text-emerald-400">Layer 1: Pre-Socket Local RAM (ZTDS)</strong>, but they do not substitute for pre-egress sanitization: remote cloud enclaves still execute after network socket serialization, so they neither prevent pre-egress leakage at the client/browser/IDE/mail socket nor remove GDPR Article 28 subprocessor/DPA or HIPAA BAA obligations for the cloud infrastructure and model provider.
                 </p>
                 <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Layer-1 Pre-Socket Local RAM vs. Layer-2 Confidential Cloud Compute comparison">
-                  <table class="w-full text-left border-collapse text-xs font-sans">
+                  <table class="ztds-scroll-table w-full text-left border-collapse text-xs font-sans">
                     <caption class="sr-only">Defense-in-Depth Comparison: Layer-1 Pre-Socket Local RAM (ZTDS) vs. Layer-2 Confidential Cloud Compute</caption>
                     <thead>
                       <tr class="border-b border-slate-800 text-slate-300 font-mono">
@@ -919,7 +919,7 @@
               <span class="text-emerald-600 font-mono">07.</span> Statutory Safe Harbors &amp; GRC Cross-Mapping
             </h2>
             <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="standard-table-caption-1">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="ztds-scroll-table w-full text-left border-collapse text-xs">
           <caption id="standard-table-caption-1" class="ztds-sr-only">Normative Statutory Safe Harbors and Global GRC Cross-Mapping</caption>
                 <thead>
                   <tr class="border-b border-slate-200 text-slate-500 bg-slate-50">
@@ -1043,11 +1043,11 @@
                 For agentic tool-use loops, developer environments (Cursor, Windsurf, Claude Desktop, Zed), and headless CLI processes, ZTDS standardizes the in-memory stdio stream interceptor. The local reference daemon (<code class="font-mono text-emerald-700 font-bold">ztds-mcp</code> v1.1.1) intercepts tool arguments, diffs, and prompt strings across stdio JSON-RPC pipes in <strong class="text-slate-900">&lt; 0.5ms</strong>, enforcing Invariants 1&ndash;4 with 0.00 bytes socket egress prior to cloud model transmission.
               </p>
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="/mcp/" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1">
+                <a href="/mcp/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline gap-1">
                   Read Full MCP Security Architecture &amp; Tool Specification &rarr;
                 </a>
                 <span class="text-slate-300">&middot;</span>
-                <a href="https://mcpservers.org/servers/ztds-ai" target="_blank" rel="noopener" class="text-xs text-slate-500 hover:text-slate-800 underline">
+                <a href="https://mcpservers.org/servers/ztds-ai" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs text-slate-500 hover:text-slate-800 underline">
                   mcpservers.org Directory
                 </a>
               </div>
@@ -1080,7 +1080,7 @@
                 Empirical evaluation across OpenAI GPT-4o, Anthropic Claude 3.5 Sonnet, Google Gemini 2.0 Pro, and DeepSeek-V3 measuring cleartext leakage prevention, bijective fidelity, and microsecond latency:
               </p>
               <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="standard-table-caption-2">
-                <table class="w-full text-xs text-left border-collapse">
+                <table class="ztds-scroll-table-md w-full text-xs text-left border-collapse">
           <caption id="standard-table-caption-2" class="ztds-sr-only">Frontier LLM Empirical Leakage Prevention Benchmark Results</caption>
                   <thead>
                     <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 font-mono">
@@ -1125,7 +1125,7 @@
               </div>
               <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <span class="text-slate-600">Sanitization Latency: <strong class="font-mono text-emerald-700">p50: 13µs</strong> | Throughput: <strong class="font-mono text-emerald-700">&gt;35,000 tok/s</strong></span>
-                <a href="/docs/security/ZTDS_AI_SAFETY_BENCHMARK_2026.txt" class="text-emerald-700 font-mono font-semibold hover:underline">Read Full Benchmark Report &rarr;</a>
+                <a href="/docs/security/ZTDS_AI_SAFETY_BENCHMARK_2026.txt" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-mono font-semibold hover:underline">Read Full Benchmark Report &rarr;</a>
               </div>
             </div>
 
@@ -1295,17 +1295,17 @@
   <!-- 5-Column Institutional Light Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# ZTDS™ RFC v1.0: Client-Side PII Redaction & AI Privacy Standard&#10;Canonical URL: https://ztds.ai/standard/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -1329,7 +1329,7 @@
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -1419,7 +1419,7 @@
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>

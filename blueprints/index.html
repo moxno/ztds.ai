@@ -375,7 +375,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -487,8 +487,8 @@
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Wraps any LangChain Expression Language (LCEL) chain in a stateful volatile closure performing reversible PII redaction and sanitization in local process RAM prior to <code class="font-mono bg-slate-100 px-1 rounded">ChatOpenAI</code> or <code class="font-mono bg-slate-100 px-1 rounded">ChatAnthropic</code> invocation and restoring values locally before returning to the caller.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>import { PrivacyScrubberEngine } from "@privacyscrubber/sdk";
 import { RunnableLambda } from "@langchain/core/runnables";
 
@@ -522,8 +522,8 @@ export async function invokeZeroTrustChain(chain, rawPrompt) {
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Intercepts retrieved document nodes and query strings in local volatile RAM before LLM synthesis. Prevents sensitive clinical or legal records stored in internal knowledge bases from crossing the external API boundary.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>from ztds import ZtdsSession
 
 def zero_trust_rag_query(query_engine, raw_query: str, nodes: list) -> str:
@@ -553,8 +553,8 @@ def zero_trust_rag_query(query_engine, raw_query: str, nodes: list) -> str:
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Executes as an air-gapped local child process over <code class="font-mono bg-slate-100 px-1 rounded">stdin/stdout</code>. Exposes <code class="font-mono bg-slate-100 px-1 rounded">ztds_sanitize</code>, <code class="font-mono bg-slate-100 px-1 rounded">ztds_restore</code>, and <code class="font-mono bg-slate-100 px-1 rounded">ztds_audit</code> to IDE agents so production secrets and database dumps never leak into cloud LLM context windows.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>{
   "mcpServers": {
     "privacyscrubber-ztds": {
@@ -571,7 +571,7 @@ def zero_trust_rag_query(query_engine, raw_query: str, nodes: list) -> str:
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
             <span>Transport: JSON-RPC 2.0 over Local Stdio</span>
-            <a href="/mcp/" class="text-emerald-700 font-bold hover:underline">Full MCP Spec &rarr;</a>
+            <a href="/mcp/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-bold hover:underline">Full MCP Spec &rarr;</a>
           </div>
         </article>
 
@@ -586,8 +586,8 @@ def zero_trust_rag_query(query_engine, raw_query: str, nodes: list) -> str:
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Raw PII embedded into high-dimensional vectors is vulnerable to embedding inversion attacks and turns your vector DB vendor into a GDPR Article 28 subprocessor. Sanitize chunks in RAM before calling <code class="font-mono bg-slate-100 px-1 rounded">embeddings.create()</code>.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>const { sanitizedText, receipt } = engine.sanitize(rawDocumentChunk, {
   profile: "legal"
 });
@@ -623,8 +623,8 @@ await pineconeIndex.upsert([{
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Maintains a single session-scoped <code class="font-mono bg-slate-100 px-1 rounded">tokenMap</code> across an entire multi-agent task graph so Agent A (<code class="font-mono bg-slate-100 px-1 rounded">Researcher</code>) and Agent B (<code class="font-mono bg-slate-100 px-1 rounded">Legal Reviewer</code>) reference identical surrogates (<code class="font-mono bg-slate-100 px-1 rounded">[PARTY_1]</code>) without ever accessing cleartext.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>from ztds import ZtdsSession
 
 with ZtdsSession(profile="legal") as crew_session:
@@ -652,8 +652,8 @@ with ZtdsSession(profile="legal") as crew_session:
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Even when running self-hosted open-weights models (Llama 3, Qwen, DeepSeek) via Ollama or vLLM, internal inference logs and shared GPU KV-caches create insider threat exposure. Sanitize at the application caller boundary.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>const { sanitizedText, tokenMap } = engine.sanitize(rawLogPayload, {
   profile: "security"
 });
@@ -684,8 +684,8 @@ engine.destroy(tokenMap);</code></pre>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Enforces organization-wide ZTDS Invariant 1 at the Kubernetes ingress/egress controller layer without requiring third-party SaaS cloud DLP relays. Attaches cryptographic compliance headers (<code class="font-mono bg-slate-100 px-1 rounded">X-ZTDS-Receipt-SHA256</code>) to every outbound LLM call.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>// Outbound VPC Egress Interceptor
 app.use("/v1/chat/completions", (req, res, next) => {
   const { sanitizedPayload, tokenMap, receipt } = engine.sanitizeChatMessages(
@@ -716,8 +716,8 @@ app.use("/v1/chat/completions", (req, res, next) => {
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Rehydrates surrogate tokens across chunked BPE token streams in real time using a lightweight Web Streams <code class="font-mono bg-slate-100 px-1 rounded">TransformStream</code> buffer, maintaining zero perceived time-to-first-token (TTFT) penalty.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>const ztdsStream = engine.createRestoreStream(tokenMap, {
   zeroizeOnClose: true
 });
@@ -750,8 +750,8 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Gaussian blur and pixelation filters are mathematically reversible by modern vision models. ZTDS mandates solid-fill (<code class="font-mono bg-slate-100 px-1 rounded">#000000</code>) bounding-box pixel destruction with a 6px anti-bleed margin in local canvas memory prior to Vision LLM upload.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>const { sanitizedBlob, frameReceipt } = await engine.sanitizeImageInRAM(fileBlob, {
   profile: "medical",
   paddingPx: 6,
@@ -763,7 +763,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
             <span>Benchmark: BENCH-MM-01..05 (100% LPR)</span>
-            <a href="/benchmarks/#scenario-explorer" class="text-emerald-700 font-bold hover:underline">View Vision Benchmarks &rarr;</a>
+            <a href="/benchmarks/#scenario-explorer" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-bold hover:underline">View Vision Benchmarks &rarr;</a>
           </div>
         </article>
 
@@ -778,8 +778,8 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
               Intercepts prompt submission events directly inside the browser tab on ChatGPT, Claude, and Gemini. Scrubs sensitive entities in local V8 memory and dispatches native <code class="font-mono bg-slate-100 px-1 rounded">InputEvent</code> updates before the web app initiates its <code class="font-mono bg-slate-100 px-1 rounded">fetch()</code> call.
             </p>
-            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-              <button type="button" class="bp-copy-btn absolute top-3 right-3 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
+            <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
+              <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
               <pre class="overflow-x-auto max-w-full pr-16"><code>document.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
     const promptEl = document.querySelector("textarea, [contenteditable='true']");
@@ -795,7 +795,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
             <span>Reference App: PrivacyScrubber Extension</span>
-            <a href="/registry/#privacyscrubber" class="text-emerald-700 font-bold hover:underline">View in Registry &rarr;</a>
+            <a href="/registry/#privacyscrubber" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-bold hover:underline">View in Registry &rarr;</a>
           </div>
         </article>
 
@@ -900,7 +900,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <span class="text-xs font-mono uppercase tracking-wider text-emerald-700 font-bold">Implementation &amp; Audit Guides</span>
             <h2 id="normative-framework-control-mappings" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight scroll-mt-24">Normative Framework &amp; Pipeline Control Mappings</h2>
           </div>
-          <a href="/frameworks/" class="text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">View All 9 Control Mappings &rarr;</a>
+          <a href="/frameworks/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">View All 9 Control Mappings &rarr;</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           <a href="/frameworks/owasp-llm02-sensitive-information-disclosure/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
@@ -947,17 +947,17 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
   <!-- 5-Column Institutional Light Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# LangChain, MCP & RAG PII Redaction Blueprints&#10;Canonical URL: https://ztds.ai/blueprints/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -981,7 +981,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -1071,7 +1071,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>

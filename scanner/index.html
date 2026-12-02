@@ -368,7 +368,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -501,7 +501,7 @@
 
     <!-- SECTION 1: LIVE IN-BROWSER NETWORK SOCKET INTERCEPTOR -->
     <section class="mb-14" id="mode1-socket-interceptor">
-      <div class="ztds-card p-6 sm:p-8 bg-slate-900 text-white rounded-2xl shadow-xl border border-slate-800">
+      <div class="ztds-card p-4 sm:p-6 lg:p-8 bg-slate-900 text-white rounded-2xl shadow-xl border border-slate-800">
         
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-6 border-b border-slate-800 pb-5">
           <div>
@@ -556,11 +556,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
           <!-- Left: Ingestion Buffer & Socket Monitor -->
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-5 flex flex-col justify-between min-w-0">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 sm:p-5 flex flex-col justify-between min-w-0">
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-3">
                 <label for="scannerInputText" class="text-xs font-mono font-bold text-amber-400 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Sensitive Cleartext Ingestion Buffer
+                  <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Cleartext Buffer
                 </label>
                 <div class="flex items-center gap-2.5 shrink-0">
                   <span class="text-xs font-mono text-slate-500" id="scannerInputLength">0 chars (0 B)</span>
@@ -638,10 +638,10 @@
           </div>
 
           <!-- Right: Tabbed Output Stream (Surrogates, Re-identification Roundtrip, Token Map) -->
-          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-5 flex flex-col justify-between min-w-0">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 sm:p-5 flex flex-col justify-between min-w-0">
             <div>
               <!-- Output Tabs -->
-              <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-3">
                 <div id="scannerOutputTablist" role="tablist" aria-label="Sanitized Output Views" class="tablist-scroll flex items-center gap-1 min-w-0">
                   <button id="tabBtnSurrogates" type="button" role="tab" aria-selected="true" tabindex="0" class="text-xs font-mono font-semibold px-2 py-1 rounded bg-slate-800 text-emerald-400 border border-slate-700 transition-colors cursor-pointer">Surrogates</button>
                   <button id="tabBtnRoundtrip" type="button" role="tab" aria-selected="false" tabindex="-1" class="text-xs font-mono font-semibold px-2 py-1 rounded text-slate-400 hover:text-slate-200 border border-transparent transition-colors cursor-pointer">Roundtrip Restore</button>
@@ -697,7 +697,7 @@
                 <span>Cryptographic Audit Digest:</span>
                 <span id="scannerAuditDigest" class="text-slate-300 font-bold text-xs break-all">sha256:7343da5f...</span>
               </div>
-              <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                 <div class="p-2 rounded bg-slate-900 border border-slate-800 text-emerald-400 flex items-center gap-1.5">
                   <span>&check;</span> Invariant 1 (Zero-Egress)
                 </div>
@@ -715,7 +715,7 @@
 
             <div class="mt-5 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
               <div class="flex flex-wrap items-center gap-2">
-                <button id="btnDownloadReceipt" type="button" class="btn-outline text-xs py-2 px-3 text-slate-200 border-slate-700 hover:bg-slate-800 font-mono min-h-[44px] cursor-pointer flex items-center gap-1.5" title="Download machine-readable JSON audit receipt">
+                <button id="btnDownloadReceipt" type="button" class="btn-outline-dark text-xs py-2 px-3 font-mono min-h-[44px] cursor-pointer flex items-center gap-1.5" title="Download machine-readable JSON audit receipt">
                   <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   <span>Download Receipt (.json)</span>
                 </button>
@@ -736,8 +736,8 @@
         <!-- Real-Time Packet Capture Console (Wireshark-style Browser Packet Interceptor) -->
         <div class="mt-6 pt-5 border-t border-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
               <span class="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">Real-Time Network Socket Inspection Console</span>
               <span class="text-xs font-mono text-slate-500">(Active Window Hooks)</span>
             </div>
@@ -749,7 +749,7 @@
 
           <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
             <div class="overflow-x-auto max-h-[160px] overflow-y-auto" tabindex="0" role="region" aria-labelledby="scanner-table-caption-1">
-              <table class="w-full text-left font-mono text-xs">
+              <table class="ztds-scroll-table-md w-full text-left font-mono text-xs">
           <caption id="scanner-table-caption-1" class="ztds-sr-only">Live Browser Network Socket Egress Inspection Log</caption>
                 <thead class="bg-slate-900 text-slate-400 border-b border-slate-800 sticky top-0">
                   <tr>
@@ -782,7 +782,7 @@
 
     <!-- SECTION 2: IN-BROWSER STATIC CODE LINTER (AST HEURISTICS) -->
     <section class="mb-14" id="mode2-static-linter">
-      <div class="ztds-card p-6 sm:p-8 bg-white border border-slate-200 rounded-2xl shadow-sm">
+      <div class="ztds-card p-4 sm:p-6 lg:p-8 bg-white border border-slate-200 rounded-2xl shadow-sm">
         
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-6 border-b border-slate-200 pb-5">
           <div class="min-w-0">
@@ -944,7 +944,7 @@
 
     <!-- SECTION 4: COMMAND-LINE CODEBASE AUDITOR & CI/CD WORKBENCH -->
     <section class="mb-16" id="mode4-cicd-workbench">
-      <div class="ztds-card p-6 sm:p-8 bg-white border border-slate-200 rounded-2xl shadow-sm">
+      <div class="ztds-card p-4 sm:p-6 lg:p-8 bg-white border border-slate-200 rounded-2xl shadow-sm">
         
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 border-b border-slate-200 pb-5">
           <div class="min-w-0">
@@ -961,7 +961,7 @@
 
           <!-- Tabs for CLI / Actions -->
           <div class="flex flex-wrap items-center gap-1.5" id="cliWorkbenchTabs">
-            <button id="tabCliQuickstart" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono font-medium">CLI AST Scan</button>
+            <button id="tabCliQuickstart" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white border border-slate-900 text-xs font-mono font-medium">CLI AST Scan</button>
             <button id="tabCliHealthcare" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-mono font-medium">HIPAA Profile</button>
             <button id="tabCliGhAction" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-mono font-medium">GitHub Actions</button>
             <button id="tabCliPreCommit" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-mono font-medium">Pre-Commit Hook</button>
@@ -1094,17 +1094,17 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
   <!-- 5-Column Institutional Light Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# AI DLP & MCP Security Scanner — Zero-Trust PII Audit&#10;Canonical URL: https://ztds.ai/scanner/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -1128,7 +1128,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -1218,7 +1218,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>
@@ -1240,7 +1240,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
     <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] text-slate-200">
       
       <!-- Modal Header (no-print) -->
-      <div class="p-4 sm:p-6 border-b border-slate-800 bg-slate-950 flex items-start justify-between gap-4 no-print">
+      <div class="p-4 sm:p-6 border-b border-slate-800 bg-slate-950 flex items-start justify-between gap-4 no-print shrink-0">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -1260,17 +1260,17 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
       </div>
 
       <!-- Action Toolbar (no-print) -->
-      <div class="px-4 sm:px-6 py-2.5 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono no-print">
+      <div class="px-4 sm:px-6 py-2.5 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono no-print shrink-0">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btnPrintCisoReport" class="btn-trust py-2 px-3 text-xs font-semibold flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[38px]">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
             <span>Print / Save as PDF</span>
           </button>
-          <button type="button" id="btnModalDownloadJson" class="btn-outline py-2 px-3 text-xs font-mono text-slate-200 border-slate-700 hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[38px]">
+          <button type="button" id="btnModalDownloadJson" class="btn-outline-dark py-2 px-3 text-xs font-mono flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[38px]">
             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span>Download JSON Audit Pack</span>
           </button>
-          <button type="button" id="btnCopyCisoReportSummary" class="btn-outline py-2 px-3 text-xs font-mono text-slate-300 border-slate-700 hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[38px]">
+          <button type="button" id="btnCopyCisoReportSummary" class="btn-outline-dark py-2 px-3 text-xs font-mono flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[38px]">
             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
             <span id="copyReportBtnText">Copy Executive Text</span>
           </button>
@@ -1340,7 +1340,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
             <span class="text-xs font-mono text-slate-400">IETF draft-sibiryakov-ztds-protocol</span>
           </div>
           <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="scanner-table-caption-2">
-            <table class="w-full text-left font-mono text-xs border border-slate-800">
+            <table class="ztds-scroll-table-md w-full text-left font-mono text-xs border border-slate-800">
           <caption id="scanner-table-caption-2" class="ztds-sr-only">ZTDS RFC v1.0 Four Core Invariants Runtime Conformance Matrix</caption>
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800 text-xs uppercase">
                 <tr>
@@ -1423,7 +1423,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
             <span class="text-xs font-mono text-slate-400" id="reportInterceptedCount">0 Packets Monitored</span>
           </div>
           <div class="overflow-x-auto max-h-48 border border-slate-800 rounded-lg" tabindex="0" role="region" aria-labelledby="scanner-table-caption-3">
-            <table class="w-full text-left font-mono text-xs">
+            <table class="ztds-scroll-table-md w-full text-left font-mono text-xs">
           <caption id="scanner-table-caption-3" class="ztds-sr-only">Compliance Audit Report Network Socket Interception Evidence Log</caption>
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800 text-xs sticky top-0 uppercase">
                 <tr>
@@ -1485,7 +1485,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
       </div>
 
       <!-- Modal Footer (no-print) -->
-      <div class="px-4 sm:px-6 py-3 border-t border-slate-800 bg-slate-950 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs font-mono no-print">
+      <div class="px-4 sm:px-6 py-3 border-t border-slate-800 bg-slate-950 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs font-mono no-print shrink-0">
         <span class="text-slate-500 text-xs">File this audit report into your GRC / Vendor Risk Management register (SIG Lite, CAIQ, SOC 2).</span>
         <button type="button" id="btnCloseCisoReportBottom" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer min-h-[44px] shrink-0">
           Close Report
@@ -1500,7 +1500,7 @@ All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RA
     <div class="relative w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
       
       <!-- Modal Header -->
-      <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50 flex items-start justify-between">
+      <div class="p-4 sm:p-6 border-b border-slate-100 bg-slate-50 flex items-start justify-between gap-3 shrink-0">
         <div>
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider mb-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Institutional Compliance Memorandum

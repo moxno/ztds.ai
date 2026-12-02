@@ -129,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!modalEl) return;
       this.triggerMap.set(modalEl, document.activeElement);
       modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
       document.body.style.overflow = 'hidden';
       syncBackgroundInert();
 
@@ -229,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Global UX 1: Floating Scroll-to-Top Button for long technical pages
   try {
-    if (!document.getElementById('ztds-back-to-top')) {
+    if (!document.getElementById('ztds-back-to-top') && !document.querySelector('.deck-viewport, footer.sticky.bottom-0')) {
       const backBtn = document.createElement('button');
       backBtn.id = 'ztds-back-to-top';
       backBtn.type = 'button';
@@ -810,7 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cmdBtn.id = 'ztds-cmd-trigger';
       cmdBtn.setAttribute('aria-label', 'Quick Jump Search (Command+K)');
       cmdBtn.setAttribute('title', 'Quick Jump Search (⌘K / Ctrl+K)');
-      cmdBtn.className = 'no-print inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-600 hover:text-slate-900 font-mono text-xs font-medium transition-colors cursor-pointer';
+      cmdBtn.className = 'no-print inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-600 hover:text-slate-900 font-mono text-xs font-medium transition-colors cursor-pointer';
       const cmdSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       cmdSvg.setAttribute('class', 'w-3.5 h-3.5 text-slate-500');
       cmdSvg.setAttribute('fill', 'none');
@@ -879,12 +880,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      const isDarkSlide = Boolean(wrapper.closest('.slide-stage, .slide, .bg-slate-900, .bg-slate-950'));
       const bar = document.createElement('div');
       bar.className = 'no-print flex justify-end mb-1.5';
+      if (wrapper.classList.contains('mt-8')) {
+        wrapper.classList.remove('mt-8');
+        bar.classList.add('mt-8');
+      } else if (wrapper.classList.contains('mt-6')) {
+        wrapper.classList.remove('mt-6');
+        bar.classList.add('mt-6');
+      }
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-label', 'Copy table as Markdown');
-      btn.className = 'ztds-table-copy-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-900 font-mono text-xs font-semibold transition-colors cursor-pointer';
+      btn.className = isDarkSlide
+        ? 'ztds-table-copy-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white font-mono text-xs font-semibold transition-colors cursor-pointer'
+        : 'ztds-table-copy-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-900 font-mono text-xs font-semibold transition-colors cursor-pointer';
       btn.textContent = 'Copy Table (MD)';
 
       btn.addEventListener('click', () => {

@@ -367,7 +367,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -748,7 +748,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
     </div>
 
     <!-- Implementation Tier Demarcation (Vendor-Neutral Standard vs. Production Engine) -->
-    <div class="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 text-white border border-slate-800 shadow-lg">
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border border-slate-800 shadow-lg">
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <div class="xl:col-span-5 space-y-2 min-w-0">
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-xs font-mono text-emerald-300 uppercase tracking-wider">
@@ -806,14 +806,14 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
 
     <!-- Code Integration Recipes Showcase with 10 Canonical Blueprints -->
     <div class="ztds-card bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden scroll-mt-24" id="connectors">
-      <span id="blueprints" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="rag" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="middleware" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="blueprint-langchain" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="blueprint-llamaindex" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="blueprint-crewai" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="blueprint-ollama" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
-      <span id="blueprint-envoy" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
+      <span id="blueprints" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="rag" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="middleware" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="blueprint-langchain" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="blueprint-llamaindex" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="blueprint-crewai" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="blueprint-ollama" class="scroll-mt-24 pointer-events-none h-0 block"></span>
+      <span id="blueprint-envoy" class="scroll-mt-24 pointer-events-none h-0 block"></span>
       <div class="p-6 border-b border-slate-200 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono font-semibold text-emerald-800 mb-2">
@@ -859,7 +859,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 01 &middot; LangChain BaseCallbackHandler Middleware</strong>
             Transparently intercepts prompts and completions across any LCEL chain, ChatOpenAI, ChatAnthropic, or LangGraph agent with zero cleartext network egress.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-langchain-callback.ts</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-langchain-callback.ts</span>
 <span class="text-blue-400">import</span> { BaseCallbackHandler } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@langchain/core/callbacks/base"</span>;
 <span class="text-blue-400">import</span> { LLMResult } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@langchain/core/outputs"</span>;
 <span class="text-blue-400">import</span> { ZTDSEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
@@ -911,7 +911,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 02 &middot; LlamaIndex IngestionPipeline TransformComponent</strong>
             Immunizes vector stores (Pinecone, Qdrant, Chroma, Milvus) against permanent GDPR Article 17 vector poisoning by sanitizing documents before embedding generation.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># ztds_llamaindex_transform.py</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># ztds_llamaindex_transform.py</span>
 <span class="text-blue-400">from</span> typing <span class="text-blue-400">import</span> List, Optional
 <span class="text-blue-400">from</span> llama_index.core.schema <span class="text-blue-400">import</span> BaseNode, TransformComponent
 <span class="text-blue-400">from</span> llama_index.core.ingestion <span class="text-blue-400">import</span> IngestionPipeline
@@ -954,7 +954,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 03 &middot; CrewAI Multi-Agent Role Sanitizer</strong>
             Sanitizes prompts before task delegation between autonomous agents and restores context before final user delivery in volatile host memory.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># ztds_crewai_role_filter.py</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># ztds_crewai_role_filter.py</span>
 <span class="text-blue-400">from</span> crewai <span class="text-blue-400">import</span> Agent, Task, Crew, Process
 <span class="text-blue-400">from</span> privacyscrubber <span class="text-blue-400">import</span> ZTDSEngine
 
@@ -984,7 +984,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 04 &middot; Ollama &amp; Local vLLM Streaming Pipeline</strong>
             High-throughput streaming pipe intercepting incoming chunks, buffering token boundaries, and streaming clean tokens without network leakage.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-ollama-stream.js</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-ollama-stream.js</span>
 <span class="text-blue-400">const</span> { PrivacyScrubberEngine } = <span class="text-blue-400">require</span>(<span class="text-emerald-300">"@privacyscrubber/sdk"</span>);
 
 <span class="text-blue-400">const</span> engine = <span class="text-blue-400">new</span> <span class="text-yellow-300">PrivacyScrubberEngine</span>();
@@ -1021,7 +1021,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 05 &middot; Model Context Protocol (MCP) Stdio Gateway</strong>
             Standard JSON-RPC 2.0 interface for Cursor IDE, Claude Desktop, and Claude Code CLI running locally with zero external network connectivity.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ~/.cursor/mcp.json or claude_desktop_config.json</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ~/.cursor/mcp.json or claude_desktop_config.json</span>
 {
   <span class="text-blue-400">"mcpServers"</span>: {
     <span class="text-blue-400">"privacyscrubber-ztds"</span>: {
@@ -1045,7 +1045,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 06 &middot; Supabase &amp; Pinecone RAG Vector Embeddings Pipeline</strong>
             Guarantees vector stores (Pinecone, Qdrant, Weaviate, pgvector) never index raw PII, preventing vector inversion attacks and enabling GDPR Art. 17 erasure.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-pinecone-rag.ts</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-pinecone-rag.ts</span>
 <span class="text-blue-400">import</span> { Pinecone } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@pinecone-database/pinecone"</span>;
 <span class="text-blue-400">import</span> { OpenAIEmbeddings } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@langchain/openai"</span>;
 <span class="text-blue-400">import</span> { PrivacyScrubberEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
@@ -1082,7 +1082,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 07 &middot; Next.js App Router (Edge Runtime Sanitizer)</strong>
             Ultra-fast (&lt;1ms) serverless middleware sanitizing incoming chat API payloads in Edge volatile memory before dispatching to upstream LLMs.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// app/api/chat/route.ts</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// app/api/chat/route.ts</span>
 <span class="text-blue-400">import</span> { NextRequest, NextResponse } <span class="text-blue-400">from</span> <span class="text-emerald-300">"next/server"</span>;
 <span class="text-blue-400">import</span> { PrivacyScrubberEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
 
@@ -1125,7 +1125,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 08 &middot; API Gateway / Envoy Sidecar Local Proxy</strong>
             Local loopback reverse proxy intercepting outbound LLM traffic, inspecting JSON payload bodies, sanitizing PII in &lt;2ms, and stripping auth headers if unmasked leaks occur.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># envoy-ztds-filter.yaml</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># envoy-ztds-filter.yaml</span>
 static_resources:
   listeners:
   - name: llm_proxy_listener
@@ -1164,7 +1164,7 @@ static_resources:
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 09 &middot; Microservices Kafka / Event Bus Stream Transformer</strong>
             Kafka streaming consumer executing stateless in-RAM transformation on streaming topics before downstream LLM fine-tuning or vector indexing.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-kafka-stream.js</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-kafka-stream.js</span>
 <span class="text-blue-400">const</span> { Kafka } = <span class="text-blue-400">require</span>(<span class="text-emerald-300">"kafkajs"</span>);
 <span class="text-blue-400">const</span> { PrivacyScrubberEngine } = <span class="text-blue-400">require</span>(<span class="text-emerald-300">"@privacyscrubber/sdk"</span>);
 
@@ -1201,7 +1201,7 @@ static_resources:
             <strong class="text-emerald-400 font-sans block mb-0.5">Blueprint 10 &middot; Chrome MV3 Content Script / DOM Textarea Interceptor</strong>
             Hooks directly into any web-based LLM UI (ChatGPT, Claude, Perplexity), replacing sensitive text before DOM form dispatch.
           </div>
-          <pre class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// content-script-ztds.js</span>
+          <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// content-script-ztds.js</span>
 (<span class="text-blue-400">function</span>() {
   <span class="text-blue-400">const</span> engine = window.PrivacyScrubberEngine;
   <span class="text-blue-400">let</span> activeTokenMap = {};
@@ -1226,7 +1226,7 @@ static_resources:
 
     <!-- DEDICATED SECTION: MODEL CONTEXT PROTOCOL (MCP) STDIO ARCHITECTURE -->
     <section class="ztds-card bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 scroll-mt-24" id="mcp">
-      <span id="mcp-gateway" class="scroll-mt-24 pointer-events-none -mt-24 block"></span>
+      <span id="mcp-gateway" class="scroll-mt-24 pointer-events-none h-0 block"></span>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div>
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-semibold text-blue-800 mb-2">
@@ -1609,7 +1609,7 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
       </summary>
       <div class="px-4 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-slate-100 space-y-6">
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch text-xs">
         
         <!-- Step 1 -->
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3">
@@ -1681,7 +1681,7 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
           <span class="text-xs font-mono text-emerald-700 font-semibold shrink-0">Safe Harbor Certified</span>
         </div>
         <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="sdk-table-caption-1">
-          <table class="min-w-full text-xs text-left text-slate-600">
+          <table class="ztds-scroll-table w-full text-xs text-left text-slate-600">
           <caption id="sdk-table-caption-1" class="ztds-sr-only">Developer SDK Regulatory Provision and ZTDS Invariant Mapping</caption>
             <thead class="bg-slate-50 text-xs font-mono uppercase text-slate-500 border-b border-slate-200">
               <tr>
@@ -1938,7 +1938,7 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
     </details>
 
     <!-- Intellectual Property & Patent Protection Block (Collapsible Appendix) -->
-    <details id="sdk-appendix-ip" class="group rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-950 text-white border border-slate-800 shadow-xl overflow-hidden scroll-mt-24">
+    <details id="sdk-appendix-ip" class="group rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white border border-slate-800 shadow-xl overflow-hidden scroll-mt-24">
       <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 select-none min-h-[44px]">
         <div>
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300 uppercase tracking-wider mb-1.5">
@@ -2026,7 +2026,7 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
         <span id="compatibility" class="scroll-mt-24 pointer-events-none block h-0"></span>
 
       <div class="overflow-x-auto rounded-xl border border-slate-200" tabindex="0" role="region" aria-labelledby="sdk-table-caption-2">
-        <table class="min-w-full text-xs text-left">
+        <table class="ztds-scroll-table-lg w-full text-xs text-left">
           <caption id="sdk-table-caption-2" class="ztds-sr-only">AI Agent and RAG Framework Compatibility and Latency Matrix</caption>
           <thead class="bg-slate-100 text-slate-700 uppercase font-mono font-bold text-xs">
             <tr>
@@ -2309,17 +2309,17 @@ jobs:
   <!-- 5-Column Institutional Light Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# Client-Side LLM PII Tokenization SDK & MCP Gateway&#10;Canonical URL: https://ztds.ai/sdk/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -2343,7 +2343,7 @@ jobs:
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -2433,7 +2433,7 @@ jobs:
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>

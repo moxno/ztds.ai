@@ -311,7 +311,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -405,7 +405,7 @@
 
             <!-- Loaded File Pill (Hidden by default) -->
             <div id="fileInfoPill" class="hidden mb-2 p-2 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
-              <div class="flex items-center gap-2 truncate">
+              <div class="flex items-center gap-2 min-w-0 truncate">
                 <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
@@ -431,9 +431,9 @@
 
             <!-- Real-time Token Diagnostics Bar -->
             <div id="tokenDiagnosticsBar" class="mt-2 pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                 <span class="text-slate-400">Segments:</span>
-                <span id="tokenPartsIndicator" class="inline-flex items-center gap-1">
+                <span id="tokenPartsIndicator" class="inline-flex flex-wrap items-center gap-1 min-w-0">
                   <span id="tagPartHeader" class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600 text-xs">Header</span>
                   <span class="text-slate-300">.</span>
                   <span id="tagPartPayload" class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600 text-xs">Payload</span>
@@ -561,7 +561,7 @@
         <div id="resultsCard" class="hidden space-y-6">
 
           <!-- Dynamic Status Banner -->
-          <div id="statusBanner" class="p-6 rounded-2xl border transition-all">
+          <div id="statusBanner" class="p-4 sm:p-6 rounded-2xl border transition-all">
             <div class="flex items-start gap-4">
               <div id="statusIconMount" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
               <div class="flex-1 min-w-0">
@@ -575,7 +575,7 @@
           </div>
 
           <!-- Subject & Metadata Metrics Grid -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
               <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">
                 Audited Subject &amp; Conformance Scope
@@ -593,12 +593,12 @@
 
               <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <div class="text-xs font-mono text-slate-400 uppercase font-bold tracking-wider">Applicant / Authority</div>
-                <div id="metaApplicant" class="text-xs font-semibold text-slate-800 mt-1 truncate"></div>
+                <div id="metaApplicant" class="text-xs font-semibold text-slate-800 mt-1 break-words"></div>
               </div>
 
               <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <div class="text-xs font-mono text-slate-400 uppercase font-bold tracking-wider">Target Product</div>
-                <div id="metaProduct" class="text-xs font-bold text-slate-900 mt-1 truncate"></div>
+                <div id="metaProduct" class="text-xs font-bold text-slate-900 mt-1 break-words"></div>
               </div>
 
               <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
@@ -703,7 +703,7 @@
           </div>
 
           <!-- Verified Trust Seal & Badge Showcase Card (Shown on Valid Cryptographic Attestation) -->
-          <div id="badgeShowcaseCard" class="hidden bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 overflow-hidden relative">
+          <div id="badgeShowcaseCard" class="hidden bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-4 sm:p-6 overflow-hidden relative">
             <div class="flex flex-col gap-5 pb-5 border-b border-slate-800">
               <div class="space-y-1 min-w-0">
                 <div class="flex items-center gap-2">
@@ -759,11 +759,11 @@
             <!-- Embed Code Snippets -->
             <div class="mt-5 grid grid-cols-1 xl:grid-cols-2 gap-4">
               <!-- Markdown Snippet -->
-              <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-col justify-between gap-1.5 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
-                  <span>Markdown Embed (GitHub / GitLab)</span>
+                  <span>Markdown (GitHub / GitLab)</span>
                   <button id="btnCopyBadgeMd" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap">
-                    Copy Markdown
+                    Copy MD
                   </button>
                 </div>
                 <div class="relative">
@@ -778,9 +778,9 @@
               </div>
 
               <!-- HTML Snippet -->
-              <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-col justify-between gap-1.5 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
-                  <span>HTML Embed (Trust Center / Docs)</span>
+                  <span>HTML (Trust Center / Docs)</span>
                   <button id="btnCopyBadgeHtml" type="button" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap">
                     Copy HTML
                   </button>
@@ -842,9 +842,9 @@
         <!-- Level 3: Corporate Members (/companies/) -->
         <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">Level 3 &middot; Organizations</span>
-              <a href="/companies/" class="text-xs font-mono font-semibold text-indigo-700 hover:text-indigo-900">/companies/ &rarr;</a>
+              <a href="/companies/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-indigo-700 hover:text-indigo-900 shrink-0 whitespace-nowrap">/companies/ &rarr;</a>
             </div>
             <h3 id="tier-level-3-corporate-adopters" class="text-base font-bold text-slate-900 mb-1.5 scroll-mt-24">Corporate Adopters &amp; Enterprise Pool</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
@@ -852,24 +852,24 @@
             </p>
             <div class="space-y-2 mb-5">
               <a href="/companies/brandmeweb/" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-colors">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
                   <span>BrandMeWeb</span>
-                  <span class="font-mono text-emerald-700">Level 3 &nearr;</span>
+                  <span class="font-mono text-emerald-700 shrink-0">Level 3 &nearr;</span>
                 </div>
                 <div class="text-xs text-slate-500 mt-0.5">Founding Corporate Member &amp; Audit Partner</div>
               </a>
               <a href="/companies/privacyscrubber/" class="block p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-colors">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
                   <span>PrivacyScrubber</span>
-                  <span class="font-mono text-emerald-700">Level 3 &nearr;</span>
+                  <span class="font-mono text-emerald-700 shrink-0">Level 3 &nearr;</span>
                 </div>
                 <div class="text-xs text-slate-500 mt-0.5">Pioneer Certified Commercial Implementation</div>
               </a>
             </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <a href="/companies/" class="text-xs font-mono font-bold text-slate-900 hover:text-emerald-700 transition-colors">Browse All Companies &rarr;</a>
-            <a href="/apply/" class="text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 shrink-0">Apply for Level 3 &nearr;</a>
+            <a href="/companies/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-bold text-slate-900 hover:text-emerald-700 transition-colors">Browse All Companies &rarr;</a>
+            <a href="/apply/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 shrink-0">Apply for Level 3 &nearr;</a>
           </div>
         </div>
 
@@ -878,7 +878,7 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">Level 2 &middot; Software &amp; SDKs</span>
-              <a href="/registry/" class="text-xs font-mono font-semibold text-sky-700 hover:text-sky-900 shrink-0">/registry/ &rarr;</a>
+              <a href="/registry/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-sky-700 hover:text-sky-900 shrink-0 whitespace-nowrap">/registry/ &rarr;</a>
             </div>
             <h3 id="tier-level-2-software-engines" class="text-base font-bold text-slate-900 mb-1.5 scroll-mt-24">Verified Software &amp; SDK Engines</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
@@ -902,8 +902,8 @@
             </div>
           </div>
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <a href="/registry/" class="text-xs font-mono font-bold text-slate-900 hover:text-emerald-700 transition-colors">Explore Software Registry &rarr;</a>
-            <a href="/sdk/" class="text-xs font-mono font-semibold text-sky-700 hover:text-sky-800 shrink-0">SDK Docs &nearr;</a>
+            <a href="/registry/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-bold text-slate-900 hover:text-emerald-700 transition-colors">Explore Software Registry &rarr;</a>
+            <a href="/sdk/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-sky-700 hover:text-sky-800 shrink-0">SDK Docs &nearr;</a>
           </div>
         </div>
 
@@ -921,8 +921,8 @@
             <div class="space-y-2 mb-5">
               <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
-                  <a href="https://barrelswood.com/contact-us/" target="_blank" rel="noopener" class="hover:text-emerald-700 underline decoration-slate-300 underline-offset-2">barrelswood.com &nearr;</a>
-                  <a href="/verify/?domain=barrelswood.com" class="font-mono text-emerald-700 hover:text-emerald-900 font-bold shrink-0">Verify Cert &rarr;</a>
+                  <a href="https://barrelswood.com/contact-us/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-emerald-700 underline decoration-slate-300 underline-offset-2">barrelswood.com &nearr;</a>
+                  <a href="/verify/?domain=barrelswood.com" class="inline-flex items-center min-h-[44px] sm:min-h-0 font-mono text-emerald-700 hover:text-emerald-900 font-bold shrink-0">Verify Cert &rarr;</a>
                 </div>
                 <div class="text-xs text-slate-600 mt-0.5">BarrelsWood B2B Intake &middot; Smart CRM + Zero-PII MySQL + #ztds_seal</div>
               </div>
@@ -1039,17 +1039,17 @@
   <!-- Institutional Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# Cryptographic Certificate Validator — ZTDS.ai&#10;Canonical URL: https://ztds.ai/verify/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -1073,7 +1073,7 @@
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -1163,7 +1163,7 @@
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>
@@ -1183,7 +1183,7 @@
           <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
           <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">Official Certificate of Conformance (A4)</span>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <button
             id="btnPrintCertAction"
             type="button"
@@ -1205,9 +1205,9 @@
       </div>
 
       <!-- Scrollable Container for Preview -->
-      <div class="overflow-y-auto p-4 sm:p-8 bg-slate-100 flex justify-center">
+      <div class="overflow-y-auto p-4 sm:p-8 bg-slate-100 flex items-start justify-center">
         <!-- Printable Certificate Sheet (Strict A4 Layout) -->
-        <div id="certificatePrintArea" class="w-full max-w-[794px] bg-white border-2 border-slate-900 p-4 sm:p-12 print:p-10 shadow-md relative text-slate-900 font-sans flex flex-col justify-between min-h-[1050px]">
+        <div id="certificatePrintArea" class="w-full max-w-[794px] bg-white border-2 border-slate-900 p-4 sm:p-12 print:p-10 shadow-md relative text-slate-900 font-sans flex flex-col justify-between sm:min-h-[960px] print:min-h-[1050px]">
           <!-- Inner Decorative Border -->
           <div class="border border-slate-300 p-4 sm:p-6 print:p-6 flex flex-col justify-between h-full relative">
             

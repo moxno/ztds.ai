@@ -719,7 +719,7 @@ async function ingestDocument(patientDoc: string) {
         );
 
         const meta = document.createElement('div');
-        meta.className = 'grid grid-cols-2 gap-1.5 pt-1 text-xs text-rose-300';
+        meta.className = 'grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-xs text-rose-300';
         const m1 = document.createElement('div');
         const m1Strong = document.createElement('strong');
         m1Strong.textContent = scenario.name;
@@ -1334,7 +1334,7 @@ fi`
           airplaneStatusLabel.className = "text-xs font-mono text-sky-400 font-bold";
           airplaneActiveBanner.classList.remove('hidden');
           metricAirplaneState.innerText = "Air-Gapped";
-          metricAirplaneState.className = "text-sky-400 font-mono font-extrabold text-base mt-0.5";
+          metricAirplaneState.className = "text-sky-800 font-bold";
           metricSocketBoundary.innerText = "SCIF Enclave";
           appendPacketLog("OFFLINE EVENT", "Kernel Air-Gap", "WAN NIC Disabled (Airplane Mode)", "0.00 Bytes", "ISOLATION ACTIVE", true);
         } else {
@@ -1344,7 +1344,7 @@ fi`
           airplaneStatusLabel.className = "text-xs font-mono text-slate-400 font-bold";
           airplaneActiveBanner.classList.add('hidden');
           metricAirplaneState.innerText = "100% Offline";
-          metricAirplaneState.className = "text-sky-700 font-mono font-extrabold text-base mt-0.5";
+          metricAirplaneState.className = "text-sky-700 font-bold";
           metricSocketBoundary.innerText = "Air-Gapped RAM";
           appendPacketLog("ONLINE EVENT", "Localhost", "WAN Socket Interceptor Re-engaged", "0.00 Bytes", "MONITOR ACTIVE", true);
         }
@@ -1573,6 +1573,15 @@ Public Verification: https://ztds.ai/verify/`;
         const el = document.getElementById(btn);
         if (el) {
           el.addEventListener('click', () => {
+            codePresets.forEach(({ btn: bId }) => {
+              const pEl = document.getElementById(bId);
+              if (!pEl) return;
+              const isAct = bId === btn;
+              pEl.setAttribute('aria-pressed', String(isAct));
+              pEl.className = isAct
+                ? 'px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-medium transition-colors'
+                : 'px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-medium transition-colors';
+            });
             linterCodeInput.value = CODE_PRESETS[key];
             linterLineCount.innerText = `${linterCodeInput.value.split('\n').length} lines`;
             runCodeAnalysis();
@@ -1596,7 +1605,7 @@ Public Verification: https://ztds.ai/verify/`;
               const tabEl = document.getElementById(t.id);
               if (tabEl) {
                 tabEl.className = t.id === id 
-                  ? "px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono font-medium"
+                  ? "px-2.5 py-1.5 rounded-lg bg-slate-900 text-white border border-slate-900 text-xs font-mono font-medium"
                   : "px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-mono font-medium";
               }
             });
@@ -1916,7 +1925,7 @@ Public Verification: https://ztds.ai/verify/`;
         viewCiso.setAttribute('role', 'tabpanel');
         viewCiso.setAttribute('aria-labelledby', 'btnM0RoleCiso');
         const vcTop = mk('div', 'flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800');
-        const vcTopLeft = mk('div');
+        const vcTopLeft = mk('div', 'min-w-0');
         const vcCit = mk('p', 'text-xs text-slate-400 mt-0.5', ind.cisoCitation || 'Excludes sanitization subprocessor scope under GDPR Article 28.');
         vcCit.id = 'm0CisoCitation';
         const vcExec = mk('div', 'text-xs text-emerald-200/90 mt-2.5 p-2.5 rounded-lg bg-emerald-950/50 border border-emerald-800/60 leading-relaxed font-sans', ev.cisoExecutiveSummary || 'Architectural audit confirms zero-trust In-RAM sanitization removes data processor obligations and guarantees 0.00 B cleartext WAN egress.');
@@ -1927,7 +1936,7 @@ Public Verification: https://ztds.ai/verify/`;
           vcCit,
           vcExec
         );
-        const vcTopBtns = mk('div', 'flex flex-wrap items-center gap-2');
+        const vcTopBtns = mk('div', 'flex flex-wrap items-center gap-2 sm:shrink-0');
         const dlMemoBtn = mk('button', 'btn-trust min-h-[44px] sm:min-h-[34px] inline-flex items-center text-xs py-2 px-3.5 font-bold cursor-pointer', 'Download CISO Memo (.md)');
         dlMemoBtn.id = 'btnDownloadCisoMemo'; dlMemoBtn.type = 'button';
         const prMemoBtn = mk('button', 'min-h-[44px] sm:min-h-[34px] inline-flex items-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono font-medium transition-colors cursor-pointer', 'Print Brief (PDF)');
@@ -1991,7 +2000,7 @@ Public Verification: https://ztds.ai/verify/`;
         vdTop.append(vdTopLeft, fwTabs);
 
         const instBar = mk('div', 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-slate-900 border border-slate-800 mb-3 text-xs font-mono');
-        const instLeft = mk('div', 'flex items-center gap-2 text-slate-300 truncate min-w-0');
+        const instLeft = mk('div', 'flex items-center gap-2 text-slate-300 overflow-x-auto whitespace-nowrap min-w-0');
         const instCmd = mk('span', '', (ev.blueprints && ev.blueprints[ev.recommendedVector]?.installCommand) || 'npm i @privacyscrubber/sdk');
         instCmd.id = 'm0InstallCmd';
         instLeft.append(mk('span', 'text-emerald-400 font-bold', '$'), instCmd);
@@ -2030,10 +2039,10 @@ Public Verification: https://ztds.ai/verify/`;
 
         // LEVEL 3: TECHNICAL BREAKDOWN ACCORDION
         const detailsEl = mk('details', 'group rounded-2xl bg-white border border-slate-200 shadow-xs mb-6 overflow-hidden transition-colors');
-        const summaryEl = mk('summary', 'min-h-[44px] flex items-center justify-between p-4 sm:p-5 cursor-pointer text-xs sm:text-sm font-mono font-bold text-slate-800 hover:text-slate-900 select-none');
-        const sumLeft = mk('div', 'flex items-center gap-2');
-        sumLeft.append(mk('span', 'w-2 h-2 rounded-full bg-emerald-500'), mk('span', '', 'Technical Breakdown: Architectural Topology Comparison & CI/CD Audit Gate'));
-        summaryEl.append(sumLeft, mk('span', 'text-slate-400 group-open:rotate-180 transition-transform duration-200 font-bold', '\u2193'));
+        const summaryEl = mk('summary', 'min-h-[44px] flex items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer text-xs sm:text-sm font-mono font-bold text-slate-800 hover:text-slate-900 select-none');
+        const sumLeft = mk('div', 'flex items-center gap-2 min-w-0');
+        sumLeft.append(mk('span', 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'), mk('span', '', 'Technical Breakdown: Architectural Topology Comparison & CI/CD Audit Gate'));
+        summaryEl.append(sumLeft, mk('span', 'text-slate-400 group-open:rotate-180 transition-transform duration-200 font-bold shrink-0', '\u2193'));
         const detailsBody = mk('div', 'p-5 pt-2 border-t border-slate-200 space-y-5');
         detailsBody.appendChild(dagElement);
 
@@ -2255,7 +2264,7 @@ Public Verification: https://ztds.ai/verify/`;
         footLabel.className = 'text-xs font-mono font-semibold';
         footLabel.textContent = 'Deploy Standard Architecture:';
         const btnWrap = document.createElement('div');
-        btnWrap.className = 'flex items-center gap-2';
+        btnWrap.className = 'flex flex-wrap items-center gap-2';
         const aCore = document.createElement('a');
         aCore.href = '/sdk/';
         aCore.className = 'btn-outline text-xs py-1.5 px-3';

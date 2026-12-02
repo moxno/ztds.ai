@@ -226,9 +226,9 @@ function hero({ crumbs, badge, h1, lead }) {
 `;
 }
 
-function section(id, title, inner, alt) {
+function section(id, title, inner, alt, containerClass = 'max-w-4xl') {
   return `    <section class="py-7 sm:py-9 border-b border-slate-200 ${alt ? 'bg-white' : 'bg-[#f8fafc]'}">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="${containerClass} mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="${id}" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">${esc(title)}</h2>
         ${inner}
       </div>
@@ -272,9 +272,12 @@ const UL = (items) =>
 function faqSection(faq, alt = false) {
   const items = faq
     .map(
-      (f, i) => `<details id="faq-${i + 1}" class="group rounded-xl border border-slate-200 bg-white p-4 mb-3">
-          <summary class="cursor-pointer text-sm sm:text-base font-semibold text-slate-900">${esc(f.q)}</summary>
-          <p class="mt-3 text-sm text-slate-700 leading-relaxed">${esc(f.a)}</p>
+      (f, i) => `<details id="faq-${i + 1}" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>${esc(f.q)}</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">${esc(f.a)}</p>
         </details>`
     )
     .join('\n        ');
@@ -283,7 +286,7 @@ function faqSection(faq, alt = false) {
 
 function related(links, alt = true) {
   const items = links
-    .map((l) => `<li><a href="${l.url}" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">${esc(l.name)}</a> &mdash; ${esc(l.note)}</li>`)
+    .map((l) => `<li><a href="${l.url}" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">${esc(l.name)}</a> &mdash; ${esc(l.note)}</li>`)
     .join('');
   return section(
     'related-resources',
@@ -395,7 +398,7 @@ for (const pg of PAGES) {
       h1: HUB.h1,
       lead: HUB.lead
     }) +
-    section('mappings-index', 'Framework Mappings Index', `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">\n        ${cards}\n      </div>`, true) +
+    section('mappings-index', 'Framework Mappings Index', `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">\n        ${cards}\n      </div>`, true, 'max-w-6xl') +
     section('method', 'Mapping Method', HUB.method.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + '\n        ' + SCOPE_NOTICE, false) +
     faqSection(HUB.faq, true) +
     related(HUB.related, false) +

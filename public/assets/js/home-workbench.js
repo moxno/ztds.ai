@@ -220,8 +220,8 @@
           document.querySelectorAll('.home-preset-chip').forEach((chip) => {
             const active = chip.id === id;
             chip.className = active
-              ? 'home-preset-chip px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer transition-colors'
-              : 'home-preset-chip px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 border border-slate-700 cursor-pointer transition-colors';
+              ? 'home-preset-chip px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer transition-colors'
+              : 'home-preset-chip px-2.5 py-1.5 rounded-md text-xs font-mono font-medium bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 border border-slate-700 cursor-pointer transition-colors';
           });
           inputArea.value = PRESETS[key];
           sanitizeInRam(inputArea.value);
@@ -289,8 +289,8 @@
           isAirplaneMode = !isAirplaneMode;
           airplaneBtn.setAttribute('aria-pressed', isAirplaneMode ? 'true' : 'false');
           airplaneBtn.className = isAirplaneMode
-            ? 'inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-xs font-mono font-semibold text-emerald-300 transition-colors cursor-pointer self-start sm:self-auto'
-            : 'inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-amber-500/40 bg-slate-800 hover:bg-slate-700 text-xs font-mono font-semibold text-amber-300 transition-colors cursor-pointer self-start sm:self-auto';
+            ? 'inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-xs font-mono font-semibold text-emerald-300 transition-colors cursor-pointer self-start sm:self-auto'
+            : 'inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-amber-500/40 bg-slate-800 hover:bg-slate-700 text-xs font-mono font-semibold text-amber-300 transition-colors cursor-pointer self-start sm:self-auto';
           if (airplaneNotice) airplaneNotice.classList.toggle('hidden', !isAirplaneMode);
           if (airplaneDot) {
             airplaneDot.className = isAirplaneMode

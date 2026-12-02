@@ -301,7 +301,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -372,41 +372,50 @@
     <section class="py-7 sm:py-9 border-b border-slate-200 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="frequently-asked-questions" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Frequently Asked Questions</h2>
-        <details id="faq-1" class="group rounded-xl border border-slate-200 bg-white p-4 mb-3">
-          <summary class="cursor-pointer text-sm sm:text-base font-semibold text-slate-900">Which OWASP item covers sensitive data leaving through prompts?</summary>
-          <p class="mt-3 text-sm text-slate-700 leading-relaxed">In the 2025 OWASP Top 10 for LLM Applications, Sensitive Information Disclosure is LLM02:2025. Pre-egress tokenization reduces the amount of sensitive data that reaches a provider, which narrows the input-side exposure that LLM02 describes.</p>
+        <details id="faq-1" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>Which OWASP item covers sensitive data leaving through prompts?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">In the 2025 OWASP Top 10 for LLM Applications, Sensitive Information Disclosure is LLM02:2025. Pre-egress tokenization reduces the amount of sensitive data that reaches a provider, which narrows the input-side exposure that LLM02 describes.</p>
         </details>
-        <details id="faq-2" class="group rounded-xl border border-slate-200 bg-white p-4 mb-3">
-          <summary class="cursor-pointer text-sm sm:text-base font-semibold text-slate-900">Does ZTDS stop an LLM from leaking training data?</summary>
-          <p class="mt-3 text-sm text-slate-700 leading-relaxed">No. ZTDS operates before data leaves the client. It cannot control what a model memorized during training or what it generates; output filtering and provider assurances address that path.</p>
+        <details id="faq-2" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>Does ZTDS stop an LLM from leaking training data?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">No. ZTDS operates before data leaves the client. It cannot control what a model memorized during training or what it generates; output filtering and provider assurances address that path.</p>
         </details>
-        <details id="faq-3" class="group rounded-xl border border-slate-200 bg-white p-4 mb-3">
-          <summary class="cursor-pointer text-sm sm:text-base font-semibold text-slate-900">How is the control evidenced to an auditor?</summary>
-          <p class="mt-3 text-sm text-slate-700 leading-relaxed">The sanitization step can emit a local SHA-256 compliance receipt listing entity categories and counts. The receipt contains no original values, so it can be shared with auditors without creating a new disclosure.</p>
+        <details id="faq-3" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>How is the control evidenced to an auditor?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">The sanitization step can emit a local SHA-256 compliance receipt listing entity categories and counts. The receipt contains no original values, so it can be shared with auditors without creating a new disclosure.</p>
         </details>
       </div>
     </section>
     <section class="py-7 sm:py-9 border-b border-slate-200 bg-[#f8fafc]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="related-resources" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Related Specifications and Tools</h2>
-        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed"><li><a href="/standard/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Zero-Trust Data Sanitization (ZTDS RFC v1.0)</a> &mdash; The four invariants referenced on this page.</li><li><a href="/benchmarks/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">AI DLP Latency Benchmark (2026)</a> &mdash; In-RAM surrogate latency vs. cloud DLP proxy benchmarks.</li><li><a href="/whitepaper/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Zero-Egress AI Architecture Whitepaper</a> &mdash; Formal data-plane proofs, entropy bounds, and breach analysis.</li><li><a href="/scanner/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Perimeter Scanner</a> &mdash; Browser-based egress audit with local receipts.</li><li><a href="/compliance/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Global Regulatory Compliance Matrix</a> &mdash; Cross-framework statutory mapping.</li><li><a href="/frameworks/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Framework Mappings Hub</a> &mdash; All framework mappings in one index.</li><li><a href="/frameworks/nist-ai-rmf-generative-ai-profile-pii/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">NIST AI RMF Generative AI Profile</a> &mdash; Places ZTDS across GOVERN, MAP, MEASURE, and MANAGE for generative AI data privacy risk.</li><li><a href="/frameworks/eu-ai-act-article-10-data-governance/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">EU AI Act Article 10 Data Governance</a> &mdash; Describes how pre-ingestion sanitization supports Article 10 data governance practices.</li><li><a href="/frameworks/gdpr-article-25-32-ai-prompts/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">GDPR Articles 25 and 32 for AI Prompts</a> &mdash; Explains data protection by design and security of processing for prompts sent to AI providers.</li><li><a href="/frameworks/hipaa-safe-harbor-llm-prompts/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">HIPAA Safe Harbor for LLM Prompts</a> &mdash; Shows how 18-identifier removal applies to clinical text sent to language models.</li><li><a href="/frameworks/mcp-stdio-pii-sanitization/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">MCP stdio PII Sanitization</a> &mdash; Describes a local gateway that sanitizes JSON-RPC traffic over the MCP stdio transport.</li><li><a href="/frameworks/rag-pipeline-pii-sanitization/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">RAG Pipeline PII Sanitization</a> &mdash; Places sanitization at ingestion, retrieval, and prompt assembly stages of a RAG pipeline.</li><li><a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Client-Side Sanitization vs Proxy DLP</a> &mdash; Compares client-side in-memory sanitization with network proxy and cloud DLP approaches.</li><li><a href="/frameworks/ai-agent-credential-leakage-prevention/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">AI Agent Credential Leakage Prevention</a> &mdash; Controls for preventing API keys, tokens, and session credentials from leaking through AI coding agents, MCP tools, and telemetry traces.</li></ul>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed"><li><a href="/standard/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Zero-Trust Data Sanitization (ZTDS RFC v1.0)</a> &mdash; The four invariants referenced on this page.</li><li><a href="/benchmarks/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">AI DLP Latency Benchmark (2026)</a> &mdash; In-RAM surrogate latency vs. cloud DLP proxy benchmarks.</li><li><a href="/whitepaper/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Zero-Egress AI Architecture Whitepaper</a> &mdash; Formal data-plane proofs, entropy bounds, and breach analysis.</li><li><a href="/scanner/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Perimeter Scanner</a> &mdash; Browser-based egress audit with local receipts.</li><li><a href="/compliance/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Global Regulatory Compliance Matrix</a> &mdash; Cross-framework statutory mapping.</li><li><a href="/frameworks/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Framework Mappings Hub</a> &mdash; All framework mappings in one index.</li><li><a href="/frameworks/nist-ai-rmf-generative-ai-profile-pii/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">NIST AI RMF Generative AI Profile</a> &mdash; Places ZTDS across GOVERN, MAP, MEASURE, and MANAGE for generative AI data privacy risk.</li><li><a href="/frameworks/eu-ai-act-article-10-data-governance/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">EU AI Act Article 10 Data Governance</a> &mdash; Describes how pre-ingestion sanitization supports Article 10 data governance practices.</li><li><a href="/frameworks/gdpr-article-25-32-ai-prompts/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">GDPR Articles 25 and 32 for AI Prompts</a> &mdash; Explains data protection by design and security of processing for prompts sent to AI providers.</li><li><a href="/frameworks/hipaa-safe-harbor-llm-prompts/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">HIPAA Safe Harbor for LLM Prompts</a> &mdash; Shows how 18-identifier removal applies to clinical text sent to language models.</li><li><a href="/frameworks/mcp-stdio-pii-sanitization/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">MCP stdio PII Sanitization</a> &mdash; Describes a local gateway that sanitizes JSON-RPC traffic over the MCP stdio transport.</li><li><a href="/frameworks/rag-pipeline-pii-sanitization/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">RAG Pipeline PII Sanitization</a> &mdash; Places sanitization at ingestion, retrieval, and prompt assembly stages of a RAG pipeline.</li><li><a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Client-Side Sanitization vs Proxy DLP</a> &mdash; Compares client-side in-memory sanitization with network proxy and cloud DLP approaches.</li><li><a href="/frameworks/ai-agent-credential-leakage-prevention/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">AI Agent Credential Leakage Prevention</a> &mdash; Controls for preventing API keys, tokens, and session credentials from leaking through AI coding agents, MCP tools, and telemetry traces.</li></ul>
       </div>
     </section>
   </main>
 
     <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# OWASP LLM02 Sensitive Information Disclosure: PII Controls&#10;Canonical URL: https://ztds.ai/frameworks/owasp-llm02-sensitive-information-disclosure/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -430,7 +439,7 @@
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -520,7 +529,7 @@
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>

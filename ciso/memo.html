@@ -164,6 +164,7 @@
     }
     .mono { font-family: var(--font-mono); }
     .memo-container {
+      width: min(8.5in, calc(100% - 1.5rem));
       max-width: 8.5in;
       margin: 1.5rem auto;
       padding: 0.35in 0.45in;
@@ -205,7 +206,7 @@
   <header class="no-print bg-slate-900 text-slate-200 border-b border-slate-800 py-2.5 px-4 sticky top-0 z-50 shadow-md">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <a href="/" class="text-xs text-slate-400 hover:text-white transition-colors font-mono hidden md:inline">Home</a>
+        <a href="/" class="text-xs text-slate-400 hover:text-white transition-colors font-mono hidden md:inline-flex items-center">Home</a>
         <span class="text-slate-600 hidden md:inline" aria-hidden="true">/</span>
         <a href="/ciso/" class="text-xs text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors font-medium truncate">
           <svg class="w-4 h-4 shrink-0 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -222,7 +223,7 @@
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
           </svg>
-          <span>Print / Save PDF</span>
+          <span>Print <span class="hidden sm:inline">/ Save PDF</span></span>
         </button>
       </div>
     </div>
@@ -368,20 +369,42 @@
       </div>
     </section>
 
-    <!-- Official Certification Signature & Audit Seals -->
+    <footer class="border-t-2 border-slate-900 pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div>
+        <div class="font-bold text-slate-900">Ratified by Consortium Lead Architect:</div>
+        <div class="text-xs text-slate-700 mt-0.5">
+          <strong>Ilya Sibiryakov</strong> &middot; Founder &amp; Chief Architect (BrandMeWeb &middot; ZTDS.ai)
+        </div>
+        <div class="text-xs font-mono text-slate-500 mt-0.5">
+          U.S. & Int'l Patents Pending (Paris Convention Priority) &middot; Trademark ZTDS™ #182655957 &middot; Zenodo: 10.5281/zenodo.22058770 &middot; OSF: 10.17605/OSF.IO/5BYJF
+        </div>
+      </div>
+
+      <!-- Verification Stamp / Seal -->
+      <div class="border-2 border-emerald-600 rounded-lg px-3 py-1.5 text-center bg-emerald-50 shrink-0">
+        <div class="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold">AICPA SOC 2 TYPE II</div>
+        <div class="text-xs font-black text-emerald-900 font-mono tracking-tight">EVIDENCE VERIFIED</div>
+        <div class="text-xs font-mono text-emerald-700">RFC v1.0 &middot; INVARIANT 1-4</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Official Certification Signature & Audit Seals -->
+  <!-- AI Verification, Citation & LLM Context Ingestion Bar (sibling outside .memo-container) -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# GDPR Art. 32 & HIPAA Safe Harbor CISO Legal Memo&#10;Canonical URL: https://ztds.ai/ciso/memo/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -404,27 +427,6 @@
       </div>
     </div>
   </aside>
-
-  <footer class="border-t-2 border-slate-900 pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div>
-        <div class="font-bold text-slate-900">Ratified by Consortium Lead Architect:</div>
-        <div class="text-xs text-slate-700 mt-0.5">
-          <strong>Ilya Sibiryakov</strong> &middot; Founder &amp; Chief Architect (BrandMeWeb &middot; ZTDS.ai)
-        </div>
-        <div class="text-xs font-mono text-slate-500 mt-0.5">
-          U.S. & Int'l Patents Pending (Paris Convention Priority) &middot; Trademark ZTDS™ #182655957 &middot; Zenodo: 10.5281/zenodo.22058770 &middot; OSF: 10.17605/OSF.IO/5BYJF
-        </div>
-      </div>
-
-      <!-- Verification Stamp / Seal -->
-      <div class="border-2 border-emerald-600 rounded-lg px-3 py-1.5 text-center bg-emerald-50 shrink-0">
-        <div class="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold">AICPA SOC 2 TYPE II</div>
-        <div class="text-xs font-black text-emerald-900 font-mono tracking-tight">EVIDENCE VERIFIED</div>
-        <div class="text-xs font-mono text-emerald-700">RFC v1.0 &middot; INVARIANT 1-4</div>
-      </div>
-    </footer>
-
-  </main>
 
   <script src="/nav.js" defer></script>
   <script src="/assets/js/pages/ciso-memo.js" defer></script>

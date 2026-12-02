@@ -463,10 +463,10 @@ function generateProfileHtml(company) {
   </aside>
 
   <!-- Main Content -->
-  <main id="main-content" class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+  <main id="main-content" class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
     
     <!-- Breadcrumbs -->
-    <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-8" aria-label="Breadcrumb">
+    <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-4" aria-label="Breadcrumb">
       <a href="/" class="hover:text-slate-900 transition-colors">ZTDS.ai</a>
       <span class="text-slate-300">/</span>
       <a href="/companies/" class="hover:text-slate-900 transition-colors">Corporate Adopters</a>
@@ -476,9 +476,9 @@ function generateProfileHtml(company) {
 ${simulationBannerHtml}
 
     <!-- Header Section Card -->
-    <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-8 sm:p-10 mb-8 relative overflow-hidden">
+    <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-5 sm:p-7 mb-6 relative overflow-hidden">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-5 border-b border-slate-100">
-        <div class="flex items-center gap-5 min-w-0">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 min-w-0">
           ${logoBoxHtml}
           <div class="min-w-0">
             <div class="flex items-center gap-3 flex-wrap">

@@ -275,7 +275,7 @@
       <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
         Run Free Leak Audit &rarr;
       </a>
-      <a href="/apply/" class="block text-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
         Apply for ZTDS Verified&trade; Seal
       </a>
     </div>
@@ -350,7 +350,7 @@
         
         <!-- Row 1: Certified Implementation Quick-Select + Slug Input (Side-by-Side on Desktop) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div>
+          <div class="flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <label for="registryQuickSelect" class="block text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Certified Implementation Preset
@@ -362,7 +362,7 @@
             <select 
               id="registryQuickSelect" 
               aria-label="Select Certified Implementation"
-              class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-base sm:text-xs font-mono text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white transition-colors touch-target min-h-[44px]"
+              class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-mono text-slate-900 focus:outline-none focus:border-emerald-500 focus:bg-white transition-colors touch-target min-h-[44px]"
             >
               <option value="privacyscrubber-web" selected>PrivacyScrubber Web Platform (privacyscrubber-web)</option>
               <option value="privacyscrubber-extension">PrivacyScrubber Chrome Extension (privacyscrubber-extension)</option>
@@ -383,13 +383,13 @@
             </select>
           </div>
 
-          <div>
+          <div class="flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <label for="slugInput" class="block text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Product Slug or Identifier
               </label>
-              <div id="registryStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> VERIFIED REGISTRY ENTITY
+              <div id="registryStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span> VERIFIED ENTITY
               </div>
             </div>
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
@@ -436,23 +436,23 @@
             Conformance Tier &amp; Invariant Profile
           </span>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs font-mono" id="tierSelector" role="group" aria-labelledby="labelConformanceTier">
-            <button type="button" aria-pressed="true" class="tier-btn active px-3 py-2 rounded-lg border text-center font-bold transition-all bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm touch-target min-h-[44px]" data-tier="VERIFIED">
+            <button type="button" aria-pressed="true" class="tier-btn active flex flex-col items-center justify-center px-2 sm:px-3 py-2 rounded-lg border text-center font-bold transition-all bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm touch-target min-h-[44px]" data-tier="VERIFIED">
               VERIFIED
               <span class="block text-xs font-sans font-normal text-slate-500 mt-0.5">RFC Invariant 1</span>
             </button>
-            <button type="button" aria-pressed="false" class="tier-btn px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="SOVEREIGN">
+            <button type="button" aria-pressed="false" class="tier-btn flex flex-col items-center justify-center px-2 sm:px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="SOVEREIGN">
               SOVEREIGN
               <span class="block text-xs font-sans font-normal text-slate-500 mt-0.5">RFC Invariant 3</span>
             </button>
-            <button type="button" aria-pressed="false" class="tier-btn px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="DPA EXEMPT">
-              ZERO SUBPROCESSORS
+            <button type="button" aria-pressed="false" class="tier-btn flex flex-col items-center justify-center px-2 sm:px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="DPA EXEMPT">
+              NO SUBPROCESSOR
               <span class="block text-xs font-sans font-normal text-slate-500 mt-0.5">RFC Invariant 4</span>
             </button>
-            <button type="button" aria-pressed="false" class="tier-btn px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="AIR-GAPPED">
+            <button type="button" aria-pressed="false" class="tier-btn flex flex-col items-center justify-center px-2 sm:px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="AIR-GAPPED">
               AIR-GAPPED
               <span class="block text-xs font-sans font-normal text-slate-500 mt-0.5">Hardware Isolated</span>
             </button>
-            <button type="button" aria-pressed="false" class="tier-btn px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="SELF-ATTESTED">
+            <button type="button" aria-pressed="false" class="tier-btn flex flex-col items-center justify-center px-2 sm:px-3 py-2 rounded-lg border text-center font-bold transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-300 touch-target min-h-[44px]" data-tier="SELF-ATTESTED">
               SELF-ATTESTED
               <span class="block text-xs font-sans font-normal text-slate-500 mt-0.5">Pre-Attested</span>
             </button>
@@ -533,23 +533,23 @@
     <div class="mb-4">
       <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Pioneer Reference Implementations</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs font-sans">
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-web">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="privacyscrubber-web">
           <div class="text-slate-900 font-bold mb-1">Web Platform</div>
           <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-web</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-extension">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="privacyscrubber-extension">
           <div class="text-slate-900 font-bold mb-1">Chrome Extension</div>
           <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-extension</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-wp-guard">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="privacyscrubber-wp-guard">
           <div class="text-slate-900 font-bold mb-1">WordPress Guard</div>
           <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-wp-guard</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-mcp">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="privacyscrubber-mcp">
           <div class="text-slate-900 font-bold mb-1">MCP Gateway</div>
           <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-mcp</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target min-w-0" data-slug="privacyscrubber-sdk">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="privacyscrubber-sdk">
           <div class="text-slate-900 font-bold mb-1">Developer SDK</div>
           <div class="text-slate-400 font-mono text-xs truncate w-full">privacyscrubber-sdk</div>
         </button>
@@ -559,21 +559,21 @@
     <div class="mb-6">
       <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Canonical Connectors &amp; Gateways</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-sans">
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="langchain-ztds">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="langchain-ztds">
           <div class="text-slate-900 font-bold mb-1">LangChain Callback</div>
-          <div class="text-slate-400 font-mono text-xs">langchain-ztds</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">langchain-ztds</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="llamaindex-ztds">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="llamaindex-ztds">
           <div class="text-slate-900 font-bold mb-1">LlamaIndex Node</div>
-          <div class="text-slate-400 font-mono text-xs">llamaindex-ztds</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">llamaindex-ztds</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="ollama-ztds-filter">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="ollama-ztds-filter">
           <div class="text-slate-900 font-bold mb-1">Ollama Filter</div>
-          <div class="text-slate-400 font-mono text-xs">ollama-ztds-filter</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">ollama-ztds-filter</div>
         </button>
-        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target" data-slug="envoy-ztds-wasm">
+        <button type="button" class="preset-slug ztds-card p-4 bg-white text-left transition-all hover:border-emerald-300 touch-target flex flex-col items-start justify-center min-w-0" data-slug="envoy-ztds-wasm">
           <div class="text-slate-900 font-bold mb-1">Envoy WASM Filter</div>
-          <div class="text-slate-400 font-mono text-xs">envoy-ztds-wasm</div>
+          <div class="text-slate-400 font-mono text-xs truncate w-full">envoy-ztds-wasm</div>
         </button>
       </div>
     </div>
@@ -665,7 +665,7 @@
     </div>
 
     <!-- Section 2: Enterprise Conformance Seals (B2B Trust Stamps) -->
-    <div class="ztds-card p-6 sm:p-10 bg-white border border-slate-200 shadow-sm mb-12">
+    <div class="ztds-card p-4 sm:p-8 bg-white border border-slate-200 shadow-sm mb-12">
       <div class="border-b border-slate-100 pb-6 mb-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-800 mb-2">
           ENTERPRISE COMPLIANCE STAMPS
@@ -680,7 +680,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Verified Implementation Seal -->
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
+        <div class="p-4 sm:p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">RFC v1.0 &middot; Invariant 1</span>
@@ -706,7 +706,7 @@
         </div>
 
         <!-- Sovereign Enclave Seal -->
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
+        <div class="p-4 sm:p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">RFC v1.0 &middot; Invariant 3</span>
@@ -732,7 +732,7 @@
         </div>
 
         <!-- Zero-Subprocessor Utility Seal -->
-        <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
+        <div class="p-4 sm:p-6 bg-slate-50 border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">RFC v1.0 &middot; Invariant 4</span>
@@ -816,17 +816,17 @@
   <!-- 5-Column Institutional Light Footer -->
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# Trust Badge Generator & Dynamic Embedder — ZTDS.ai&#10;Canonical URL: https://ztds.ai/badge/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
@@ -850,7 +850,7 @@
     </div>
   </aside>
 
-  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-10 text-sm">
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
         <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
@@ -940,7 +940,7 @@
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
           <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
           <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
           <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>

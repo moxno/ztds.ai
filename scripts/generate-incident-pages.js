@@ -365,7 +365,7 @@ ${buildJsonLd(page, isHub, HUB, INCIDENTS)}
 </head>
 <body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
   ${chrome.header}
-  <main id="main-content" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+  <main id="main-content" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 ${mainHtml}
   </main>
 
@@ -416,9 +416,9 @@ function renderHubMain(HUB, INCIDENTS) {
           (inc, idx) => {
             const caseNum = String(idx + 1).padStart(2, '0');
             return `
-        <article class="ztds-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:border-emerald-300 transition-colors">
+        <article class="ztds-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 flex flex-col justify-between shadow-sm hover:border-emerald-300 transition-colors">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs font-mono text-emerald-700 font-bold mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-emerald-700 font-bold mb-2">
               <span>CASE ${caseNum}</span>
               <span class="text-slate-500">${escHtml(inc.dateLabel)}</span>
             </div>
@@ -427,14 +427,14 @@ function renderHubMain(HUB, INCIDENTS) {
             </h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-4">${escHtml(inc.heroLead)}</p>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
-            <a href="${escHtml(inc.path)}" class="font-bold text-emerald-700 hover:text-emerald-900 underline">Read Post-Mortem &rarr;</a>
-            <a href="${escHtml(inc.primarySources[0].url)}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-900 underline">Primary Bulletin</a>
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <a href="${escHtml(inc.path)}" class="inline-flex items-center min-h-[44px] sm:min-h-0 font-bold text-emerald-700 hover:text-emerald-900 underline">Read Post-Mortem &rarr;</a>
+            <a href="${escHtml(inc.primarySources[0].url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-slate-500 hover:text-slate-900 underline">Primary Bulletin</a>
           </div>
         </article>`;
           }
         ).join('')}
-        <article class="ztds-card bg-slate-50 rounded-2xl border border-dashed border-slate-300 p-6 flex flex-col justify-between">
+        <article class="ztds-card bg-slate-50 rounded-2xl border border-dashed border-slate-300 p-5 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="text-xs font-mono text-slate-500 font-bold mb-2">LOCAL VERIFICATION</div>
             <h3 id="local-verification" class="text-lg font-bold text-slate-900 mb-2">Test Your Pipeline Before Egress</h3>
@@ -443,14 +443,14 @@ function renderHubMain(HUB, INCIDENTS) {
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-mono">
-            <a href="/scanner/" class="font-bold text-slate-900 underline hover:text-emerald-700">Perimeter Scanner &rarr;</a>
-            <a href="/mcp/" class="font-bold text-slate-900 underline hover:text-emerald-700">MCP Gateway &rarr;</a>
+            <a href="/scanner/" class="inline-flex items-center min-h-[44px] sm:min-h-0 font-bold text-slate-900 underline hover:text-emerald-700">Perimeter Scanner &rarr;</a>
+            <a href="/mcp/" class="inline-flex items-center min-h-[44px] sm:min-h-0 font-bold text-slate-900 underline hover:text-emerald-700">MCP Gateway &rarr;</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10" aria-labelledby="matrix-heading">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-10" aria-labelledby="matrix-heading">
       <h2 id="matrix-heading" class="text-xl font-bold text-slate-900 mb-4">Cross-Incident Control &amp; Boundary Matrix</h2>
       <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Cross-incident counterfactual matrix">
         <table class="ztds-scroll-table-md w-full text-left border-collapse text-sm">
@@ -484,7 +484,7 @@ function renderHubMain(HUB, INCIDENTS) {
       </div>
     </section>
 
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10" aria-labelledby="hub-links-heading">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-10" aria-labelledby="hub-links-heading">
       <h2 id="hub-links-heading" class="text-xl font-bold text-slate-900 mb-3">Primary Advisories &amp; Architecture References</h2>
       <p class="text-sm text-slate-600 mb-5">
         Inspect vendor security advisories directly alongside RFC v1.0 conformance specifications and commercial implementation directories.
@@ -563,7 +563,7 @@ function renderIncidentMain(inc, idx, allIncidents) {
   const companionHtml =
     inc.companionAdvisory && inc.companionAdvisory.url
       ? `
-          <a href="${escHtml(inc.companionAdvisory.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold">
+          <a href="${escHtml(inc.companionAdvisory.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold">
             ${escHtml(inc.companionAdvisory.title)} &rarr;
           </a>`
       : '';
@@ -603,13 +603,13 @@ function renderIncidentMain(inc, idx, allIncidents) {
         </p>
       </section>
 
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="sources-heading">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8" aria-labelledby="sources-heading">
         <h2 id="sources-heading" class="text-xl font-bold text-slate-900 mb-3">Verified Primary Sources &amp; Timeline</h2>
         <div class="flex flex-wrap gap-3 mb-5 text-xs font-mono">
           ${inc.primarySources
             .map(
               s => `
-          <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-800 border border-slate-200 hover:border-emerald-300 font-semibold">
+          <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-800 border border-slate-200 hover:border-emerald-300 font-semibold">
             ${escHtml(s.label)} &rarr;
           </a>`
             )
@@ -646,7 +646,7 @@ function renderIncidentMain(inc, idx, allIncidents) {
 
       ${buildDiagramSvg(inc.diagram)}
 
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="invariants-heading">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8" aria-labelledby="invariants-heading">
         <h2 id="invariants-heading" class="text-xl font-bold text-slate-900 mb-4">ZTDS RFC v1.0 Counterfactual Mapping</h2>
         <div class="overflow-x-auto" tabindex="0" role="region" aria-label="ZTDS RFC v1.0 counterfactual invariant mapping">
           <table class="ztds-scroll-table w-full text-left border-collapse text-sm">
@@ -676,7 +676,7 @@ function renderIncidentMain(inc, idx, allIncidents) {
         </div>
       </section>
 
-      <section class="bg-amber-50/70 rounded-2xl border border-amber-200 p-6 sm:p-8 mb-8" aria-labelledby="limits-heading">
+      <section class="bg-amber-50/70 rounded-2xl border border-amber-200 p-5 sm:p-7 mb-8" aria-labelledby="limits-heading">
         <h2 id="limits-heading" class="text-xl font-bold text-slate-900 mb-3">What ZTDS Does NOT Prevent</h2>
         <p class="text-sm text-slate-700 mb-3">
           ZTDS enforces pre-egress payload confidentiality. It complements — rather than replaces — infrastructure isolation, identity controls, and package integrity checks:
@@ -686,7 +686,7 @@ function renderIncidentMain(inc, idx, allIncidents) {
         </ul>
       </section>
 
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="replay-heading">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8" aria-labelledby="replay-heading">
         <h2 id="replay-heading" class="text-xl font-bold text-slate-900 mb-3">Reproducible Synthetic Replay &amp; CLI Audit</h2>
         <p class="text-sm text-slate-600 mb-4">
           Verify tokenization behavior locally using the Apache-2.0 CLI conformance check or the Python reference package with synthetic test fixtures:
@@ -704,19 +704,19 @@ function renderIncidentMain(inc, idx, allIncidents) {
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="legal-heading">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-8" aria-labelledby="legal-heading">
         <h2 id="legal-heading" class="text-xl font-bold text-slate-900 mb-3">Statutory Risk Minimization &amp; Safe Harbor Framing</h2>
         <p class="text-sm text-slate-700 leading-relaxed mb-4">
           ${escHtml(inc.statutoryNote)}
         </p>
         <div class="flex flex-wrap gap-3 text-xs font-mono">
-          <a href="/ciso/" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800">Download CISO Zero-DPA Pack &rarr;</a>
-          <a href="/registry/" class="px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold hover:bg-emerald-100">Explore ZTDS Verified Implementations &rarr;</a>
-          <a href="https://privacyscrubber.com/pricing/?utm_source=ztds_incidents" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-white text-slate-800 border border-slate-300 font-semibold hover:border-slate-500">Evaluate PrivacyScrubber Commercial Suite &rarr;</a>
+          <a href="/ciso/" class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800">Download CISO Zero-DPA Pack &rarr;</a>
+          <a href="/registry/" class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold hover:bg-emerald-100">Explore ZTDS Verified Implementations &rarr;</a>
+          <a href="https://privacyscrubber.com/pricing/?utm_source=ztds_incidents" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-lg bg-white text-slate-800 border border-slate-300 font-semibold hover:border-slate-500">Evaluate PrivacyScrubber Commercial Suite &rarr;</a>
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8" aria-labelledby="related-heading">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7" aria-labelledby="related-heading">
         <h2 id="related-heading" class="text-xl font-bold text-slate-900 mb-3">Related Incident Briefs &amp; Technical Specifications</h2>
         <p class="text-sm text-slate-600 mb-4">
           Continue exploring verified counterfactual post-mortems, trust boundaries, and developer tooling across ZTDS.ai:

@@ -232,6 +232,19 @@
         padding: 1.75rem 2rem;
       }
     }
+    @media screen and (min-width: 1024px) and (max-width: 1279px) {
+      .slide-stage {
+        justify-content: flex-start;
+      }
+      .slide {
+        aspect-ratio: auto;
+        max-height: none;
+        min-height: 0;
+        border-radius: 1rem;
+        padding: 1.75rem 2.25rem;
+        gap: 1rem;
+      }
+    }
 
     /* Print / PDF Mode */
     @page {
@@ -334,7 +347,7 @@
         </div>
 
         <!-- Speaker Notes Button -->
-        <button id="toggle-notes-btn" type="button" aria-label="Toggle Presenter Notes (N)" class="touch-target px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition flex items-center gap-1.5" title="Toggle Presenter Notes (N)">
+        <button id="toggle-notes-btn" type="button" aria-expanded="false" aria-controls="notes-drawer" aria-label="Toggle Presenter Notes (N)" class="touch-target px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition flex items-center gap-1.5" title="Toggle Presenter Notes (N)">
           <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span class="hidden sm:inline">Notes <kbd class="text-xs text-slate-400 bg-white/5 px-1 py-0.5 rounded">N</kbd></span>
         </button>
@@ -378,7 +391,7 @@
             Deploy LLMs, agents, and RAG pipelines with <strong class="text-white font-semibold">Provable Zero Cleartext Egress</strong>, <strong class="text-emerald-400 font-semibold">Zero Sanitization Subprocessors</strong>, and <strong class="text-white font-semibold">GDPR Art. 32 Safe Harbor</strong>.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-white/10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-white/10">
             <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/5">
               <div class="text-xs font-mono uppercase text-slate-400">Data Egress</div>
               <div class="text-xl font-bold font-mono text-emerald-400 mt-0.5">0.00 Bytes</div>
@@ -501,7 +514,7 @@
             Cloud DLP solutions (Netskope, Nightfall, AWS Macie) were engineered for asynchronous email archiving, not sub-second multi-agent LLM reasoning chains:
           </p>
 
-          <div class="overflow-x-auto rounded-xl border border-white/10 bg-black/40 mb-4" tabindex="0" role="region" aria-labelledby="deck-table-caption-1">
+          <div class="ztds-scroll-table rounded-xl border border-white/10 bg-black/40 mb-4" tabindex="0" role="region" aria-labelledby="deck-table-caption-1">
             <table class="w-full text-left text-xs border-collapse">
           <caption id="deck-table-caption-1" class="ztds-sr-only">Executive Architecture Comparison: Legacy Cloud DLP Proxy vs. ZTDS Local Engine</caption>
               <thead>
@@ -659,26 +672,26 @@
           </p>
 
           <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-xs mb-4 overflow-x-auto">
-            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-center md:min-w-[750px]">
-              <div class="flex-1 p-3 rounded-lg bg-slate-900 border border-slate-700">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-center lg:min-w-0">
+              <div class="flex-1 min-w-0 p-3 rounded-lg bg-slate-900 border border-slate-700">
                 <div class="text-xs uppercase text-slate-400">1. Client Ingest</div>
                 <div class="text-white font-bold mt-1">Raw User Prompt / RAG Document</div>
                 <div class="text-xs text-amber-400 mt-1">Contains PII / Secrets</div>
               </div>
-              <div class="text-emerald-400 font-bold text-base">&rarr;</div>
-              <div class="flex-1 p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/50">
+              <div class="text-emerald-400 font-bold text-base rotate-90 lg:rotate-0 self-center" aria-hidden="true">&rarr;</div>
+              <div class="flex-1 min-w-0 p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/50">
                 <div class="text-xs uppercase text-emerald-400">2. ZTDS Tokenizer</div>
                 <div class="text-white font-bold mt-1">In-RAM Scan &amp; Mask</div>
                 <div class="text-xs text-emerald-300 mt-1 font-bold">&lt; 1.8 ms Latency</div>
               </div>
-              <div class="text-sky-400 font-bold text-base">&rarr;</div>
-              <div class="flex-1 p-3 rounded-lg bg-sky-950/40 border border-sky-500/50">
+              <div class="text-sky-400 font-bold text-base rotate-90 lg:rotate-0 self-center" aria-hidden="true">&rarr;</div>
+              <div class="flex-1 min-w-0 p-3 rounded-lg bg-sky-950/40 border border-sky-500/50">
                 <div class="text-xs uppercase text-sky-400">3. Upstream LLM</div>
                 <div class="text-white font-bold mt-1">OpenAI / Bedrock / Claude</div>
                 <div class="text-xs text-sky-300 mt-1">Zero Sensitive Entities</div>
               </div>
-              <div class="text-emerald-400 font-bold text-base">&rarr;</div>
-              <div class="flex-1 p-3 rounded-lg bg-slate-900 border border-slate-700">
+              <div class="text-emerald-400 font-bold text-base rotate-90 lg:rotate-0 self-center" aria-hidden="true">&rarr;</div>
+              <div class="flex-1 min-w-0 p-3 rounded-lg bg-slate-900 border border-slate-700">
                 <div class="text-xs uppercase text-slate-400">4. Re-hydration</div>
                 <div class="text-white font-bold mt-1">Bijective In-RAM Swap</div>
                 <div class="text-xs text-slate-400 mt-1">Cleartext Output to User</div>
@@ -933,7 +946,7 @@
             Predictable annual flat-rate licensing via certified commercial implementations without consumption-based per-token penalties:
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 mb-4">
             <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 flex flex-col justify-between">
               <div>
                 <div class="text-xs font-mono uppercase text-slate-400 mb-1">Developer Pro SDK</div>
@@ -1019,7 +1032,7 @@
             Zero technical friction and zero upfront commitment. Prove compliance inside your private network before signing:
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
             <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10">
               <div class="text-xs font-mono font-bold text-sky-400 mb-1">DAY 1</div>
               <h3 id="5-min-verification" class="text-sm font-bold text-white mb-1 scroll-mt-24">5-Min Verification</h3>
@@ -1070,15 +1083,15 @@
         </div>
       </article>
 
-      <section aria-label="Related Ecosystem Resources" class="max-w-5xl mx-auto w-full mt-6 pt-4 border-t border-white/10 no-print">
+      <section aria-label="Related Ecosystem Resources" class="max-w-5xl mx-auto w-full mt-5 pt-4 border-t border-white/10 no-print">
         <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-2">Related CISO &amp; Architecture Resources</div>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/ciso/" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">CISO Safe Harbor Pack</a>
-          <a href="/ciso/memo/" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">1-Page CISO Memo</a>
-          <a href="/roi/" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">Risk &amp; ROI Calculator</a>
-          <a href="/soc2/" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">SOC 2 Trust Center</a>
-          <a href="/benchmarks/" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">Latency &amp; Recall Benchmarks</a>
-          <a href="/case-studies/" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">Enterprise Case Studies</a>
+          <a href="/ciso/" class="px-2.5 py-2 min-h-[44px] sm:min-h-0 inline-flex items-center rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">CISO Safe Harbor Pack</a>
+          <a href="/ciso/memo/" class="px-2.5 py-2 min-h-[44px] sm:min-h-0 inline-flex items-center rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">1-Page CISO Memo</a>
+          <a href="/roi/" class="px-2.5 py-2 min-h-[44px] sm:min-h-0 inline-flex items-center rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">Risk &amp; ROI Calculator</a>
+          <a href="/soc2/" class="px-2.5 py-2 min-h-[44px] sm:min-h-0 inline-flex items-center rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">SOC 2 Trust Center</a>
+          <a href="/benchmarks/" class="px-2.5 py-2 min-h-[44px] sm:min-h-0 inline-flex items-center rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">Latency &amp; Recall Benchmarks</a>
+          <a href="/case-studies/" class="px-2.5 py-2 min-h-[44px] sm:min-h-0 inline-flex items-center rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors">Enterprise Case Studies</a>
         </div>
       </section>
 
@@ -1110,7 +1123,7 @@
     </footer>
 
     <!-- Presenter Notes Drawer (Slide-up) -->
-    <div id="notes-drawer" class="notes-drawer fixed bottom-0 left-0 right-0 max-h-[65dvh] sm:max-h-[40dvh] bg-slate-900 border-t-2 border-emerald-500 shadow-2xl p-4 sm:p-6 transform translate-y-full overflow-y-auto z-50 text-slate-200 no-print">
+    <div id="notes-drawer" class="notes-drawer fixed bottom-0 left-0 right-0 max-h-[65dvh] sm:max-h-[40dvh] bg-slate-900 border-t-2 border-emerald-500 shadow-2xl p-4 sm:p-6 transform translate-y-full overflow-y-auto z-50 text-slate-200 no-print" aria-hidden="true" inert>
       <div class="max-w-5xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
           <div class="flex flex-wrap items-center gap-2">
@@ -1126,17 +1139,17 @@
   </div>
   <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <div class="space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span>Machine-Readable Grounding &amp; AI Verification</span>
         </div>
-        <p class="text-xs text-slate-400 max-w-2xl">
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
           Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
         <button type="button" data-ztds-copy-llm="# ZTDS Enterprise CISO Pitch Deck — Zero Data Egress AI&#10;Canonical URL: https://ztds.ai/deck/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>

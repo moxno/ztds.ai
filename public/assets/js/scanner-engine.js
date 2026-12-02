@@ -221,7 +221,7 @@
       const grid = mk('div', 'grid grid-cols-1 md:grid-cols-2 gap-3 pt-1');
 
       const legCard = mk('div', 'p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 text-rose-950 min-w-0');
-      const legHead = mk('div', 'font-bold text-xs mb-2 flex flex-wrap items-center justify-between gap-2');
+      const legHead = mk('div', 'font-bold text-xs mb-2 flex flex-wrap items-center justify-between gap-2 md:min-h-[2.25rem]');
       const legTitleWrap = mk('span', 'flex items-center gap-1.5');
       legTitleWrap.append(mk('span', 'w-2 h-2 rounded-full bg-rose-500 shrink-0'), mk('span', '', dag.legacy?.title || 'Legacy Cloud Proxy Route'));
       legHead.append(legTitleWrap, mk('span', 'text-xs text-rose-700 font-bold px-1.5 py-0.5 rounded bg-rose-100 border border-rose-200 shrink-0', dag.legacy?.latencyOverhead || '+450ms WAN'));
@@ -237,7 +237,7 @@
       legCard.append(legHead, legFlow, legMeta, mk('p', 'text-xs text-slate-600 font-sans leading-relaxed', 'Honeypot risk: ' + (dag.legacy?.honeypotRisk || 'Unmasked customer tokens reside in third-party cloud RAM and remote log stores.')));
 
       const ztdsCard = mk('div', 'p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-300 text-emerald-950 shadow-xs min-w-0');
-      const ztdsHead = mk('div', 'font-bold text-xs mb-2 flex flex-wrap items-center justify-between gap-2');
+      const ztdsHead = mk('div', 'font-bold text-xs mb-2 flex flex-wrap items-center justify-between gap-2 md:min-h-[2.25rem]');
       const ztdsTitleWrap = mk('span', 'flex items-center gap-1.5');
       ztdsTitleWrap.append(mk('span', 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'), mk('span', '', dag.ztds?.title || 'ZTDS In-RAM Enclave Route'));
       ztdsHead.append(ztdsTitleWrap, mk('span', 'text-xs text-emerald-700 font-bold px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200 shrink-0', dag.ztds?.latencyOverhead || '< 0.8ms In-RAM'));

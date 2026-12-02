@@ -211,14 +211,14 @@
           registryStatusPill.replaceChildren(dot, document.createTextNode(' ' + labelText));
         };
         if (verified && isDomain) {
-          registryStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          setRegistryStatusPill('bg-emerald-500', 'VERIFIED PROTECTED DOMAIN');
+          registryStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
+          setRegistryStatusPill('bg-emerald-500 shrink-0', 'VERIFIED DOMAIN');
         } else if (verified) {
-          registryStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          setRegistryStatusPill('bg-emerald-500', 'VERIFIED REGISTRY ENTITY');
+          registryStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
+          setRegistryStatusPill('bg-emerald-500 shrink-0', 'VERIFIED ENTITY');
         } else {
-          registryStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-          setRegistryStatusPill('bg-amber-500', 'UNREGISTERED / SELF-ATTESTED');
+          registryStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0';
+          setRegistryStatusPill('bg-amber-500 shrink-0', 'SELF-ATTESTED');
         }
 
         const customLabel = customLabelInput.value.trim().toUpperCase();
@@ -258,8 +258,14 @@
           }
           badgeSvgMount.replaceChildren(svgEl);
         }
-        badgeSvgMount.style.transform = `scale(${currentZoom})`;
-        badgeSvgMount.style.transformOrigin = 'left center';
+        const activeSvg = badgeSvgMount.querySelector('svg');
+        if (activeSvg) {
+          const baseW = parseFloat(activeSvg.getAttribute('width')) || (activeSvg.viewBox && activeSvg.viewBox.baseVal ? activeSvg.viewBox.baseVal.width : 168);
+          const baseH = parseFloat(activeSvg.getAttribute('height')) || 22;
+          activeSvg.style.width = Math.round(baseW * currentZoom) + 'px';
+          activeSvg.style.height = Math.round(baseH * currentZoom) + 'px';
+          badgeSvgMount.style.transform = '';
+        }
 
         // Calculate remote URL query parameters if non-default
         let remoteUrl = `https://ztds.ai/badge/${activeSlug}.svg`;
@@ -372,8 +378,14 @@
 
           currentZoom = parseFloat(btn.getAttribute('data-zoom')) || 1;
           if (badgeSvgMount) {
-            badgeSvgMount.style.transform = `scale(${currentZoom})`;
-            badgeSvgMount.style.transformOrigin = 'left center';
+            const activeSvg = badgeSvgMount.querySelector('svg');
+            if (activeSvg) {
+              const baseW = parseFloat(activeSvg.getAttribute('width')) || (activeSvg.viewBox && activeSvg.viewBox.baseVal ? activeSvg.viewBox.baseVal.width : 168);
+              const baseH = parseFloat(activeSvg.getAttribute('height')) || 22;
+              activeSvg.style.width = Math.round(baseW * currentZoom) + 'px';
+              activeSvg.style.height = Math.round(baseH * currentZoom) + 'px';
+              badgeSvgMount.style.transform = '';
+            }
           }
         });
       });

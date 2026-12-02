@@ -123,6 +123,17 @@
         const formattedNum = (currentIndex + 1) < 10 ? '0' + (currentIndex + 1) : (currentIndex + 1);
         currentNumEl.textContent = formattedNum;
 
+        if (prevBtn) {
+          prevBtn.disabled = currentIndex === 0;
+          prevBtn.classList.toggle('opacity-40', currentIndex === 0);
+          prevBtn.classList.toggle('cursor-not-allowed', currentIndex === 0);
+        }
+        if (nextBtn) {
+          nextBtn.disabled = currentIndex >= totalSlides - 1;
+          nextBtn.classList.toggle('opacity-40', currentIndex >= totalSlides - 1);
+          nextBtn.classList.toggle('cursor-not-allowed', currentIndex >= totalSlides - 1);
+        }
+
         // Update speaker notes
         const activeSlide = slides[currentIndex];
         notesSlideTitle.textContent = activeSlide.getAttribute('data-title') || '';
@@ -149,8 +160,16 @@
         }
       }
 
+      function setNotesOpen(open) {
+        if (!notesDrawer) return;
+        notesDrawer.classList.toggle('open', open);
+        notesDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        notesDrawer.inert = !open;
+        if (toggleNotesBtn) toggleNotesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
       function toggleNotes() {
-        notesDrawer.classList.toggle('open');
+        setNotesOpen(!notesDrawer.classList.contains('open'));
       }
 
       function toggleFullscreen() {
@@ -167,7 +186,7 @@
       nextBtn.addEventListener('click', nextSlide);
       prevBtn.addEventListener('click', prevSlide);
       toggleNotesBtn.addEventListener('click', toggleNotes);
-      closeNotesBtn.addEventListener('click', () => notesDrawer.classList.remove('open'));
+      closeNotesBtn.addEventListener('click', () => setNotesOpen(false));
       fullscreenBtn.addEventListener('click', toggleFullscreen);
 
       // Horizontal touch swipe navigation (respect horizontal table/code scroll regions)
@@ -208,7 +227,9 @@
       }
 
       document.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) return;
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('button, a, summary, [role="button"], [tabindex]')) return;
 
         switch(e.key) {
           case 'ArrowRight':
@@ -241,7 +262,7 @@
             toggleFullscreen();
             break;
           case 'Escape':
-            notesDrawer.classList.remove('open');
+            setNotesOpen(false);
             break;
         }
       });
