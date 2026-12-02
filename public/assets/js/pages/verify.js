@@ -471,36 +471,9 @@
           statusDescription.textContent = `The digital signature is authentic, but the certificate validity period expired on ${new Date(p.expires_at).toLocaleDateString()}. Re-certification required under CAB Policy.`;
         }
 
-        // Update URL hash for sharing
+        // Update URL hash for verification deep-linking
         if (window.location.hash !== `#cert=${encodeURIComponent(result.token)}`) {
           history.replaceState(null, "", `#cert=${encodeURIComponent(result.token)}`);
-        }
-
-        // Configure Social Attestation & Share Actions
-        const shareX = document.getElementById("btnShareX");
-        const shareLinkedin = document.getElementById("btnShareLinkedin");
-        const copyBadgeCode = document.getElementById("btnCopyBadgeCode");
-        const certUrl = `https://ztds.ai/verify/#cert=${encodeURIComponent(result.token)}`;
-        const hashAbbr = p.subject?.audit_hash ? p.subject.audit_hash.slice(0, 16) + "..." : "audited";
-        const productName = p.subject?.product || "AI pipeline";
-        const tweetText = `Our ${productName} verified 0.00 B data egress, zero sanitization subprocessors (GDPR Art. 28), and Art. 32 Technical Safe Harbor under the ZTDS RFC v1.0 standard (Receipt: ${hashAbbr}). Audited offline in browser RAM:`;
-
-        if (shareX) {
-          shareX.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(certUrl)}`;
-        }
-        if (shareLinkedin) {
-          shareLinkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(certUrl)}`;
-        }
-        if (copyBadgeCode) {
-          const productSlug = (p.subject?.product || "verified").toLowerCase().replace(/[^a-z0-9-]/g, "-");
-          copyBadgeCode.onclick = () => {
-            const badgeSnippet = `[![ZTDS Verified](https://ztds.ai/badge/${productSlug}.svg)](https://ztds.ai/verify/#cert=${result.token})`;
-            navigator.clipboard.writeText(badgeSnippet).then(() => {
-              const prev = copyBadgeCode.textContent;
-              copyBadgeCode.textContent = "Badge Copied!";
-              setTimeout(() => copyBadgeCode.textContent = prev, 2000);
-            });
-          };
         }
       }
 

@@ -129,7 +129,7 @@
         if (tier === 'SOVEREIGN') {
           colorRight = '#2563eb'; // Blue
           textColorRight = '#ffffff';
-        } else if (tier === 'DPA EXEMPT') {
+        } else if (tier === 'NO SUBPROCESSOR' || tier === 'DPA EXEMPT') {
           colorRight = isLight ? '#f8fafc' : '#0f172a'; // Slate-50 on light, Slate-900 on dark
           textColorRight = isLight ? '#047857' : '#10b981'; // Emerald
         } else if (tier === 'AIR-GAPPED') {
@@ -238,7 +238,7 @@
         let colorRight = '#059669';
         let textColorRight = '#ffffff';
         if (currentTier === 'SOVEREIGN') { colorRight = '#2563eb'; }
-        else if (currentTier === 'DPA EXEMPT') { colorRight = isLight ? '#f8fafc' : '#0f172a'; textColorRight = isLight ? '#047857' : '#10b981'; }
+        else if (currentTier === 'NO SUBPROCESSOR' || currentTier === 'DPA EXEMPT') { colorRight = isLight ? '#f8fafc' : '#0f172a'; textColorRight = isLight ? '#047857' : '#10b981'; }
         else if (currentTier === 'AIR-GAPPED') { colorRight = '#4f46e5'; }
         else if (currentTier === 'SELF-ATTESTED') { colorRight = '#d97706'; }
 
@@ -276,7 +276,7 @@
         }
 
         if (currentTier === 'SOVEREIGN') queryParams.push('status=sovereign');
-        else if (currentTier === 'DPA EXEMPT') queryParams.push('status=dpa');
+        else if (currentTier === 'NO SUBPROCESSOR' || currentTier === 'DPA EXEMPT') queryParams.push('status=dpa');
         else if (currentTier === 'AIR-GAPPED') queryParams.push('status=air-gapped');
         else if (currentTier === 'SELF-ATTESTED' && !customLabel) queryParams.push('label=SELF-ATTESTED');
 

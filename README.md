@@ -222,12 +222,12 @@ Audit Hash:    sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd20012
 [PASS] CONFORMANCE CONFIRMED: 0 INVARIANT VIOLATIONS DETECTED
 All scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RAM isolation).
 
-[LEGAL STATUS] Qualifies for GDPR Article 28 DPA Exemption (Zero-Subprocessor Chain)
+[LEGAL STATUS] Local Utility Exclusion under GDPR Art. 28 (Zero-Subprocessor Chain)
 [PERFORMANCE]  0.00 Bytes Sensitive WAN Egress | Pure In-Memory Execution
 
 Next Steps for Builders & Maintainers:
 1. Include this audit hash in your pull request: https://ztds.ai/apply/
-2. Embed your Verified Trust Badge in README.md to claim your registry backlink:
+2. Embed your Verified Trust Badge in README.md to link your conformance proof:
    [![ZTDS Verified](https://ztds.ai/badge/your-app.svg)](https://ztds.ai/registry/)
 ```
 

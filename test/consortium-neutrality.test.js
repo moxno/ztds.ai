@@ -185,7 +185,6 @@ console.log('\n--> Test 2: Black-Box Appliance Guard — Zero Internal Mechanism
     'public/llms-full.txt',
     'sdk/index.html',
     'companies/index.html',
-    'companies/apex-health-ai/index.html',
     'docs/ZTDS_Technical_API_CLI_and_Action_Spec.md',
     'docs/ZTDS_Developer_Engine_SDK_and_MCP_Guide.md',
     'docs/ZTDS_Canonical_Blueprints_and_GTM_Playbook.md'
@@ -347,6 +346,24 @@ console.log('\n--> Test 6: Ed25519 Certificate Authority Neutrality & Registry C
   }
 
   console.log(`    [PASS] Verified ${certCount} Ed25519 certificates carry neutral consortium authority & commercial URLs are isolated.`);
+
+  // Ratchet against promotional SEO spam, fake share widgets, and false AICPA audit stamps
+  const livePurityFiles = [
+    'verify/index.html',
+    'registry/index.html',
+    'badge/index.html',
+    'sdk/index.html',
+    'ciso/memo/index.html',
+    'docs/legal/order-form/index.html',
+    'deck/index.html'
+  ];
+  for (const rel of livePurityFiles) {
+    const txt = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert(!/high-DR\s+backlink/i.test(txt), `${rel} must not contain SEO backlink spam copy`);
+    assert(!/Conversion\s+Flywheel/i.test(txt), `${rel} must not contain internal Conversion Flywheel growth-hack heading`);
+    assert(!/Signal\s+Zero-Trust\s+Readiness/i.test(txt), `${rel} must not contain promotional social share card`);
+    assert(!/AICPA\s+SOC\s*2\s+TYPE\s*II/i.test(txt), `${rel} must not display misleading AICPA SOC 2 TYPE II stamp/claim`);
+  }
 }
 
 console.log('\n[PASS] All 6 ZTDS Consortium Neutrality, Two-Brand Firewall & Black-Box Guard Tests Passed!\n');

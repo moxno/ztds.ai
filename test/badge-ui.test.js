@@ -51,7 +51,7 @@ console.log('\n--> Test 3: Conformance Tiers Coverage');
 const requiredTiers = [
   'VERIFIED',
   'SOVEREIGN',
-  'DPA EXEMPT',
+  'NO SUBPROCESSOR',
   'AIR-GAPPED',
   'SELF-ATTESTED'
 ];
@@ -152,10 +152,10 @@ assert.strictEqual(airGappedRes.status, 200);
 assert(airGappedRes.output.includes('AIR-GAPPED'), 'Must display AIR-GAPPED');
 assert(airGappedRes.output.includes('fill="#4f46e5"'), 'AIR-GAPPED tier must have indigo right wing');
 
-// 7d: DPA EXEMPT in Light Theme
+// 7d: NO SUBPROCESSOR (?tier=dpa backward-compat) in Light Theme
 const dpaLightRes = testBadgeRequest({ slug: 'privacyscrubber-web', tier: 'dpa', theme: 'light' });
 assert.strictEqual(dpaLightRes.status, 200);
-assert(dpaLightRes.output.includes('DPA EXEMPT'), 'Must display DPA EXEMPT');
+assert(dpaLightRes.output.includes('NO SUBPROCESSOR'), 'Must display NO SUBPROCESSOR');
 assert(dpaLightRes.output.includes('fill="#047857"'), 'DPA light theme must have emerald text');
 
 // 7e: Custom Label & SVG XSS Sanitization

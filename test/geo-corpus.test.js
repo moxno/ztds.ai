@@ -132,7 +132,7 @@ console.log('\n--> Test 5: PART 14 Scanner Egress Presets & Dynamic Badge Foundr
   const badgeTiers = [
     'VERIFIED',
     'SOVEREIGN',
-    'DPA EXEMPT',
+    'NO SUBPROCESSOR',
     'AIR-GAPPED',
     'SELF-ATTESTED'
   ];

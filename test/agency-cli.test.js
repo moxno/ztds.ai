@@ -38,7 +38,7 @@ console.log('\n--> Test 2: Tailored SOW Generation (Two-Phase Scope)');
   assert(output.includes('**Client Organization:** Leumi Private Bank (leumi.co.il)'), 'Must personalize client and domain');
   assert(output.includes('**Attn:** Eli Dayan'), 'Must personalize contact recipient');
   assert(output.includes('Two-Phase Enterprise Snapshot & Governance Retainer'), 'Must cite two-phase commercial engagement');
-  assert(output.includes('Phase 1: Initial Turn-Key Retrofit & Remediation (One-Off Setup)'), 'Must detail Phase 1 scope');
+  assert(output.includes('Phase 1: Initial Standardized Retrofit & Remediation (One-Off Setup)'), 'Must detail Phase 1 scope');
   assert(output.includes('Phase 2: Ongoing Governance & Continuous Defense Retainer (Monthly Subscription)'), 'Must detail Phase 2 scope');
   assert(output.includes('https://brandmeweb.com'), 'Must link to BrandMeWeb');
   assert(output.includes('https://ztds.ai/agency/'), 'Must link to Proposal Workbench');

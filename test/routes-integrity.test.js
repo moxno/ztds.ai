@@ -40,13 +40,7 @@ const prodPages = [
   'fellows/cliford-fanyuy/index.html',
   'companies/brandmeweb/index.html',
   'companies/privacyscrubber/index.html',
-  'companies/apex-health-ai/index.html',
-  'companies/lex-veritas-legal/index.html',
-  'companies/aegis-fintech/index.html',
-  'companies/cloudscale-saas/index.html',
-  'companies/valkyrie-defense/index.html',
-  'companies/cybershield-siem/index.html',
-  'companies/talenthub-hr/index.html',
+  'companies/learningcenterusa/index.html',
   'case-studies/index.html',
   'evidentiary-sovereignty/index.html',
   'mcp/index.html',
@@ -93,15 +87,22 @@ for (const relPath of prodPages) {
   const noindexProdPages = new Set([
     '404.html',
     'deck/index.html',
-    'ietf/draft-sibiryakov-ztds-protocol-01/index.html',
-    'companies/apex-health-ai/index.html',
-    'companies/lex-veritas-legal/index.html',
-    'companies/aegis-fintech/index.html',
-    'companies/cloudscale-saas/index.html',
-    'companies/valkyrie-defense/index.html',
-    'companies/cybershield-siem/index.html',
-    'companies/talenthub-hr/index.html'
+    'ietf/draft-sibiryakov-ztds-protocol-01/index.html'
   ]);
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8'));
+  const removedCompanySlugs = [
+    'apex-health-ai',
+    'lex-veritas-legal',
+    'aegis-fintech',
+    'cloudscale-saas',
+    'valkyrie-defense',
+    'cybershield-siem',
+    'talenthub-hr'
+  ];
+  for (const slug of removedCompanySlugs) {
+    const redir = (vercelCfg.redirects || []).find(r => r.source === `/companies/${slug}(/)?`);
+    assert(redir && redir.destination === '/companies/' && redir.permanent === true, `vercel.json must permanently redirect /companies/${slug}(/)? to /companies/`);
+  }
   if (noindexProdPages.has(relPath)) {
     assert(
       /<meta\s+[^>]*name=["']robots["'][^>]*content=["']noindex,\s*follow["']/i.test(html),

@@ -793,7 +793,11 @@ console.log('--> Test 10: Certificate Anti-Forgery, Rate-Limit Spoofing, Constan
     'fall outside GDPR personal data scope',
     'You achieve 100% compliance',
     'Zero data risk',
-    'GDPR Art. 9 Consent Waiver'
+    'GDPR Art. 9 Consent Waiver',
+    'DPAs legally moot',
+    'high-DR backlink',
+    'AICPA SOC 2 TYPE II',
+    '1,000,000+ Sensitive Entities'
   ];
   for (const [label, content] of [
     ['api/scan-domain.js', scanDomainSrc],
@@ -829,7 +833,7 @@ console.log('--> Test 11: Perceptual Clarity, no-slop, Universal Hero Lead Brevi
   const allStdPages = HTML_FILES.filter(
     (rel) => rel !== '404.html' && !/^ietf\/draft-sibiryakov-ztds-protocol-0[12]/.test(rel)
   );
-  assert(allStdPages.length >= 54, `Expected at least 54 standard HTML pages for Wave 3/4 checks (found ${allStdPages.length})`);
+  assert(allStdPages.length >= 47, `Expected at least 47 standard HTML pages for Wave 3/4 checks (found ${allStdPages.length})`);
 
   for (const rel of allStdPages) {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -1726,13 +1730,6 @@ console.log('[19/19] Verifying Wave 11 /deck/ responsive overhaul, sub-44px over
 console.log('[20/20] Verifying 45-URL sitemap compression, 10x noindex exclusions, <=22-link pyramid footer & security de-dorking...');
 {
   const excludedNoindexFiles = [
-    'companies/apex-health-ai/index.html',
-    'companies/lex-veritas-legal/index.html',
-    'companies/aegis-fintech/index.html',
-    'companies/cloudscale-saas/index.html',
-    'companies/valkyrie-defense/index.html',
-    'companies/cybershield-siem/index.html',
-    'companies/talenthub-hr/index.html',
     'ietf/draft-sibiryakov-ztds-protocol-01/index.html',
     'ietf/draft-sibiryakov-ztds-protocol-01.html',
     'docs/legal/order-form/index.html',

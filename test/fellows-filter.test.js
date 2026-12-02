@@ -58,7 +58,7 @@ console.log('--> Test 1: Search & Track Filter Tabs DOM Integrity');
   console.log('    [PASS] All 6 track filter tabs and search controls verified.');
 }
 
-// Test 2: Fellows & Working Groups Parity with data/fellows.json (6 Verified + 1 Open Seat)
+// Test 2: Fellows & Working Groups Parity with data/fellows.json (6 Verified)
 console.log('--> Test 2: Fellows Parity with data/fellows.json');
 {
   const cardRegex = /<article[^>]*id="([^"]+)"[^>]*data-track="([^"]+)"[^>]*>/g;
@@ -69,18 +69,16 @@ console.log('--> Test 2: Fellows Parity with data/fellows.json');
   }
 
   assert.strictEqual(fellowsData.fellows.length, 6, 'data/fellows.json must contain exactly 6 fellows/WGs');
-  assert.strictEqual(cards.length, 7, `fellows/index.html must contain exactly 7 cards (6 verified + 1 open seat), found ${cards.length}`);
-
-  const verifiedCards = cards.filter(c => c.id !== 'open-fellow-seat');
-  assert.strictEqual(verifiedCards.length, 6, 'Must have exactly 6 verified fellow cards');
+  assert.strictEqual(cards.length, 6, `fellows/index.html must contain exactly 6 verified cards (no fake open-seat card), found ${cards.length}`);
+  assert(!html.includes('id="open-fellow-seat"'), 'fellows/index.html must not contain #open-fellow-seat');
 
   // Verify every fellow in data/fellows.json has a matching card in HTML
   fellowsData.fellows.forEach(fellow => {
-    const found = verifiedCards.find(c => c.id === fellow.slug);
+    const found = cards.find(c => c.id === fellow.slug);
     assert(found, `Fellow "${fellow.slug}" from data/fellows.json must exist in fellows/index.html`);
   });
 
-  console.log('    [PASS] Exact parity confirmed: 6 verified fellows matching data/fellows.json + 1 open seat.');
+  console.log('    [PASS] Exact parity confirmed: 6 verified fellows/WGs matching data/fellows.json.');
 }
 
 // Test 3: Fellowship Track Distribution
@@ -127,10 +125,10 @@ console.log('--> Test 4: Zero Duplicate IDs or Slugs');
   }
 
   const uniqueIds = new Set(ids);
-  assert.strictEqual(ids.length, 7, `Expected 7 total cards, found ${ids.length}`);
-  assert.strictEqual(uniqueIds.size, 7, 'All 7 card IDs must be completely unique');
+  assert.strictEqual(ids.length, 6, `Expected 6 total cards, found ${ids.length}`);
+  assert.strictEqual(uniqueIds.size, 6, 'All 6 card IDs must be completely unique');
 
-  console.log('    [PASS] 7 unique article card IDs verified with zero collisions.');
+  console.log('    [PASS] 6 unique article card IDs verified with zero collisions.');
 }
 
 // Test 5: Client-Side Controller Functions & Hash Deep-Linking

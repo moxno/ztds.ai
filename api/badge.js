@@ -101,8 +101,8 @@ module.exports = (req, res) => {
     labelRight = 'SOVEREIGN';
     colorRight = '#2563eb';
     textColorRight = '#ffffff';
-  } else if (query.status === 'dpa' || query.tier === 'dpa' || query.tier === 'dpa exempt' || slug.includes('dpa')) {
-    labelRight = 'DPA EXEMPT';
+  } else if (query.status === 'dpa' || query.tier === 'dpa' || query.tier === 'dpa exempt' || query.tier === 'no subprocessor' || query.tier === 'no-subprocessor' || slug.includes('dpa')) {
+    labelRight = 'NO SUBPROCESSOR';
     colorRight = isLight ? '#f8fafc' : '#0f172a';
     textColorRight = isLight ? '#047857' : '#10b981';
   } else if (query.status === 'air-gapped' || query.status === 'airgapped' || query.tier === 'air-gapped' || query.tier === 'airgapped' || slug.includes('air-gapped')) {

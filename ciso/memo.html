@@ -246,7 +246,7 @@
           <div class="text-xl font-extrabold text-slate-900 tracking-tight leading-none mt-0.5">
             ZTDS.ai <span class="text-emerald-700 font-semibold text-sm">/ AI Security Consortium</span>
           </div>
-          <div class="text-xs text-slate-500 font-mono mt-0.5">ZTDS AI Consortium &middot; Specification RFC v1.0 &middot; AICPA SOC 2 Type II</div>
+          <div class="text-xs text-slate-500 font-mono mt-0.5">ZTDS AI Consortium &middot; Specification RFC v1.0 &middot; SOC 2 CC6/CC7 Control Mapping</div>
         </div>
       </div>
 
@@ -322,7 +322,7 @@
           <span class="text-xs font-mono text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded font-bold">CJEU C-582/14 &middot; EDPB 07/2020</span>
         </div>
         <p class="text-xs text-slate-600 leading-snug">
-          Article 28 mandates a DPA solely when an external vendor processes data on behalf of a controller. Under CJEU Case C-582/14 (<em>Breyer</em>) and EDPB Guidelines 07/2020, pure endpoint software utilities executing exclusively in local volatile RAM that never receive or host personal data do not qualify as "processors." No DPA or Standard Contractual Clauses (SCCs) are legally required.
+          Article 28 mandates a DPA solely when an external vendor processes data on behalf of a controller. Under CJEU Case C-582/14 (<em>Breyer</em>) and EDPB Guidelines 07/2020, pure endpoint software utilities executing exclusively in local volatile RAM that never receive or host personal data do not qualify as "processors." No DPA or Standard Contractual Clauses (SCCs) are required for the local sanitization utility itself (downstream LLM providers remain subject to the controller's vendor agreements).
         </p>
       </div>
 
@@ -332,17 +332,17 @@
           <span class="text-xs font-mono text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded font-bold">Right to Erasure</span>
         </div>
         <p class="text-xs text-slate-600 leading-snug">
-          Embedding cleartext PII into vector databases makes surgical erasure mathematically impossible without re-indexing the entire index. ZTDS tokenizes PII into synthetic surrogate tokens before vectorization, completely preventing vector database poisoning and ensuring continuous compliance.
+          Embedding cleartext PII into vector databases makes surgical erasure structurally infeasible without re-indexing the entire corpus. ZTDS tokenizes direct identifiers into synthetic surrogate tokens before vectorization, minimizing personal data persistence inside vector indexes.
         </p>
       </div>
 
       <div class="p-2.5 rounded-lg border border-slate-200 bg-white">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
           <strong class="text-xs text-slate-900 font-bold">3. US HIPAA Safe Harbor (45 CFR § 164.514)</strong>
-          <span class="text-xs font-mono text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded font-bold">BAA Exemption</span>
+          <span class="text-xs font-mono text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded font-bold">Safe Harbor Support</span>
         </div>
         <p class="text-xs text-slate-600 leading-snug">
-          Under the Safe Harbor method, clinical records stripped of the 18 designated identifiers cease to be Protected Health Information (PHI). Because de-identification occurs locally inside customer memory prior to network serialization, the cloud LLM receives only de-identified text; no BAA is required.
+          The local sanitization utility executes in customer memory with 0.00 bytes vendor egress and therefore does not act as a Business Associate. For downstream cloud LLMs, Safe Harbor de-identification under 45 CFR § 164.514(b) requires removal of all 18 identifiers plus absence of actual re-identification knowledge; counsel must confirm downstream BAA scope.
         </p>
       </div>
 
@@ -382,8 +382,8 @@
 
       <!-- Verification Stamp / Seal -->
       <div class="border-2 border-emerald-600 rounded-lg px-3 py-1.5 text-center bg-emerald-50 shrink-0">
-        <div class="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold">AICPA SOC 2 TYPE II</div>
-        <div class="text-xs font-black text-emerald-900 font-mono tracking-tight">EVIDENCE VERIFIED</div>
+        <div class="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold">SOC 2 CC6/CC7 MAPPING</div>
+        <div class="text-xs font-black text-emerald-900 font-mono tracking-tight">TECHNICAL EVIDENCE</div>
         <div class="text-xs font-mono text-emerald-700">RFC v1.0 &middot; INVARIANT 1-4</div>
       </div>
     </footer>

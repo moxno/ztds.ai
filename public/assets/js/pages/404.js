@@ -19,7 +19,7 @@
           { match: /ciso|procurement|legal|trust/, url: '/ciso/', title: 'CISO Procurement & Legal Defense Pack' },
           { match: /framework|owasp|nist|llm02|rmf|iso-42001|mitre|atlas/, url: '/frameworks/', title: 'Regulatory & AI Security Framework Mappings (OWASP, NIST, EU AI Act)' },
           { match: /gdpr|hipaa|compliance|pci|ai-act/, url: '/compliance/', title: 'Global Regulatory Compliance Matrix' },
-          { match: /soc2|soc-2|aicpa/, url: '/soc2/', title: 'AICPA SOC 2 Type II & Trust Center' },
+          { match: /soc2|soc-2|aicpa/, url: '/soc2/', title: 'SOC 2 Control Mapping & Trust Center' },
           { match: /roi|calc|breach|cost/, url: '/roi/', title: 'CISO Breach Liability & ROI Calculator' },
           { match: /order|schedule-a|contract|msa/, url: '/docs/legal/order-form/', title: 'Enterprise Commercial Order Form (Schedule A)' },
           { match: /wordpress|wp-guard|wp-plugin|elementor|cf7|contact-form|barrelswood/, url: '/sdk/#5-physical-execution-surfaces', title: 'WordPress & Web Form Zero-Trust Guard (Surface 06)' },

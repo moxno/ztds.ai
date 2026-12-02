@@ -14,39 +14,18 @@ const companiesData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'compan
 const MONOGRAMS = {
   'brandmeweb': 'BMW',
   'privacyscrubber': 'PS',
-  'apex-health-ai': 'AHS',
-  'lex-veritas-legal': 'LVG',
-  'aegis-fintech': 'AFT',
-  'cloudscale-saas': 'CSS',
-  'valkyrie-defense': 'VAD',
-  'cybershield-siem': 'CSO',
-  'talenthub-hr': 'THG',
   'learningcenterusa': 'LCU'
 };
 
 const CERT_IDS = {
   'brandmeweb': 'ZTDS-CORP-2026-BMW-01',
   'privacyscrubber': 'ZTDS-CANONICAL-2026-PS-01',
-  'apex-health-ai': 'ZTDS-BLUEPRINT-2026-APEX-01',
-  'lex-veritas-legal': 'ZTDS-BLUEPRINT-2026-LEX-01',
-  'aegis-fintech': 'ZTDS-BLUEPRINT-2026-AEGIS-01',
-  'cloudscale-saas': 'ZTDS-BLUEPRINT-2026-CLOUD-01',
-  'valkyrie-defense': 'ZTDS-BLUEPRINT-2026-VALK-01',
-  'cybershield-siem': 'ZTDS-BLUEPRINT-2026-CYBER-01',
-  'talenthub-hr': 'ZTDS-BLUEPRINT-2026-TALENT-01',
   'learningcenterusa': 'ZTDS-CERT-2026-LEARNINGCENTERUSA-38DDD1'
 };
 
 const HASHES = {
   'brandmeweb': 'sha256:7f83b1659a72d3e1104e6c70b8a245d8b76c94fa10b981e7d23f46a81e9d0c24',
   'privacyscrubber': 'sha256:d02dc6b12a819034ec9834167e810a9f14061a9b2c34de569a101f82c317ad5e',
-  'apex-health-ai': 'sha256:4a8c9b1097fa620391eb82d90a7863bc45e7309a6c38210f9e01db1239bc7a10',
-  'lex-veritas-legal': 'sha256:8b7102e3a987d6051c203948e918abf56a73c019283e10fa9d8b7201c9a8120e',
-  'aegis-fintech': 'sha256:3c90184b901e23f987a01b239c01fa9e83b029384e091b2c3a0198ebf901823a',
-  'cloudscale-saas': 'sha256:91823a01b23c901e23f987a01b239c01fa9e83b029384e091b2c3a0198ebf901',
-  'valkyrie-defense': 'sha256:5e091b2c3a0198ebf901823a3c90184b901e23f987a01b239c01fa9e83b02938',
-  'cybershield-siem': 'sha256:1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b',
-  'talenthub-hr': 'sha256:6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a',
   'learningcenterusa': 'sha256:e197164f96b3e40400f14f9ae8fa10a6a058415a479108d4fd49455c347e47a9'
 };
 
@@ -82,106 +61,6 @@ const result = scrubber.tokenize({
 // Dispatched directly to LLM endpoint with zero PII
 console.log('Sanitized payload:', result.maskedText);
 console.log('Perimeter network egress bytes:', result.egressBytes); // 0`,
-
-  'apex-health-ai': `import { ZTDSEngine } from '@privacyscrubber/sdk';
-
-// HIPAA Safe Harbor 45 CFR \u00a7 164.514(b) de-identification
-const ztds = new ZTDSEngine({
-  profile: 'hipaa_safe_harbor_18',
-  maskDates: true,
-  maskZipCodes: true
-});
-
-// Clinician discharge summary masked before API dispatch
-const { sanitizedPrompt, tokenMap } = ztds.sanitize(rawClinicalNotes);
-const aiSummary = await llm.complete({ prompt: sanitizedPrompt });
-
-// Rehydrate in clinician browser view only
-const clinicianReport = ztds.rehydrate(aiSummary, tokenMap);`,
-
-  'lex-veritas-legal': `from privacyscrubber_sdk import ZTDSSanitizer
-from fastapi import FastAPI, Request
-
-app = FastAPI()
-ztds = ZTDSSanitizer(mode="volatile-in-memory")
-
-@app.post("/api/ai-contract-review")
-async def review_contract(req: Request):
-    payload = await req.json()
-    # Preserves FRE 502 statutory attorney-client privilege
-    masked_doc, vault_key = ztds.mask_privileged_matter(payload["contract_text"])
-    
-    ai_analysis = await call_external_llm(masked_doc)
-    return {"analysis": ztds.unmask(ai_analysis, vault_key)}`,
-
-  'aegis-fintech': `# Envoy Proxy WASM Filter (Zero-Trust Sidecar)
-filters:
-  - name: ztds-fintech-filter
-    typed_config:
-      "@type": type.googleapis.com/envoy.extensions.filters.http.wasm.v3.Wasm
-      config:
-        name: ztds_sanitizer
-        root_id: ztds_pci_filter
-        vm_config:
-          runtime: "envoy.wasm.runtime.v8"
-          code:
-            local: { filename: "/opt/ztds/ztds_pci_sanitizer.wasm" }
-        configuration: |
-          { "target": "pci_dss_pan_iban", "reversible": true }`,
-
-  'cloudscale-saas': `// Next.js Edge Middleware for Multi-Tenant LLM Copilot
-import { NextRequest, NextResponse } from 'next/server';
-import { ZTDSEdgeEngine } from '@privacyscrubber/sdk/edge';
-
-export async function middleware(req: NextRequest) {
-  const body = await req.text();
-  const { masked, surrogateTable } = ZTDSEdgeEngine.process(body, {
-    tenantId: req.headers.get('x-tenant-id')
-  });
-
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    body: JSON.stringify({ prompt: masked })
-  });
-  
-  return ZTDSEdgeEngine.revertResponse(response, surrogateTable);
-}`,
-
-  'valkyrie-defense': `// AWS Nitro Enclave C++ Sanitizer (Air-Gapped SCIF Architecture)
-#include <ztds/nitro_engine.hpp>
-
-int main() {
-    ztds::NitroEngine engine;
-    engine.init_airgapped(); // Network socket disabled by Nitro hypervisor
-
-    while (auto prompt = engine.read_vsock()) {
-        // CMMC Level 3 / ITAR Compliant Sanitization in enclave memory
-        auto sanitized = engine.sanitize_itar_identifiers(*prompt);
-        engine.write_vsock(sanitized);
-    }
-    return 0;
-}`,
-
-  'cybershield-siem': `#!/usr/bin/env bash
-# Terminal / CLI Pipeline Wrapper with ZTDS Interceptor
-cat /var/log/suricata/eve.json \\
-  | npx ztds-audit --mask-secrets --mask-rfc1918 \\
-  | llm "Analyze intrusion signature and recommend firewall ACLs" \\
-  | npx ztds-audit --restore`,
-
-  'talenthub-hr': `import { useZTDSField } from '@privacyscrubber/sdk/react';
-
-export function CandidateScreeningForm() {
-  // Masks GDPR Art. 9 special category PII in browser memory
-  const { inputProps, sanitizeAndSubmit } = useZTDSField({
-    rules: ['candidate_medical', 'diversity_data', 'national_id'],
-    endpoint: '/api/ai-screen-resume'
-  });
-
-  return (
-    <textarea {...inputProps} placeholder="Paste resume or candidate notes..." />
-  );
-}`,
 
   'learningcenterusa': `import { sanitizeVoiceTranscriptInRam } from '@/lib/ztds-client';
 
@@ -623,7 +502,7 @@ ${simulationBannerHtml}
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">Accredited Implementation &amp; Security Audit Partner</h3>
           <p class="text-sm text-slate-600 leading-relaxed mb-4">
-            Engage an accredited partner like BrandMeWeb for turn-key ZTDS conformance verification, CISO Safe Harbor memorandums, machine-readable llms.txt knowledge corpuses, and continuous CI/CD audit gates.
+            Engage an accredited partner like BrandMeWeb for standardized ZTDS conformance verification, CISO Safe Harbor memorandums, machine-readable llms.txt knowledge corpuses, and continuous CI/CD audit gates.
           </p>
           <a href="/agency/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs font-mono shadow-sm transition-all">
             Explore Partner Audit &amp; Implementation Services &rarr;

@@ -3,7 +3,7 @@
 /**
  * BrandMeWeb Agency Package & SOW Generator CLI
  * 
- * Generates turn-key B2B commercial proposals and Statements of Work (SOW)
+ * Generates standardized B2B commercial proposals and Statements of Work (SOW)
  * for the Two-Phase AI Safety & GEO Governance package.
  * 
  * Usage:
@@ -87,9 +87,9 @@ ${client} operates digital services and AI-driven workflows at **${domain}**. De
 
 ---
 
-## 2. Scope of Services & Turn-Key Deliverables
+## 2. Scope of Services & Standardized Deliverables
 
-### Phase 1: Initial Turn-Key Retrofit & Remediation (One-Off Setup)
+### Phase 1: Initial Standardized Retrofit & Remediation (One-Off Setup)
 *Delivery Window: 48 hours from engagement commencement.*
 
 1. **Automated Invariant Audit & Socket Trap Verification:**
@@ -120,7 +120,7 @@ ${client} operates digital services and AI-driven workflows at **${domain}**. De
 
 | Milestone | Deliverable | Scope Model | Payment Terms |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Setup & Retrofit** | Full 4-part deliverable suite + ZTDS-CERT-v1 certificate | **Turn-Key Setup** | Due upon contract execution via BrandMeWeb. |
+| **Phase 1: Setup & Retrofit** | Full 4-part deliverable suite + ZTDS-CERT-v1 certificate | **Standardized Setup** | Due upon contract execution via BrandMeWeb. |
 | **Phase 2: Governance Retainer** | Continuous weekly monitoring, GEO refresh & badge hosting | **Monthly Retainer** | Billed monthly via automated credit card / wire. |
 
 ---

@@ -686,14 +686,7 @@ function syncHtmlOgMeta() {
       'ietf/draft-sibiryakov-ztds-protocol-01/index.html',
       'ietf/draft-sibiryakov-ztds-protocol-01.html',
       'docs/legal/order-form/index.html',
-      'docs/legal/order-form.html',
-      'companies/apex-health-ai/index.html',
-      'companies/lex-veritas-legal/index.html',
-      'companies/aegis-fintech/index.html',
-      'companies/cloudscale-saas/index.html',
-      'companies/valkyrie-defense/index.html',
-      'companies/cybershield-siem/index.html',
-      'companies/talenthub-hr/index.html'
+      'docs/legal/order-form.html'
     ]);
     const desiredRobots = (is404 || NOINDEX_ROUTES.has(relPath))
       ? 'noindex, follow'

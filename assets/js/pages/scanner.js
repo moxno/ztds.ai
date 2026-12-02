@@ -25,8 +25,8 @@
       health: `Patient: Alexander Wright, DOB: 1984-05-12, SSN: ${DEMO_SSN_1}. Clinical Diagnosis: Acute Myocardial Infarction. Attending: Dr. Sarah Vance (svance@mercyhealth.org). Prescribed: Nitroglycerin 0.4mg SL.`,
       finance: "Instruction: Wire $450,000 USD to IBAN DE89370400440532013000, SWIFT: DEUTDEDBFXX. Beneficiary: Sarah Jenkins, Account: 4092-8819-0021. Reason: Real estate acquisition closing.",
       devops: `export AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\nexport GITHUB_TOKEN=${DEMO_GHP_1}\nInternal Host: 192.168.1.105:5432, User: root@production.vault`,
-      legal: "CONFIDENTIAL MERGER MEMO: Target Entity: NovaSphere Corp (Delaware ID: 7892011). Escrow Holdback: $85,000,000 via JPMorgan Chase. Lead Counsel: marcus.vance@lexveritas.com.",
-      saas: "Customer: David K. Chen, Corporate Email: dchen@cloudscale-saas.com, Direct Phone: (555) 349-8821. Billing Card: 4532-8891-0029-4118, Exp: 09/28. Requested enterprise tier seat increase."
+      legal: "CONFIDENTIAL MERGER MEMO: Target Entity: NovaSphere Corp (Delaware ID: 7892011). Escrow Holdback: $85,000,000 via JPMorgan Chase. Lead Counsel: counsel@firm.example.",
+      saas: "Customer: David K. Chen, Corporate Email: billing@enterprise-saas.example, Direct Phone: (555) 349-8821. Billing Card: 4532-8891-0029-4118, Exp: 09/28. Requested enterprise tier seat increase."
     };
 
     const LEAK_PRESET_SCENARIOS = {
@@ -1932,7 +1932,7 @@ Public Verification: https://ztds.ai/verify/`;
         vcExec.id = 'm0CisoExecutiveSummary';
         vcTopLeft.append(
           mk('span', 'text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800', 'Enterprise Compliance Brief'),
-          mk('h3', 'text-base sm:text-lg font-bold text-white mt-1', 'CISO Statutory Memorandum & DPA Exemption'),
+          mk('h3', 'text-base sm:text-lg font-bold text-white mt-1', 'CISO Statutory Memorandum & Subprocessor Scope Exclusion'),
           vcCit,
           vcExec
         );
@@ -1965,7 +1965,7 @@ Public Verification: https://ztds.ai/verify/`;
         const linkAgency = mk('a', 'min-h-[44px] sm:min-h-[32px] inline-flex items-center text-emerald-400 hover:text-emerald-300 underline transition-colors', 'Enterprise Advisory Program \u2192');
         linkAgency.id = 'm0AgencyPackageLink';
         linkAgency.href = `/agency/?domain=${encodeURIComponent(currentDomain)}&profile=${encodeURIComponent(activeProfileKey)}`;
-        vcFoot2.append(mk('span', '', 'Need turnkey enterprise attestation & custom advisory?'), linkAgency);
+        vcFoot2.append(mk('span', '', 'Need standardized enterprise attestation & custom advisory?'), linkAgency);
 
         viewCiso.append(vcTop, vcGrid, vcFoot1, vcFoot2);
         m0Frag.appendChild(viewCiso);

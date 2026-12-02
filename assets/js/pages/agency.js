@@ -48,7 +48,7 @@
       },
       saas: {
         title: "Enterprise Cloud SaaS",
-        regulation: "AICPA SOC 2 Type II (Trust Services Criteria CC6.1 - CC6.7) & ISO/IEC 27001 A.8.11",
+        regulation: "SOC 2 Type II Control Mapping (TSC CC6.1 - CC6.7) & ISO/IEC 27001 A.8.11",
         guidance: "Zero Subprocessor Exclusion under GDPR Article 28(1)",
         primaryScope: "Multi-tenant database records, customer telemetry streams, and automated AI support agents"
       },
@@ -119,20 +119,20 @@ AI Safety (ZTDS Conformance) & Generative Engine Optimization (GEO) Retainer
 ---
 
 ## 1. Executive Summary & Objective
-BrandMeWeb will deliver a turn-key AI Data Safety (Zero-Trust Data Sanitization RFC v1.0) and Generative Engine Optimization (GEO) infrastructure deployment for ${org}. 
+BrandMeWeb will deliver a standardized AI Data Safety (Zero-Trust Data Sanitization RFC v1.0) and Generative Engine Optimization (GEO) infrastructure deployment for ${org}. 
 
-The engagement eliminates third-party AI subprocessor liability under GDPR Article 28 and ${ind.regulation}, while simultaneously engineering production machine-readable GEO infrastructure (llms.txt) to guarantee authoritative indexing and brand citation across ChatGPT Search, Perplexity, and Claude.
+The engagement eliminates intermediary sanitization subprocessor liability under GDPR Article 28 and ${ind.regulation}, while simultaneously engineering production machine-readable GEO infrastructure (llms.txt) to guarantee authoritative indexing and brand citation across ChatGPT Search, Perplexity, and Claude.
 
 ---
 
 ## 2. Scope of Work & Deliverables
 
-### Phase 1: Initial Snapshot Audit (30-Minute Turn-Key Setup)
+### Phase 1: Initial Snapshot Audit (30-Minute Standardized Setup)
 1. **Technical Code & Network Egress Scan**:
    - Automated scan via \`npx ztds-audit\` verifying Invariant 1 (0.00 B cleartext network egress) and Invariant 3 (in-memory execution).
    - Scope: ${ind.primaryScope}.
 2. **CISO Procurement & Legal Pack**:
-   - Formal Data Protection Memorandum establishing DPA exemption under GDPR Article 28 and ${ind.regulation}.
+   - Formal Data Protection Memorandum establishing GDPR Article 28 subprocessor exclusion and ${ind.regulation}.
    - Pre-cleared questionnaire responses for enterprise vendor security evaluations.
 3. **Generative Engine Optimization (GEO) Corpus**:
    - Production \`public/llms.txt\` and \`public/llms-full.txt\` authored for ${domain}.
@@ -149,7 +149,7 @@ The engagement eliminates third-party AI subprocessor liability under GDPR Artic
 ---
 
 ## 3. Commercial Investment
-- **Phase 1 Setup (Snapshot Audit)**: Custom Turn-Key Scope via BrandMeWeb (Payable upon authorization)
+- **Phase 1 Setup (Snapshot Audit)**: Custom Standardized Scope via BrandMeWeb (Payable upon authorization)
 - **Phase 2 Retainer (Ongoing Governance)**: Monthly Retainer via BrandMeWeb (Billed monthly, cancel anytime with 30-day notice)
 
 Authorized by: ________________________ (Date: ____________)
@@ -284,7 +284,7 @@ BrandMeWeb: Ilya Sibiryakov, Chief Architect (brandmeweb.com)`;
           feedbackBox.replaceChildren(
             leadStrong,
             document.createElement('br'),
-            document.createTextNode('BrandMeWeb Chief Architect Ilya Sibiryakov will send your turn-key audit pack to '),
+            document.createTextNode('BrandMeWeb Chief Architect Ilya Sibiryakov will send your standardized audit pack to '),
             emailStrong,
             document.createTextNode(' within 1 business hour.')
           );

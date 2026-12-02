@@ -34,7 +34,7 @@
       const btnClearFilters = document.getElementById('btnClearCompanyFilters');
       const companyEmptyState = document.getElementById('companyEmptyState');
       const btnEmptyReset = document.getElementById('btnEmptyCompanyReset');
-      const totalCompaniesCount = 9;
+      const totalCompaniesCount = 3;
 
       function setActiveCompanyTab(category, shouldScroll) {
         filterBtns.forEach(btn => {
@@ -60,22 +60,14 @@
         let visibleCount = 0;
 
         cards.forEach(card => {
-          const isSeat = card.id === 'open-company-card';
           const industry = card.getAttribute('data-industry') || '';
           const text = (card.innerText || '').toLowerCase();
-          
-          let matchesFilter = false;
-          if (isSeat) {
-            matchesFilter = activeFilter === 'all';
-          } else {
-            matchesFilter = activeFilter === 'all' || industry === activeFilter;
-          }
-
+          const matchesFilter = activeFilter === 'all' || industry === activeFilter;
           const matchesQuery = !query || text.includes(query);
 
           if (matchesFilter && matchesQuery) {
             card.style.display = 'flex';
-            if (!isSeat) visibleCount++;
+            visibleCount++;
           } else {
             card.style.display = 'none';
           }
@@ -84,11 +76,11 @@
         // Update counter
         if (resultsCountEl) {
           if (visibleCount === 0) {
-            resultsCountEl.textContent = '0 enterprise case studies found';
+            resultsCountEl.textContent = '0 verified corporate adopters found';
           } else if (visibleCount === totalCompaniesCount && !query && activeFilter === 'all') {
-            resultsCountEl.textContent = `Showing all ${totalCompaniesCount} enterprise case studies`;
+            resultsCountEl.textContent = `Showing all ${totalCompaniesCount} verified corporate adopters`;
           } else {
-            resultsCountEl.textContent = `Showing ${visibleCount} of ${totalCompaniesCount} enterprise case studies`;
+            resultsCountEl.textContent = `Showing ${visibleCount} of ${totalCompaniesCount} verified corporate adopters`;
           }
         }
 
@@ -116,7 +108,7 @@
         if (searchInput) searchInput.value = '';
         setActiveCompanyTab('all');
         filterCompanies();
-        if (window.location.hash && ['#all', '#healthcare', '#fintech', '#legal', '#saas', '#defense', '#cyber', '#hr', '#agency', '#privacy'].includes(window.location.hash.toLowerCase())) {
+        if (window.location.hash && ['#all', '#saas', '#agency', '#privacy'].includes(window.location.hash.toLowerCase())) {
           history.replaceState(null, '', window.location.pathname + window.location.search);
         }
       }
@@ -158,7 +150,7 @@
         searchInput.value = initialCompQuery;
       }
       const initialCompanyHash = (compUrlParams.get('industry') || window.location.hash.replace('#', '')).toLowerCase();
-      const validCompanyIndustries = ['all', 'healthcare', 'fintech', 'legal', 'saas', 'defense', 'cyber', 'hr', 'agency', 'privacy'];
+      const validCompanyIndustries = ['all', 'saas', 'agency', 'privacy'];
       if (validCompanyIndustries.includes(initialCompanyHash)) {
         setActiveCompanyTab(initialCompanyHash);
       }
@@ -200,42 +192,6 @@
 </svg>`.trim();
       }
 
-      // Interactive Enterprise Onboarding Seat Controller
-      const companyNomineeInput = document.getElementById('companyNomineeInput');
-      const companySeatBadgeMount = document.getElementById('companySeatBadgeMount');
-      const btnClaimCompanyCta = document.getElementById('btnClaimCompanyCta');
-      const sectorBtns = document.querySelectorAll('.corp-sector-btn');
-      let currentNomineeSector = 'saas';
-
-      function updateNomineeSeat() {
-        const rawName = (companyNomineeInput && companyNomineeInput.value.trim()) || 'ACME CORP';
-        const cleanName = rawName.slice(0, 32);
-        if (companySeatBadgeMount && window.ztdsMountBadgeSvg) {
-          window.ztdsMountBadgeSvg(companySeatBadgeMount, `${cleanName.toUpperCase()} · ADOPTER`, '#059669');
-        }
-        if (btnClaimCompanyCta) {
-          btnClaimCompanyCta.href = `/apply/?track=company&company=${encodeURIComponent(cleanName)}&industry=${encodeURIComponent(currentNomineeSector)}`;
-        }
-      }
-
-      if (companyNomineeInput) {
-        companyNomineeInput.addEventListener('input', updateNomineeSeat);
-      }
-
-      sectorBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          sectorBtns.forEach(b => {
-            b.className = 'corp-sector-btn px-2 py-1 rounded bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 text-left transition-colors';
-          });
-          btn.className = 'corp-sector-btn px-2 py-1 rounded bg-blue-600 text-white font-bold border border-blue-400 text-left transition-colors';
-          currentNomineeSector = btn.getAttribute('data-industry') || 'saas';
-          updateNomineeSeat();
-        });
-      });
-
-      // Initialize live badge preview on load
-      updateNomineeSeat();
-
       // Case Studies Dataset (SSOT)
       const CASE_STUDIES = {
         'brandmeweb': {
@@ -243,11 +199,11 @@
           tier: 'Founding Corporate Member',
           sector: 'Technical SEO & GEO Agency',
           monogram: 'BMW',
-          headline: '100% Client Strategic Assets Shielded Across Automated GEO Workflows',
+          headline: 'Client Strategic Assets Shielded Across Automated GEO Workflows',
           egress: '0.00 B',
           dpa: '0 Days',
           latency: '< 0.5ms',
-          roi: '100% Client IP Shielded',
+          roi: 'Client IP Shielded',
           challenge: 'Agency AI pipelines process proprietary keyword intelligence, conversion logs, and client strategies daily. Sending raw corpora to cloud foundation models risked competitor data contamination and client breach liability.',
           integration: 'Deployed @privacyscrubber/sdk with Node.js and LangChain callback middleware running in local volatile memory. Reversible surrogates ensure client entity tokens are rehydrated in browser views only.',
           code: `import { ZTDSEngine } from '@privacyscrubber/sdk';
@@ -265,27 +221,27 @@ const response = await aiClient.generateText({ prompt: sanitizedPrompt });
 
 // Restore entity values locally before rendering to strategist
 const finalBrief = ztds.restore(response.text, sessionTable);`,
-          outcome: 'Zero client data leaked into model training corpora. DPA-free enterprise client onboarding with 100% data sovereignty under GDPR Recital 26 and US DTSA trade secret shielding.',
-          statutory: 'GDPR Recital 26 (Anonymous Data) & Trade Secret Defend Trade Secrets Act (DTSA)'
+          outcome: 'Direct client identifiers withheld from external model prompts via volatile-RAM tokenization with technical safe harbor under GDPR Art. 32 and US DTSA controls.',
+          statutory: 'GDPR Recital 26 / Art. 32 Technical Safe Harbor & Defend Trade Secrets Act (DTSA)'
         },
         'privacyscrubber': {
           title: 'PrivacyScrubber',
           tier: 'Canonical Reference Implementation',
           sector: 'Zero-Server Privacy & Data Sanitization',
           monogram: 'PS',
-          headline: '1,000,000+ Sensitive Entities Sanitized Locally with Zero Server Overhead',
+          headline: 'Zero-Egress Client-RAM Sanitization Across 30 Specialized Industry Profiles',
           egress: '0.00 B',
           dpa: '0 Days',
           latency: '< 0.4ms',
-          roi: '1M+ Records Protected',
-          challenge: 'Enterprises and knowledge workers need client-side PII protection when pasting data into ChatGPT, Claude, and Gemini, but traditional proxy tools act as centralized honeypots requiring complex DPAs and security audits.',
-          integration: 'Native WebAssembly (WASM) core compiled from Rust running in browser extensions and headless CLI SDKs with zero server logging and pure local volatile state.',
+          roi: '30 Vertical Profiles',
+          challenge: 'Enterprises and knowledge workers need client-side PII protection when pasting data into ChatGPT, Claude, and Gemini, without routing prompts through centralized proxy vendors requiring external DPAs and security audits.',
+          integration: 'Pure local execution engine running in browser extensions, @privacyscrubber/mcp-server, and headless @privacyscrubber/sdk packages with zero server logging.',
           code: `import { PrivacyScrubberWasmCore } from '@privacyscrubber/sdk/wasm';
 
 // Pure client-side WebAssembly engine — zero cloud ingress/egress
 const scrubber = await PrivacyScrubberWasmCore.init();
 
-// Sanitizes 100+ PII / financial tokens in local V8 memory
+// Sanitizes PII / financial tokens in local V8 memory
 const result = scrubber.tokenize({
   text: userPastedPrompt,
   preserveFormatting: true,
@@ -295,206 +251,30 @@ const result = scrubber.tokenize({
 // Dispatched directly to LLM endpoint with zero PII
 console.log('Sanitized payload:', result.maskedText);
 console.log('Perimeter network egress bytes:', result.egressBytes); // 0`,
-          outcome: '100% elimination of cloud proxy server infrastructure costs. Sub-millisecond deterministic tokenization with instant local reversal across 1M+ sensitive entities.',
-          statutory: 'GDPR Article 28 Subprocessor Exclusion & ISO/IEC 27001 CC6.7'
+          outcome: 'Zero remote proxy server infrastructure. Sub-millisecond deterministic tokenization with instant local reversal and zero cleartext network egress.',
+          statutory: 'GDPR Art. 28 Sanitization Subprocessor Exclusion & ISO/IEC 27001 Control A.8.11'
         },
-        'apex-health-ai': {
-          title: 'Apex Health Systems',
-          tier: 'Sandbox Blueprint',
-          sector: 'Clinical Healthcare & Hospital EHR',
-          monogram: 'AHS',
-          headline: '$180,000 Annual Savings in Cloud BAA Fees with Zero PHI Exposure',
-          egress: '0.00 B',
-          dpa: '0 Days',
-          latency: '< 0.6ms',
-          roi: '$180k/yr Saved in BAA Proxy Fees',
-          challenge: 'Clinicians across 12 hospitals used commercial LLMs for discharge summaries, risking catastrophic HIPAA breach penalties ($50k/violation) and requiring complex Business Associate Agreements (BAAs) with AI vendors.',
-          integration: '@privacyscrubber/sdk browser extension deployed across 3,500 clinical Epic/Cerner workstations, de-identifying 18 PHI identifiers in local RAM before prompt dispatch.',
-          code: `import { ZTDSEngine } from '@privacyscrubber/sdk';
-
-// HIPAA Safe Harbor 45 CFR § 164.514(b) de-identification
-const ztds = new ZTDSEngine({
-  profile: 'hipaa_safe_harbor_18',
-  maskDates: true,
-  maskZipCodes: true
-});
-
-// Clinician discharge summary masked before API dispatch
-const { sanitizedPrompt, tokenMap } = ztds.sanitize(rawClinicalNotes);
-const aiSummary = await llm.complete({ prompt: sanitizedPrompt });
-
-// Rehydrate in clinician browser view only
-const clinicianReport = ztds.rehydrate(aiSummary, tokenMap);`,
-          outcome: 'Zero PHI entities cross the network boundary. Eliminated cloud proxy subscription fees and achieved immediate HIPAA Safe Harbor compliance without vendor BAA friction.',
-          statutory: 'HIPAA Privacy Rule 45 CFR § 164.514(b) (Safe Harbor De-Identification)'
-        },
-        'lex-veritas-legal': {
-          title: 'Lex Veritas Global LLP',
-          tier: 'Sandbox Blueprint',
-          sector: 'Corporate Law, M&A & AI Litigation',
-          monogram: 'LVG',
-          headline: '4,500+ M&A Contracts Analyzed with Inviolable Attorney-Client Privilege',
-          egress: '0.00 B',
-          dpa: '0 Days',
-          latency: '< 0.7ms',
-          roi: '100% FRE 502 Privilege Shield',
-          challenge: 'Commercial AI contract review tools threaten statutory attorney-client privilege under Federal Rule of Evidence (FRE) 502 and UK privilege doctrine if confidential work-product leaves legal custody unmasked.',
-          integration: 'In-memory Python FastAPI middleware wrapping legal LLM analysis engines with local volatile reversible surrogate substitution.',
-          code: `from privacyscrubber_sdk import ZTDSSanitizer
-from fastapi import FastAPI, Request
-
-app = FastAPI()
-ztds = ZTDSSanitizer(mode="volatile-in-memory")
-
-@app.post("/api/ai-contract-review")
-async def review_contract(req: Request):
-    payload = await req.json()
-    # Preserves FRE 502 statutory attorney-client privilege
-    masked_doc, vault_key = ztds.mask_privileged_matter(payload["contract_text"])
-    
-    ai_analysis = await call_external_llm(masked_doc)
-    return {"analysis": ztds.unmask(ai_analysis, vault_key)}`,
-          outcome: 'Preserved 100% attorney work-product privilege across 4,500 cross-border M&A contracts. Accelerated due diligence timelines from 3 weeks to 48 hours.',
-          statutory: 'US Federal Rule of Evidence (FRE) 502 & UK Legal Professional Privilege (LPP)'
-        },
-        'aegis-fintech': {
-          title: 'Aegis Financial Technologies',
-          tier: 'Sandbox Blueprint',
-          sector: 'Commercial Banking & Wire Operations',
-          monogram: 'AFT',
-          headline: 'PCI-DSS v4.0 Scope Elimination Across Real-Time Fraud Telemetry',
-          egress: '0.00 B',
-          dpa: '0 Days',
-          latency: '< 0.8ms',
-          roi: 'PCI-DSS Zero-Scope Exemption',
-          challenge: 'Banking fraud investigation copilot processed millions of payment transactions containing primary account numbers (PAN) and SWIFT BIC codes, creating massive PCI-DSS audit scope and cross-border Swiss FADP transfer liabilities.',
-          integration: 'Proxy-wasm Envoy sidecar filter intercepting core banking payload streams, replacing payment entities with reversible surrogates before API dispatch.',
-          code: `# Envoy Proxy WASM Filter (Zero-Trust Sidecar)
-filters:
-  - name: ztds-fintech-filter
-    typed_config:
-      "@type": type.googleapis.com/envoy.extensions.filters.http.wasm.v3.Wasm
-      config:
-        name: ztds_sanitizer
-        root_id: ztds_pci_filter
-        vm_config:
-          runtime: "envoy.wasm.runtime.v8"
-          code:
-            local: { filename: "/opt/ztds/ztds_pci_sanitizer.wasm" }
-        configuration: |
-          { "target": "pci_dss_pan_iban", "reversible": true }`,
-          outcome: 'De-scoped AI copilot infrastructure entirely from PCI-DSS audit boundaries. Zero Data Processing Agreement (DPA) delays across Swiss and EU banking jurisdictions.',
-          statutory: 'PCI-DSS v4.0 Requirement 3.4 & GDPR Article 28 Subprocessor Exclusion'
-        },
-        'cloudscale-saas': {
-          title: 'CloudScale Software Inc.',
-          tier: 'Sandbox Blueprint',
-          sector: 'B2B Enterprise SaaS & Cloud Systems',
-          monogram: 'CSS',
-          headline: 'Enterprise CISO Win Rate Jumped from 12% to 94% on Copilot Launch',
-          egress: '0.00 B',
-          dpa: '0 Days',
-          latency: '< 0.5ms',
-          roi: '94% CISO Security Approval Rate',
-          challenge: 'Enterprise customers blocked CloudScale\'s new AI workflow copilot during security review due to fears of cross-tenant proprietary data contamination and lack of continuous tenant isolation evidence.',
-          integration: '@privacyscrubber/sdk integrated directly into Next.js Edge frontend API routes, masking customer names, financial IDs, and emails before LLM transmission.',
-          code: `// Next.js Edge Middleware for Multi-Tenant LLM Copilot
-import { NextRequest, NextResponse } from 'next/server';
-import { ZTDSEdgeEngine } from '@privacyscrubber/sdk/edge';
-
-export async function middleware(req: NextRequest) {
-  const body = await req.text();
-  const { masked, surrogateTable } = ZTDSEdgeEngine.process(body, {
-    tenantId: req.headers.get('x-tenant-id')
-  });
-
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    body: JSON.stringify({ prompt: masked })
-  });
-  
-  return ZTDSEdgeEngine.revertResponse(response, surrogateTable);
-}`,
-          outcome: 'Enterprise CISO security review pass rate increased from 12% to 94%. Guaranteed zero customer data persistence in external model training memory.',
-          statutory: 'SOC 2 Type II CC6.7 (Logical Boundary Separation) & ISO 27001 Annex A.12'
-        },
-        'valkyrie-defense': {
-          title: 'Valkyrie Aerospace & Defense',
-          tier: 'Sandbox Blueprint',
-          sector: 'Sovereign Enclaves & Defense Systems',
-          monogram: 'VAD',
-          headline: 'SCIF AI Operations Deployed with Cryptographic Zero-Egress Attestation',
-          egress: '0.00 B',
-          dpa: '0 Days',
-          latency: '< 0.9ms',
-          roi: 'ITAR / SCIF Air-Gapped Clearance',
-          challenge: 'Defense technical specifications, munitions identifiers, and aerospace telemetry are subject to strict ITAR and European export controls, making commercial cloud AI strictly illegal without verified air-gap perimeters.',
-          integration: 'Hardware-attested AWS Nitro Enclave C++ runtime executing ZTDS deterministic tokenization with cryptographic PCR hash verification and no network sockets.',
-          code: `// AWS Nitro Enclave C++ Sanitizer (Air-Gapped SCIF Architecture)
-#include <ztds/nitro_engine.hpp>
-
-int main() {
-    ztds::NitroEngine engine;
-    engine.init_airgapped(); // Network socket disabled by Nitro hypervisor
-
-    while (auto prompt = engine.read_vsock()) {
-        // CMMC Level 3 / ITAR Compliant Sanitization in enclave memory
-        auto sanitized = engine.sanitize_itar_identifiers(*prompt);
-        engine.write_vsock(sanitized);
-    }
-    return 0;
-}`,
-          outcome: 'Successfully deployed LLM assistance in secure compartmented information facilities (SCIF). 100% audit clearance under CMMC Level 3 and ITAR mandates.',
-          statutory: 'US ITAR 22 CFR § 120-130 & CMMC Level 3 Confidential Compute'
-        },
-        'cybershield-siem': {
-          title: 'CyberShield SOC Operations',
-          tier: 'Sandbox Blueprint',
-          sector: 'Cybersecurity & SIEM Telemetry',
-          monogram: 'CSO',
-          headline: '50,000+ Incident Alerts Taged Without Exposing API Keys or Internal Subnets',
+        'learningcenterusa': {
+          title: 'LearningCenterUsa.net',
+          tier: 'Verified Corporate Adopter',
+          sector: 'EdTech & Voice AI Simulation',
+          monogram: 'LCU',
+          headline: 'Zero-Egress Voice & Transcript Sanitization Under Cal. Penal Code § 632 & Illinois BIPA',
           egress: '0.00 B',
           dpa: '0 Days',
           latency: '< 0.4ms',
-          roi: 'Zero Secret Compromise in 50k Logs',
-          challenge: 'Tier-1 SOC analysts investigating breaches were pasting raw firewall logs, AWS IAM secrets, and internal network IP topologies into generative AI models, creating massive second-order attack vectors.',
-          integration: 'Local CLI daemon (npx ztds-audit interceptor) and terminal wrapper filtering stdout/stdin before forwarding incident payloads to external AI analysis.',
-          code: `#!/usr/bin/env bash
-# Terminal / CLI Pipeline Wrapper with ZTDS Interceptor
-cat /var/log/suricata/eve.json \\
-  | npx ztds-audit --mask-secrets --mask-rfc1918 \\
-  | llm "Analyze intrusion signature and recommend firewall ACLs" \\
-  | npx ztds-audit --restore`,
-          outcome: 'Over 50,000 security incidents resolved with 0 leaked credentials and zero exposed RFC 1918 internal subnets across 2 years of production SOC operations.',
-          statutory: 'NIST SP 800-53 Rev. 5 (System & Information Integrity) & MITRE ATT&CK T1552'
-        },
-        'talenthub-hr': {
-          title: 'TalentHub Global PeopleOps',
-          tier: 'Sandbox Blueprint',
-          sector: 'Human Resources & Global Workforce',
-          monogram: 'THG',
-          headline: 'GDPR Article 9 Special Category PII Cleared for AI Interview Analytics',
-          egress: '0.00 B',
-          dpa: '0 Days',
-          latency: '< 0.5ms',
-          roi: '100% GDPR Art. 9 Consent Waiver',
-          challenge: 'Candidate resumes and interview transcripts contained sensitive health data, diversity disclosures, and national IDs. Processing these on third-party cloud AI violated GDPR Article 9 special category restrictions.',
-          integration: 'Client-side React and Vue form hooks sanitizing applicant CVs and scorecards in the recruiter\'s browser before transmission to scoring models.',
-          code: `import { useZTDSField } from '@privacyscrubber/sdk/react';
+          roi: 'BIPA & § 632 Safe Harbor',
+          challenge: 'During USCIS N-400, IRS CP2000, and US Bank Fraud practice calls, users frequently speak real SSNs, USCIS A-Numbers, and payment card numbers into the microphone instead of test reference digits.',
+          integration: 'Client-side @privacyscrubber/sdk volatile RAM interceptor inside the Web-Phone widget sanitizing SpeechRecognition transcripts into reversible tokens prior to scoring.',
+          code: `import { sanitizeVoiceTranscriptInRam } from '@/lib/ztds-client';
 
-export function CandidateScreeningForm() {
-  // Masks GDPR Art. 9 special category PII in browser memory
-  const { inputProps, sanitizeAndSubmit } = useZTDSField({
-    rules: ['candidate_medical', 'diversity_data', 'national_id'],
-    endpoint: '/api/ai-screen-resume'
-  });
-
-  return (
-    <textarea {...inputProps} placeholder="Paste resume or candidate notes..." />
-  );
-}`,
-          outcome: 'Enforced GDPR Art. 32 & Canadian PIPEDA data-minimization safeguards by masking direct applicant identifiers before AI screening while preserving controller governance and notice duties.',
-          statutory: 'GDPR Article 9 (Special Categories of Data) & Canadian PIPEDA Schedule 1'
+const { sanitizedText, receiptHash } = sanitizeVoiceTranscriptInRam(rawSpeechTranscript);
+return fetch('/api/call/score', {
+  method: 'POST',
+  body: JSON.stringify({ transcript: sanitizedText, receiptHash })
+});`,
+          outcome: '0.00 B of raw voice biometric audio or real citizen SSNs/A-Numbers leave the browser tab, establishing defense-in-depth safeguards under California Penal Code § 632 and Illinois BIPA.',
+          statutory: 'Cal. Penal Code § 632, Illinois BIPA (740 ILCS 14/) & GDPR Recital 26'
         }
       };
 

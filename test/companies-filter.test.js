@@ -42,27 +42,21 @@ console.log('--> Test 1: Search & Industry Filter Tabs DOM Integrity');
   assert(html.includes('id="companyEmptyState"'), 'Must have #companyEmptyState container');
   assert(html.includes('id="btnEmptyCompanyReset"'), 'Must have #btnEmptyCompanyReset button');
 
-  // Verify all 10 filter tabs exist
+  // Verify all 4 active industry filter tabs exist
   const expectedFilters = [
     'all',
-    'healthcare',
-    'fintech',
-    'legal',
-    'saas',
-    'defense',
-    'cyber',
-    'hr',
     'agency',
-    'privacy'
+    'privacy',
+    'saas'
   ];
   expectedFilters.forEach(f => {
     assert(html.includes(`data-filter="${f}"`), `Filter tab for "${f}" must exist`);
   });
 
-  console.log('    [PASS] All 10 industry filter tabs and search controls verified.');
+  console.log('    [PASS] All 4 industry filter tabs and search controls verified.');
 }
 
-// Test 2: Corporate Adopter Count and JSON Parity (9 Verified Companies + 1 Open Seat)
+// Test 2: Corporate Adopter Count and JSON Parity (3 Verified Real Companies)
 console.log('--> Test 2: Corporate Adopter Parity with data/companies.json');
 {
   const cardRegex = /<article[^>]*id="([^"]+)"[^>]*data-industry="([^"]+)"[^>]*>/g;
@@ -72,19 +66,18 @@ console.log('--> Test 2: Corporate Adopter Parity with data/companies.json');
     cards.push({ id: match[1], industry: match[2] });
   }
 
-  assert.strictEqual(companiesData.companies.length, 10, 'data/companies.json must contain exactly 10 companies');
-  assert.strictEqual(cards.length, 11, `companies/index.html must contain exactly 11 cards (10 verified + 1 open seat), found ${cards.length}`);
+  assert.strictEqual(companiesData.companies.length, 3, 'data/companies.json must contain exactly 3 verified production companies');
+  assert.strictEqual(cards.length, 3, `companies/index.html must contain exactly 3 verified cards (no synthetic blueprints or fake open seat), found ${cards.length}`);
 
-  const verifiedCards = cards.filter(c => c.id !== 'open-company-card');
-  assert.strictEqual(verifiedCards.length, 10, 'Must have exactly 10 verified company cards');
+  assert(!html.includes('id="open-company-card"'), 'companies/index.html must not contain #open-company-card');
 
   // Verify every company in data/companies.json has a matching card in HTML
   companiesData.companies.forEach(company => {
-    const found = verifiedCards.find(c => c.id === company.slug);
+    const found = cards.find(c => c.id === company.slug);
     assert(found, `Company "${company.slug}" from data/companies.json must exist in companies/index.html`);
   });
 
-  console.log('    [PASS] Exact parity confirmed: 10 verified companies matching data/companies.json + 1 open seat.');
+  console.log('    [PASS] Exact parity confirmed: 3 verified real companies matching data/companies.json.');
 }
 
 // Test 3: Industry Sector Distribution
@@ -93,13 +86,7 @@ console.log('--> Test 3: Industry Sector Distribution');
   const industryCounts = {
     agency: 0,
     privacy: 0,
-    healthcare: 0,
-    legal: 0,
-    fintech: 0,
-    saas: 0,
-    defense: 0,
-    cyber: 0,
-    hr: 0
+    saas: 0
   };
 
   const cardRegex = /<article[^>]*id="([^"]+)"[^>]*data-industry="([^"]+)"[^>]*>/g;
@@ -107,23 +94,15 @@ console.log('--> Test 3: Industry Sector Distribution');
   while ((match = cardRegex.exec(html)) !== null) {
     const id = match[1];
     const ind = match[2];
-    if (id !== 'open-company-card') {
-      assert(industryCounts[ind] !== undefined, `Unknown industry "${ind}" on card "${id}"`);
-      industryCounts[ind]++;
-    }
+    assert(industryCounts[ind] !== undefined, `Unknown industry "${ind}" on card "${id}"`);
+    industryCounts[ind]++;
   }
 
   assert.strictEqual(industryCounts.agency, 1, 'Expected 1 Agency & GEO member (BrandMeWeb)');
   assert.strictEqual(industryCounts.privacy, 1, 'Expected 1 Zero-Server Privacy member (PrivacyScrubber)');
-  assert.strictEqual(industryCounts.healthcare, 1, 'Expected 1 Clinical Healthcare member (Apex Health AI)');
-  assert.strictEqual(industryCounts.legal, 1, 'Expected 1 Corporate Law member (Lex Veritas Legal)');
-  assert.strictEqual(industryCounts.fintech, 1, 'Expected 1 Banking & FinTech member (Aegis FinTech)');
-  assert.strictEqual(industryCounts.saas, 2, 'Expected 2 Enterprise SaaS / EdTech members (CloudScale SaaS & LearningCenterUsa)');
-  assert.strictEqual(industryCounts.defense, 1, 'Expected 1 Defense & Sovereign Enclaves member (Valkyrie Defense)');
-  assert.strictEqual(industryCounts.cyber, 1, 'Expected 1 Cybersecurity & SIEM member (CyberShield SIEM)');
-  assert.strictEqual(industryCounts.hr, 1, 'Expected 1 Human Resources member (TalentHub HR)');
+  assert.strictEqual(industryCounts.saas, 1, 'Expected 1 EdTech & Voice AI member (LearningCenterUsa.net)');
 
-  console.log('    [PASS] Industry distribution verified across all 9 sectors.');
+  console.log('    [PASS] Industry distribution verified across all 3 verified production sectors.');
 }
 
 // Test 4: Card ID and Slug Uniqueness
@@ -137,10 +116,10 @@ console.log('--> Test 4: Zero Duplicate IDs or Slugs');
   }
 
   const uniqueIds = new Set(ids);
-  assert.strictEqual(ids.length, 11, `Expected 11 total cards, found ${ids.length}`);
-  assert.strictEqual(uniqueIds.size, 11, 'All 11 card IDs must be completely unique');
+  assert.strictEqual(ids.length, 3, `Expected 3 total cards, found ${ids.length}`);
+  assert.strictEqual(uniqueIds.size, 3, 'All 3 card IDs must be completely unique');
 
-  console.log('    [PASS] 10 unique article card IDs verified with zero collisions.');
+  console.log('    [PASS] 3 unique article card IDs verified with zero collisions.');
 }
 
 // Test 5: Client-Side Controller Functions & Hash Deep-Linking
@@ -177,36 +156,38 @@ console.log('--> Test 7: Brand Spelling SSOT ("BrandMeWeb" single word rule)');
   console.log('    [PASS] BrandMeWeb single word rule verified.');
 }
 
-// Test 8: Sandbox Blueprint Simulation Transparency & Non-Endorsement Ratchet
-console.log('--> Test 8: Sandbox Blueprint Simulation Transparency & Certificate Level');
+// Test 8: Zero Synthetic/Fictional Companies Ratchet & 301 Redirect Coverage
+console.log('--> Test 8: Synthetic Blueprint Removal Ratchet & Certificate Verification');
 {
   const { verifyCertificate } = require('../lib/certificate-manager');
+  const caseStudiesHtml = fs.readFileSync(path.join(ROOT, 'case-studies/index.html'), 'utf8');
+  const syntheticSlugs = [
+    'apex-health-ai',
+    'lex-veritas-legal',
+    'aegis-fintech',
+    'cloudscale-saas',
+    'valkyrie-defense',
+    'cybershield-siem',
+    'talenthub-hr'
+  ];
+
   const blueprints = companiesData.companies.filter(c => c.tier === 'Sandbox Blueprint');
-  assert.strictEqual(blueprints.length, 7, 'Must have exactly 7 Sandbox Blueprint entities');
+  assert.strictEqual(blueprints.length, 0, 'data/companies.json must contain 0 synthetic Sandbox Blueprints');
 
-  blueprints.forEach(bp => {
-    assert.strictEqual(
-      bp.certificate.level,
-      'Reference Architecture Blueprint (Composite Simulation)',
-      `Blueprint "${bp.slug}" certificate level must explicitly identify Composite Simulation`
-    );
-    const verified = verifyCertificate(bp.certificate.token);
-    assert.strictEqual(verified.level, 'Reference Architecture Blueprint (Composite Simulation)');
+  for (const slug of syntheticSlugs) {
+    assert(!JSON.stringify(companiesData).includes(slug), `data/companies.json must not contain synthetic slug ${slug}`);
+    assert(!html.includes(slug), `companies/index.html must not reference synthetic slug ${slug}`);
+    assert(!caseStudiesHtml.includes(slug), `case-studies/index.html must not reference synthetic slug ${slug}`);
+    assert(!fs.existsSync(path.join(ROOT, 'companies', slug)), `Synthetic directory companies/${slug} must be deleted`);
+  }
 
-    const profilePath = path.join(ROOT, 'companies', bp.slug, 'index.html');
-    assert(fs.existsSync(profilePath), `Profile page for ${bp.slug} must exist`);
-    const profileHtml = fs.readFileSync(profilePath, 'utf8');
-    assert(
-      profileHtml.includes('Composite Reference Architecture Simulation'),
-      `Profile page for ${bp.slug} must display Composite Reference Architecture Simulation banner`
-    );
-    assert(
-      !profileHtml.includes('Official ZTDS verification profile for'),
-      `Profile page for ${bp.slug} must not claim Official ZTDS verification profile in meta description`
-    );
-  });
+  for (const co of companiesData.companies) {
+    assert(co.certificate && co.certificate.token, `Company ${co.slug} must have signed certificate`);
+    const verified = verifyCertificate(co.certificate.token);
+    assert(verified.valid && verified.level && verified.payload && verified.payload.authority, `Company ${co.slug} certificate must verify cleanly`);
+  }
 
-  console.log('    [PASS] All 7 Sandbox Blueprint profiles & Ed25519 certificates enforce Composite Simulation transparency.');
+  console.log('    [PASS] Zero synthetic/fictional companies remain and all 3 real company certificates verify.');
 }
 
 console.log('\n[SUMMARY] ALL 8 COMPANIES SEARCH & FILTER TESTS PASSED WITH 100% SUCCESS.\n');

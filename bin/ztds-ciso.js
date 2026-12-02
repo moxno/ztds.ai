@@ -113,7 +113,7 @@ By executing sanitization strictly inside client volatile RAM prior to network s
 | **Invariant 1: Zero External Egress** | 0.00 bytes of raw cleartext PII/PHI cross host network interfaces unmasked. | Verified via OS socket traps (\`npx ztds-audit\`). |
 | **Invariant 2: Reversible Tokenization** | Syntactic bracketed surrogates preserve attention weights; private mapping tables stay in RAM. | Verified via in-memory loopback reveal. |
 | **Invariant 3: Volatile RAM Isolation** | Secrets reside exclusively in non-swappable volatile RAM zeroized on execution completion. | Verified via physical memory dumps. |
-| **Invariant 4: Zero Subprocessors** | Software operates as an air-gapped utility, excluding vendor from GDPR Art. 28. | Formal DPA Exemption Memo. |
+| **Invariant 4: Zero Subprocessors** | Software operates as a local utility, excluding vendor from GDPR Art. 28. | Safe Harbor & Subprocessor Memo. |
 
 ---
 
@@ -141,8 +141,8 @@ ${company}'s security team does not need to trust vendor claims. Every compliant
 
 ## 6. Procurement & Commercial Integration Terms
 
-* **Standard DPA Exemption Memo:** https://ztds.ai/ciso/memo/
-* **Turnkey Enterprise Order Form & Schedule A:** https://ztds.ai/docs/legal/order-form/
+* **Safe Harbor & Subprocessor Scope Memo:** https://ztds.ai/ciso/memo/
+* **Standardized Enterprise Order Form & Schedule A:** https://ztds.ai/docs/legal/order-form/
 * **Master Standardization Hub:** https://ztds.ai/certification/
 
 **Recommended Commercial Tier:** Departmental Developer SDK or Air-Gapped Enterprise License via Certified Implementation (https://privacyscrubber.com/pricing/).

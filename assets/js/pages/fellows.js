@@ -105,20 +105,12 @@
           const track = card.getAttribute('data-track') || '';
           const tracks = track.split(/\s+/);
           const text = (card.innerText || '').toLowerCase();
-          const isSeat = card.id === 'open-fellow-seat';
-          
-          let matchesFilter = false;
-          if (isSeat) {
-            matchesFilter = activeFilter === 'all';
-          } else {
-            matchesFilter = activeFilter === 'all' || tracks.includes(activeFilter);
-          }
-
+          const matchesFilter = activeFilter === 'all' || tracks.includes(activeFilter);
           const matchesQuery = !query || text.includes(query);
 
           if (matchesFilter && matchesQuery) {
             card.style.display = 'flex';
-            if (!isSeat) visibleCount++;
+            visibleCount++;
           } else {
             card.style.display = 'none';
           }
@@ -206,47 +198,6 @@
         setActiveFellowTab(initialFellowHash);
       }
       filterFellows();
-
-      // Seat #05 Interactive Live Seal & Track Controller
-      const seatNomineeInput = document.getElementById('seatNomineeInput');
-      const seatBadgeMount = document.getElementById('seatBadgeMount');
-      const btnClaimSeatCta = document.getElementById('btnClaimSeatCta');
-      const seatTrackBtns = document.querySelectorAll('#seatTrackSelector .seat-track-btn');
-      let currentSeatFocus = 'profiles';
-
-      function updateSeatCtaAndBadge() {
-        const rawName = seatNomineeInput ? (seatNomineeInput.value || '').trim() : '';
-        const badgeLabel = rawName ? (rawName.toUpperCase() + ' · FELLOW') : 'YOU · FELLOW';
-        if (seatBadgeMount && window.ztdsMountBadgeSvg) {
-          window.ztdsMountBadgeSvg(seatBadgeMount, badgeLabel, '#059669');
-        }
-        if (btnClaimSeatCta) {
-          let ctaHref = `/apply/?track=fellow&focus=${encodeURIComponent(currentSeatFocus)}`;
-          if (rawName) {
-            ctaHref += `&name=${encodeURIComponent(rawName)}`;
-          }
-          btnClaimSeatCta.href = ctaHref;
-        }
-      }
-
-      if (seatBadgeMount) {
-        updateSeatCtaAndBadge();
-      }
-
-      if (seatNomineeInput) {
-        seatNomineeInput.addEventListener('input', updateSeatCtaAndBadge);
-      }
-
-      seatTrackBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          seatTrackBtns.forEach(b => {
-            b.className = 'seat-track-btn px-2 py-1 rounded bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 text-left transition-colors';
-          });
-          btn.className = 'seat-track-btn px-2 py-1 rounded bg-emerald-500 text-slate-950 font-bold border border-emerald-400 text-left transition-colors';
-          currentSeatFocus = btn.getAttribute('data-focus') || 'profiles';
-          updateSeatCtaAndBadge();
-        });
-      });
 
       // GitOps Fast-Track CLI Copy Handler
       const btnCopyGitOpsCli = document.getElementById('btnCopyGitOpsCli');

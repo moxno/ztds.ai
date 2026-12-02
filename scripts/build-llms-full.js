@@ -24,8 +24,8 @@ const docs = [
     url: 'https://doi.org/10.5281/zenodo.22058770'
   },
   {
-    part: 'PART 4: CISO PROCUREMENT, VENDOR ASSESSMENT & DPA EXEMPTION MEMO',
-    title: 'CISO Procurement Pack, SIG Lite / CAIQ Mapping & Statutory DPA Exemption',
+    part: 'PART 4: CISO PROCUREMENT, VENDOR ASSESSMENT & SUBPROCESSOR SCOPE MEMO',
+    title: 'CISO Procurement Pack, SIG Lite / CAIQ Mapping & GDPR Art. 28 Subprocessor Exclusion',
     relPath: 'docs/ZTDS_CISO_Procurement_and_Legal_Pack.md',
     url: 'https://ztds.ai/ciso/'
   },

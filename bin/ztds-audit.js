@@ -383,7 +383,7 @@ console.log('\x1b[90m-----------------------------------------------------------
 if (findings.length === 0) {
   console.log('\x1b[1m\x1b[32m[PASS] CONFORMANCE CONFIRMED: 0 INVARIANT VIOLATIONS DETECTED\x1b[0m');
   console.log('\x1b[90mAll scanned files comply with ZTDS Invariant 1 (Zero-Egress) and Invariant 3 (RAM isolation).\x1b[0m\n');
-  console.log('\x1b[1m\x1b[32m[LEGAL STATUS] Qualifies for GDPR Article 28 DPA Exemption (Zero-Subprocessor Chain)\x1b[0m');
+  console.log('\x1b[1m\x1b[32m[LEGAL STATUS] Local Utility Exclusion under GDPR Art. 28 (Zero-Subprocessor Chain)\x1b[0m');
   console.log('\x1b[1m\x1b[36m[PERFORMANCE]  0.00 Bytes Sensitive WAN Egress | Pure In-Memory Execution\x1b[0m\n');
 
   if (result.certificate && result.certificate.status === 'ISSUED') {

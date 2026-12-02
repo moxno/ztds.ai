@@ -202,7 +202,7 @@ try {
   console.log(`  \x1b[32m[PASS]\x1b[0m Invariant 4: Zero Sub-Processor Telemetry / Persistent Logging\n`);
 
   console.log("\x1b[1mCompliance Entitlement:\x1b[0m");
-  console.log("  - Full GDPR Article 28 DPA Exemption (Zero-Subprocessor Chain)");
+  console.log("  - GDPR Article 28 Subprocessor Scope Exclusion (Zero-Subprocessor Local Utility)");
   console.log("  - HIPAA Safe Harbor Section 164.514(b) Conformance");
   console.log("  - Authorized to display ZTDS Verified Trust Badge\n");
 
