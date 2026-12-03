@@ -33,8 +33,12 @@ jobs:
         run: npx --yes @vscode/vsce publish --no-dependencies --skip-duplicate --oidc
 
       - name: Publish to OpenVSX (Cursor / Windsurf / VSCodium)
-        if: ${{ secrets.OVSX_PAT != '' }}
         working-directory: packages/ztds-vscode
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx --yes ovsx publish --no-dependencies -p "$OVSX_PAT"
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "OVSX_PAT secret not set; skipping OpenVSX publish."
+            exit 0
+          fi
+          npx --yes ovsx publish --no-dependencies -p "$OVSX_PAT"
