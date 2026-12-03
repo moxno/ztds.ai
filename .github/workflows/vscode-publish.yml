@@ -31,3 +31,10 @@ jobs:
       - name: Publish to Visual Studio Marketplace via OIDC
         working-directory: packages/ztds-vscode
         run: npx --yes @vscode/vsce publish --no-dependencies --skip-duplicate --oidc
+
+      - name: Publish to OpenVSX (Cursor / Windsurf / VSCodium)
+        if: ${{ secrets.OVSX_PAT != '' }}
+        working-directory: packages/ztds-vscode
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx --yes ovsx publish --no-dependencies -p "$OVSX_PAT"
