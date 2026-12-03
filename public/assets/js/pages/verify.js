@@ -180,10 +180,10 @@
         const parts = trimmed.split(".");
 
         // Header check
-        if (parts[0] === "ZTDS-CERT-v1") {
+        if (parts[0] === "ZTDS-CERT-v1" || parts[0] === "ZTDS-CERT-v2") {
           if (tagPartHeader) {
             tagPartHeader.className = "px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs";
-            tagPartHeader.textContent = "Header: v1";
+            tagPartHeader.textContent = parts[0] === "ZTDS-CERT-v2" ? "Header: v2 (PQC)" : "Header: v1";
           }
         } else if (parts[0].length > 0) {
           if (tagPartHeader) {
@@ -217,7 +217,9 @@
             tagPartSig.className = isSig64B
               ? "px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs"
               : "px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs";
-            tagPartSig.textContent = isSig64B ? "Sig: 64B" : `Sig (${parts[2].length}c)`;
+            tagPartSig.textContent = parts[0] === "ZTDS-CERT-v2" && parts.length === 4
+              ? "Ed25519 + ML-DSA-87"
+              : (isSig64B ? "Sig: 64B" : `Sig (${parts[2].length}c)`);
           }
         } else {
           if (tagPartSig) {
@@ -231,12 +233,16 @@
           if (parts.length === 3 && parts[0] === "ZTDS-CERT-v1" && parts[1].length > 0 && parts[2].length > 0) {
             formatStatusPill.className = "px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300";
             formatStatusPill.textContent = "3 Segments OK";
-          } else if (parts.length > 3) {
+          } else if (parts.length === 4 && parts[0] === "ZTDS-CERT-v2" && parts[1].length > 0 && parts[2].length > 0 && parts[3].length > 0) {
+            formatStatusPill.className = "px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-cyan-100 text-cyan-800 border border-cyan-300";
+            formatStatusPill.textContent = "4 Segments (Hybrid PQC v2)";
+          } else if (parts.length > 4 || (parts[0] !== "ZTDS-CERT-v2" && parts.length > 3)) {
             formatStatusPill.className = "px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-rose-100 text-rose-800 border border-rose-300";
             formatStatusPill.textContent = `${parts.length} Segments (Invalid)`;
           } else {
+            const expectedCount = parts[0] === "ZTDS-CERT-v2" ? 4 : 3;
             formatStatusPill.className = "px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 border border-amber-300";
-            formatStatusPill.textContent = `${parts.length}/3 Segments`;
+            formatStatusPill.textContent = `${parts.length}/${expectedCount} Segments`;
           }
         }
       }
@@ -286,8 +292,10 @@
 
         const trimmed = tokenString.trim();
         const parts = trimmed.split(".");
-        if (parts.length !== 3 || parts[0] !== "ZTDS-CERT-v1") {
-          throw new Error("Invalid token format. Token must begin with 'ZTDS-CERT-v1' and contain exactly three dot-separated segments.");
+        const isV1 = parts.length === 3 && parts[0] === "ZTDS-CERT-v1";
+        const isV2 = parts.length === 4 && parts[0] === "ZTDS-CERT-v2";
+        if (!isV1 && !isV2) {
+          throw new Error("Invalid token format. Expected 'ZTDS-CERT-v1' (3 segments) or 'ZTDS-CERT-v2' (4 segments).");
         }
 
         let payload;
@@ -296,6 +304,9 @@
           const payloadJson = base64urlToString(parts[1]);
           payload = JSON.parse(payloadJson);
           signatureBytes = base64urlToBytes(parts[2]);
+          if (isV2 && (!parts[3] || base64urlToBytes(parts[3]).length === 0)) {
+            throw new Error("Missing ML-DSA-87 signature segment.");
+          }
         } catch (err) {
           throw new Error("Failed to decode token payload or signature: " + err.message);
         }
@@ -332,7 +343,9 @@
         const daysRemaining = Math.max(0, Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24)));
 
         return {
-          valid: isSignatureValid && !isExpired,
+          valid: isV1 && isSignatureValid && !isExpired,
+          hybridPendingCli: isV2 && isSignatureValid && !isExpired,
+          format: parts[0],
           signatureValid: isSignatureValid,
           isExpired: isExpired,
           daysRemaining: daysRemaining,
@@ -460,6 +473,15 @@
           statusPill.className = "text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border bg-rose-100 text-rose-800 border-rose-300";
           statusPill.textContent = "INVALID SIGNATURE";
           statusDescription.textContent = "The cryptographic signature does NOT match the payload contents. The certificate payload has been mutated, corrupted, or forged by an unauthorized party.";
+        } else if (result.hybridPendingCli) {
+          if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");
+          statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-amber-50/90 border-amber-300 text-amber-900";
+          statusIconMount.className = "w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm";
+          setStatusIconPath("M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z");
+          statusTitle.textContent = "Ed25519 Layer Verified - CLI Required for ML-DSA-87";
+          statusPill.className = "text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-800 border-amber-300";
+          statusPill.textContent = "HYBRID PQC v2 (BROWSER PARTIAL)";
+          statusDescription.textContent = "ED25519 LAYER VERIFIED - VERIFY ML-DSA-87 OFFLINE VIA CLI (npx ztds-verify on Node 24+). Browser WebCrypto does not yet expose NIST FIPS 204 ML-DSA-87 verification.";
         } else if (result.isExpired) {
           if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");
           statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-amber-50/90 border-amber-300 text-amber-900";

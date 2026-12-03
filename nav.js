@@ -549,6 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { title: 'RAG Pipeline In-Memory PII Sanitization & Right to Erasure', cat: 'Framework', url: '/frameworks/rag-pipeline-pii-sanitization/', kw: 'rag vector database pinecone qdrant gdpr article 17 erasure' },
       { title: 'Client-Side In-RAM Sanitization vs. Cloud Proxy DLP', cat: 'Framework', url: '/frameworks/client-side-sanitization-vs-proxy-dlp/', kw: 'cloud dlp proxy vs client ram latency subprocessor comparison' },
       { title: 'AI Agent Credential Leakage Prevention: In-RAM Secret Controls', cat: 'Framework', url: '/frameworks/ai-agent-credential-leakage-prevention/', kw: 'ai agent credential leakage prevention coding agent secrets mcp trace hygiene' },
+      { title: 'Post-Quantum HNDL & Pre-Transit Sanitization (CNSA 2.0)', cat: 'Framework', url: '/frameworks/post-quantum-hndl-pre-transit-sanitization/', kw: 'post quantum cryptography hndl harvest now decrypt later nsa cnsa 2.0 ml-kem ml-dsa fips 203 204' },
       { title: 'SOC 2 Control Mapping & Trust Center', cat: 'CISO & GRC', url: '/soc2/', kw: 'soc2 evidence binder controls audit' },
       { title: 'CISO Breach Liability & ROI Calculator', cat: 'CISO & GRC', url: '/roi/', kw: 'calculator savings breach fine cost' },
       { title: 'ZTDS Documentation & Normative Artifact Index', cat: 'Documentation', url: '/docs/', kw: 'docs artifacts ietf security audit binder pdf zip' },

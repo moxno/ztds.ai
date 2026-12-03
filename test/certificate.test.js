@@ -188,4 +188,55 @@ console.log('--> Test 5: CLI Auditor Integration (bin/ztds-audit.js --cert)');
   console.log(`    [PASS] Auditor automatically minted verified certificate: ${report.certificate.certificate_id}`);
 }
 
-console.log('\n[SUMMARY] ALL 5 CONFORMANCE CERTIFICATE TESTS PASSED WITH 100% SUCCESS.\n');
+// Test 6: ZTDS-CERT-v2 Hybrid Post-Quantum Certificate (Ed25519 + ML-DSA-87, FIPS 204)
+console.log('--> Test 6: ZTDS-CERT-v2 Hybrid Ed25519 + ML-DSA-87 Mint, Pinned Root & CLI Verification');
+{
+  const v2Cert = mintCertificate({
+    applicant: 'CNSA 2.0 Pilot Org',
+    product: 'Hybrid Enclave Node',
+    auditHash: 'sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210',
+    hybridPqc: true
+  });
+
+  assert(v2Cert.token.startsWith('ZTDS-CERT-v2.'), 'Token must start with ZTDS-CERT-v2.');
+  assert.strictEqual(v2Cert.format, 'ZTDS-CERT-v2');
+
+  // Out-of-the-box verification against pinned root (without explicit mlDsaPublicKeyPem)
+  const verifiedV2 = verifyCertificate(v2Cert.token);
+  assert.strictEqual(verifiedV2.valid, true);
+  assert.strictEqual(verifiedV2.format, 'ZTDS-CERT-v2');
+  assert.strictEqual(verifiedV2.crypto_suite, 'Ed25519+ML-DSA-87 (FIPS 204 / CNSA 2.0)');
+  assert.strictEqual(verifiedV2.subject.applicant, 'CNSA 2.0 Pilot Org');
+
+  // CLI verification output dynamically reports ML-DSA-87 hybrid suite
+  const v2CliOut = execSync(`node bin/ztds-verify.js "${v2Cert.token}"`, { encoding: 'utf8' });
+  assert(v2CliOut.includes('Ed25519+ML-DSA-87'), 'CLI must display dynamic ML-DSA-87 crypto suite');
+
+  // Fail closed when verified against an untrusted ML-DSA-87 public key
+  const roguePqPair = crypto.generateKeyPairSync('ml-dsa-87');
+  const roguePqPubPem = roguePqPair.publicKey.export({ type: 'spki', format: 'pem' });
+  assert.throws(
+    () => verifyCertificate(v2Cert.token, { mlDsaPublicKeyPem: roguePqPubPem }),
+    CertificateTamperedError,
+    'ZTDS-CERT-v2 must fail closed against an untrusted ML-DSA-87 public key'
+  );
+
+  // Fail closed on Ed25519 signature tamper
+  const v2Parts = v2Cert.token.split('.');
+  assert.throws(
+    () => verifyCertificate(`ZTDS-CERT-v2.${v2Parts[1]}.${v2Parts[2].slice(0, -4)}XXXX.${v2Parts[3]}`),
+    CertificateTamperedError,
+    'Tampered Ed25519 signature in ZTDS-CERT-v2 must throw CertificateTamperedError'
+  );
+
+  // Fail closed on ML-DSA-87 signature tamper
+  assert.throws(
+    () => verifyCertificate(`ZTDS-CERT-v2.${v2Parts[1]}.${v2Parts[2]}.${v2Parts[3].slice(0, -4)}XXXX`),
+    CertificateTamperedError,
+    'Tampered ML-DSA-87 signature in ZTDS-CERT-v2 must throw CertificateTamperedError'
+  );
+
+  console.log(`    [PASS] Hybrid ZTDS-CERT-v2 minted, pinned-root & CLI verified: ${v2Cert.certificate_id}`);
+}
+
+console.log('\n[SUMMARY] ALL 6 CONFORMANCE CERTIFICATE TESTS PASSED WITH 100% SUCCESS.\n');

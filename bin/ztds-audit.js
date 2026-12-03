@@ -26,6 +26,9 @@ const TARGET_DIR = TARGET_DIR_IDX !== -1 && ARGS[TARGET_DIR_IDX] ? path.resolve(
 
 // Certificate options
 const WANT_CERT = ARGS.includes('--cert') || ARGS.includes('--generate-cert');
+const HYBRID_PQC = ARGS.includes('--hybrid-pqc');
+const MLDSA_KEY_IDX = ARGS.indexOf('--ml-dsa-key') !== -1 ? ARGS.indexOf('--ml-dsa-key') + 1 : -1;
+const mlDsaKeyPath = (MLDSA_KEY_IDX !== -1 && ARGS[MLDSA_KEY_IDX]) ? ARGS[MLDSA_KEY_IDX] : null;
 const APPLICANT_IDX = ARGS.indexOf('--applicant') !== -1 ? ARGS.indexOf('--applicant') + 1 : -1;
 const PRODUCT_IDX = ARGS.indexOf('--product') !== -1 ? ARGS.indexOf('--product') + 1 : -1;
 const OUT_CERT_IDX = ARGS.indexOf('--out-cert') !== -1 ? ARGS.indexOf('--out-cert') + 1 : -1;
@@ -49,7 +52,7 @@ if (VERIFY_IDX !== -1 && ARGS[VERIFY_IDX]) {
   }
 
   try {
-    const cert = verifyCertificate(token);
+    const cert = verifyCertificate(token, { mlDsaKeyPath });
     if (IS_JSON) {
       console.log(JSON.stringify(cert, null, 2));
       process.exit(0);
@@ -57,12 +60,13 @@ if (VERIFY_IDX !== -1 && ARGS[VERIFY_IDX]) {
     console.log('\n\x1b[1m\x1b[36m[ZTDS™]\x1b[0m \x1b[1mConformance Certificate Verifier\x1b[0m');
     console.log('\x1b[90m----------------------------------------------------------------------\x1b[0m');
     console.log(`Certificate ID: \x1b[1m\x1b[33m${cert.certificate_id}\x1b[0m`);
+    console.log(`Format:         \x1b[37m${cert.format || 'ZTDS-CERT-v1'}\x1b[0m`);
     console.log(`Applicant:      \x1b[37m${cert.subject.applicant}\x1b[0m`);
     console.log(`Product:        \x1b[37m${cert.subject.product}\x1b[0m`);
     console.log(`Audit Hash:     \x1b[90m${cert.subject.audit_hash}\x1b[0m`);
     console.log(`Validity:       \x1b[32mActive (${cert.days_remaining} days remaining)\x1b[0m`);
     console.log('\x1b[90m----------------------------------------------------------------------\x1b[0m\n');
-    console.log('\x1b[1m\x1b[32m[PASS] CRYPTOGRAPHIC SIGNATURE VALIDATED (Ed25519 / RFC 8032)\x1b[0m\n');
+    console.log(`\x1b[1m\x1b[32m[PASS] CRYPTOGRAPHIC SIGNATURE VALIDATED (${cert.crypto_suite || 'Ed25519 (RFC 8032)'})\x1b[0m\n`);
     process.exit(0);
   } catch (err) {
     if (IS_JSON) {
@@ -76,6 +80,7 @@ if (VERIFY_IDX !== -1 && ARGS[VERIFY_IDX]) {
 
 // Standalone Conformance Test Vectors Mode
 const IS_CONFORMANCE = ARGS.includes('--conformance');
+const IS_CRYPTO_INVENTORY = ARGS.includes('--crypto-inventory');
 if (IS_CONFORMANCE) {
   const { BenchmarkSanitizer } = require('../lib/benchmark-runner');
   const vectorsPath = path.join(__dirname, '../conformance/ztds-test-vectors.json');
@@ -155,8 +160,11 @@ Usage:
 Options:
   -d, --dir <path>     Directory to audit (default: current directory)
   --conformance        Run Conformance Test Vectors against RFC specification
+  --crypto-inventory   Inventory classical RSA/ECC asymmetric dependencies (NSA CNSA 2.0 / PQC readiness)
   --json               Output machine-readable JSON format
   --cert               Generate Ed25519-signed Conformance Certificate on pass
+  --hybrid-pqc         Mint hybrid Ed25519 + ML-DSA-87 (ZTDS-CERT-v2, FIPS 204) certificate
+  --ml-dsa-key <path>  Custom ML-DSA-87 key PEM path for --cert --hybrid-pqc or --verify
   --applicant <name>   Applicant name for certificate issuance
   --product <name>     Product name for certificate issuance
   --out-cert <path>    Write signed certificate token to designated file
@@ -215,11 +223,52 @@ const AUDIT_RULES = [
     regex: /(?:https?:\/\/)?api\.(?:segment|mixpanel|datadoghq|sentry)\.(?:com|io)/gi
   },
   {
+    id: 'SEC_PRIVATE_KEY_RSA_EC',
+    category: 'Secret Leakage',
+    severity: 'CRITICAL',
+    desc: 'Exposed classical RSA/EC/DSA/OpenSSH private key (high risk under HNDL & CNSA 2.0)',
+    regex: /-----BEGIN\s+(?:RSA|EC|DSA|OPENSSH)\s+PRIVATE\s+KEY-----/g
+  },
+  {
+    id: 'SEC_PKCS8_PRIVATE_KEY',
+    category: 'Secret Leakage',
+    severity: 'CRITICAL',
+    desc: 'Exposed unencrypted PKCS#8 private key material',
+    regex: /-----BEGIN\s+PRIVATE\s+KEY-----/g
+  },
+  {
     id: 'PERSISTENCE_DISK',
     category: 'Invariant 3 Violation',
     severity: 'MEDIUM',
     desc: 'Potential persistent write of unmasked tokens (localStorage / IndexedDB)',
     regex: /(?:localStorage|sessionStorage)\.setItem\s*\(\s*['"][^'"]*(?:pii|token_map|secret|mapping)/gi
+  }
+];
+
+const CRYPTO_INVENTORY_RULES = [
+  {
+    id: 'CRYPTO_RSA',
+    primitive: 'RSA / RS256',
+    desc: 'Classical RSA asymmetric key exchange or signature (migrate to ML-KEM / ML-DSA under CNSA 2.0)',
+    regex: /\b(?:RS256|RS384|RS512|RSA-OAEP|RSA-PSS|RSA_PKCS1)\b|generateKeyPair(?:Sync)?\s*\(\s*['"]rsa['"]/gi
+  },
+  {
+    id: 'CRYPTO_ECC_256',
+    primitive: 'ECC-256 (secp256k1 / P-256 / ES256)',
+    desc: '256-bit classical elliptic curve primitive (flag for PQC hybrid migration)',
+    regex: /\b(?:secp256k1|prime256v1|P-256|ES256)\b/g
+  },
+  {
+    id: 'CRYPTO_ED25519_X25519',
+    primitive: 'Ed25519 / X25519 / Curve25519',
+    desc: 'Curve25519 classical signature/KEM primitive (plan hybrid ML-DSA / ML-KEM agility)',
+    regex: /\b(?:Ed25519|X25519|Curve25519)\b/gi
+  },
+  {
+    id: 'CRYPTO_LEGACY_TLS',
+    primitive: 'Legacy TLS 1.2',
+    desc: 'TLS 1.2 reference (upgrade transport endpoints to TLS 1.3 with PQC hybrid key exchange)',
+    regex: /\b(?:TLSv1\.2|TLSv1_2|tlsv1\.2)\b/gi
   }
 ];
 
@@ -254,9 +303,12 @@ function getFiles(dir, fileList = []) {
 }
 
 // Run the scan
+const IS_STRICT = ARGS.includes('--strict');
 const startTime = Date.now();
 const files = getFiles(TARGET_DIR);
 const findings = [];
+const cryptoInventoryFindings = [];
+const cryptoByPrimitive = {};
 const hashSum = crypto.createHash('sha256');
 
 for (const filePath of files) {
@@ -287,6 +339,22 @@ for (const filePath of files) {
           });
         }
       }
+      if (IS_CRYPTO_INVENTORY) {
+        for (const cRule of CRYPTO_INVENTORY_RULES) {
+          cRule.regex.lastIndex = 0;
+          if (cRule.regex.test(line)) {
+            cryptoByPrimitive[cRule.primitive] = (cryptoByPrimitive[cRule.primitive] || 0) + 1;
+            cryptoInventoryFindings.push({
+              file: relPath,
+              line: i + 1,
+              ruleId: cRule.id,
+              primitive: cRule.primitive,
+              description: cRule.desc,
+              snippet: line.trim().slice(0, 100)
+            });
+          }
+        }
+      }
     }
   } catch (err) {
     // Skip unreadable files
@@ -298,7 +366,8 @@ const auditHash = 'sha256:' + hashSum.digest('hex');
 const criticalCount = findings.filter(f => f.severity === 'CRITICAL').length;
 const highCount = findings.filter(f => f.severity === 'HIGH').length;
 const mediumCount = findings.filter(f => f.severity === 'MEDIUM').length;
-const passed = criticalCount === 0 && highCount === 0;
+const strictInventoryBlocked = IS_STRICT && IS_CRYPTO_INVENTORY && cryptoInventoryFindings.length > 0;
+const passed = criticalCount === 0 && highCount === 0 && (!IS_STRICT || mediumCount === 0) && !strictInventoryBlocked;
 
 const result = {
   standard: 'ZTDS RFC v1.0',
@@ -321,6 +390,15 @@ const result = {
     medium: mediumCount
   },
   findings: findings,
+  ...(IS_CRYPTO_INVENTORY ? {
+    crypto_inventory: {
+      cnsa_2_0_reference: 'NSA CNSA 2.0 / NIST FIPS 203 (ML-KEM) & FIPS 204 (ML-DSA)',
+      total_classical_asymmetric_refs: cryptoInventoryFindings.length,
+      by_primitive: cryptoByPrimitive,
+      findings: cryptoInventoryFindings,
+      guidance: 'Combine PQC transport migration (ML-KEM/ML-DSA) with ZTDS pre-transit local RAM sanitization to eliminate Harvest Now, Decrypt Later (HNDL) exposure on AI prompts.'
+    }
+  } : {}),
   remediation: passed ? {
     action: 'Embed verified trust badge in README.md',
     badge_markdown: `[![ZTDS Verified](https://ztds.ai/badge/your-app.svg)](https://ztds.ai/registry/)`,
@@ -344,10 +422,13 @@ if (WANT_CERT) {
         product: certProduct,
         auditHash: auditHash,
         scannedFilesCount: files.length,
-        category: 'Autonomous AI Software & Sanitization Node'
+        category: 'Autonomous AI Software & Sanitization Node',
+        hybridPqc: HYBRID_PQC,
+        mlDsaKeyPath
       });
       result.certificate = {
         certificate_id: cert.certificate_id,
+        format: cert.format,
         token: cert.token,
         expires_at: cert.payload.expires_at,
         status: 'ISSUED'
@@ -370,6 +451,21 @@ if (WANT_CERT) {
 if (IS_JSON) {
   console.log(JSON.stringify(result, null, 2));
   process.exit(passed ? 0 : 1);
+}
+
+function printCryptoInventorySection() {
+  console.log('\x1b[1m\x1b[36m[CRYPTO INVENTORY]\x1b[0m \x1b[1mClassical Asymmetric Dependencies (NSA CNSA 2.0 / NIST PQC)\x1b[0m');
+  console.log(`Total Classical References: \x1b[33m${cryptoInventoryFindings.length}\x1b[0m`);
+  for (const [prim, count] of Object.entries(cryptoByPrimitive)) {
+    console.log(`  - ${prim}: \x1b[36m${count}\x1b[0m`);
+  }
+  for (const cf of cryptoInventoryFindings.slice(0, 15)) {
+    console.log(`  \x1b[90m${cf.file}:${cf.line} [${cf.primitive}] ${cf.snippet}\x1b[0m`);
+  }
+  if (cryptoInventoryFindings.length > 15) {
+    console.log(`  \x1b[90m... and ${cryptoInventoryFindings.length - 15} more (use --json for full list)\x1b[0m`);
+  }
+  console.log('  \x1b[32mGuidance:\x1b[0m Combine PQC transport migration (ML-KEM/ML-DSA) with ZTDS pre-transit local RAM sanitization to eliminate Harvest Now, Decrypt Later (HNDL) exposure on AI prompts.\n');
 }
 
 // Terminal Print UI
@@ -404,6 +500,9 @@ if (findings.length === 0) {
   console.log(`2. Embed your Verified Trust Badge in README.md to link directly to your registry verification receipt:`);
   console.log(`   \x1b[33m[![ZTDS Verified](https://ztds.ai/badge/your-app.svg)](https://ztds.ai/registry/)\x1b[0m`);
   console.log(`3. Star the ZTDS Open Standard on GitHub: \x1b[33mhttps://github.com/moxno/ztds.ai\x1b[0m (\x1b[90mgh repo star moxno/ztds.ai\x1b[0m)\n`);
+  if (IS_CRYPTO_INVENTORY) {
+    printCryptoInventorySection();
+  }
   process.exit(0);
 } else {
   console.log(`\x1b[1m${passed ? '\x1b[33m[WARN] AUDIT PASSED WITH WARNINGS' : '\x1b[31m[FAIL] AUDIT FAILED: INVARIANT VIOLATIONS FOUND'}\x1b[0m (${findings.length} findings)\n`);
@@ -412,6 +511,10 @@ if (findings.length === 0) {
     const color = f.severity === 'CRITICAL' ? '\x1b[31m' : (f.severity === 'HIGH' ? '\x1b[33m' : '\x1b[36m');
     console.log(`  ${color}[${f.severity}]\x1b[0m \x1b[1m${f.file}:${f.line}\x1b[0m — ${f.description}`);
     console.log(`    \x1b[90m${f.snippet}\x1b[0m\n`);
+  }
+
+  if (IS_CRYPTO_INVENTORY) {
+    printCryptoInventorySection();
   }
 
   if (!passed) {

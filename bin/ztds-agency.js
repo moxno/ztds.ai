@@ -102,7 +102,8 @@ ${client} operates digital services and AI-driven workflows at **${domain}**. De
    - Construction and deployment of production \`${domain}/llms.txt\` and \`${domain}/llms-full.txt\`.
    - Linked Schema.org Knowledge Graph structured for AI answer engine citation.
 4. **ZTDS Official Level 1 Conformance Certification:**
-   - Issuance of authentic Ed25519 cryptographic certificate (\`ZTDS-CERT-v1\`).
+   - Issuance of authentic cryptographic certificate (\`ZTDS-CERT-v1\` Ed25519 or hybrid \`ZTDS-CERT-v2\` Ed25519 + ML-DSA-87 under NSA CNSA 2.0 / FIPS 204).
+   - Pre-transit HNDL elimination verification (\`npx ztds-audit --crypto-inventory\`).
    - Dedicated public registry profile at \`https://ztds.ai/registry/${clientSlug}\`.
    - Dynamic SVG trust badge integration: \`https://ztds.ai/badge/${clientSlug}.svg\`.
 
@@ -120,7 +121,7 @@ ${client} operates digital services and AI-driven workflows at **${domain}**. De
 
 | Milestone | Deliverable | Scope Model | Payment Terms |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Setup & Retrofit** | Full 4-part deliverable suite + ZTDS-CERT-v1 certificate | **Standardized Setup** | Due upon contract execution via BrandMeWeb. |
+| **Phase 1: Setup & Retrofit** | Full 4-part deliverable suite + ZTDS-CERT-v1 / v2 (PQC) certificate | **Standardized Setup** | Due upon contract execution via BrandMeWeb. |
 | **Phase 2: Governance Retainer** | Continuous weekly monitoring, GEO refresh & badge hosting | **Monthly Retainer** | Billed monthly via automated credit card / wire. |
 
 ---

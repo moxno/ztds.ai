@@ -108,4 +108,43 @@ console.log('--> Test 4: npm Tarball Contents Whitelist');
   console.log('    [PASS] Production tarball whitelist verified (< 15 KB, 0 private leakage).');
 }
 
-console.log('\n[SUMMARY] ALL 4 CLI AUDITOR TESTS PASSED WITH 100% CONFORMANCE.\n');
+// Test 5: Detection of Exposed Classical RSA/EC Private Key & --crypto-inventory Mode
+console.log('--> Test 5: Exposed RSA/EC Private Key Detection & --crypto-inventory');
+{
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ztds-crypto-inv-'));
+  const pemFile = path.join(tempDir, 'legacy_crypto.js');
+  const rsaHeader = ['-----BEGIN ', 'RSA PRIVATE ', 'KEY-----'].join('');
+  fs.writeFileSync(pemFile, [
+    `const legacyKey = "${rsaHeader}";`,
+    `const jwtAlg = "RS256";`,
+    `const curve = "prime256v1";`,
+    `const sigAlg = "Ed25519";`
+  ].join('\n'));
+
+  let keyFailed = false;
+  let keyStdout = '';
+  try {
+    keyStdout = execSync(`node "${path.resolve('bin/ztds-audit.js')}" --dir "${tempDir}" --crypto-inventory --json`, { encoding: 'utf8' });
+  } catch (err) {
+    keyFailed = true;
+    keyStdout = err.stdout;
+  }
+  assert.strictEqual(keyFailed, true, 'Exposed RSA private key must fail audit with non-zero exit code');
+  const keyReport = JSON.parse(keyStdout);
+  assert(keyReport.findings.some(f => f.ruleId === 'SEC_PRIVATE_KEY_RSA_EC'), 'Must detect SEC_PRIVATE_KEY_RSA_EC');
+  assert(keyReport.crypto_inventory, 'Report must include crypto_inventory when --crypto-inventory is set');
+  assert(keyReport.crypto_inventory.total_classical_asymmetric_refs >= 3, 'Must inventory RS256, prime256v1, and Ed25519');
+  assert(keyReport.crypto_inventory.cnsa_2_0_reference.includes('ML-DSA'), 'Inventory must reference CNSA 2.0 ML-DSA');
+
+  // Clean file with classical crypto references only (no leaked private key) should pass without --strict
+  fs.writeFileSync(pemFile, `const jwtAlg = "RS256";\nconst curve = "secp256k1";\nconst ed = "Ed25519";\n`);
+  const cleanOut = execSync(`node "${path.resolve('bin/ztds-audit.js')}" --dir "${tempDir}" --crypto-inventory --json`, { encoding: 'utf8' });
+  const cleanReport = JSON.parse(cleanOut);
+  assert.strictEqual(cleanReport.status, 'CONFORMANT');
+  assert.strictEqual(cleanReport.crypto_inventory.total_classical_asymmetric_refs, 3);
+
+  fs.rmSync(tempDir, { recursive: true, force: true });
+  console.log('    [PASS] Exposed private key detection and --crypto-inventory report verified.');
+}
+
+console.log('\n[SUMMARY] ALL 5 CLI AUDITOR TESTS PASSED WITH 100% CONFORMANCE.\n');

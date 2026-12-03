@@ -280,10 +280,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const t0 = performance.now();
         const parts = token.split('.');
-        if (parts.length !== 3 || parts[0] !== 'ZTDS-LIC-v1') {
+        const isV1 = parts.length === 3 && parts[0] === 'ZTDS-LIC-v1';
+        const isV2 = parts.length === 4 && parts[0] === 'ZTDS-LIC-v2';
+        if (!isV1 && !isV2) {
           licenseResultContainer.classList.remove('hidden');
           licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
-          licenseStatusBadge.textContent = 'FAIL: MALFORMED TOKEN SYNTAX (Expected ZTDS-LIC-v1.<payload>.<sig>)';
+          licenseStatusBadge.textContent = 'FAIL: MALFORMED TOKEN SYNTAX (Expected ZTDS-LIC-v1 or ZTDS-LIC-v2)';
           resLicenseId.textContent = 'ERROR';
           resCustomer.textContent = 'ERROR';
           resTier.textContent = 'INVALID';
@@ -297,6 +299,9 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           const payloadBytes = base64UrlToBytes(parts[1]);
           const sigBytes = base64UrlToBytes(parts[2]);
+          if (isV2 && (!parts[3] || base64UrlToBytes(parts[3]).length === 0)) {
+            throw new Error('Missing ML-DSA-87 signature segment');
+          }
           const payloadJson = new TextDecoder().decode(payloadBytes);
           const payload = JSON.parse(payloadJson);
           const canonicalBytes = new TextEncoder().encode(JSON.stringify(canonicalizeJsonBrowser(payload)));
@@ -330,6 +335,9 @@ document.addEventListener('DOMContentLoaded', () => {
           if (expMs && Date.now() > expMs + graceMs) {
             licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
             licenseStatusBadge.textContent = 'FAIL: LICENSE EXPIRED PAST GRACE WINDOW';
+          } else if (isV2) {
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            licenseStatusBadge.textContent = 'PARTIAL (BROWSER): ED25519 VALID - RUN NODE 24+ SDK/CLI TO VERIFY ML-DSA-87 SIGNATURE';
           } else {
             licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
             licenseStatusBadge.textContent = 'PASS: VALID ED25519 CRYPTOGRAPHIC SIGNATURE';

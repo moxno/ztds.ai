@@ -19,6 +19,7 @@ const {
   verifyLicense,
   assertProfileAllowed,
   getLicenseSummary,
+  supportsMlDsa87,
   canonicalizeJson,
   base64urlEncode,
   base64urlDecode,
@@ -33,6 +34,13 @@ function mintTestToken(payload, privateKeyPem) {
   const canonicalBytes = Buffer.from(JSON.stringify(canonicalizeJson(payload)), "utf8");
   const sig = crypto.sign(null, canonicalBytes, privateKeyPem);
   return `ZTDS-LIC-v1.${base64urlEncode(canonicalBytes)}.${base64urlEncode(sig)}`;
+}
+
+function mintTestHybridV2Token(payload, ed25519PrivateKeyPem, mlDsaPrivateKeyPem) {
+  const canonicalBytes = Buffer.from(JSON.stringify(canonicalizeJson(payload)), "utf8");
+  const edSig = crypto.sign(null, canonicalBytes, ed25519PrivateKeyPem);
+  const pqSig = crypto.sign(null, canonicalBytes, mlDsaPrivateKeyPem);
+  return `ZTDS-LIC-v2.${base64urlEncode(canonicalBytes)}.${base64urlEncode(edSig)}.${base64urlEncode(pqSig)}`;
 }
 
 async function runTests() {
@@ -187,12 +195,17 @@ async function runTests() {
 
   // Test 7: Cryptographic Key Separation (CERT key vs LIC key)
   console.log("--> Test 7: Cryptographic Key Separation (CERT vs LIC)");
-  const { CONSORTIUM_CERT_PUBLIC_KEY, verifyCertificate, CertificateTamperedError } = require("../lib/certificate-manager");
-  const { DEFAULT_PUBLIC_KEY } = require("../lib/license-validator");
+  const { CONSORTIUM_CERT_PUBLIC_KEY, CONSORTIUM_CERT_MLDSA_PUBLIC_KEY, verifyCertificate, CertificateTamperedError } = require("../lib/certificate-manager");
+  const { DEFAULT_PUBLIC_KEY, DEFAULT_MLDSA_PUBLIC_KEY } = require("../lib/license-validator");
   assert.notStrictEqual(
     CONSORTIUM_CERT_PUBLIC_KEY.trim(),
     DEFAULT_PUBLIC_KEY.trim(),
     "Consortium Certificate public key and License public key MUST be cryptographically distinct"
+  );
+  assert.notStrictEqual(
+    CONSORTIUM_CERT_MLDSA_PUBLIC_KEY.trim(),
+    DEFAULT_MLDSA_PUBLIC_KEY.trim(),
+    "Consortium Certificate ML-DSA-87 public key and License ML-DSA-87 public key MUST be cryptographically distinct"
   );
   // Forged ZTDS-CERT-v1 signed with eval license private key MUST fail verifyCertificate()
   const forgedCertPayload = {
@@ -212,9 +225,63 @@ async function runTests() {
   );
   console.log("    [PASS] Key separation verified: LIC key cannot forge ZTDS-CERT-v1 certificates.");
 
+  // Test 8: ZTDS-LIC-v2 Hybrid Post-Quantum Licensing (Ed25519 + ML-DSA-87, FIPS 204 / CNSA 2.0)
+  console.log("--> Test 8: ZTDS-LIC-v2 Hybrid Ed25519 + ML-DSA-87 Verification");
+  assert.strictEqual(supportsMlDsa87(), true, "Node 24 runtime must support ML-DSA-87");
+  const pqPrivPath = path.join(__dirname, "../keys/ztds_license_mldsa87_private.pem");
+  let mlDsaPrivPem;
+  let mlDsaPubPem;
+  let usedPinnedRoot = false;
+  if (fs.existsSync(pqPrivPath)) {
+    mlDsaPrivPem = fs.readFileSync(pqPrivPath, "utf8");
+    mlDsaPubPem = DEFAULT_MLDSA_PUBLIC_KEY;
+    usedPinnedRoot = true;
+  } else {
+    const pqPair = crypto.generateKeyPairSync("ml-dsa-87");
+    mlDsaPrivPem = pqPair.privateKey.export({ type: "pkcs8", format: "pem" });
+    mlDsaPubPem = pqPair.publicKey.export({ type: "spki", format: "pem" });
+  }
+
+  const v2Token = mintTestHybridV2Token(entPayload, privateKeyPem, mlDsaPrivPem);
+  // Out-of-the-box verification against pinned DEFAULT_MLDSA_PUBLIC_KEY when using keys/ztds_license_mldsa87_private.pem
+  const v2Result = usedPinnedRoot
+    ? verifyLicense(v2Token, { publicKeyPem })
+    : verifyLicense(v2Token, { publicKeyPem, mlDsaPublicKeyPem: mlDsaPubPem });
+  assert.strictEqual(v2Result.valid, true);
+  assert.strictEqual(v2Result.format, "ZTDS-LIC-v2");
+  assert.strictEqual(v2Result.cryptoSuite, "Ed25519+ML-DSA-87 (FIPS 204 / CNSA 2.0)");
+  assert.strictEqual(v2Result.customerName, "Acme Global Health");
+
+  // Fail closed when verified against an untrusted ephemeral ML-DSA-87 public key
+  const roguePqPair = crypto.generateKeyPairSync("ml-dsa-87");
+  const roguePqPubPem = roguePqPair.publicKey.export({ type: "spki", format: "pem" });
+  assert.throws(
+    () => verifyLicense(v2Token, { publicKeyPem, mlDsaPublicKeyPem: roguePqPubPem }),
+    LicenseTamperedError,
+    "ZTDS-LIC-v2 must fail closed when ML-DSA-87 public key does not match"
+  );
+
+  // Fail closed if Ed25519 signature segment is tampered
+  const v2Parts = v2Token.split(".");
+  const tamperedEdV2 = `ZTDS-LIC-v2.${v2Parts[1]}.${v2Parts[2].slice(0, -4)}AAAA.${v2Parts[3]}`;
+  assert.throws(
+    () => verifyLicense(tamperedEdV2, { publicKeyPem, mlDsaPublicKeyPem: mlDsaPubPem }),
+    LicenseTamperedError,
+    "Tampered Ed25519 segment in ZTDS-LIC-v2 must fail closed"
+  );
+
+  // Fail closed if ML-DSA-87 signature segment is tampered
+  const tamperedPqV2 = `ZTDS-LIC-v2.${v2Parts[1]}.${v2Parts[2]}.${v2Parts[3].slice(0, -4)}AAAA`;
+  assert.throws(
+    () => verifyLicense(tamperedPqV2, { publicKeyPem, mlDsaPublicKeyPem: mlDsaPubPem }),
+    LicenseTamperedError,
+    "Tampered ML-DSA-87 segment in ZTDS-LIC-v2 must fail closed"
+  );
+  console.log("    [PASS] ZTDS-LIC-v2 hybrid Ed25519 + ML-DSA-87 verification and dual tamper rejection verified.");
+
   // Summary
   console.log("------------------------------------------------------------");
-  console.log("[SUMMARY] ALL 7 TESTS PASSED WITH 100% INVARIANT CONFORMANCE.");
+  console.log("[SUMMARY] ALL 8 TESTS PASSED WITH 100% INVARIANT CONFORMANCE.");
 }
 
 runTests().catch(err => {

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Quantum HNDL &amp; Pre-Transit AI Sanitization</title>
+  <meta name="description" content="How pre-transit local RAM tokenization complements NIST FIPS 203/204 and NSA CNSA 2.0 to eliminate Harvest Now, Decrypt Later (HNDL) risks for enterprise AI prompts.">
+  <meta name="keywords" content="post-quantum cryptography AI, Harvest Now Decrypt Later LLM, NSA CNSA 2.0, NIST ML-KEM ML-DSA, FIPS 203 FIPS 204, pre-transit sanitization, ZTDS-CERT-v2, ztds-audit crypto-inventory">
+  <meta name="author" content="Ilya Sibiryakov">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/">
+  <link rel="alternate" hreflang="en" href="https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/">
+  <link rel="alternate" hreflang="x-default" href="https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="ZTDS LLM Knowledge Base">
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="ZTDS Full Normative LLM Compendium">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/">
+  <meta property="og:title" content="Post-Quantum HNDL &amp; Pre-Transit AI Sanitization">
+  <meta property="og:description" content="How pre-transit local RAM tokenization complements NIST FIPS 203/204 and NSA CNSA 2.0 to eliminate Harvest Now, Decrypt Later (HNDL) risks for enterprise AI prompts.">
+  <meta property="og:site_name" content="ZTDS.ai">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://ztds.ai/assets/img/og/og-compliance.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZTDS Framework Mappings for Client-Side AI Data Sanitization | ZTDS.ai">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Post-Quantum HNDL &amp; Pre-Transit AI Sanitization">
+  <meta name="twitter:description" content="How pre-transit local RAM tokenization complements NIST FIPS 203/204 and NSA CNSA 2.0 to eliminate Harvest Now, Decrypt Later (HNDL) risks for enterprise AI prompts.">
+  <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-compliance.png">
+  <meta name="twitter:image:alt" content="ZTDS Framework Mappings for Client-Side AI Data Sanitization | ZTDS.ai">
+
+  <!-- Fonts & Styles -->
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ztds.ai/#organization",
+      "name": "ZTDS AI Consortium",
+      "url": "https://ztds.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ztds.ai/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@type": "Person",
+        "@id": "https://ztds.ai/#ilya-sibiryakov",
+        "name": "Ilya Sibiryakov",
+        "jobTitle": "Chief Architect & Lead Author",
+        "url": "https://www.linkedin.com/in/ilya-sibiryakov/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#webpage",
+      "url": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/",
+      "name": "Post-Quantum HNDL Defense-in-Depth mapped to ZTDS Pre-Transit Elimination & CNSA 2.0",
+      "description": "How pre-transit local RAM tokenization complements NIST FIPS 203/204 and NSA CNSA 2.0 to eliminate Harvest Now, Decrypt Later (HNDL) risks for enterprise AI prompts.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://ztds.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://ztds.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#breadcrumb"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          "main h2"
+        ]
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ztds.ai/assets/img/og/og-compliance.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-11-03T00:00:00Z"
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#article",
+      "headline": "Post-Quantum HNDL Defense-in-Depth mapped to ZTDS Pre-Transit Elimination & CNSA 2.0",
+      "description": "How pre-transit local RAM tokenization complements NIST FIPS 203/204 and NSA CNSA 2.0 to eliminate Harvest Now, Decrypt Later (HNDL) risks for enterprise AI prompts.",
+      "url": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/",
+      "datePublished": "2026-11-03T00:00:00Z",
+      "dateModified": "2026-11-03T00:00:00Z",
+      "inLanguage": "en-US",
+      "proficiencyLevel": "Expert",
+      "author": {
+        "@id": "https://ztds.ai/#ilya-sibiryakov"
+      },
+      "publisher": {
+        "@id": "https://ztds.ai/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://ztds.ai/standard/#specification"
+      },
+      "image": "https://ztds.ai/assets/img/og/og-compliance.png",
+      "mainEntityOfPage": {
+        "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#webpage"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ztds.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Framework Mappings",
+          "item": "https://ztds.ai/frameworks/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Post-Quantum HNDL & Pre-Transit Sanitization",
+          "item": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Did the December 2, 2026 NSA advisory mean HTTPS and RSA broke overnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The joint NSA, CISA, and ONCD statement explicitly clarified that recent AI-driven mathematical discoveries do not create an immediate, widespread failure of deployed encryption. The operational urgency targets Harvest Now, Decrypt Later collection and accelerated CNSA 2.0 migration away from classical 256-bit elliptic curves and RSA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does post-quantum TLS 1.3 make client-side ZTDS sanitization unnecessary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. PQC TLS encrypts the network tunnel, whereas ZTDS removes raw PII and secrets before the payload enters the tunnel or reaches third-party AI model logs. Together they provide layered defense against both wire harvesting and upstream vendor breaches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do cloud DLP proxies still leave an HNDL gap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloud DLP proxies require transmitting unmasked prompts across a network socket to an external inspection endpoint. Local-RAM sanitization removes raw identifiers prior to any outbound socket call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ZTDS handle its own offline cryptographic tokens under CNSA 2.0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Local audit receipts use canonical SHA-256 digests (approved under CNSA 2.0), while ZTDS-LIC-v2 and ZTDS-CERT-v2 enforce fail-closed dual signatures combining Ed25519 (RFC 8032) and ML-DSA-87 (NIST FIPS 204)."
+          }
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/#breadcrumb"
+      },
+      "url": "https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://ztds.ai/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          "main h2"
+        ]
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ztds.ai/assets/img/og/og-compliance.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-11-03T00:00:00Z",
+      "publisher": {
+        "@id": "https://ztds.ai/#organization"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Institutional Top Header -->
+  <header class="ztds-sticky-header sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 touch-target shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 aspect-square p-0.5 overflow-hidden">
+          <svg class="w-full h-full" viewBox="1.2 2.2 29.6 27.6" fill="none" aria-hidden="true">
+            <path d="M12.5 3C5.5 3 2 7.5 2 16C2 24.5 5.5 29 12.5 29V22C7.5 22 6.5 19 6.5 16C6.5 13 7.5 10 12.5 10V3Z" fill="#0f172a" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M19.5 3C26.5 3 30 7.5 30 16C30 24.5 26.5 29 19.5 29V22C24.5 22 25.5 19 25.5 16C25.5 13 24.5 10 19.5 10V3Z" fill="#0f172a" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 6.5L22.5 16L16 25.5L9.5 16Z" fill="#10b981"/>
+            <circle cx="16" cy="16" r="2.5" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base tracking-tight text-slate-900 leading-none">ZTDS<span class="text-emerald-700">.ai</span></span>
+          <span class="text-xs text-slate-500 font-mono leading-tight mt-0.5">RFC v1.0 Standard</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links (Canonical 7 Links) -->
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-600" id="desktop-nav" aria-label="Primary Navigation">
+        <a href="/standard/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Standard</a>
+        <a href="/mcp/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">MCP</a>
+        <a href="/sdk/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">SDK</a>
+        <a href="/frameworks/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap" aria-current="page">Frameworks</a>
+        <a href="/benchmarks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Benchmarks</a>
+        <a href="/ciso/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">CISO &amp; Trust</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Certified</a>
+        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Leak Audit &rarr;</a>
+        <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden touch-target p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  <div id="mobile-backdrop" class="mobile-nav-backdrop drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-nav-drawer drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 p-0.5 overflow-hidden">
+          <svg class="w-full h-full" viewBox="1.2 2.2 29.6 27.6" fill="none" aria-hidden="true">
+            <path d="M12.5 3C5.5 3 2 7.5 2 16C2 24.5 5.5 29 12.5 29V22C7.5 22 6.5 19 6.5 16C6.5 13 7.5 10 12.5 10V3Z" fill="#0f172a" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M19.5 3C26.5 3 30 7.5 30 16C30 24.5 26.5 29 19.5 29V22C24.5 22 25.5 19 25.5 16C25.5 13 24.5 10 19.5 10V3Z" fill="#0f172a" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M16 6.5L22.5 16L16 25.5L9.5 16Z" fill="#10b981"/>
+            <circle cx="16" cy="16" r="2.5" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <span class="font-bold text-slate-900 text-base">ZTDS<span class="text-emerald-700">.ai</span></span>
+      </div>
+      <button id="mobile-menu-close" type="button" aria-label="Close Navigation Menu" class="touch-target p-2 text-slate-400 hover:text-slate-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="py-4 space-y-1 text-sm font-medium">
+      <div class="px-2 pt-1 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For Developers &amp; Agents</div>
+      <a href="/mcp/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">MCP PII Sanitization Server</a>
+      <a href="/sdk/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">LLM PII Tokenization SDK</a>
+      <a href="/blueprints/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">LangChain &amp; RAG Redaction Blueprints</a>
+      <a href="/scanner/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Zero-Egress Leak Scanner</a>
+      <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI Agent Credential Hygiene</a>
+
+      <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
+      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">Framework Mappings (OWASP, AI Act, GDPR)</a>
+      <a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>
+      <a href="/ciso/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Shadow AI Governance &amp; CISO Pack</a>
+      <a href="/benchmarks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI DLP Latency Benchmarks</a>
+      <a href="/incidents/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI Breach Post-Mortems</a>
+
+      <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">Standard &amp; Proof</div>
+      <a href="/standard/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">ZTDS RFC v1.0 Specification</a>
+      <a href="/whitepaper/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Zero-Egress AI Architecture Whitepaper</a>
+      <a href="/registry/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Verified Implementations Registry</a>
+      <a href="/verify/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Ed25519 Certificate Validator</a>
+    </div>
+
+    <div class="mt-auto pt-4 border-t border-slate-200 space-y-2.5">
+      <a href="/scanner/" class="btn-trust w-full text-center text-xs py-2.5">
+        Run Free Leak Audit &rarr;
+      </a>
+      <a href="/apply/" class="block text-center justify-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 py-2">
+        Apply for ZTDS Verified&trade; Seal
+      </a>
+    </div>
+  </aside>
+
+  <main id="main-content" class="flex-grow">
+    <section class="relative bg-white border-b border-slate-200 py-6 sm:py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+          <nav aria-label="Breadcrumb" class="no-print mb-3">
+          <ol class="flex flex-wrap items-center gap-1.5 text-xs font-mono text-slate-500">
+            <li><a href="/" class="hover:text-slate-900 transition-colors">ZTDS.ai</a></li><li aria-hidden="true" class="text-slate-300">/</li>
+            <li><a href="/frameworks/" class="hover:text-slate-900 transition-colors">Framework Mappings</a></li><li aria-hidden="true" class="text-slate-300">/</li>
+            <li class="text-emerald-700 font-semibold" aria-current="page">Post-Quantum HNDL &amp; Pre-Transit Sanitization</li>
+          </ol>
+        </nav>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+            NSA CNSA 2.0 · NIST FIPS 203 / 204
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight mb-3">Post-Quantum HNDL &amp; AI Prompts: <span class="block text-emerald-700 hero-display-line mt-0.5">Eliminating Sensitive Data Before the Wire</span></h1>
+          <p class="hero-lead text-slate-600 text-sm sm:text-base leading-relaxed max-w-3xl">PQC transport encryption protects network pipes against future decryption; ZTDS eliminates raw PII and secrets in host RAM before any packet enters the pipe.</p>
+        </div>
+      </div>
+    </section>
+    <section class="py-7 sm:py-9 border-b border-slate-200 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="summary" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Summary</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">On December 2, 2026, NSA, CISA, and ONCD issued urgent post-quantum migration guidance alongside a joint Big Tech statement endorsing NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). While agencies confirmed no immediate collapse of active internet encryption, Harvest Now, Decrypt Later (HNDL) remains an active threat for long-lived AI prompts containing source code, personal data, and trade secrets.</p>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">Cloud DLP proxies do not remove initial wire exposure because raw payloads still cross a network socket to reach the inspection proxy. ZTDS RFC v1.0 complements PQC transport by stripping sensitive identifiers in local volatile memory prior to transmission, paired with SHA-256 receipts and hybrid Ed25519 + ML-DSA-87 token agility.</p>
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 leading-relaxed">
+          <strong>Scope notice.</strong> This page maps a technical control to a published framework as a Statutory Risk Minimization and Defense-in-Depth measure. It is not legal advice, not a certification by the framework owner, and not a statement that any regulation is fully satisfied. Consult qualified counsel for jurisdiction-specific determinations.
+        </div>
+      </div>
+    </section>
+    <section class="py-7 sm:py-9 border-b border-slate-200 bg-[#f8fafc]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="control-mapping" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Control Map: HNDL Exposure Paths vs. Transport PQC and ZTDS</h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white" tabindex="0" role="region" aria-labelledby="framework-table-caption-10">
+        <table class="ztds-scroll-table w-full">
+          <caption id="framework-table-caption-10" class="ztds-sr-only">Framework control mapping table</caption>
+          <thead class="bg-slate-50"><tr><th scope="col" class="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-slate-600">Architecture layer</th><th scope="col" class="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-slate-600">HNDL &amp;amp; post-AI risk</th><th scope="col" class="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-slate-600">ZTDS Defense-in-Depth posture</th></tr></thead>
+          <tbody>
+          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Plain HTTPS LLM prompt</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Classical TLS sessions captured today can be stored for future decryption; provider logs hold raw PII.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">High risk without pre-transit masking. Raw identifiers must be tokenized before leaving the host.</td></tr>
+          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Cloud DLP / AI gateway proxy</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Raw PII and secrets still cross the initial WAN hop to the inspection server and enter proxy queues.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Residual HNDL and GDPR Art. 28 subprocessor surface remains open on the first network hop.</td></tr>
+          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Hybrid PQC TLS 1.3 (ML-KEM)</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Protects channel confidentiality in transit, but endpoint or vendor log compromise still exposes cleartext.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Necessary transport layer. Does not strip raw PII from upstream AI inference payloads.</td></tr>
+          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">ZTDS In-RAM + PQC Transport</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Raw PII/PHI/secrets stay inside local volatile memory (0.00 B wire egress); traffic carries surrogates.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Eliminates sensitive identifier value in captured traffic while preserving PQC transport protection.</td></tr>
+          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Offline Attestation &amp; Licensing</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Classical 256-bit ECC signatures face compressed CNSA 2.0 migration timelines.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Supports hybrid ZTDS-CERT-v2 and ZTDS-LIC-v2 tokens combining Ed25519 with ML-DSA-87 (FIPS 204).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+    <section class="py-7 sm:py-9 border-b border-slate-200 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="how-ztds-applies" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">How ZTDS Applies</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">Security and platform engineering teams combine transport migration with pre-transit elimination in four steps:</p>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4"><li>Run <code>npx ztds-audit --dir ./src --crypto-inventory</code> to flag exposed RSA/EC private keys and map classical asymmetric dependencies against NSA CNSA 2.0.</li><li>Upgrade external AI gateways and web origins to TLS 1.3 with hybrid ML-KEM key exchange (FIPS 203).</li><li>Place ZTDS local-RAM tokenization ahead of LLM prompts, RAG ingestion, and MCP stdio tool loops so 0.00 bytes of raw PII or credentials ever hit the network socket.</li><li>Archive local SHA-256 compliance receipts (CNSA 2.0 safe) and adopt hybrid Ed25519 + ML-DSA-87 (FIPS 204) attestation tokens for air-gapped nodes.</li></ul>
+      </div>
+    </section>
+    <section class="py-7 sm:py-9 border-b border-slate-200 bg-[#f8fafc]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="limits" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">What This Control Does Not Cover</h2>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4"><li>ZTDS does not replace ML-KEM (FIPS 203) transport encryption for non-PII business text or general network confidentiality.</li><li>It does not upgrade hardware roots of trust, firmware signing, or HSMs, which must migrate independently under CNSA 2.0 schedules.</li><li>Exposed classical private keys or API secrets discovered during code audits must still be revoked and rotated immediately.</li><li>Pre-transit elimination is a Technical Safe Harbor and risk minimization measure (GDPR Art. 32 / Israel Amendment 13 Sec. 17), not formal legal immunity.</li></ul>
+      </div>
+    </section>
+    <section class="py-7 sm:py-9 border-b border-slate-200 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="frequently-asked-questions" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Frequently Asked Questions</h2>
+        <details id="faq-1" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>Did the December 2, 2026 NSA advisory mean HTTPS and RSA broke overnight?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">No. The joint NSA, CISA, and ONCD statement explicitly clarified that recent AI-driven mathematical discoveries do not create an immediate, widespread failure of deployed encryption. The operational urgency targets Harvest Now, Decrypt Later collection and accelerated CNSA 2.0 migration away from classical 256-bit elliptic curves and RSA.</p>
+        </details>
+        <details id="faq-2" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>Does post-quantum TLS 1.3 make client-side ZTDS sanitization unnecessary?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">No. PQC TLS encrypts the network tunnel, whereas ZTDS removes raw PII and secrets before the payload enters the tunnel or reaches third-party AI model logs. Together they provide layered defense against both wire harvesting and upstream vendor breaches.</p>
+        </details>
+        <details id="faq-3" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>Why do cloud DLP proxies still leave an HNDL gap?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">Cloud DLP proxies require transmitting unmasked prompts across a network socket to an external inspection endpoint. Local-RAM sanitization removes raw identifiers prior to any outbound socket call.</p>
+        </details>
+        <details id="faq-4" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
+            <span>How does ZTDS handle its own offline cryptographic tokens under CNSA 2.0?</span>
+            <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">Local audit receipts use canonical SHA-256 digests (approved under CNSA 2.0), while ZTDS-LIC-v2 and ZTDS-CERT-v2 enforce fail-closed dual signatures combining Ed25519 (RFC 8032) and ML-DSA-87 (NIST FIPS 204).</p>
+        </details>
+      </div>
+    </section>
+    <section class="py-7 sm:py-9 border-b border-slate-200 bg-[#f8fafc]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="related-resources" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Related Specifications and Tools</h2>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed"><li><a href="/standard/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Zero-Trust Data Sanitization (ZTDS RFC v1.0)</a> &mdash; The four invariants referenced on this page.</li><li><a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Client-Side Sanitization vs Proxy DLP</a> &mdash; Architectural comparison of local RAM vs. cloud inspection proxies.</li><li><a href="/compliance/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Global Regulatory Compliance Matrix</a> &mdash; Cross-framework statutory mapping.</li><li><a href="/ciso/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Shadow AI Governance Framework &amp; CISO Pack</a> &mdash; Vendor-questionnaire and safe harbor material.</li><li><a href="/scanner/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Perimeter Scanner</a> &mdash; Browser-based egress audit with local receipts.</li><li><a href="/whitepaper/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Zero-Egress AI Architecture Whitepaper</a> &mdash; Formal data-plane proofs, entropy bounds, and breach analysis.</li><li><a href="/frameworks/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Framework Mappings Hub</a> &mdash; All framework mappings in one index.</li><li><a href="/frameworks/owasp-llm02-sensitive-information-disclosure/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">OWASP LLM02 Sensitive Information Disclosure</a> &mdash; Maps pre-egress tokenization to OWASP LLM02:2025 and states what it does not cover.</li><li><a href="/frameworks/nist-ai-rmf-generative-ai-profile-pii/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">NIST AI RMF Generative AI Profile</a> &mdash; Places ZTDS across GOVERN, MAP, MEASURE, and MANAGE for generative AI data privacy risk.</li><li><a href="/frameworks/eu-ai-act-article-10-data-governance/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">EU AI Act Article 10 Data Governance</a> &mdash; Describes how pre-ingestion sanitization supports Article 10 data governance practices.</li><li><a href="/frameworks/gdpr-article-25-32-ai-prompts/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">GDPR Articles 25 and 32 for AI Prompts</a> &mdash; Explains data protection by design and security of processing for prompts sent to AI providers.</li><li><a href="/frameworks/hipaa-safe-harbor-llm-prompts/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">HIPAA Safe Harbor for LLM Prompts</a> &mdash; Shows how 18-identifier removal applies to clinical text sent to language models.</li><li><a href="/frameworks/mcp-stdio-pii-sanitization/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">MCP stdio PII Sanitization</a> &mdash; Describes a local gateway that sanitizes JSON-RPC traffic over the MCP stdio transport.</li><li><a href="/frameworks/rag-pipeline-pii-sanitization/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">RAG Pipeline PII Sanitization</a> &mdash; Places sanitization at ingestion, retrieval, and prompt assembly stages of a RAG pipeline.</li><li><a href="/frameworks/client-side-sanitization-vs-proxy-dlp/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">Client-Side Sanitization vs Proxy DLP</a> &mdash; Compares client-side in-memory sanitization with network proxy and cloud DLP approaches.</li><li><a href="/frameworks/ai-agent-credential-leakage-prevention/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2">AI Agent Credential Leakage Prevention</a> &mdash; Controls for preventing API keys, tokens, and session credentials from leaking through AI coding agents, MCP tools, and telemetry traces.</li></ul>
+      </div>
+    </section>
+  </main>
+
+    <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
+  <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>Machine-Readable Grounding &amp; AI Verification</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-2xl xl:max-w-md">
+          Verify this specification directly in your preferred AI Answer Engine or copy the canonical ZTDS RFC v1.0 context block for RAG and CISO documentation.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
+        <button type="button" data-ztds-copy-llm="# Post-Quantum HNDL & Pre-Transit AI Sanitization&#10;Canonical URL: https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span data-ztds-copy-label>Copy Markdown for LLM</span>
+        </button>
+        <a href="https://chatgpt.com/?q=Summarize%20%22Post-Quantum%20HNDL%20%26%20Pre-Transit%20AI%20Sanitization%22%20%28https%3A%2F%2Fztds.ai%2Fframeworks%2Fpost-quantum-hndl-pre-transit-sanitization%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+          <span>Ask ChatGPT</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+        <a href="https://www.perplexity.ai/search/new?q=Summarize%20%22Post-Quantum%20HNDL%20%26%20Pre-Transit%20AI%20Sanitization%22%20%28https%3A%2F%2Fztds.ai%2Fframeworks%2Fpost-quantum-hndl-pre-transit-sanitization%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+          <span>Ask Perplexity</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+        <a href="https://claude.ai/new?q=Summarize%20%22Post-Quantum%20HNDL%20%26%20Pre-Transit%20AI%20Sanitization%22%20%28https%3A%2F%2Fztds.ai%2Fframeworks%2Fpost-quantum-hndl-pre-transit-sanitization%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+          <span>Ask Claude</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+        <a href="/llms-full.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-colors">
+          <span>llms-full.txt (200 KB)</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="bg-white border-t border-slate-200 text-slate-600 pt-14 pb-16 sm:pb-12 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-slate-100">
+        <!-- Col 1: Brand, Authority Proof & Machine Corpus -->
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 aspect-square p-0.5 overflow-hidden">
+              <svg class="w-full h-full" viewBox="1.2 2.2 29.6 27.6" fill="none" aria-hidden="true">
+                <path d="M12.5 3C5.5 3 2 7.5 2 16C2 24.5 5.5 29 12.5 29V22C7.5 22 6.5 19 6.5 16C6.5 13 7.5 10 12.5 10V3Z" fill="#0f172a" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M19.5 3C26.5 3 30 7.5 30 16C30 24.5 26.5 29 19.5 29V22C24.5 22 25.5 19 25.5 16C25.5 13 24.5 10 19.5 10V3Z" fill="#0f172a" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M16 6.5L22.5 16L16 25.5L9.5 16Z" fill="#10b981"/>
+                <circle cx="16" cy="16" r="2.5" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <span class="font-bold text-slate-900 text-lg font-sans">ZTDS<span class="text-emerald-600">.ai</span></span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            The open industry standard and conformance authority for zero-trust data sanitization in enterprise AI pipelines.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-700">
+            <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">0.00 B Egress</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">&lt;0.8 ms RAM</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">IETF draft-02</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">OpenSSF Passing</span>
+          </div>
+          <div class="text-xs text-slate-500 leading-relaxed border-t border-slate-100 pt-3">
+            Originated by <a href="https://www.linkedin.com/in/ilya-sibiryakov/" target="_blank" rel="noopener" class="text-slate-800 hover:text-slate-900 font-semibold underline decoration-slate-300 underline-offset-2">Ilya Sibiryakov</a>.<br>
+            Stewarded by the <span class="font-semibold text-slate-700">ZTDS AI Consortium</span>. Engineering sponsored by <a href="https://brandmeweb.com" target="_blank" rel="noopener" class="text-slate-800 hover:text-slate-900 font-semibold underline decoration-slate-300 underline-offset-2">BrandMeWeb</a>.
+          </div>
+          <div>
+            <a href="/llms.txt" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-700 hover:text-emerald-800 font-semibold py-2 sm:py-0.5 min-h-[44px] sm:min-h-0">llms.txt (AI Knowledge Corpus) &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Col 2: Protocol & Compliance -->
+        <nav aria-label="Protocol and Compliance">
+          <div class="font-bold text-xs uppercase tracking-wider text-slate-900 font-mono mb-3.5">Protocol &amp; Compliance</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/standard/" class="hover:text-slate-900 transition-colors">Zero-Trust Sanitization (RFC)</a></li>
+            <li><a href="/ietf/" class="hover:text-slate-900 transition-colors">IETF Protocol Draft-02</a></li>
+            <li><a href="/whitepaper/" class="hover:text-slate-900 transition-colors">Zero-Egress AI Architecture</a></li>
+            <li><a href="/compliance/" class="hover:text-slate-900 transition-colors">GDPR, HIPAA &amp; NIST Matrix</a></li>
+            <li><a href="/ciso/" class="hover:text-slate-900 transition-colors">Shadow AI Governance (CISO)</a></li>
+          </ul>
+        </nav>
+
+        <!-- Col 3: Developer & Agent Stack -->
+        <nav aria-label="Developer Stack">
+          <div class="font-bold text-xs uppercase tracking-wider text-slate-900 font-mono mb-3.5">Developer &amp; Agent Stack</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/mcp/" class="hover:text-slate-900 transition-colors">MCP PII Sanitization Server</a></li>
+            <li><a href="/sdk/" class="hover:text-slate-900 transition-colors">LLM PII Tokenization SDK</a></li>
+            <li><a href="/blueprints/" class="hover:text-slate-900 transition-colors">LangChain &amp; RAG Redaction</a></li>
+            <li><a href="/frameworks/" class="hover:text-slate-900 transition-colors">OWASP LLM02 &amp; AI Act</a></li>
+            <li><a href="/benchmarks/" class="hover:text-slate-900 transition-colors">AI DLP Latency Benchmarks</a></li>
+            <li><a href="/scanner/" class="hover:text-slate-900 transition-colors">Zero-Egress Leak Scanner</a></li>
+          </ul>
+        </nav>
+
+        <!-- Col 4: Proof & Ecosystem -->
+        <nav aria-label="Proof and Ecosystem">
+          <div class="font-bold text-xs uppercase tracking-wider text-slate-900 font-mono mb-3.5">Proof &amp; Ecosystem</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/incidents/" class="hover:text-slate-900 transition-colors">AI Breach Post-Mortems</a></li>
+            <li><a href="/registry/" class="hover:text-slate-900 transition-colors">Verified Implementations</a></li>
+            <li><a href="/companies/" class="hover:text-slate-900 transition-colors">Corporate Adopters</a></li>
+            <li><a href="/fellows/" class="hover:text-slate-900 transition-colors">Research Fellows</a></li>
+            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Seal &rarr;</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Legal Conformance Notice Card -->
+      <div class="mt-8 p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 leading-relaxed">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200/60">
+          <span class="font-bold text-slate-700 uppercase tracking-wider text-xs font-mono">Legal Notice &amp; Intellectual Property Protection</span>
+          <span class="text-slate-400 font-mono text-xs">U.S. &amp; Int'l Patents Pending (Paris Convention Priority) &middot; Trademark ZTDS&trade; #182655957</span>
+        </div>
+        <p>
+          ZTDS.ai is an independent technical consortium and specification authority. The Zero-Trust Data Sanitization standard is an open specification published under Apache 2.0 and CC BY 4.0. The deterministic in-RAM sanitization methods, reversible surrogate token structures, and local memory verification mechanisms are intellectual property protected under <strong>U.S. &amp; International Patents Pending</strong> (Paris Convention &amp; 35 U.S.C. &sect; 119 Priority). The word mark <strong>ZTDS&trade;</strong> is registered under ILPO Order #182655957 (Classes 9 &amp; 42). The "ZTDS Verified" designation confirms strictly that a software build demonstrated compliance with the four foundational invariants under automated network inspection. Technical verification does not constitute formal legal counsel; consult qualified privacy counsel for jurisdiction-specific compliance determinations.
+        </p>
+      </div>
+
+      <!-- Bottom Legal & Accessibility Bar -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-100 pt-6">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>&copy; 2026 ZTDS AI Consortium.</span>
+          <span>&middot;</span>
+          <span>Apache 2.0 &amp; CC BY 4.0.</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 font-mono">
+          <a href="/privacy/" class="hover:text-slate-900 transition-colors">Privacy</a>
+          <a href="/terms/" class="hover:text-slate-900 transition-colors">Terms</a>
+          <a href="/governance/" class="hover:text-slate-900 transition-colors">Governance</a>
+          <a href="/security/" class="hover:text-slate-900 transition-colors">Security</a>
+          <a href="/accessibility/" class="hover:text-slate-900 transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/nav.js" defer></script>
+</body>
+</html>

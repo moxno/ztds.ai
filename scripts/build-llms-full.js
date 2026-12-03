@@ -94,6 +94,12 @@ const docs = [
     title: 'Verified Oct-Nov 2026 AI Security Incident Counterfactuals Evaluated Against ZTDS RFC v1.0 Invariants',
     relPath: 'docs/ZTDS_Incident_Counterfactual_Compendium.md',
     url: 'https://ztds.ai/incidents/'
+  },
+  {
+    part: 'PART 16: POST-QUANTUM HNDL & CRYPTO-AGILITY TECHNICAL NOTE (NSA CNSA 2.0 / NIST FIPS 203 & 204)',
+    title: 'Pre-Transit Data Elimination for Post-AI Cryptanalysis & Harvest Now, Decrypt Later Defense-in-Depth',
+    relPath: 'docs/ZTDS_Post_Quantum_HNDL_and_Crypto_Agility_Note.md',
+    url: 'https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/'
   }
 ];
 

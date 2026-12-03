@@ -19,7 +19,7 @@ const { canonicalizeJson, base64urlEncode } = require("../lib/license-validator"
 
 function printHelp() {
   console.log(`
-ZTDS Enterprise License Generator (Ed25519)
+ZTDS Enterprise License Generator (Ed25519 / Hybrid Ed25519+ML-DSA-87)
 ------------------------------------------------------------
 Usage:
   node bin/ztds-license-generator.js [options]
@@ -34,6 +34,8 @@ Optional Options:
   --profiles <list>     Allowed profiles: '*' for all, or comma-separated: healthcare,financial (default: '*')
   --grace <days>        Grace period days past expiration (default: 60)
   --key <path>          Path to Ed25519 private key PEM (default: keys/ztds_license_private.pem)
+  --pqc                 Mint hybrid post-quantum ZTDS-LIC-v2 token (Ed25519 + ML-DSA-87, FIPS 204)
+  --ml-dsa-key <path>   Path to ML-DSA-87 private key PEM (default: keys/ztds_license_mldsa87_private.pem)
   --out <path>          Save license token to designated .lic file
   --help                Show this help message
 ------------------------------------------------------------
@@ -50,6 +52,8 @@ function parseArgs() {
     profiles: "*",
     grace: 60,
     keyPath: null,
+    pqc: false,
+    mlDsaKeyPath: null,
     outPath: null
   };
 
@@ -72,6 +76,11 @@ function parseArgs() {
       options.grace = parseInt(args[++i], 10);
     } else if (arg === "--key" && args[i + 1]) {
       options.keyPath = args[++i];
+    } else if (arg === "--pqc" || arg === "--hybrid-pqc") {
+      options.pqc = true;
+    } else if (arg === "--ml-dsa-key" && args[i + 1]) {
+      options.mlDsaKeyPath = args[++i];
+      options.pqc = true;
     } else if (arg === "--out" && args[i + 1]) {
       options.outPath = args[++i];
     }
@@ -111,6 +120,24 @@ function loadPrivateKey(specifiedPath) {
   process.exit(1);
 }
 
+function loadMlDsaPrivateKey(specifiedPath) {
+  if (specifiedPath && fs.existsSync(specifiedPath)) {
+    return fs.readFileSync(specifiedPath, "utf8");
+  }
+  const envName = ["ZTDS", "LICENSE", "MLDSA", "PRIVATE", "KEY"].join("_");
+  if (process.env[envName]) {
+    return process.env[envName].replace(/\\n/g, "\n");
+  }
+  const defaultFile = ["ztds", "license", "mldsa87", "private.pem"].join("_");
+  const defaultPath = path.join(__dirname, "..", "keys", defaultFile);
+  if (fs.existsSync(defaultPath)) {
+    return fs.readFileSync(defaultPath, "utf8");
+  }
+  console.error("Error: ML-DSA-87 signing key not found.");
+  console.error("Provide via --ml-dsa-key <path> or ZTDS_LICENSE_MLDSA_PRIVATE_KEY.");
+  process.exit(1);
+}
+
 function main() {
   const options = parseArgs();
 
@@ -121,6 +148,7 @@ function main() {
   }
 
   const privateKeyPem = loadPrivateKey(options.keyPath);
+  const mlDsaPrivateKeyPem = options.pqc ? loadMlDsaPrivateKey(options.mlDsaKeyPath) : null;
 
   const now = new Date();
   const expiresDate = new Date(now.getTime() + options.months * 30 * 24 * 60 * 60 * 1000);
@@ -141,6 +169,7 @@ function main() {
     customer_id: `cust_${options.customer.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 24)}`,
     customer_name: options.customer,
     tier: options.tier,
+    ...(options.pqc ? { crypto_suite: "Ed25519+ML-DSA-87 (FIPS 204 / CNSA 2.0)" } : {}),
     issued_at: now.toISOString(),
     expires_at: expiresDate.toISOString(),
     grace_period_days: options.grace,
@@ -158,8 +187,12 @@ function main() {
   const canonicalBytes = Buffer.from(JSON.stringify(canonicalPayload), "utf8");
 
   let signatureBuffer;
+  let mlDsaSignatureBuffer = null;
   try {
     signatureBuffer = crypto.sign(null, canonicalBytes, privateKeyPem);
+    if (options.pqc) {
+      mlDsaSignatureBuffer = crypto.sign(null, canonicalBytes, mlDsaPrivateKeyPem);
+    }
   } catch (err) {
     console.error("Signing failed: " + err.message);
     process.exit(1);
@@ -168,7 +201,9 @@ function main() {
   const payloadB64 = base64urlEncode(canonicalBytes);
   const signatureB64 = base64urlEncode(signatureBuffer);
 
-  const token = `ZTDS-LIC-v1.${payloadB64}.${signatureB64}`;
+  const token = options.pqc
+    ? `ZTDS-LIC-v2.${payloadB64}.${signatureB64}.${base64urlEncode(mlDsaSignatureBuffer)}`
+    : `ZTDS-LIC-v1.${payloadB64}.${signatureB64}`;
 
   console.log("============================================================");
   console.log("ZTDS ENTERPRISE OFFLINE LICENSE MINTED");
@@ -176,6 +211,7 @@ function main() {
   console.log(`License ID:     ${licenseId}`);
   console.log(`Customer:       ${options.customer}`);
   console.log(`Tier:           ${options.tier}`);
+  console.log(`Crypto Suite:   ${options.pqc ? "Ed25519 + ML-DSA-87 (FIPS 204 / CNSA 2.0)" : "Ed25519 (RFC 8032)"}`);
   console.log(`Nodes:          ${options.nodes}`);
   console.log(`Expires:        ${expiresDate.toISOString()}`);
   console.log(`Grace Period:   ${options.grace} days`);

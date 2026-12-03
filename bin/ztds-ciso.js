@@ -119,7 +119,7 @@ By executing sanitization strictly inside client volatile RAM prior to network s
 
 ## 4. Institutional Authority & Intellectual Property Anchors
 
-* **IETF Standards Track:** Published under Internet-Draft \`draft-sibiryakov-ztds-protocol-02\` (RFC 8785 Canonical JSON, RFC 8032 Ed25519 Signatures).  
+* **IETF Standards Track:** Published under Internet-Draft \`draft-sibiryakov-ztds-protocol-02\` (RFC 8785 Canonical JSON, RFC 8032 Ed25519 Signatures, and NIST FIPS 204 ML-DSA-87 CNSA 2.0 hybrid agility).  
   *Live Datatracker:* https://datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol/ | *Text Mirror:* https://ztds.ai/docs/ietf/draft-sibiryakov-ztds-protocol-02.txt
 * **Patent Status:** U.S. & International Patents Pending (Paris Convention & 35 U.S.C. § 119 Priority). Full claims tree and priority dossier provided to authorized institutional counterparties under mutual NDA.
 * **WIPO International Trademark:** ILPO Order **#182655957** (Nice Classes 9 & 42, Madrid System Form MM2).  
@@ -129,13 +129,14 @@ By executing sanitization strictly inside client volatile RAM prior to network s
 
 ---
 
-## 5. Third-Party Cryptographic Verification (Zero Telemetry)
+## 5. Third-Party Cryptographic Verification & HNDL Immunity (Zero Telemetry)
 
-${company}'s security team does not need to trust vendor claims. Every compliant software build receives a signed Ed25519 certificate (\`ZTDS-CERT-v1\`) that can be validated offline in browser RAM with 0 bytes network egress:
+${company}'s security team does not need to trust vendor claims. Pre-transit local RAM elimination keeps raw PII/secrets off the wire (mitigating Harvest Now, Decrypt Later capture independently of transport key lifetimes), and every compliant software build receives a signed certificate (\`ZTDS-CERT-v1\` Ed25519 or hybrid \`ZTDS-CERT-v2\` Ed25519 + ML-DSA-87 under CNSA 2.0) validated offline with 0 bytes network egress:
 
 1. **Online Web Crypto Validator:** https://ztds.ai/verify/
-2. **CLI Automated Auditor:** \`npx ztds-audit --dir ./src\`
-3. **Public Certified Registry:** https://ztds.ai/registry/
+2. **CLI Automated Auditor & Crypto Inventory:** \`npx ztds-audit --dir ./src --crypto-inventory\` | \`npx ztds-verify <TOKEN>\`
+3. **Post-Quantum HNDL Control Map:** https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/
+4. **Public Certified Registry:** https://ztds.ai/registry/
 
 ---
 

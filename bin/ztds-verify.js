@@ -35,6 +35,7 @@ Usage:
 Options:
   --cert <path|token>  Certificate file path, entity slug, domain, or raw token string
   --key <path>         Custom Ed25519 public key PEM
+  --ml-dsa-key <path>  Custom ML-DSA-87 (FIPS 204) public key PEM for ZTDS-CERT-v2
   --strict             Enforce strict active conformance (reject expired or grace-window tokens)
   --json               Output machine-readable JSON verification result
   -h, --help           Show this help message
@@ -126,6 +127,7 @@ function resolveSlugOrDomainToken(rawInput) {
 function parseTokenInput() {
   let certArg = null;
   let keyPath = null;
+  let mlDsaKeyPath = null;
 
   for (let i = 0; i < ARGS.length; i++) {
     const arg = ARGS[i];
@@ -133,6 +135,8 @@ function parseTokenInput() {
       certArg = ARGS[++i];
     } else if (arg === "--key" && ARGS[i + 1]) {
       keyPath = ARGS[++i];
+    } else if (arg === "--ml-dsa-key" && ARGS[i + 1]) {
+      mlDsaKeyPath = ARGS[++i];
     } else if (arg === "--json" || arg === "--strict") {
       continue;
     } else if (!arg.startsWith("-") && !certArg) {
@@ -161,13 +165,13 @@ function parseTokenInput() {
     }
   }
 
-  return { tokenString, keyPath };
+  return { tokenString, keyPath, mlDsaKeyPath };
 }
 
-const { tokenString, keyPath } = parseTokenInput();
+const { tokenString, keyPath, mlDsaKeyPath } = parseTokenInput();
 
 try {
-  const result = verifyCertificate(tokenString, { keyPath });
+  const result = verifyCertificate(tokenString, { keyPath, mlDsaKeyPath });
   if (IS_STRICT && (!result.valid || (typeof result.days_remaining === "number" && result.days_remaining <= 0))) {
     const strictErr = new CertificateError("Certificate failed --strict active validity enforcement.");
     strictErr.code = "ERR_STRICT_CONFORMANCE_REJECTED";
@@ -182,6 +186,7 @@ try {
   console.log("\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1mCryptographic Conformance Certificate Verifier\x1b[0m \x1b[90m(RFC v1.0)\x1b[0m");
   console.log("\x1b[90m----------------------------------------------------------------------\x1b[0m");
   console.log(`Certificate ID: \x1b[1m\x1b[33m${result.certificate_id}\x1b[0m`);
+  console.log(`Format:         \x1b[37m${result.format || "ZTDS-CERT-v1"}\x1b[0m`);
   console.log(`Standard:       \x1b[37m${result.standard}\x1b[0m`);
   console.log(`Level:          \x1b[36m${result.level}\x1b[0m`);
   console.log(`Applicant:      \x1b[37m${result.subject.applicant}\x1b[0m`);
@@ -192,7 +197,7 @@ try {
   console.log(`Expires At:     \x1b[90m${result.expires_at}\x1b[0m`);
   console.log("\x1b[90m----------------------------------------------------------------------\x1b[0m\n");
 
-  console.log("\x1b[1m\x1b[32m[PASS] CRYPTOGRAPHIC SIGNATURE VALIDATED (Ed25519 / RFC 8032)\x1b[0m");
+  console.log(`\x1b[1m\x1b[32m[PASS] CRYPTOGRAPHIC SIGNATURE VALIDATED (${result.crypto_suite || "Ed25519 (RFC 8032)"})\x1b[0m`);
   console.log("\x1b[90mPayload integrity confirmed: 0 tampering or bit alterations detected.\x1b[0m\n");
 
   console.log("\x1b[1mVerified Invariants:\x1b[0m");
