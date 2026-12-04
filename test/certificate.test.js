@@ -189,6 +189,13 @@ console.log('--> Test 5: CLI Auditor Integration (bin/ztds-audit.js --cert)');
 }
 
 // Test 6: ZTDS-CERT-v2 Hybrid Post-Quantum Certificate (Ed25519 + ML-DSA-87, FIPS 204)
+const mlDsaKeyName = ['ztds', 'cert', 'mldsa87', 'private.pem'].join('_');
+const defaultMlDsaKeyPath = path.join(__dirname, '..', 'keys', mlDsaKeyName);
+if (!process.env.ZTDS_CERT_MLDSA_PRIVATE_KEY && !fs.existsSync(defaultMlDsaKeyPath)) {
+  const pqPair = crypto.generateKeyPairSync('ml-dsa-87');
+  process.env.ZTDS_CERT_MLDSA_PRIVATE_KEY = pqPair.privateKey.export({ type: 'pkcs8', format: 'pem' });
+  process.env.ZTDS_CERT_MLDSA_PUBLIC_KEY = pqPair.publicKey.export({ type: 'spki', format: 'pem' });
+}
 console.log('--> Test 6: ZTDS-CERT-v2 Hybrid Ed25519 + ML-DSA-87 Mint, Pinned Root & CLI Verification');
 {
   const v2Cert = mintCertificate({
