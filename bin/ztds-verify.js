@@ -22,7 +22,7 @@
 const fs = require("fs");
 const path = require("path");
 const { version: PKG_VERSION } = require("../package.json");
-const { verifyCertificate, CertificateError } = require("../lib/certificate-manager");
+const { verifyCertificate, CertificateError, CertificateMalformedError } = require("../lib/certificate-manager");
 const { verifyLicense, LicenseError } = require("../lib/license-validator");
 
 const ARGS = process.argv.slice(2);
@@ -160,8 +160,11 @@ function parseTokenInput() {
   }
 
   let tokenString = certArg.trim();
+  let wasFile = false;
+  let unresolvedLookup = false;
   // Check if it's an existing file path
   if (fs.existsSync(tokenString) && fs.statSync(tokenString).isFile()) {
+    wasFile = true;
     try {
       tokenString = fs.readFileSync(tokenString, "utf8").trim();
     } catch (e) {
@@ -172,16 +175,23 @@ function parseTokenInput() {
     const resolved = resolveSlugOrDomainToken(tokenString);
     if (resolved) {
       tokenString = resolved;
+    } else {
+      unresolvedLookup = true;
     }
   }
 
   const isLicenseToken = forceLicense || tokenString.startsWith("ZTDS-LIC-");
-  return { tokenString, isLicenseToken, keyPath, mlDsaKeyPath };
+  return { tokenString, certArg, wasFile, unresolvedLookup, isLicenseToken, keyPath, mlDsaKeyPath };
 }
 
-const { tokenString, isLicenseToken, keyPath, mlDsaKeyPath } = parseTokenInput();
+const { tokenString, certArg, unresolvedLookup, isLicenseToken, keyPath, mlDsaKeyPath } = parseTokenInput();
 
 try {
+  if (unresolvedLookup) {
+    throw new CertificateMalformedError(
+      `No certificate token, file, registry slug, or protected domain matched '${certArg}'. Expected a ZTDS-CERT-v1/v2 or ZTDS-LIC-v1/v2 token, file path, registry slug, or protected domain.`
+    );
+  }
   if (isLicenseToken) {
     const result = verifyLicense(tokenString, {
       publicKeyPem: keyPath,
