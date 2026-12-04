@@ -34,28 +34,27 @@ yarn add @privacyscrubber/sdk
 
 ### Basic Node.js / TypeScript Example
 ```typescript
-import { ZTDSEngine } from "@privacyscrubber/sdk";
+import { PrivacyScrubberEngine } from "@privacyscrubber/sdk";
 
 // Initialize in-memory engine with industry profile
-const ztds = new ZTDSEngine({
-  profile: "healthcare", // Available: "general", "healthcare", "financial", "legal", "devops"
-  maxLatencyMs: 2.0
+const ztds = new PrivacyScrubberEngine({
+  profile: "healthcare" // Available: "general", "healthcare", "financial", "legal", "devops", etc.
 });
 
 // 1. Sanitize prompt before sending to OpenAI / Anthropic
 const rawPrompt = "Patient Sarah Jenkins (SSN: 987-65-4321) diagnosed with acute bronchitis.";
-const { sanitizedPrompt, tokenMap, latencyMs } = ztds.sanitize(rawPrompt);
+const { scrubbedText: sanitizedPrompt, tokenMap, stats } = ztds.sanitize(rawPrompt);
 
 console.log("Sanitized Egress:", sanitizedPrompt);
 // Output: "Patient [NAME_1] (SSN: [SSN_1]) diagnosed with acute bronchitis."
-console.log("Execution Time:", latencyMs + "ms"); // Output: ~0.7ms
+console.log("Entities Redacted:", stats.entitiesRedacted);
 
 // 2. Dispatch sanitized prompt to external LLM provider over the wire
 const llmResponse = await callOpenAI(sanitizedPrompt);
 // Simulated LLM Response: "For patient [NAME_1], prescribed Amoxicillin 500mg."
 
 // 3. Losslessly restore cleartext strictly inside local memory
-const finalResponse = ztds.reveal(llmResponse, tokenMap);
+const { restoredText: finalResponse } = ztds.restore(llmResponse, tokenMap);
 console.log("Final Restored Response:", finalResponse);
 // Output: "For patient Sarah Jenkins, prescribed Amoxicillin 500mg."
 ```
@@ -90,9 +89,9 @@ For modern AI IDEs (Cursor, Windsurf) and desktop agents (Claude Desktop), ZTDS 
 ```
 
 ### Available MCP Tools
-1. `sanitize_prompt`: Intercepts raw developer prompts, redacts code secrets, database connection strings, and PII, returning sanitized prompt + session token dictionary.
-2. `reveal_response`: Restores surrogate tokens back to original cleartext within the IDE interface.
-3. `verify_ztds_compliance`: Runs real-time static check on active files to detect hardcoded secrets or unmasked PII.
+1. `ps_sanitize`: Intercepts raw developer prompts, redacts code secrets, database connection strings, and PII, returning scrubbed text + ephemeral `sessionId`.
+2. `ps_restore`: Restores surrogate tokens back to original cleartext within the IDE interface using `sessionId`.
+3. `ps_audit_file` / `ps_status`: Runs real-time static check on active files to detect hardcoded secrets or unmasked PII and inspects active profiles/tier.
 
 ### November 2026 Empirical Threat Boundary (CVE-2026-120779, Unit 42 & AAIF)
 - **Cascading Trust Protection (Unit 42 78.3%):** Unit 42 measured a 78.3% attack success rate when five MCP servers share cascading trust. In-RAM tokenization ensures compromised downstream tool calls encounter `[API_KEY_1]` surrogates rather than raw credentials (paired with prompt-injection defenses).
@@ -106,7 +105,7 @@ For modern AI IDEs (Cursor, Windsurf) and desktop agents (Claude Desktop), ZTDS 
 In Retrieval-Augmented Generation (RAG) vector pipelines, embedding unmasked PII permanently poisons vector indices and causes GDPR Article 17 ("Right to Erasure") non-compliance.
 
 ### The ZTDS RAG Immunization Flow
-1. **Document Ingestion:** Chunks are processed through `ZTDSEngine.sanitize(chunk)`.
+1. **Document Ingestion:** Chunks are processed through `engine.sanitize(chunk)` returning `{ scrubbedText, tokenMap }`.
 2. **Vector Embedding:** Only sanitized text containing surrogate tokens is embedded and stored in Pinecone, Weaviate, pgvector, or Milvus.
 3. **Deterministic Search:** Semantic similarity search operates on structural concepts without retaining personal data in vector space.
 4. **Query Time:** User query is sanitized with the same session token dictionary, matching surrogate tokens in vector space.
@@ -115,11 +114,11 @@ In Retrieval-Augmented Generation (RAG) vector pipelines, embedding unmasked PII
 
 ## 6. Open Standard & Certified Implementation Licensing
 
-- **Baseline Open Standard (`@ztds/core`, `ztds-mcp`, `ztds-audit`):** Free and open-source under the Apache 2.0 License.
+- **Baseline Open Standard (`packages/ztds-core`, `ztds-mcp`, `ztds-audit`, `ztds` Python):** Free and open-source under the Apache 2.0 License.
   - Universal baseline consumer PII taxonomy.
   - Sub-1ms in-memory latency budget.
   - Zero network egress guarantee (`0.00 B`).
-- **Certified Commercial Production Engine (`@privacyscrubber/sdk`):** Licensed via [PrivacyScrubber.com](https://privacyscrubber.com/pricing/) using offline Ed25519 cryptographic tokens (`ZTDS-LIC-v1`):
+- **Certified Commercial Production Engine (`@privacyscrubber/sdk`):** Licensed via [PrivacyScrubber.com](https://privacyscrubber.com/pricing/) using offline Ed25519 / Hybrid ML-DSA-87 cryptographic tokens (`ZTDS-LIC-v1` / `ZTDS-LIC-v2`):
   - Full 30 Specialized Industry Profiles (HIPAA Clinical PHI, Financial IBAN/SWIFT, Legal FRE 502, Cloud Secrets).
   - Official ZTDS Verified Registry Badge & Cryptographic Certificate.
   - Continuous SOC 2 Type II Evidence Binder (`ztds-evidence-binder.json`).
@@ -133,4 +132,4 @@ Autonomous coding agents (Claude Code, Cursor, Google Antigravity, Windsurf) can
 
 1. **`ztds-pre-commit-audit/SKILL.md`**: Runs `npx ztds-audit .` prior to git commit or PR merge to verify 0.00 bytes cleartext egress and generate RFC 8785 SHA-256 compliance receipts.
 2. **`ztds-mcp-in-ram-guard/SKILL.md`**: Mandates pre-call in-RAM tokenization (`ztds_sanitize` / `ztds_restore`) using `tokenMap` isolation and Theorem 2 memory zeroization (`ztds_reset_session`).
-3. **`ztds-rag-sdk-sanitizer/SKILL.md`**: Prevents GDPR Article 17 vector index poisoning by sanitizing RAG ingestion chunks in host RAM before embedding into Pinecone, pgvector, Qdrant, or Weaviate via `@ztds/core` or the certified commercial `@privacyscrubber/sdk` ([https://privacyscrubber.com/sdk/](https://privacyscrubber.com/sdk/)).
+3. **`ztds-rag-sdk-sanitizer/SKILL.md`**: Prevents GDPR Article 17 vector index poisoning by sanitizing RAG ingestion chunks in host RAM before embedding into Pinecone, pgvector, Qdrant, or Weaviate via `packages/ztds-core`, `ztds` Python, or the certified commercial `@privacyscrubber/sdk` ([https://privacyscrubber.com/sdk/](https://privacyscrubber.com/sdk/)).

@@ -227,7 +227,7 @@
           "name": "What are the 5 core tools provided by the ZTDS MCP reference server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The open server provides: (1) ztds_sanitize (in-memory tokenization of raw text/code), (2) ztds_restore (local unmasking of AI responses), (3) ztds_audit (static security scan of files or directories with SHA-256 receipts), (4) ztds_reset_session (Theorem 2 RAM zeroization purging volatile memory), and (5) ztds_status (environmental diagnostics of client configurations)."
+            "text": "The open server provides: (1) ztds_sanitize (in-memory tokenization of raw text/code), (2) ztds_restore (local unmasking of AI responses), (3) ztds_audit (static security scan of files or text with SHA-256 receipts), (4) ztds_reset_session (Theorem 2 RAM zeroization purging volatile memory), and (5) ztds_info (protocol capabilities, active rules, and conformance diagnostics)."
           }
         },
         {
@@ -569,7 +569,7 @@
 
             <!-- Inline Enterprise Key Callout (Visible when Commercial Edition selected) -->
             <div id="cfgEnterpriseKeyNotice" class="hidden px-4 py-2.5 bg-emerald-950/80 border-t border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-emerald-200">
-              <span>Certified Enterprise requires a signed Ed25519 key in <code class="text-emerald-300 font-bold">ZTDS_LICENSE</code>.</span>
+              <span>Certified Enterprise activates via <code class="text-emerald-300 font-bold">npx -y @privacyscrubber/mcp-server activate</code> or <code class="text-emerald-300 font-bold">PRIVACYSCRUBBER_KEY</code>.</span>
               <a href="/sdk/?preset=mcp#trial" class="font-bold text-emerald-300 hover:text-white underline whitespace-nowrap">Mint 14&#8209;Day Offline Eval Key &rarr;</a>
             </div>
 
@@ -633,7 +633,7 @@
               <button id="mcp-tab-ztds-restore-8" type="button" role="tab" aria-selected="false" class="sim-tool-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" data-tool="ztds_restore">ztds_restore</button>
               <button id="mcp-tab-ztds-audit-9" type="button" role="tab" aria-selected="false" class="sim-tool-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" data-tool="ztds_audit">ztds_audit</button>
               <button id="mcp-tab-ztds-reset-session-10" type="button" role="tab" aria-selected="false" class="sim-tool-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" data-tool="ztds_reset_session">ztds_reset_session</button>
-              <button id="mcp-tab-ztds-status-11" type="button" role="tab" aria-selected="false" class="sim-tool-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" data-tool="ztds_status">ztds_status</button>
+              <button id="mcp-tab-ztds-status-11" type="button" role="tab" aria-selected="false" class="sim-tool-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" data-tool="ztds_info">ztds_info</button>
             </div>
 
             <!-- Presets Buttons -->
@@ -1139,7 +1139,7 @@
                 The 5 Standard ZTDS MCP Tools &amp; Prompt Directives
               </h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Expand for input/output schemas of <code class="font-mono text-slate-800">ztds_sanitize</code>, <code class="font-mono text-slate-800">ztds_restore</code>, <code class="font-mono text-slate-800">ztds_audit</code>, <code class="font-mono text-slate-800">ztds_reset_session</code>, and <code class="font-mono text-slate-800">ztds_status</code>.
+                Expand for input/output schemas of <code class="font-mono text-slate-800">ztds_sanitize</code>, <code class="font-mono text-slate-800">ztds_restore</code>, <code class="font-mono text-slate-800">ztds_audit</code>, <code class="font-mono text-slate-800">ztds_reset_session</code>, and <code class="font-mono text-slate-800">ztds_info</code>.
               </p>
             </div>
             <span class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
@@ -1230,11 +1230,11 @@
                 </div>
               </div>
 
-              <!-- Tool 5: ztds_status -->
+              <!-- Tool 5: ztds_info -->
               <div class="ztds-card p-6 bg-slate-50 border border-slate-200 rounded-xl flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-xs font-bold text-slate-900 bg-white px-2 py-1 rounded border border-slate-200">ztds_status</span>
+                    <span class="font-mono text-xs font-bold text-slate-900 bg-white px-2 py-1 rounded border border-slate-200">ztds_info</span>
                     <span class="text-xs font-mono text-emerald-700 font-semibold shrink-0">Self-Test Diagnostic</span>
                   </div>
                   <p class="text-xs text-slate-600 leading-relaxed">
@@ -1449,7 +1449,7 @@ description: Prevent PII vector poisoning in RAG and ETL pipelines using ZTDS in
           </summary>
           <div class="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2 border-t border-slate-100 pt-3">
             <p>
-              The open server provides: (1) <code>ztds_sanitize</code> (in-memory tokenization of raw text/code), (2) <code>ztds_restore</code> (local unmasking of AI responses), (3) <code>ztds_audit</code> (static security scan of files or directories with SHA-256 receipts), (4) <code>ztds_reset_session</code> (Theorem 2 RAM zeroization purging volatile memory), and (5) <code>ztds_status</code> (environmental diagnostics of client configurations).
+              The open server provides: (1) <code>ztds_sanitize</code> (in-memory tokenization of raw text/code), (2) <code>ztds_restore</code> (local unmasking of AI responses), (3) <code>ztds_audit</code> (static security scan of files or text with SHA-256 receipts), (4) <code>ztds_reset_session</code> (Theorem 2 RAM zeroization purging volatile memory), and (5) <code>ztds_info</code> (protocol capabilities, active rules, and conformance diagnostics).
             </p>
           </div>
         </details>

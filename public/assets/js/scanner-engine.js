@@ -92,100 +92,23 @@
      */
     generateFrameworkSnippet(framework, domain, profileInfo, profileKey = 'general') {
       const profName = profileInfo?.name || 'General Enterprise';
-      const statute = profileInfo?.statute || 'GDPR Recital 26';
+      const statute = profileInfo?.statute || 'GDPR Art. 28 & Art. 32 Technical Safe Harbor';
       const targetEntities = profileInfo?.targetEntities || ['Email', 'Phone', 'IP Address'];
       const profArrayLiteral = (profileInfo?.sdkProfiles || [profileKey]).map(p => `'${p}'`).join(', ');
 
       switch (framework) {
         case 'nextjs':
-          return `// middleware.ts — ZTDS Zero-Trust Enclave for ${domain}\n// Profile: ${profName} (${statute})\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\nimport { ZTDSClient } from '@privacyscrubber/sdk';\n\nconst ztds = new ZTDSClient({\n  profiles: [${profArrayLiteral}],\n  zeroEgress: true\n});\n\nexport async function middleware(req: NextRequest) {\n  if (req.nextUrl.pathname.startsWith('/api/chat') && req.method === 'POST') {\n    const rawBody = await req.json();\n    const { safePrompt, tokenMap } = ztds.sanitize(rawBody.prompt);\n    return NextResponse.next({\n      request: new Request(req.url, { method: req.method, headers: req.headers, body: JSON.stringify({ ...rawBody, prompt: safePrompt }) })\n    });\n  }\n}`;
+          return `// middleware.ts — ZTDS Zero-Trust Enclave for ${domain}\n// Profile: ${profName} (${statute})\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk';\n\nconst ztds = new PrivacyScrubberEngine({\n  profiles: [${profArrayLiteral}],\n  licenseKey: process.env.PRIVACYSCRUBBER_KEY\n});\n\nexport async function middleware(req: NextRequest) {\n  if (req.nextUrl.pathname.startsWith('/api/chat') && req.method === 'POST') {\n    const rawBody = await req.json();\n    const { scrubbedText: safePrompt } = ztds.sanitize(rawBody.prompt);\n    return NextResponse.next({\n      request: new Request(req.url, { method: req.method, headers: req.headers, body: JSON.stringify({ ...rawBody, prompt: safePrompt }) })\n    });\n  }\n}`;
         case 'cloudflare':
-          return `// worker.js — Cloudflare Zero-Trust Reverse Proxy for ${domain}\n// Profile: ${profName} (${statute})\nimport { ZTDSClient } from '@privacyscrubber/sdk';\n\nconst ztds = new ZTDSClient({\n  profiles: [${profArrayLiteral}],\n  zeroEgress: true\n});\n\nexport default {\n  async fetch(request, env) {\n    // In-RAM de-identification of ${targetEntities[0] || 'PII'}\n    return fetch(request);\n  }\n};`;
+          return `// worker.js — Cloudflare Zero-Trust Reverse Proxy for ${domain}\n// Profile: ${profName} (${statute})\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk';\n\nexport default {\n  async fetch(request, env) {\n    const ztds = new PrivacyScrubberEngine({ profiles: [${profArrayLiteral}], licenseKey: env.PRIVACYSCRUBBER_KEY });\n    // In-RAM de-identification of ${targetEntities[0] || 'PII'}\n    return fetch(request);\n  }\n};`;
         case 'python':
-          return `# main.py — FastAPI In-Memory Zero-Trust Enclave for ${domain}\n# Profile: ${profName} (${statute})\nfrom fastapi import FastAPI\nfrom privacyscrubber import ZTDSClient\n\nztds = ZTDSClient(profiles=[${profArrayLiteral}], zero_egress=True)\n\n@app.post("/api/ai")\nasync def secure_chat(req: ChatRequest):\n    safe, token_map = ztds.sanitize(req.prompt)\n    return {"reply": ztds.restore(await call_llm(safe), token_map)}`;
+          return `# main.py — FastAPI In-Memory Zero-Trust Enclave for ${domain}\n# Profile: ${profName} (${statute})\nfrom fastapi import FastAPI\nfrom ztds import NativeZtdsEngine\n\nztds = NativeZtdsEngine(profiles=[${profArrayLiteral}])\n\n@app.post("/api/ai")\nasync def secure_chat(req: ChatRequest):\n    safe, token_map = ztds.sanitize(req.prompt)\n    return {"reply": ztds.restore(await call_llm(safe), token_map)}`;
         case 'wordpress':
           return `# Official WordPress.org Plugin: privacyscrubber-ztds-guard\n# Target Domain: ${domain} | Sector: ${profName} (${statute})\n# Directory: https://wordpress.org/plugins/privacyscrubber-ztds-guard/\n\nwp plugin install privacyscrubber-ztds-guard --activate\n# Masks ${targetEntities[0] || 'PII'} in visitor browser RAM (<0.40 ms) before form POST; Zero-PII MySQL + #ztds_seal staff delivery.`;
         case 'client':
         default:
-          return `<!-- In-RAM Client Enclave for ${domain} (${profName}) -->\n<script type="module">\nimport { ZTDSClient } from 'https://cdn.jsdelivr.net/npm/@privacyscrubber/sdk/dist/ztds.esm.js';\n\nconst ztds = new ZTDSClient({ profiles: [${profArrayLiteral}] });\n// In-RAM local sanitization of ${targetEntities[0] || 'PII'}\n<\/script>`;
+          return `// enclave.ts — Bundled Client-RAM Enclave for ${domain} (${profName})\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk/browser';\n\nconst ztds = new PrivacyScrubberEngine({ profiles: [${profArrayLiteral}] });\n// In-RAM local sanitization of ${targetEntities[0] || 'PII'}`;
       }
-    },
-
-    /**
-     * Renders Before vs After DAG architectural comparison HTML markup.
-     */
-    renderDagHtml(dagComparison, sinksCount = 0, statute = 'GDPR Recital 26') {
-      const escape = this.escapeHtml;
-      const dag = dagComparison || {
-        legacy: {
-          title: 'Legacy Cloud Proxy Route (Vulnerable)',
-          flow: ['User Device', 'Unencrypted WAN Socket', 'Third-Party SaaS Proxy (+450ms)', 'Cloud LLM API'],
-          subprocessorsCount: sinksCount + 2,
-          dpaRequired: true,
-          latencyOverhead: '+450ms WAN Latency',
-          honeypotRisk: 'Unmasked customer tokens reside in third-party cloud RAM and remote log stores.'
-        },
-        ztds: {
-          title: 'ZTDS In-RAM Enclave Route (Verified)',
-          flow: ['User Device RAM', `<0.8ms In-Memory Enclave (${statute})`, 'Safe Surrogate Tokens Only', 'Cloud LLM API'],
-          subprocessorsCount: 0,
-          dpaRequired: false,
-          latencyOverhead: '< 0.8ms In-RAM',
-          honeypotRisk: 'Zero (0.00 B raw data ever leaves device)'
-        }
-      };
-
-      const legacyFlowHtml = (dag.legacy.flow || []).map((step, idx, arr) => `
-        <span class="px-1.5 py-0.5 rounded text-xs font-mono shrink-0 ${idx === 2 ? 'bg-rose-100 text-rose-900 font-bold border border-rose-300' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${escape(step)}</span>
-        ${idx < arr.length - 1 ? '<span class="text-rose-400 font-bold text-xs shrink-0">\u2192</span>' : ''}
-      `).join('');
-
-      const ztdsFlowHtml = (dag.ztds.flow || []).map((step, idx, arr) => `
-        <span class="px-1.5 py-0.5 rounded text-xs font-mono shrink-0 ${idx === 1 ? 'bg-emerald-100 text-emerald-900 font-bold border border-emerald-300' : idx === 0 ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${escape(step)}</span>
-        ${idx < arr.length - 1 ? '<span class="text-emerald-500 font-bold text-xs shrink-0">\u2192</span>' : ''}
-      `).join('');
-
-      return `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-          <!-- Legacy Route -->
-          <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 text-rose-950">
-            <div class="font-bold text-xs mb-2 flex items-center justify-between">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                <span>${escape(dag.legacy.title || 'Legacy Cloud Proxy Route')}</span>
-              </span>
-              <span class="text-xs text-rose-700 font-bold px-1.5 py-0.5 rounded bg-rose-100 border border-rose-200">${escape(dag.legacy.latencyOverhead || '+450ms WAN')}</span>
-            </div>
-            <div class="p-2 bg-white border border-rose-200 rounded-lg mb-2.5 flex items-center gap-1 overflow-x-auto">
-              ${legacyFlowHtml}
-            </div>
-            <div class="flex items-center justify-between text-xs font-bold text-rose-800 mb-1">
-              <span>Subprocessors: +${escape(String(dag.legacy.subprocessorsCount || 3))} Entities</span>
-              <span>DPA: Mandatory (Art. 28)</span>
-            </div>
-            <p class="text-xs text-slate-600 font-sans leading-relaxed">Honeypot risk: ${escape(dag.legacy.honeypotRisk || 'Unmasked customer tokens reside in third-party cloud RAM and remote log stores.')}</p>
-          </div>
-
-          <!-- ZTDS Route -->
-          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-300 text-emerald-950 shadow-xs">
-            <div class="font-bold text-xs mb-2 flex items-center justify-between">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>${escape(dag.ztds.title || 'ZTDS In-RAM Enclave Route')}</span>
-              </span>
-              <span class="text-xs text-emerald-700 font-bold px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200">${escape(dag.ztds.latencyOverhead || '< 0.8ms In-RAM')}</span>
-            </div>
-            <div class="p-2 bg-white border border-emerald-200 rounded-lg mb-2.5 flex items-center gap-1 overflow-x-auto shadow-xs">
-              ${ztdsFlowHtml}
-            </div>
-            <div class="flex items-center justify-between text-xs font-bold text-emerald-800 mb-1">
-              <span>Subprocessors: 0 (Disapplied)</span>
-              <span>DPA: Exempt (Recital 26)</span>
-            </div>
-            <p class="text-xs text-slate-600 font-sans leading-relaxed">Lossless attention: Bijective cryptographic tokens preserve full LLM reasoning without sending cleartext data off-device.</p>
-          </div>
-        </div>
-      `;
     },
 
     /**
@@ -250,7 +173,7 @@
       });
 
       const ztdsMeta = mk('div', 'flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-emerald-800 mb-1');
-      ztdsMeta.append(mk('span', '', 'Subprocessors: 0 (Disapplied)'), mk('span', '', 'DPA: Exempt (Recital 26)'));
+      ztdsMeta.append(mk('span', '', 'Subprocessors: 0 (Local RAM)'), mk('span', '', 'Art. 28 Scope Exclusion & Art. 32 Safe Harbor'));
       ztdsCard.append(ztdsHead, ztdsFlow, ztdsMeta, mk('p', 'text-xs text-slate-600 font-sans leading-relaxed', 'Lossless attention: Bijective cryptographic tokens preserve full LLM reasoning without sending cleartext data off-device.'));
 
       grid.append(legCard, ztdsCard);
@@ -273,7 +196,7 @@
       const citation = ind.cisoCitation || 'Excludes sanitization subprocessor scope under GDPR Article 28 and establishes GDPR Article 32 technical safe harbor.';
       const entitiesList = (ind.targetEntities || ['Email', 'Phone', 'Corporate IDs']).map(e => `  * ${e}`).join('\n');
 
-      return `# Institutional ZTDS Compliance & Regulatory Exemption Memorandum
+      return `# Institutional ZTDS Compliance & Technical Safe Harbor Memorandum
 **Date:** ${dateStr}
 **Target Perimeter:** https://${dom}
 **Target Industry:** ${profileName}
@@ -332,7 +255,7 @@ ${bp.codeSnippet || '// ZTDS Enclave snippet'}
 
 ## 6. Next Steps & Governance
 1. Deploy \`@privacyscrubber/sdk\` in-RAM enclave for **${dom}**.
-2. Add CI/CD verification: \`npx ztds-audit https://${dom}\`.
+2. Add CI/CD verification: \`npx ztds-audit --dir ./src --strict\`.
 3. Apply for Verified Seal at https://ztds.ai/apply/?domain=${encodeURIComponent(dom)}&profile=${encodeURIComponent(ind.activeProfile || 'general')}.
 
 *Signed,*

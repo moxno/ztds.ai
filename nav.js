@@ -274,23 +274,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   } catch (_) {}
 
-  // Global UX 2: Keyboard shortcut "/" to focus directory/matrix search input
-  try {
-    const searchInput = document.querySelector('input[type="search"], input[id*="search" i], input[placeholder*="Search" i], input[placeholder*="Filter" i]');
-    if (searchInput) {
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-        const active = document.activeElement;
-        const tag = active ? active.tagName : '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (active && active.isContentEditable)) return;
-        if (searchInput.offsetParent === null) return;
-        e.preventDefault();
-        searchInput.focus();
-        if (typeof searchInput.select === 'function') searchInput.select();
-      });
-    }
-  } catch (_) {}
-
   // Global UX 3: Automatic 1-Click Copy Button on standalone <pre> code blocks
   try {
     document.querySelectorAll('main pre').forEach((pre) => {
@@ -367,28 +350,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   } catch (_) {}
 
-  // Global UX 4b: Auto-expand <details> FAQ accordions when targeted via URL #hash + TOC ScrollSpy
+  // Global UX 4b: 1-Click # deep-link copy inside expanded <details id="..."> body (hash expansion handled by Global UX 11)
   try {
-    function expandDetailsForHash() {
-      const rawHash = (window.location.hash || '').replace(/^#/, '');
-      if (!rawHash) return;
-      let target = null;
-      try { target = document.getElementById(decodeURIComponent(rawHash)); } catch (_) { target = document.getElementById(rawHash); }
-      if (!target) return;
-      const detailsEl = target.tagName === 'DETAILS' ? target : target.closest('details');
-      if (detailsEl && !detailsEl.open) {
-        detailsEl.open = true;
-        setTimeout(() => {
-          if (typeof target.scrollIntoView === 'function') {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 40);
-      }
-    }
-    expandDetailsForHash();
-    window.addEventListener('hashchange', expandDetailsForHash);
-
-    // 1-Click # deep-link copy inside expanded <details id="..."> body (never inside <summary>, preserving HTML5/ARIA a11y)
     document.querySelectorAll('main details[id]').forEach((detailsEl) => {
       if (detailsEl.dataset.ztdsFaqCopyInit || !detailsEl.id) return;
       detailsEl.dataset.ztdsFaqCopyInit = '1';
@@ -841,7 +804,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(e.target && e.target.isContentEditable)) {
           if (getOpenDialogs().length === 0) {
             e.preventDefault();
-            openCmdPalette();
+            const pageSearch = document.querySelector('main input[type="search"], main input[id*="search" i], main input[placeholder*="Search" i], main input[placeholder*="Filter" i]');
+            if (pageSearch && pageSearch.offsetParent !== null) {
+              pageSearch.focus();
+              if (typeof pageSearch.select === 'function') pageSearch.select();
+            } else {
+              openCmdPalette();
+            }
           }
         }
       }
@@ -1331,8 +1300,9 @@ document.addEventListener('DOMContentLoaded', () => {
 /**
  * Trusted-Types-Safe ZTDS Official SVG Badge DOM Builder (Zero innerHTML / Zero DOMParser HTML sink)
  */
-window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
+window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText, options) {
   const ns = 'http://www.w3.org/2000/svg';
+  const isLight = Boolean(options && options.isLight);
   const fillRight = color || '#059669';
   const txtRightColor = textColor || '#ffffff';
   const leftLabel = String(leftText || 'ZTDS').trim();
@@ -1344,6 +1314,7 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
   const clipId = 'ztdsBadgeClip_' + Math.random().toString(36).slice(2, 8);
 
   const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('xmlns', ns);
   svg.setAttribute('width', String(totalWidth));
   svg.setAttribute('height', '22');
   svg.setAttribute('viewBox', '0 0 ' + totalWidth + ' 22');
@@ -1368,7 +1339,7 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
   const rLeft = document.createElementNS(ns, 'rect');
   rLeft.setAttribute('width', String(wLeft));
   rLeft.setAttribute('height', '22');
-  rLeft.setAttribute('fill', '#0f172a');
+  rLeft.setAttribute('fill', isLight ? '#f1f5f9' : '#0f172a');
   gMain.appendChild(rLeft);
 
   const rRight = document.createElementNS(ns, 'rect');
@@ -1381,7 +1352,7 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
   const rBorder = document.createElementNS(ns, 'rect');
   rBorder.setAttribute('width', String(totalWidth));
   rBorder.setAttribute('height', '22');
-  rBorder.setAttribute('stroke', '#0f172a');
+  rBorder.setAttribute('stroke', isLight ? '#cbd5e1' : '#0f172a');
   rBorder.setAttribute('stroke-width', '1');
   rBorder.setAttribute('fill', 'none');
   gMain.appendChild(rBorder);
@@ -1390,13 +1361,13 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
   gIcon.setAttribute('transform', 'translate(6, 4)');
   const p1 = document.createElementNS(ns, 'path');
   p1.setAttribute('d', 'M5.5 1.5C2.5 1.5 1 3.5 1 7C1 10.5 2.5 12.5 5.5 12.5V9.5C3.5 9.5 3.2 8 3.2 7C3.2 6 3.5 4.5 5.5 4.5V1.5Z');
-  p1.setAttribute('fill', '#020617');
-  p1.setAttribute('stroke', '#10b981');
+  p1.setAttribute('fill', isLight ? '#ffffff' : '#020617');
+  p1.setAttribute('stroke', isLight ? '#059669' : '#10b981');
   p1.setAttribute('stroke-width', '0.8');
   const p2 = document.createElementNS(ns, 'path');
   p2.setAttribute('d', 'M8.5 1.5C11.5 1.5 13 3.5 13 7C13 10.5 11.5 12.5 8.5 12.5V9.5C10.5 9.5 10.8 8 10.8 7C10.8 6 10.5 4.5 8.5 4.5V1.5Z');
-  p2.setAttribute('fill', '#020617');
-  p2.setAttribute('stroke', '#10b981');
+  p2.setAttribute('fill', isLight ? '#ffffff' : '#020617');
+  p2.setAttribute('stroke', isLight ? '#059669' : '#10b981');
   p2.setAttribute('stroke-width', '0.8');
   const p3 = document.createElementNS(ns, 'path');
   p3.setAttribute('d', 'M7 3L9.5 7L7 11L4.5 7Z');
@@ -1405,7 +1376,7 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
   c1.setAttribute('cx', '7');
   c1.setAttribute('cy', '7');
   c1.setAttribute('r', '1');
-  c1.setAttribute('fill', '#38bdf8');
+  c1.setAttribute('fill', isLight ? '#0284c7' : '#38bdf8');
   gIcon.append(p1, p2, p3, c1);
   gMain.appendChild(gIcon);
 
@@ -1415,7 +1386,7 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
   tLeft.setAttribute('font-family', "-apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif");
   tLeft.setAttribute('font-size', '10');
   tLeft.setAttribute('font-weight', '700');
-  tLeft.setAttribute('fill', '#f8fafc');
+  tLeft.setAttribute('fill', isLight ? '#0f172a' : '#f8fafc');
   tLeft.setAttribute('letter-spacing', '0.5');
   tLeft.textContent = leftLabel;
   gMain.appendChild(tLeft);
@@ -1434,6 +1405,11 @@ window.ztdsCreateBadgeSvg = function(label, color, textColor, leftText) {
 
   svg.appendChild(gMain);
   return svg;
+};
+
+window.ztdsSerializeBadgeSvg = function(label, color, textColor, leftText, options) {
+  const svg = window.ztdsCreateBadgeSvg(label, color, textColor, leftText, options);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
 };
 
 window.ztdsMountBadgeSvg = function(mountEl, label, color, textColor, leftText) {

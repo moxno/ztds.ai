@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary
 
-During September 2026, a first-party white-box source code review, memory-boundary analysis, and dynamic network egress evaluation was conducted on the Zero-Trust Data Sanitization (ZTDS) reference implementation, including the core sanitization engine (`@ztds/core` / `@privacyscrubber/sdk`), the cryptographic licensing and attestation modules (`lib/certificate-manager.js`, `lib/license-validator.js`), the Model Context Protocol stdio server (`@privacyscrubber/mcp-server`), and the conformance CLI toolset (`bin/ztds-audit.js`, `bin/ztds-verify.js`, `bin/ztds-agent.js`).
+During September 2026, a first-party white-box source code review, memory-boundary analysis, and dynamic network egress evaluation was conducted on the Zero-Trust Data Sanitization (ZTDS) reference implementation, including the core sanitization engine (`packages/ztds-core` / `@privacyscrubber/sdk`), the cryptographic licensing and attestation modules (`lib/certificate-manager.js`, `lib/license-validator.js`), the Model Context Protocol stdio server (`@privacyscrubber/mcp-server`), and the conformance CLI toolset (`bin/ztds-audit.js`, `bin/ztds-verify.js`, `bin/ztds-agent.js`).
 
 The primary objective was to empirically verify the four non-negotiable invariants of the **ZTDS RFC v1.0** specification under reproducible automated tests, confirming that client-side prompt and payload de-identification executes inside volatile memory boundaries, sub-2ms deterministic median latency, and zero observed external network leakage prior to tokenization.
 

@@ -325,8 +325,9 @@ module.exports = async (req, res) => {
     }
   }
 
-  // H2 API Poison-Pill Guard: return synthetic 200 OK to protect Resend/Webhook quotas from bots
-  if (body.website_url_confirm || body.org_fax_ext || body.botcheck || body.admin_override) {
+  // H2 API Poison-Pill & Speed-Trap Guard: return synthetic 200 OK to protect Resend/Webhook quotas from bots
+  const isSpeedTrap = typeof body.elapsed_ms === 'number' && body.elapsed_ms > 0 && body.elapsed_ms < 1200;
+  if (body.website_url_confirm || body.org_fax_ext || body.botcheck || body.admin_override || isSpeedTrap) {
     return res.status(200).json({ status: 'success', leadId: 'LEAD-2026-SYNTH00', message: 'Memorandum dispatched.' });
   }
 

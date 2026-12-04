@@ -97,7 +97,7 @@
         if (enableDebug) env.DEBUG = 'true';
         if (enableTimeout) env.ZTDS_SESSION_TIMEOUT_MS = '1800000';
         if (currentEdition === 'commercial') {
-          env.ZTDS_LICENSE = 'ZTDS-LIC-v1.<YOUR_SIGNED_KEY>';
+          env.PRIVACYSCRUBBER_KEY = 'ZTDS-LIC-v1.<YOUR_SIGNED_KEY>';
           env.ZTDS_PROFILES = 'financial,healthcare,dev_secrets';
         }
 
@@ -115,7 +115,7 @@
           codeOutput = cmd;
         } else if (currentClient === 'antigravity') {
           if (currentEdition === 'commercial') {
-            codeOutput = `# Auto-configure @privacyscrubber/mcp-server for Google Antigravity ztds-guard:\nnpx -y @privacyscrubber/mcp-server init --antigravity`;
+            codeOutput = `# 1. Auto-register @privacyscrubber/mcp-server across IDE hosts (incl. Antigravity):\nnpx -y @privacyscrubber/mcp-server install\n\n# 2. Activate signed license key locally (~/.privacyscrubber/license):\nnpx -y @privacyscrubber/mcp-server activate "ZTDS-LIC-v1.<YOUR_SIGNED_KEY>"`;
           } else {
             codeOutput = `# Install directly in Google Antigravity:\nagy plugin install https://github.com/moxno/ztds.ai\n\n# Or auto-configure locally in 1 click:\nnpx ztds-mcp init --antigravity`;
           }
@@ -539,8 +539,7 @@
             params: {
               name: "ztds_audit",
               arguments: {
-                target: "active_editor_buffer.ts",
-                strict: true
+                text: raw || PRESETS.api_key
               }
             }
           };
@@ -632,7 +631,7 @@
           if (metricTokens) metricTokens.textContent = "0";
           if (metricState) metricState.textContent = "RAM ZEROIZED (0 B)";
         }
-        else if (activeTool === 'ztds_status') {
+        else if (activeTool === 'ztds_info') {
           const t1 = performance.now();
           const latency = Math.max(0.09, t1 - t0).toFixed(2);
 
@@ -641,7 +640,7 @@
             id: rpcMessageId,
             method: "tools/call",
             params: {
-              name: "ztds_status",
+              name: "ztds_info",
               arguments: {}
             }
           };
@@ -746,8 +745,8 @@
           if (payloadInput) {
             if (activeTool === 'ztds_restore' && (!payloadInput.value || !payloadInput.value.includes('['))) {
               payloadInput.value = "Assistant completion: Successfully configured AWS client using [SECRET_KEY_1] and authorized payment for [PERSON_1] via IBAN [IBAN_1].";
-            } else if (activeTool === 'ztds_status') {
-              payloadInput.placeholder = "(No input payload required for status handshake)";
+            } else if (activeTool === 'ztds_info') {
+              payloadInput.placeholder = "(No input payload required for ztds_info handshake)";
             } else if (activeTool === 'ztds_reset_session') {
               payloadInput.placeholder = "(Target session will be cryptographically overwritten in volatile RAM)";
             } else {

@@ -236,12 +236,15 @@ function main() {
 
   console.log(`
 CUSTOMER ACTIVATION INSTRUCTIONS:
-1. Set environment variable in air-gapped node:
-   export ZTDS_LICENSE_KEY="${token}"
+1. Activate once in 0600 ~/.privacyscrubber/license (hot-reload, zero IDE restart):
+   npx -y @privacyscrubber/sdk activate "${token}"
+   # Or via MCP server CLI:
+   npx -y @privacyscrubber/mcp-server activate "${token}"
 
-2. Or pass directly in code:
-   const { ZTDSEngine } = require("@privacyscrubber/sdk");
-   const engine = new ZTDSEngine({ licenseKey: "${token}" });
+2. Or set environment variable / pass directly in air-gapped microservice code:
+   export PRIVACYSCRUBBER_KEY="${token}"
+   const { PrivacyScrubberEngine } = require("@privacyscrubber/sdk");
+   const engine = new PrivacyScrubberEngine({ licenseKey: "${token}" });
 ============================================================
 `);
 }

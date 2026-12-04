@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
           npm: 'npm install @privacyscrubber/sdk',
           pnpm: 'pnpm add @privacyscrubber/sdk',
           yarn: 'yarn add @privacyscrubber/sdk',
-          pip: 'pip install privacyscrubber'
+          pip: 'pip install ztds'
         },
         oss: {
           npm: 'npx ztds-audit && npx ztds-mcp',
@@ -255,6 +255,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const LICENSE_COMMERCIAL_SPKI_B64 = 'MCowBQYDK2VwAyEAg3N98ZgL4Uqbu0PmqvG8KN8vUicYkgKfUNVgwlLObr4=';
       const LICENSE_SPKI_B64 = 'MCowBQYDK2VwAyEA4aQfaGa+ZbbAGWDjKBblHpO71vEqQaDsUG8FPhtYBJU='; // Eval root
+      const REVOKED_KEY_DIGESTS = new Set(
+        Array.isArray(window.ZTDS_REVOKED_KEY_DIGESTS)
+          ? window.ZTDS_REVOKED_KEY_DIGESTS.map((d) => String(d || '').trim().toLowerCase()).filter(Boolean)
+          : []
+      );
       const SAMPLE_ENT_TOKEN = 'ZTDS-LIC-v1.eyJjdXN0b21lcl9uYW1lIjoiQWNtZSBHbG9iYWwgSGVhbHRoIiwiZXhwaXJlc19hdCI6IjIwMjgtMDktMTVUMDA6MDA6MDAuMDAwWiIsImZlYXR1cmVzIjp7ImFsbG93ZWRfcHJvZmlsZXMiOlsiKiJdLCJldmlkZW5jZV9iaW5kZXIiOnRydWUsInNwZWNpYWxpemVkX3Byb2ZpbGVzIjp0cnVlLCJ1bml2ZXJzYWxfcGlpIjp0cnVlfSwiZ3JhY2VfcGVyaW9kX2RheXMiOjYwLCJpc3N1ZWRfYXQiOiIyMDI2LTA5LTE1VDAwOjAwOjAwLjAwMFoiLCJsaWNlbnNlX2lkIjoiWlREUy0yMDI2LUVOVC0wMDAxIiwibWF4X25vZGVzIjo1LCJ0aWVyIjoiZW50ZXJwcmlzZV9haXJnYXBwZWQifQ.pYZlq_Vn0B6DPHord9GUiocE5sPzuVkw6yI6vqskXVHr43qrujJREaBsa2VusgX1CyGzVoM4eYWDprM5VCVTBA';
       const SAMPLE_DEV_TOKEN = 'ZTDS-LIC-v1.eyJjdXN0b21lcl9uYW1lIjoiU3RhcnR1cCBBSSBMYWJzIiwiZXhwaXJlc19hdCI6IjIwMjgtMDktMTZUMDA6MDA6MDAuMDAwWiIsImZlYXR1cmVzIjp7ImFsbG93ZWRfcHJvZmlsZXMiOlsidW5pdmVyc2FsIl0sInNwZWNpYWxpemVkX3Byb2ZpbGVzIjpmYWxzZSwidW5pdmVyc2FsX3BpaSI6dHJ1ZX0sImdyYWNlX3BlcmlvZF9kYXlzIjowLCJpc3N1ZWRfYXQiOiIyMDI2LTA5LTE2VDAwOjAwOjAwLjAwMFoiLCJsaWNlbnNlX2lkIjoiWlREUy0yMDI2LUVWQUwtMDAwMiIsIm1heF9ub2RlcyI6MiwidGllciI6ImRldmVsb3Blcl9ldmFsIn0.jpkhNbUz8O917wM5ofoC6XVfnPrHmr_AWF9JK8hx6ihUe8gCX-7NcoH6DFC1YUP-3WhD8pppXXX8iUUqmoEdDw';
 
@@ -273,6 +278,40 @@ document.addEventListener('DOMContentLoaded', () => {
         const sorted = {};
         Object.keys(obj).sort().forEach(k => { sorted[k] = canonicalizeJsonBrowser(obj[k]); });
         return sorted;
+      }
+
+      async function sha256HexBrowser(inputStr) {
+        const bytes = new TextEncoder().encode(String(inputStr || ''));
+        const hashBuf = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(hashBuf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      async function isRevokedInBrowserKrl(rawToken, payload) {
+        const activeDigests = new Set(REVOKED_KEY_DIGESTS);
+        if (Array.isArray(window.ZTDS_REVOKED_KEY_DIGESTS)) {
+          window.ZTDS_REVOKED_KEY_DIGESTS.forEach((d) => {
+            const norm = String(d || '').trim().toLowerCase();
+            if (/^[0-9a-f]{64}$/.test(norm)) activeDigests.add(norm);
+          });
+        }
+        if (activeDigests.size === 0 || !window.crypto || !window.crypto.subtle) return false;
+
+        const trimmed = String(rawToken || '').trim();
+        if (trimmed) {
+          if (activeDigests.has(await sha256HexBrowser(trimmed))) return true;
+          if (activeDigests.has(await sha256HexBrowser(trimmed.toUpperCase()))) return true;
+        }
+        if (payload && typeof payload === 'object') {
+          const lid = typeof payload.license_id === 'string' ? payload.license_id.trim() : '';
+          if (lid && activeDigests.has(await sha256HexBrowser('lid:' + lid))) return true;
+          const subId = typeof payload.sub === 'string'
+            ? payload.sub.trim()
+            : (typeof payload.subscription_id === 'string' ? payload.subscription_id.trim() : '');
+          if (subId && activeDigests.has(await sha256HexBrowser('sub:' + subId))) return true;
+        }
+        return false;
       }
 
       async function executeLicenseCheck() {
@@ -321,8 +360,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
           }
 
-          const suiteStr = typeof payload.crypto_suite === 'string' ? payload.crypto_suite.toUpperCase() : '';
-          if (isV1 && (suiteStr.includes('ML-DSA') || suiteStr.includes('FIPS 204') || payload.token_version === 2)) {
+          const suiteStr = typeof payload.crypto_suite === 'string' ? payload.crypto_suite : '';
+          const algStr = typeof payload.alg === 'string' ? payload.alg : '';
+          if (isV1 && (/ML-DSA|FIPS\s*204/i.test(suiteStr) || /ML-DSA|FIPS\s*204/i.test(algStr) || payload.token_version === 2)) {
             licenseResultContainer.classList.remove('hidden');
             licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
             licenseStatusBadge.textContent = 'FAIL: DOWNGRADE REJECTED (v1 CANNOT CARRY ML-DSA / v2 METADATA)';
@@ -389,37 +429,62 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
           }
 
+          // Key Revocation List (KRL) check across raw token, lid:<license_id>, and sub:<subscription_id>
+          if (await isRevokedInBrowserKrl(token, payload)) {
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+            licenseStatusBadge.textContent = `FAIL: LICENSE REVOKED VIA KRL (key_scope: ${keyScope})`;
+            resLicenseId.textContent = payload.license_id || 'REVOKED';
+            resCustomer.textContent = payload.customer_name || 'REVOKED';
+            resTier.textContent = 'REVOKED';
+            resMaxNodes.textContent = '0';
+            resValidity.textContent = 'Cryptographically revoked via Key Revocation List (KRL)';
+            resProfiles.textContent = 'None';
+            licenseVerifyMetric.textContent = `Verification Latency: ${latencyUs} μs (WebCrypto Ed25519 · key_scope: ${keyScope})`;
+            return;
+          }
+
           const expMs = Date.parse(payload.expires_at);
           const parsedGrace = Number(payload.grace_period_days);
           const graceDays = Number.isFinite(parsedGrace) && parsedGrace >= 0 ? parsedGrace : 0;
           const graceMs = graceDays * 86400000;
-          const scopeLabel = keyScope === 'commercial' ? 'COMMERCIAL' : 'EVAL';
+          const isEvalScope = keyScope === 'eval' || String(payload.tier || '').toLowerCase().includes('eval');
+          const effectiveScope = isEvalScope ? 'eval' : keyScope;
+          const scopeLabel = effectiveScope === 'commercial' ? 'COMMERCIAL' : 'EVAL';
+          const wasClamped = isEvalScope && payload.tier && !String(payload.tier).toLowerCase().includes('eval');
+
           if (Date.now() > expMs + graceMs) {
             licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
-            licenseStatusBadge.textContent = `FAIL: LICENSE EXPIRED PAST GRACE WINDOW (key_scope: ${keyScope})`;
+            licenseStatusBadge.textContent = `FAIL: LICENSE EXPIRED PAST GRACE WINDOW (key_scope: ${effectiveScope})`;
           } else if (isV2) {
             licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
             licenseStatusBadge.textContent = `PARTIAL (BROWSER · ${scopeLabel}): ED25519 VALID — RUN npx ztds-verify ON NODE 24+ TO VERIFY ML-DSA-87`;
           } else {
             licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-            licenseStatusBadge.textContent = `PASS: VALID ED25519 CRYPTOGRAPHIC SIGNATURE (key_scope: ${keyScope})`;
+            licenseStatusBadge.textContent = wasClamped
+              ? `PASS: VALID ED25519 SIGNATURE (key_scope: eval · CLAMPED TO EVAL TIER)`
+              : `PASS: VALID ED25519 CRYPTOGRAPHIC SIGNATURE (key_scope: ${effectiveScope})`;
           }
 
           resLicenseId.textContent = payload.license_id;
           resCustomer.textContent = payload.customer_name || 'Enterprise Customer';
-          resTier.textContent = `${(payload.tier || 'standard').toUpperCase()} (${scopeLabel})`;
-          resMaxNodes.textContent = `${payload.max_nodes || 1} Microservice Nodes`;
+          resTier.textContent = isEvalScope
+            ? (wasClamped ? `EVAL (CLAMPED FROM ${String(payload.tier).toUpperCase()})` : 'EVAL (EVAL)')
+            : `${(payload.tier || 'standard').toUpperCase()} (${scopeLabel})`;
+          const effectiveNodes = isEvalScope ? Math.min(2, Number(payload.max_nodes) || 2) : (payload.max_nodes || 1);
+          resMaxNodes.textContent = `${effectiveNodes} Microservice Nodes`;
 
           const expDate = payload.expires_at.split('T')[0];
           resValidity.textContent = `Valid through ${expDate} · ${graceDays}-day Grace Window`;
 
-          if (payload.features && payload.features.specialized_profiles) {
+          if (!isEvalScope && payload.features && payload.features.specialized_profiles) {
             resProfiles.textContent = 'Wildcard [*] · All 30 Regulatory Profiles (HIPAA, PCI-DSS, Legal, Telecom, Energy)';
+          } else if (wasClamped) {
+            resProfiles.textContent = 'Universal PII Baseline (Eval Key-Scope Clamped — Commercial Key Required for 30 Profiles)';
           } else {
             resProfiles.textContent = 'Universal PII Baseline (14-Day Eval / Standard)';
           }
 
-          licenseVerifyMetric.textContent = `Verification Latency: ${latencyUs} μs (WebCrypto Ed25519 · key_scope: ${keyScope})`;
+          licenseVerifyMetric.textContent = `Verification Latency: ${latencyUs} μs (WebCrypto Ed25519 · key_scope: ${effectiveScope})`;
         } catch (err) {
           licenseResultContainer.classList.remove('hidden');
           licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
@@ -1048,7 +1113,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (licenseIdEl) licenseIdEl.textContent = data.licenseId || '';
             if (expiryEl) expiryEl.textContent = `Valid through ${data.expiresAt ? data.expiresAt.split('T')[0] : '14 days'}`;
             if (tokenDisplay) tokenDisplay.textContent = displayedToken;
-            if (quickstartCmd) quickstartCmd.textContent = hasToken ? `export ZTDS_LICENSE="${data.token}"` : 'export ZTDS_LICENSE="<PASTE_TOKEN_FROM_WORK_EMAIL>"';
+            if (quickstartCmd) quickstartCmd.textContent = hasToken ? `npx -y @privacyscrubber/mcp-server activate "${data.token}"` : 'npx -y @privacyscrubber/mcp-server activate "<PASTE_TOKEN_FROM_WORK_EMAIL>"';
             if (!hasToken) {
               setModalTrialStatus('success', `Signed 14-day evaluation key dispatched to ${data.emailSentTo || email}. Check your work inbox.`);
             }

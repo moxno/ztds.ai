@@ -74,7 +74,8 @@ class NativeZtdsEngine:
     Executes 100% locally in process RAM with zero WAN egress.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, profiles: Optional[List[str]] = None, **kwargs: Any) -> None:
+        self.profiles: List[str] = list(profiles) if profiles else ["universal"]
         # Volatile RAM state: session_id -> { token: original_value }
         self._session_maps: Dict[str, Dict[str, str]] = {}
         # Coreference map: session_id -> { original_value: token }
@@ -162,15 +163,20 @@ class NativeZtdsEngine:
 
         return sanitized, minted_in_call
 
-    def reveal(self, text: str, session_id: str) -> str:
+    def reveal(self, text: str, session_id_or_map: Any) -> str:
         """
         Bijective Restoration (Theorem 1):
         Replaces syntactic surrogate tokens in text with original values from volatile RAM.
+        Accepts either a session_id (str) or a direct token_map (Dict[str, str]).
         """
-        if not text or session_id not in self._session_maps:
+        if not text:
             return text
-
-        token_map = self._session_maps[session_id]
+        if isinstance(session_id_or_map, dict):
+            token_map = session_id_or_map
+        elif isinstance(session_id_or_map, str) and session_id_or_map in self._session_maps:
+            token_map = self._session_maps[session_id_or_map]
+        else:
+            return text
 
         def _replace_token(match: re.Match) -> str:
             token = match.group(0)
@@ -178,9 +184,9 @@ class NativeZtdsEngine:
 
         return TOKEN_PATTERN.sub(_replace_token, text)
 
-    def restore(self, text: str, session_id: str) -> str:
+    def restore(self, text: str, session_id_or_map: Any) -> str:
         """Alias for reveal() conforming to RFC v1.0 syntax."""
-        return self.reveal(text, session_id)
+        return self.reveal(text, session_id_or_map)
 
     def zeroize(self, session_id: str) -> bool:
         """

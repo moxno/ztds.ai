@@ -26,6 +26,7 @@ const {
   LicenseMalformedError,
   LicenseTamperedError,
   LicenseExpiredError,
+  LicenseRevokedError,
   FeatureUnauthorizedError
 } = require("../lib/license-validator");
 
@@ -47,24 +48,37 @@ function mintTestHybridV2Token(payload, ed25519PrivateKeyPem, mlDsaPrivateKeyPem
 async function runTests() {
   console.log("[TEST] Starting ZTDS Offline Licensing Verification Suite...");
 
-  const privPath = path.join(__dirname, "../keys/ztds_eval_license_private.pem");
-  const examplePrivPath = path.join(__dirname, "../keys/ztds_license_private.pem.example");
-  const pubPath = path.join(__dirname, "../keys/ztds_eval_license_public.pem");
+  const evalPrivPath = path.join(__dirname, "../keys/ztds_eval_license_private.pem");
+  const evalPubPath = path.join(__dirname, "../keys/ztds_eval_license_public.pem");
+  const commPrivPath = path.join(__dirname, "../keys/ztds_license_private.pem");
+  const commPubPath = path.join(__dirname, "../keys/ztds_license_public.pem");
+
+  let evalPrivateKeyPem;
+  let evalPublicKeyPem;
+  if (process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY) {
+    evalPrivateKeyPem = process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY;
+    evalPublicKeyPem = process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY || crypto.createPublicKey(evalPrivateKeyPem).export({ type: "spki", format: "pem" });
+  } else if (fs.existsSync(evalPrivPath)) {
+    evalPrivateKeyPem = fs.readFileSync(evalPrivPath, "utf8");
+    evalPublicKeyPem = fs.existsSync(evalPubPath)
+      ? fs.readFileSync(evalPubPath, "utf8")
+      : crypto.createPublicKey(evalPrivateKeyPem).export({ type: "spki", format: "pem" });
+  } else {
+    const kp = crypto.generateKeyPairSync("ed25519");
+    evalPrivateKeyPem = kp.privateKey.export({ type: "pkcs8", format: "pem" });
+    evalPublicKeyPem = kp.publicKey.export({ type: "spki", format: "pem" });
+  }
 
   let privateKeyPem;
   let publicKeyPem;
-
-  if (process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY) {
-    privateKeyPem = process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY;
-    publicKeyPem = process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY || crypto.createPublicKey(privateKeyPem).export({ type: "spki", format: "pem" });
-  } else if (fs.existsSync(privPath)) {
-    privateKeyPem = fs.readFileSync(privPath, "utf8");
-    publicKeyPem = fs.existsSync(pubPath)
-      ? fs.readFileSync(pubPath, "utf8")
+  if (process.env.ZTDS_LICENSE_PRIVATE_KEY) {
+    privateKeyPem = process.env.ZTDS_LICENSE_PRIVATE_KEY;
+    publicKeyPem = process.env.ZTDS_LICENSE_PUBLIC_KEY || crypto.createPublicKey(privateKeyPem).export({ type: "spki", format: "pem" });
+  } else if (fs.existsSync(commPrivPath)) {
+    privateKeyPem = fs.readFileSync(commPrivPath, "utf8");
+    publicKeyPem = fs.existsSync(commPubPath)
+      ? fs.readFileSync(commPubPath, "utf8")
       : crypto.createPublicKey(privateKeyPem).export({ type: "spki", format: "pem" });
-  } else if (fs.existsSync(examplePrivPath)) {
-    privateKeyPem = fs.readFileSync(examplePrivPath, "utf8");
-    publicKeyPem = crypto.createPublicKey(privateKeyPem).export({ type: "spki", format: "pem" });
   } else {
     const keypair = crypto.generateKeyPairSync("ed25519");
     privateKeyPem = keypair.privateKey.export({ type: "pkcs8", format: "pem" });
@@ -217,7 +231,7 @@ async function runTests() {
     subject: { applicant: "Attacker", product: "Fake", audit_hash: "sha256:0000" }
   };
   const forgedBytes = Buffer.from(JSON.stringify(canonicalizeJson(forgedCertPayload)), "utf8");
-  const forgedSig = crypto.sign(null, forgedBytes, privateKeyPem);
+  const forgedSig = crypto.sign(null, forgedBytes, evalPrivateKeyPem);
   const forgedCertToken = `ZTDS-CERT-v1.${base64urlEncode(forgedBytes)}.${base64urlEncode(forgedSig)}`;
   assert.throws(
     () => verifyCertificate(forgedCertToken),
@@ -302,12 +316,18 @@ async function runTests() {
     LicenseTamperedError,
     "Domain separation must prevent v2 Ed25519 signature from verifying under v1"
   );
-  // Re-signed v1 carrying ML-DSA / token_version: 2 must also be rejected
+  // Re-signed v1 carrying ML-DSA / token_version: 2 or alg: 'ML-DSA-87' must also be rejected
   const maliciousV1 = mintTestToken({ ...entPayload, token_version: 2 }, privateKeyPem);
   assert.throws(
     () => verifyLicense(maliciousV1, { publicKeyPem }),
     LicenseTamperedError,
     "ZTDS-LIC-v1 carrying token_version: 2 must be rejected"
+  );
+  const maliciousAlgV1 = mintTestToken({ ...entPayload, alg: "Ed25519+ML-DSA-87" }, privateKeyPem);
+  assert.throws(
+    () => verifyLicense(maliciousAlgV1, { publicKeyPem }),
+    LicenseTamperedError,
+    "ZTDS-LIC-v1 carrying payload.alg with ML-DSA must be rejected"
   );
   // Payload domain guard: certificate_id rejected in license verifier
   const certLikePayloadToken = mintTestToken({
@@ -347,8 +367,7 @@ async function runTests() {
   }
 
   // Commercial vs Eval auto-detection without explicit options.publicKeyPem
-  const commPrivPath = path.join(__dirname, "../keys/ztds_license_private.pem");
-  if (fs.existsSync(commPrivPath) && fs.existsSync(privPath)) {
+  if (fs.existsSync(commPrivPath) && fs.existsSync(evalPrivPath)) {
     const { execSync } = require("child_process");
     const commPrivPem = fs.readFileSync(commPrivPath, "utf8");
     const commV2 = mintTestHybridV2Token({ ...v2PayloadWithSuite, tier: "enterprise_airgapped" }, commPrivPem, mlDsaPrivPem);
@@ -356,7 +375,7 @@ async function runTests() {
     assert.strictEqual(commRes.valid, true);
     assert.strictEqual(commRes.key_scope, "commercial");
 
-    const evalV1 = mintTestToken({ ...devPayload, tier: "developer_eval" }, privateKeyPem);
+    const evalV1 = mintTestToken({ ...devPayload, tier: "developer_eval" }, evalPrivateKeyPem);
     const evalRes = verifyLicense(evalV1);
     assert.strictEqual(evalRes.valid, true);
     assert.strictEqual(evalRes.key_scope, "eval");
@@ -380,9 +399,114 @@ async function runTests() {
   }
   console.log("    [PASS] Commercial/eval key_scope, strict expires_at fail-closed, and CLI license verification passed.");
 
+  // Test 11: Eval Key-Scope Clamping (P0 #10) & Offline KRL Revocation (raw, lid:, sub:)
+  console.log("--> Test 11: Eval Key-Scope Escalation Clamping & KRL Revocation");
+  const savedEvalPub = process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY;
+  process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY = evalPublicKeyPem;
+  try {
+    const escalatedEvalToken = mintTestToken({
+      ...entPayload,
+      license_id: "ZTDS-2026-ESC-9999",
+      tier: "enterprise_airgapped",
+      max_nodes: 99,
+      features: {
+        universal_pii: true,
+        specialized_profiles: true,
+        allowed_profiles: ["*"],
+        evidence_binder: true
+      }
+    }, evalPrivateKeyPem);
+
+    const clampedEvalRes = verifyLicense(escalatedEvalToken, { publicKeyPem: evalPublicKeyPem });
+    assert.strictEqual(clampedEvalRes.key_scope, "eval", "Eval root signature must report key_scope: 'eval'");
+    assert.strictEqual(clampedEvalRes.tier, "eval", "Eval-scoped token must clamp tier to 'eval'");
+    assert.strictEqual(clampedEvalRes.clampedFromTier, "enterprise_airgapped");
+    assert.strictEqual(clampedEvalRes.maxNodes, 2, "Eval-scoped token must cap maxNodes to 2");
+    assert.deepStrictEqual(clampedEvalRes.features.allowed_profiles, ["universal"], "Eval-scoped token must strip wildcard profiles");
+    assert.strictEqual(clampedEvalRes.features.specialized_profiles, false);
+    assert.throws(
+      () => assertProfileAllowed(clampedEvalRes, "healthcare"),
+      FeatureUnauthorizedError,
+      "Eval-scoped token must NEVER unlock specialized healthcare profile"
+    );
+  } finally {
+    if (savedEvalPub === undefined) delete process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY;
+    else process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY = savedEvalPub;
+  }
+
+  // KRL Revocation across sha256(rawToken), sha256('lid:' + license_id), sha256('sub:' + sub)
+  const subPayload = {
+    ...entPayload,
+    license_id: "ZTDS-2026-KRL-0042",
+    sub: "sub_01krltest999"
+  };
+  const subToken = mintTestToken(subPayload, privateKeyPem);
+  const rawDigest = crypto.createHash("sha256").update(subToken).digest("hex");
+  const lidDigest = crypto.createHash("sha256").update("lid:ZTDS-2026-KRL-0042").digest("hex");
+  const subDigest = crypto.createHash("sha256").update("sub:sub_01krltest999").digest("hex");
+
+  for (const digest of [rawDigest, lidDigest, subDigest]) {
+    assert.throws(
+      () => verifyLicense(subToken, { publicKeyPem, revokedDigests: [digest] }),
+      LicenseRevokedError,
+      `KRL digest ${digest.slice(0, 12)}... must trigger LicenseRevokedError`
+    );
+  }
+
+  // CLI --krl file support: canonical { updatedAt, revoked: [...] } schema + fail-closed missing/corrupt --krl
+  if (fs.existsSync(commPrivPath)) {
+    const os = require("os");
+    const { execFileSync } = require("child_process");
+    const tmpKrl = path.join(os.tmpdir(), `ztds-krl-test-${process.pid}.json`);
+    const tmpCorruptKrl = path.join(os.tmpdir(), `ztds-krl-corrupt-${process.pid}.json`);
+    const missingKrl = path.join(os.tmpdir(), `ztds-krl-nonexistent-${process.pid}-${Date.now()}.json`);
+
+    // 1. Canonical PrivacyScrubber { updatedAt, revoked: [...] } schema
+    fs.writeFileSync(tmpKrl, JSON.stringify({ updatedAt: new Date().toISOString(), revoked: [subDigest] }), "utf8");
+    let cliRevoked = false;
+    try {
+      execFileSync(process.execPath, [path.join(__dirname, "../bin/ztds-verify.js"), "--json", "--krl", tmpKrl, subToken], {
+        encoding: "utf8"
+      });
+    } catch (err) {
+      const stdout = String(err.stdout || "");
+      if (stdout.includes("revoked")) cliRevoked = true;
+    } finally {
+      try { fs.unlinkSync(tmpKrl); } catch (_) {}
+    }
+    assert.strictEqual(cliRevoked, true, "bin/ztds-verify.js --krl must reject { updatedAt, revoked: [...] } subscription digest");
+
+    // 2. Missing --krl file MUST fail closed (exit 1) even on an unrevoked valid license
+    const cleanCommToken = mintTestToken(entPayload, privateKeyPem);
+    let missingFailedClosed = false;
+    try {
+      execFileSync(process.execPath, [path.join(__dirname, "../bin/ztds-verify.js"), "--json", "--krl", missingKrl, cleanCommToken], {
+        encoding: "utf8"
+      });
+    } catch (_) {
+      missingFailedClosed = true;
+    }
+    assert.strictEqual(missingFailedClosed, true, "Missing --krl file must fail closed with non-zero exit");
+
+    // 3. Corrupt / wrong-schema --krl file MUST fail closed (exit 1)
+    fs.writeFileSync(tmpCorruptKrl, JSON.stringify({ updatedAt: "2026-12-04T00:00:00Z" }), "utf8");
+    let corruptFailedClosed = false;
+    try {
+      execFileSync(process.execPath, [path.join(__dirname, "../bin/ztds-verify.js"), "--json", "--krl", tmpCorruptKrl, cleanCommToken], {
+        encoding: "utf8"
+      });
+    } catch (_) {
+      corruptFailedClosed = true;
+    } finally {
+      try { fs.unlinkSync(tmpCorruptKrl); } catch (_) {}
+    }
+    assert.strictEqual(corruptFailedClosed, true, "Corrupt/missing-array --krl file must fail closed with non-zero exit");
+  }
+  console.log("    [PASS] Eval key-scope clamping and 3-mode KRL revocation (raw, lid:, sub:) verified.");
+
   // Summary
   console.log("------------------------------------------------------------");
-  console.log("[SUMMARY] ALL 10 TESTS PASSED WITH 100% INVARIANT CONFORMANCE.");
+  console.log("[SUMMARY] ALL 11 TESTS PASSED WITH 100% INVARIANT CONFORMANCE.");
 }
 
 runTests().catch(err => {

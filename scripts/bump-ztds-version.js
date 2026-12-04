@@ -135,6 +135,31 @@ function main() {
     }
   });
 
+  // Target 2b: Root package-lock.json
+  updates.push({
+    name: 'Root Lockfile (package-lock.json)',
+    file: 'package-lock.json',
+    apply: (content) => {
+      const lock = JSON.parse(content);
+      lock.version = nextVersion;
+      if (lock.packages && lock.packages['']) {
+        lock.packages[''].version = nextVersion;
+      }
+      return JSON.stringify(lock, null, 2) + '\n';
+    }
+  });
+
+  // Target 2c: VS Code Extension Manifest (packages/ztds-vscode/package.json)
+  updates.push({
+    name: 'VS Code Extension (ztds-vscode)',
+    file: 'packages/ztds-vscode/package.json',
+    apply: (content) => {
+      const pkg = JSON.parse(content);
+      pkg.version = nextVersion;
+      return JSON.stringify(pkg, null, 2) + '\n';
+    }
+  });
+
   // Target 3: Python pyproject.toml
   updates.push({
     name: 'Python Package Config (pyproject.toml)',
@@ -197,12 +222,50 @@ function main() {
     }
   });
 
+  // Target 8b: data/domains.json
+  updates.push({
+    name: 'Protected Web Domains (data/domains.json)',
+    file: 'data/domains.json',
+    apply: (content) => {
+      const data = JSON.parse(content);
+      data.version = nextVersion;
+      return JSON.stringify(data, null, 2) + '\n';
+    }
+  });
+
   // Target 9: registry/index.html (card tags)
   updates.push({
     name: 'Registry Hub Cards (registry/index.html)',
     file: 'registry/index.html',
     apply: (content) => {
       return content.replace(/MIT &middot; v\d+\.\d+\.\d+/g, `MIT &middot; v${nextVersion}`);
+    }
+  });
+
+  // Target 9b: standard/index.html & index.html & scanner.js version labels
+  updates.push({
+    name: 'Standard Specification (standard/index.html)',
+    file: 'standard/index.html',
+    apply: (content) => {
+      return content.replace(/(ztds-mcp<\/code>\s+v)\d+\.\d+\.\d+/g, `$1${nextVersion}`);
+    }
+  });
+
+  updates.push({
+    name: 'Landing Page (index.html)',
+    file: 'index.html',
+    apply: (content) => {
+      return content
+        .replace(/MIT &middot; v\d+\.\d+\.\d+/g, `MIT &middot; v${nextVersion}`)
+        .replace(/(ZTDS In-Browser Verified Runtime v)\d+\.\d+\.\d+/g, `$1${nextVersion}`);
+    }
+  });
+
+  updates.push({
+    name: 'Scanner Runtime (assets/js/pages/scanner.js)',
+    file: 'assets/js/pages/scanner.js',
+    apply: (content) => {
+      return content.replace(/(ZTDS In-Browser Verified Runtime v)\d+\.\d+\.\d+/g, `$1${nextVersion}`);
     }
   });
 

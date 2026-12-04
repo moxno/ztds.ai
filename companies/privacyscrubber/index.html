@@ -376,21 +376,22 @@
               <span>Reference Architecture Snippet</span>
               <span>Volatile RAM Execution</span>
             </div>
-            <pre class="bg-slate-950 text-slate-100 p-4 rounded-b-xl text-xs font-mono overflow-x-auto leading-relaxed border border-slate-900"><code>import { PrivacyScrubberWasmCore } from '@privacyscrubber/sdk/wasm';
+            <pre class="bg-slate-950 text-slate-100 p-4 rounded-b-xl text-xs font-mono overflow-x-auto leading-relaxed border border-slate-900"><code>import { PrivacyScrubberEngine } from '@privacyscrubber/sdk/browser';
 
-// Pure client-side WebAssembly engine — zero cloud ingress/egress
-const scrubber = await PrivacyScrubberWasmCore.init();
+// Pure client-side in-RAM engine — zero cloud ingress/egress
+const scrubber = new PrivacyScrubberEngine({
+  profile: 'financial',
+  licenseKey: process.env.PRIVACYSCRUBBER_KEY
+});
 
-// Sanitizes 100+ PII / financial tokens in local V8 memory
-const result = scrubber.tokenize({
-  text: userPastedPrompt,
-  preserveFormatting: true,
-  strictMode: true
+// Sanitizes PII / financial tokens in local V8 memory
+const { scrubbedText, receipt } = scrubber.sanitize(userPastedPrompt, {
+  emitReceipt: true
 });
 
 // Dispatched directly to LLM endpoint with zero PII
-console.log('Sanitized payload:', result.maskedText);
-console.log('Perimeter network egress bytes:', result.egressBytes); // 0</code></pre>
+console.log('Sanitized payload:', scrubbedText);
+console.log('Perimeter network egress bytes:', receipt.networkEgressBytes); // 0</code></pre>
           </div>
 
           <div class="mb-6">

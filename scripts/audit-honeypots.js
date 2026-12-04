@@ -66,7 +66,7 @@ function auditForms() {
       const isTargetForm =
         /method=["']POST["']/i.test(openTag) ||
         /web3forms\.com/i.test(openTag) ||
-        /id=["'](cisoLeadForm|directInvoiceFallbackForm|pgLeadForm|corporate-invoice-form)["']/i.test(openTag);
+        /id=["'](cisoLeadForm|cisoDossierForm|agencyLeadForm|applyForm|trialWorkbenchForm|modalTrialForm|directInvoiceFallbackForm|pgLeadForm|corporate-invoice-form)["']/i.test(openTag);
 
       if (!isTargetForm) continue;
       checkedForms++;

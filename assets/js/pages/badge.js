@@ -121,63 +121,19 @@
         return registeredSlugs.has(s) || s.includes('privacyscrubber') || s === 'reference';
       }
 
-      function generateBadgeSvg(label, tier, theme) {
+      function getTierBadgeColors(tier, theme) {
         const isLight = (theme === 'light');
-        let colorRight = '#059669'; // Emerald for VERIFIED
-        let textColorRight = '#ffffff';
-
-        if (tier === 'SOVEREIGN') {
-          colorRight = '#2563eb'; // Blue
-          textColorRight = '#ffffff';
-        } else if (tier === 'NO SUBPROCESSOR' || tier === 'DPA EXEMPT') {
-          colorRight = isLight ? '#f8fafc' : '#0f172a'; // Slate-50 on light, Slate-900 on dark
-          textColorRight = isLight ? '#047857' : '#10b981'; // Emerald
-        } else if (tier === 'AIR-GAPPED') {
-          colorRight = '#4f46e5'; // Indigo
-          textColorRight = '#ffffff';
-        } else if (tier === 'SELF-ATTESTED') {
-          colorRight = '#d97706'; // Amber
-          textColorRight = '#ffffff';
+        if (tier === 'SOVEREIGN') return { colorRight: '#2563eb', textColorRight: '#ffffff', isLight };
+        if (tier === 'NO SUBPROCESSOR' || tier === 'DPA EXEMPT') {
+          return {
+            colorRight: isLight ? '#f8fafc' : '#0f172a',
+            textColorRight: isLight ? '#047857' : '#10b981',
+            isLight
+          };
         }
-
-        const rawLabel = String(label || 'VERIFIED').trim().toUpperCase();
-        const cleanLabel = rawLabel.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-        const wLeft = 58;
-        const charWidth = 6.8;
-        const wRight = Math.max(64, Math.round(rawLabel.length * charWidth + 16));
-        const totalWidth = wLeft + wRight;
-        const textXRight = wLeft + Math.round(wRight / 2);
-
-        const bgLeft = isLight ? '#f1f5f9' : '#0f172a';
-        const textLeft = isLight ? '#0f172a' : '#f8fafc';
-        const strokeBorder = isLight ? '#cbd5e1' : '#0f172a';
-        const archFill = isLight ? '#ffffff' : '#020617';
-        const archStroke = isLight ? '#059669' : '#10b981';
-        const diamondFill = '#10b981';
-        const circleFill = isLight ? '#0284c7' : '#38bdf8';
-
-        return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="22" viewBox="0 0 ${totalWidth} 22" fill="none">
-  <defs>
-    <clipPath id="badgeClip">
-      <rect width="${totalWidth}" height="22" rx="4"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#badgeClip)">
-    <rect width="${wLeft}" height="22" fill="${bgLeft}"/>
-    <rect x="${wLeft}" width="${wRight}" height="22" fill="${colorRight}"/>
-    <rect width="${totalWidth}" height="22" stroke="${strokeBorder}" stroke-width="1" fill="none"/>
-    <!-- Official ZTDS Air-Gap Monolith Vector Mark -->
-    <g transform="translate(6, 4)">
-      <path d="M5.5 1.5C2.5 1.5 1 3.5 1 7C1 10.5 2.5 12.5 5.5 12.5V9.5C3.5 9.5 3.2 8 3.2 7C3.2 6 3.5 4.5 5.5 4.5V1.5Z" fill="${archFill}" stroke="${archStroke}" stroke-width="0.8"/>
-      <path d="M8.5 1.5C11.5 1.5 13 3.5 13 7C13 10.5 11.5 12.5 8.5 12.5V9.5C10.5 9.5 10.8 8 10.8 7C10.8 6 10.5 4.5 8.5 4.5V1.5Z" fill="${archFill}" stroke="${archStroke}" stroke-width="0.8"/>
-      <path d="M7 3L9.5 7L7 11L4.5 7Z" fill="${diamondFill}"/>
-      <circle cx="7" cy="7" r="1" fill="${circleFill}"/>
-    </g>
-    <text x="24" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="10" font-weight="700" fill="${textLeft}" letter-spacing="0.5">ZTDS</text>
-    <text x="${textXRight}" y="15" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif" font-size="9" font-weight="700" fill="${textColorRight}" letter-spacing="0.6">${cleanLabel}</text>
-  </g>
-</svg>`.trim();
+        if (tier === 'AIR-GAPPED') return { colorRight: '#4f46e5', textColorRight: '#ffffff', isLight };
+        if (tier === 'SELF-ATTESTED') return { colorRight: '#d97706', textColorRight: '#ffffff', isLight };
+        return { colorRight: '#059669', textColorRight: '#ffffff', isLight };
       }
 
       function updateBadge(explicitSlug) {
@@ -229,34 +185,14 @@
         }
 
         const effectiveLabel = customLabel || currentTier;
-
-        // Generate SVG vector markup in-memory with theme
-        currentSvgXml = generateBadgeSvg(effectiveLabel, currentTier, currentTheme);
-
-        // Mount SVG into DOM preview safely via createElementNS (zero innerHTML)
-        const isLight = (currentTheme === 'light');
-        let colorRight = '#059669';
-        let textColorRight = '#ffffff';
-        if (currentTier === 'SOVEREIGN') { colorRight = '#2563eb'; }
-        else if (currentTier === 'NO SUBPROCESSOR' || currentTier === 'DPA EXEMPT') { colorRight = isLight ? '#f8fafc' : '#0f172a'; textColorRight = isLight ? '#047857' : '#10b981'; }
-        else if (currentTier === 'AIR-GAPPED') { colorRight = '#4f46e5'; }
-        else if (currentTier === 'SELF-ATTESTED') { colorRight = '#d97706'; }
+        const { colorRight, textColorRight, isLight } = getTierBadgeColors(currentTier, currentTheme);
 
         if (window.ztdsCreateBadgeSvg) {
-          const svgEl = window.ztdsCreateBadgeSvg(effectiveLabel, colorRight, textColorRight, 'ZTDS');
-          if (isLight) {
-            const rects = svgEl.querySelectorAll('g[clip-path] > rect');
-            if (rects[0]) rects[0].setAttribute('fill', '#f1f5f9');
-            if (rects[2]) rects[2].setAttribute('stroke', '#cbd5e1');
-            const leftTextEl = svgEl.querySelector('g[clip-path] > text');
-            if (leftTextEl) leftTextEl.setAttribute('fill', '#0f172a');
-            const paths = svgEl.querySelectorAll('g[transform] path');
-            if (paths[0]) { paths[0].setAttribute('fill', '#ffffff'); paths[0].setAttribute('stroke', '#059669'); }
-            if (paths[1]) { paths[1].setAttribute('fill', '#ffffff'); paths[1].setAttribute('stroke', '#059669'); }
-            const circle = svgEl.querySelector('g[transform] circle');
-            if (circle) circle.setAttribute('fill', '#0284c7');
-          }
+          const svgEl = window.ztdsCreateBadgeSvg(effectiveLabel, colorRight, textColorRight, 'ZTDS', { isLight });
           badgeSvgMount.replaceChildren(svgEl);
+          currentSvgXml = window.ztdsSerializeBadgeSvg
+            ? window.ztdsSerializeBadgeSvg(effectiveLabel, colorRight, textColorRight, 'ZTDS', { isLight })
+            : ('<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svgEl));
         }
         const activeSvg = badgeSvgMount.querySelector('svg');
         if (activeSvg) {

@@ -430,10 +430,10 @@
       resultBox.textContent = '';
 
       const snippets = {
-        nextjs: '// middleware.ts — Next.js Edge ZTDS Enclave\nimport { ZTDSClient } from \'@privacyscrubber/sdk\';\nconst ztds = new ZTDSClient();\nexport async function middleware(req) {\n  const { safePrompt, tokenMap } = ztds.sanitize(req.body.prompt);\n}',
-        cloudflare: '// worker.js — Cloudflare Zero-Trust Worker\nimport { ZTDSClient } from \'@privacyscrubber/sdk\';\nconst ztds = new ZTDSClient();\nexport default { async fetch(req) { /* sanitize in RAM before upstream LLM */ } };',
-        python: '# main.py — FastAPI In-Memory Enclave\nfrom ztds import ZTDSEngine\nengine = ZTDSEngine()\nsafe = engine.sanitize(prompt)',
-        client: '// browser-enclave.js — Client RAM Sanitizer\nimport { ZTDSClient } from \'@privacyscrubber/sdk\';\nconst ztds = new ZTDSClient();\nconst { safePrompt, tokenMap } = ztds.sanitize(userInput);'
+        nextjs: '// middleware.ts — Next.js Edge ZTDS Enclave\nimport { PrivacyScrubberEngine } from \'@privacyscrubber/sdk\';\nconst ztds = new PrivacyScrubberEngine({ licenseKey: process.env.PRIVACYSCRUBBER_KEY });\nexport async function middleware(req) {\n  const { scrubbedText: safePrompt, tokenMap } = ztds.sanitize(req.body.prompt);\n}',
+        cloudflare: '// worker.js — Cloudflare Zero-Trust Worker\nimport { PrivacyScrubberEngine } from \'@privacyscrubber/sdk\';\nexport default { async fetch(req, env) { const ztds = new PrivacyScrubberEngine({ licenseKey: env.PRIVACYSCRUBBER_KEY }); /* sanitize in RAM */ } };',
+        python: '# main.py — FastAPI In-Memory Enclave (pip install ztds)\nfrom ztds import NativeZtdsEngine\nengine = NativeZtdsEngine()\nsafe_prompt, token_map = engine.sanitize(prompt)',
+        client: '// browser-enclave.ts — Client RAM Sanitizer\nimport { PrivacyScrubberEngine } from \'@privacyscrubber/sdk/browser\';\nconst ztds = new PrivacyScrubberEngine();\nconst { scrubbedText: safePrompt, tokenMap } = ztds.sanitize(userInput);'
       };
 
       const codeEl = el('code', { id: 'fallbackCodeBlock', textContent: snippets.nextjs });

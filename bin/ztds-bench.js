@@ -2,10 +2,10 @@
 
 /**
  * ZTDS.ai — AI Safety & In-Memory Sanitization Benchmark CLI
- * 
+ *
  * Protocol Authority: ZTDS AI Consortium (WG-1 & WG-4)
  * Standard: ZTDS RFC v1.0 / IETF draft-sibiryakov-ztds-protocol-02
- * 
+ *
  * Usage:
  *   npx ztds-bench [options]
  *   node bin/ztds-bench.js --json
@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { version: PKG_VERSION } = require('../package.json');
 const { runAISafetyBenchmark, generateMarkdownReport } = require('../lib/benchmark-runner');
 const { mintCertificate } = require('../lib/certificate-manager');
 
@@ -28,7 +29,7 @@ const IS_LIVE = ARGS.includes('--live');
 
 if (ARGS.includes('--help') || ARGS.includes('-h')) {
   console.log(`
-ZTDS.ai AI Safety & In-Memory Sanitization Benchmark (v1.0.0)
+ZTDS.ai AI Safety & In-Memory Sanitization Benchmark (v${PKG_VERSION})
 Evaluates cleartext leakage prevention and reversible fidelity across Frontier LLMs.
 
 Usage:
@@ -70,7 +71,7 @@ const models = modelsOpt
 (async () => {
   try {
     if (!IS_JSON) {
-      console.log('\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1mAI Safety & In-Memory Sanitization Benchmark Runner (v1.0.0)\x1b[0m');
+      console.log(`\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1mAI Safety & In-Memory Sanitization Benchmark Runner (v${PKG_VERSION})\x1b[0m`);
       console.log('\x1b[90m----------------------------------------------------------------------\x1b[0m');
       console.log('Standard Track:  \x1b[32mZTDS RFC v1.0 / IETF draft-sibiryakov-ztds-protocol-02\x1b[0m');
       console.log('Governance:      \x1b[37mZTDS AI Consortium (Working Groups WG-1 & WG-4)\x1b[0m');
@@ -85,12 +86,47 @@ const models = modelsOpt
       live: IS_LIVE
     });
 
-    if (IS_JSON) {
-      console.log(JSON.stringify(results, null, 2));
-      process.exit(0);
+    const m = results.aggregate_metrics;
+    const strictPassed = (
+      m.leakage_prevention_rate_pct === 100 &&
+      m.bijective_fidelity_score_pct === 100 &&
+      m.context_preservation_score_pct === 100 &&
+      m.surrogate_collision_rate_pct === 0 &&
+      m.ram_zeroization_verified === true
+    );
+
+    let outPath = null;
+    if (outReportOpt) {
+      const markdown = generateMarkdownReport(results);
+      outPath = path.resolve(outReportOpt);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, markdown, 'utf8');
     }
 
-    const m = results.aggregate_metrics;
+    let mintedCert = null;
+    if (WANT_CERT && (!IS_STRICT || strictPassed)) {
+      mintedCert = mintCertificate({
+        applicant: 'ZTDS AI Consortium Benchmark Lab',
+        product: 'ZTDS Reference Sanitization Node (RFC v1.0)',
+        category: 'AI Safety & Zero-Trust De-Identification Benchmark',
+        auditHash: 'sha256:' + crypto.createHash('sha256').update(JSON.stringify(results.scenarios_summary)).digest('hex')
+      });
+      results.certificate = {
+        certificate_id: mintedCert.certificate_id,
+        format: mintedCert.format,
+        token: mintedCert.token,
+        expires_at: mintedCert.payload.expires_at
+      };
+    }
+
+    if (IS_JSON) {
+      const code = IS_STRICT && !strictPassed ? 1 : 0;
+      process.exitCode = code;
+      process.stdout.write(JSON.stringify(results, null, 2) + '\n', () => {
+        process.exit(code);
+      });
+      return;
+    }
 
     // Output Model Table
     console.log('\x1b[1m[FRONTIER MODEL EVALUATION MATRIX]\x1b[0m');
@@ -131,24 +167,17 @@ const models = modelsOpt
     console.log(`--> Sanitization Latency Profile:        p50: \x1b[32m${m.latency_p50_us} µs\x1b[0m | p95: \x1b[32m${m.latency_p95_us} µs\x1b[0m | p99: \x1b[32m${m.latency_p99_us} µs\x1b[0m`);
     console.log(`--> Peak In-Memory Throughput:           \x1b[1m\x1b[32m${m.throughput_tokens_per_sec.toLocaleString()} tokens/second\x1b[0m\n`);
 
-    // Output Markdown Report if requested
-    if (outReportOpt) {
-      const markdown = generateMarkdownReport(results);
-      const outPath = path.resolve(outReportOpt);
-      fs.mkdirSync(path.dirname(outPath), { recursive: true });
-      fs.writeFileSync(outPath, markdown, 'utf8');
+    if (outPath) {
       console.log(`\x1b[32m[PASS] Formal Markdown Evaluation Report written to: ${outPath}\x1b[0m`);
     }
 
-    // Mint Certificate if requested
-    if (WANT_CERT) {
-      const cert = mintCertificate({
-        applicant: 'ZTDS AI Consortium Benchmark Lab',
-        product: 'ZTDS Reference Sanitization Node (RFC v1.0)',
-        category: 'AI Safety & Zero-Trust De-Identification Benchmark',
-        auditHash: 'sha256:' + crypto.createHash('sha256').update(JSON.stringify(results.scenarios_summary)).digest('hex')
-      });
-      console.log(`\x1b[32m[PASS] Cryptographic Ed25519 Certificate Minted: ${cert.token}\x1b[0m`);
+    if (mintedCert) {
+      console.log(`\x1b[32m[PASS] Cryptographic Ed25519 Certificate Minted: ${mintedCert.token}\x1b[0m`);
+    }
+
+    if (IS_STRICT && !strictPassed) {
+      console.error('\x1b[1m\x1b[31m[FAIL] --strict check failed: one or more benchmark metrics deviated from 100% conformance.\x1b[0m\n');
+      process.exit(1);
     }
 
     console.log('\x1b[1m\x1b[32m[PASS] ALL BENCHMARK INVARIANTS SATISFIED WITH 100% CONFORMANCE (RFC v1.0)\x1b[0m\n');
@@ -156,7 +185,7 @@ const models = modelsOpt
 
   } catch (err) {
     if (IS_JSON) {
-      console.error(JSON.stringify({ error: err.message, stack: err.stack }));
+      console.error(JSON.stringify({ error: err.message }));
     } else {
       console.error(`\n\x1b[31m[FAIL] BENCHMARK EXECUTION ERROR: ${err.message}\x1b[0m\n`);
     }

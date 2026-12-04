@@ -88,15 +88,15 @@ Content-Type: application/json
     };
 
     const CODE_PRESETS = {
-      compliant: `import { ZTDSEngine } from '@privacyscrubber/sdk';
+      compliant: `import { PrivacyScrubberEngine } from '@privacyscrubber/sdk';
 import OpenAI from 'openai';
 
-const ztds = new ZTDSEngine({ profile: 'healthcare' });
+const ztds = new PrivacyScrubberEngine({ profile: 'healthcare', licenseKey: process.env.PRIVACYSCRUBBER_KEY });
 const openai = new OpenAI();
 
 async function handlePatientInquiry(rawPrompt: string) {
   // Invariants 1 & 2: Local in-RAM transformation before socket egress
-  const { sanitizedPrompt, sessionKey } = await ztds.sanitize(rawPrompt);
+  const { scrubbedText: sanitizedPrompt, tokenMap } = ztds.sanitize(rawPrompt);
   
   // Model receives strictly synthetic surrogate tokens
   const response = await openai.chat.completions.create({
@@ -105,7 +105,8 @@ async function handlePatientInquiry(rawPrompt: string) {
   });
 
   // Local client re-identification strictly inside volatile RAM
-  return ztds.restore(response.choices[0].message.content, sessionKey);
+  const { restoredText } = ztds.restore(response.choices[0].message.content, tokenMap);
+  return restoredText;
 }`,
       nitroEnclave: `from fastapi import FastAPI, Request
 from libztds import ZTDSNitroEnclaveSession
@@ -241,7 +242,6 @@ async function ingestDocument(patientDoc: string) {
     const simulatedLlmResponseText = document.getElementById('simulatedLlmResponseText');
     const restoredCleartextDisplay = document.getElementById('restoredCleartextDisplay');
     const tokenMapDisplay = document.getElementById('tokenMapDisplay');
-    const detectedCountPill = document.getElementById('detectedCountPill');
 
     // Code Linter DOM Elements
     const linterCodeInput = document.getElementById('linterCodeInput');
@@ -613,7 +613,7 @@ async function ingestDocument(patientDoc: string) {
         receipt_id: `ztds-rcpt-${Date.now()}-${auditDigest.slice(0, 8)}`,
         standard: "ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol)",
         timestamp: new Date().toISOString(),
-        auditor: "ZTDS In-Browser Verified Runtime v1.1.0",
+        auditor: "ZTDS In-Browser Verified Runtime v1.2.0",
         audit_hash: `sha256:${auditDigest}`,
         environment: {
           type: isAirplaneActive ? "Offline Air-Gap (Airplane Mode Sim)" : "Client-Side Volatile RAM",
@@ -1525,15 +1525,15 @@ INVARIANTS STATUS:
 - Invariant 1 (Zero-Egress): PASSED (Delta Egress = 0.00 Bytes)
 - Invariant 2 (Bijective Tokens): PASSED (Lossless restoration latency < 0.20 ms)
 - Invariant 3 (RAM Isolation): PASSED (Client Volatile RAM, 0 Disk Writes)
-- Invariant 4 (Subprocessor Exclusion): PASSED (GDPR Art. 28 Disengaged, No DPA)
+- Invariant 4 (Subprocessor Exclusion): PASSED (GDPR Art. 28 Sanitization Subprocessor Excluded)
 
 STATUTORY COMPLIANCE SHIELD:
-- GDPR Art. 28 & Recital 26: Complete Data Processor Exemption
+- GDPR Art. 28 & Art. 32: Sanitization Subprocessor Exclusion & Technical Safe Harbor
 - HIPAA Safe Harbor 45 CFR § 164.514(b): 18 Direct PHI Identifiers Suppressed
 - FRE 502(b): Privilege Waiver Protection Shield
 - EU AI Act Art. 10: Model Training Contamination Shield
 
-Verified by ZTDS In-Browser Verified Runtime v1.1.0
+Verified by ZTDS In-Browser Verified Runtime v1.2.0
 Public Verification: https://ztds.ai/verify/`;
 
           if (typeof window.ztdsCopy === 'function') {
@@ -1790,11 +1790,10 @@ Public Verification: https://ztds.ai/verify/`;
         const activeProfileKey = ind.activeProfile || 'general';
         const currentDomain = data.domain || domain;
         const dag = ev.dagComparison || {};
-        const legacyDagTitle = (dag.legacy && dag.legacy.title) || 'Legacy Cloud Proxy Route (Vulnerable)';
-        const ztdsDagTitle = (dag.ztds && dag.ztds.title) || 'ZTDS In-RAM Enclave Route (Verified)';
-        void legacyDagTitle;
-        void ztdsDagTitle;
         const dagElement = ZTDSScanner.buildDagElement(ev.dagComparison, sinksCount, ind.statute || 'GDPR Recital 26');
+        if (dag.legacy && dag.ztds && dagElement) {
+          dagElement.setAttribute('aria-label', `${dag.legacy.title || 'Legacy Route'} vs ${dag.ztds.title || 'ZTDS Route'}`);
+        }
 
         const mk = (tag, cls, txt) => {
           const el = document.createElement(tag);
@@ -2048,7 +2047,7 @@ Public Verification: https://ztds.ai/verify/`;
 
         const cicdBox = mk('div', 'p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white');
         const cicdLeft = mk('div', 'min-w-0');
-        const cliCodeEl = mk('code', 'text-xs font-mono text-emerald-300 mt-0.5 block break-all', `npx ztds-audit https://${currentDomain}`);
+        const cliCodeEl = mk('code', 'text-xs font-mono text-emerald-300 mt-0.5 block break-all', 'npx ztds-audit --dir ./src --strict');
         cliCodeEl.id = 'm0CliCmd';
         cicdLeft.append(mk('div', 'text-xs font-mono text-slate-400 uppercase font-bold', 'Local & CI/CD Zero-Egress Terminal Audit:'), cliCodeEl);
         const btnCopyCicd = mk('button', 'min-h-[44px] sm:min-h-[34px] inline-flex items-center text-xs font-mono text-emerald-400 hover:text-emerald-300 underline shrink-0 cursor-pointer', 'Copy CI/CD Command');
@@ -2234,10 +2233,6 @@ Public Verification: https://ztds.ai/verify/`;
         m0Results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      function generateCisoMemoText(data, domain, ev, fn, bp) {
-        return ZTDSScanner.generateCisoMemo(data, domain, ev, fn, bp);
-      }
-
       function renderMode0Fallback(domain, errorMsg) {
         const box = document.createElement('div');
         box.className = 'p-5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900';
@@ -2280,10 +2275,6 @@ Public Verification: https://ztds.ai/verify/`;
         m0Results.replaceChildren(box);
         m0Results.classList.remove('hidden');
         m0Results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      function escapeM0(str) {
-        return ZTDSScanner.escapeHtml(str);
       }
     });
 })();

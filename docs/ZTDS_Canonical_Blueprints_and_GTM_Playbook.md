@@ -25,7 +25,7 @@ export function createZtdsChain(modelName = "gpt-4o") {
 
   // Step 1: In-memory sanitization runnable
   const sanitizeInput = RunnableLambda.from((input: { prompt: string; profile?: string }) => {
-    const { sanitizedText, tokenMap } = engine.sanitize(input.prompt, {
+    const { scrubbedText: sanitizedText, tokenMap } = engine.sanitize(input.prompt, {
       profile: input.profile || "general"
     });
     return { sanitizedText, tokenMap };
@@ -37,13 +37,13 @@ export function createZtdsChain(modelName = "gpt-4o") {
     return { rawOutput: response.content as string, tokenMap: state.tokenMap };
   });
 
-  // Step 3: Local RAM reverse reveal
-  const revealOutput = RunnableLambda.from((state: { rawOutput: string; tokenMap: Record<string, string> }) => {
-    const clearText = engine.reveal(state.rawOutput, state.tokenMap);
-    return { output: clearText };
+  // Step 3: Local RAM reverse restoration
+  const restoreOutput = RunnableLambda.from((state: { rawOutput: string; tokenMap: Record<string, string> }) => {
+    const { restoredText } = engine.restore(state.rawOutput, state.tokenMap);
+    return { output: restoredText };
   });
 
-  return RunnableSequence.from([sanitizeInput, invokeModel, revealOutput]);
+  return RunnableSequence.from([sanitizeInput, invokeModel, restoreOutput]);
 }
 ```
 
@@ -55,9 +55,9 @@ Ensures documents ingested into vector indexes are stripped of sensitive identif
 ```python
 # ztds_llamaindex.py
 from typing import List, Optional
-from llama_index.core.schema import BaseNode, Document
+from llama_index.core.schema import BaseNode
 from llama_index.core.postprocessor.types import BaseNodePostprocessor
-import requests # Or local WASM/Node subprocess
+from ztds import NativeZtdsEngine
 
 class ZTDSNodeSanitizer(BaseNodePostprocessor):
     profile: str = "general"
@@ -66,20 +66,15 @@ class ZTDSNodeSanitizer(BaseNodePostprocessor):
         self, nodes: List[BaseNode], query_bundle: Optional[dict] = None
     ) -> List[BaseNode]:
         """Sanitizes node text in-memory before vector storage."""
-        # Using local headless @privacyscrubber/sdk CLI or Python binding
+        engine = NativeZtdsEngine()
         for node in nodes:
             # Deterministic sanitization: replace PII with [TYPE_N]
-            sanitized_text, token_map = self._run_ztds_engine(node.get_content(), self.profile)
+            sanitized_text, token_map = engine.sanitize(node.get_content())
             node.set_content(sanitized_text)
-            # Store cryptographic hash of tokenMap in node metadata if audit is required
+            # Store token count metadata if audit is required
             node.metadata["ztds_sanitized"] = True
             node.metadata["ztds_token_count"] = len(token_map)
         return nodes
-
-    def _run_ztds_engine(self, text: str, profile: str):
-        # Native zero-network binding
-        from privacyscrubber_engine import sanitize # Local WASM / shared lib
-        return sanitize(text, profile)
 ```
 
 ---
@@ -90,25 +85,25 @@ Sanitizes prompts before delegation between autonomous agents and restores conte
 ```python
 # ztds_crewai.py
 from crewai import Agent, Task, Crew, Process
-from privacyscrubber import ZTDSEngine
+from ztds import NativeZtdsEngine
 
 class ZTDSCrewMiddleware:
     def __init__(self, profile: str = "bizops"):
-        self.engine = ZTDSEngine()
+        self.engine = NativeZtdsEngine()
         self.profile = profile
-        self.session_maps = {}
+        self.token_maps = {}
 
     def before_agent_execution(self, task_description: str, task_id: str) -> str:
-        sanitized, token_map = self.engine.sanitize(task_description, profile=self.profile)
-        self.session_maps[task_id] = token_map
+        sanitized, token_map = self.engine.sanitize(task_description)
+        self.token_maps[task_id] = token_map
         return sanitized
 
     def after_agent_execution(self, task_output: str, task_id: str) -> str:
-        token_map = self.session_maps.get(task_id, {})
-        revealed = self.engine.reveal(task_output, token_map)
+        token_map = self.token_maps.get(task_id, {})
+        restored = self.engine.restore(task_output, token_map)
         # Clear volatile RAM token map immediately
-        self.session_maps.pop(task_id, None)
-        return revealed
+        self.token_maps.pop(task_id, None)
+        return restored
 ```
 
 ---
@@ -119,13 +114,12 @@ High-throughput streaming pipe intercepting incoming chunks, buffering potential
 ```javascript
 // ztds-ollama-stream.js
 const { PrivacyScrubberEngine } = require("@privacyscrubber/sdk");
-const http = require("http");
 
 const engine = new PrivacyScrubberEngine();
 
 async function proxyOllamaPrompt(prompt, profile = "dev") {
   // 1. Sanitize prompt before local or remote Ollama call
-  const { sanitizedText, tokenMap } = engine.sanitize(prompt, { profile });
+  const { scrubbedText: sanitizedText, tokenMap } = engine.sanitize(prompt, { profile });
 
   const response = await fetch("http://localhost:11434/api/generate", {
     method: "POST",
@@ -145,7 +139,7 @@ async function proxyOllamaPrompt(prompt, profile = "dev") {
   }
 
   // 2. Instant RAM reverse scrub
-  const finalClearText = engine.reveal(fullOutput, tokenMap);
+  const { restoredText: finalClearText } = engine.restore(fullOutput, tokenMap);
   return finalClearText;
 }
 ```
@@ -172,7 +166,7 @@ Configures `@privacyscrubber/mcp-server` to automatically intercept and de-ident
 
 ```markdown
 <!-- Claude / Cursor Instruction Prompt -->
-Whenever reading codebase files, terminal logs, or drafting commits, always pipe the payload through the `privacyscrubber` tool `sanitize_text` with profile="dev" or profile="security". Present the sanitized response. When user asks for production deployment or git commit, execute `reveal_text` with the returned tokenMap.
+Whenever reading codebase files, terminal logs, or drafting commits, always pipe the payload through the `privacyscrubber` tool `ps_sanitize` with profile="dev" or profile="security". Present the sanitized response. When user asks for production deployment or git commit, execute `ps_restore` with the returned sessionId.
 ```
 
 ---
@@ -192,7 +186,7 @@ const embeddings = new OpenAIEmbeddings();
 
 export async function indexDocumentSecurely(docId: string, rawText: string, profile = "medical") {
   // 1. Sanitize document client-side before embedding
-  const { sanitizedText, tokenMap } = engine.sanitize(rawText, { profile });
+  const { scrubbedText: sanitizedText, tokenMap } = engine.sanitize(rawText, { profile });
 
   // 2. Generate vector embedding from sanitized text ONLY
   const vector = await embeddings.embedQuery(sanitizedText);
@@ -233,7 +227,7 @@ export async function POST(req: NextRequest) {
   const lastMessage = messages[messages.length - 1];
 
   // In-memory Edge sanitization
-  const { sanitizedText, tokenMap } = engine.sanitize(lastMessage.content, {
+  const { scrubbedText: sanitizedText, tokenMap } = engine.sanitize(lastMessage.content, {
     profile: profile || "general"
   });
 
@@ -253,8 +247,8 @@ export async function POST(req: NextRequest) {
   const completion = await upstreamRes.json();
   const rawReply = completion.choices[0].message.content;
 
-  // Reverse reveal before returning to client
-  const revealedReply = engine.reveal(rawReply, tokenMap);
+  // Reverse restore before returning to client
+  const { restoredText: revealedReply } = engine.restore(rawReply, tokenMap);
 
   return NextResponse.json({ reply: revealedReply });
 }
@@ -323,7 +317,7 @@ async function run() {
     eachMessage: async ({ topic, partition, message }) => {
       const rawText = message.value.toString();
       // In-memory sanitization
-      const { sanitizedText } = engine.sanitize(rawText, { profile: "support" });
+      const { scrubbedText: sanitizedText } = engine.sanitize(rawText, { profile: "support" });
 
       // Publish clean data to downstream LLM training/indexing topic
       await producer.send({
@@ -354,7 +348,7 @@ Hooks directly into any web-based LLM UI (ChatGPT, Claude, Perplexity), replacin
       if (!textarea) return;
 
       const rawText = textarea.value || textarea.innerText;
-      const { sanitizedText, tokenMap } = engine.sanitize(rawText, { profile: "general" });
+      const { scrubbedText: sanitizedText, tokenMap } = engine.sanitize(rawText, { profile: "general" });
 
       activeTokenMap = tokenMap;
       if (textarea.value !== undefined) {
@@ -380,9 +374,9 @@ Every integration blueprint deployed in production must pass the four normative 
 | **Gate 1: Zero External Egress** | `npx ztds-audit --strict` | `0.00 B` cleartext PII/PHI/Secrets prior to socket serialization |
 | **Gate 2: Bijective Round-Trip** | `npx ztds-bench --strict` | `100.00%` Bijective Fidelity Score (BFS) & Context Preservation Score (CPS) |
 | **Gate 3: Volatile Memory Zeroization** | `engine.destroy()` / `zeroize()` | Immediate CSPRNG overwrite of ephemeral token dictionaries post-turn |
-| **Gate 4: Offline Attestation** | `npx ztds-verify <token>` | Valid RFC 8032 Ed25519 signature over RFC 8785 Canonical JSON receipt |
+| **Gate 4: Offline Attestation** | `npx ztds-verify <token>` | Valid RFC 8032 Ed25519 / FIPS 204 ML-DSA-87 signature over RFC 8785 Canonical JSON receipt |
 
 ### 3.1. Reference Baseline vs. Certified Commercial Engine
 
-- **Open-Source Reference Baseline (`@ztds/core`, `ztds-mcp`, `ztds` Python)**: Implements the normative 4-invariant architecture and universal consumer PII baseline under the Apache 2.0 license.
+- **Open-Source Reference Baseline (`packages/ztds-core`, `ztds-mcp`, `ztds` Python)**: Implements the normative 4-invariant architecture and universal consumer PII baseline under the Apache 2.0 license.
 - **Pioneer Certified Commercial Implementation (PrivacyScrubber)**: Enterprise deployments requiring the 30 Specialized Industry Profiles (HIPAA Safe Harbor, SWIFT/IBAN FinTech, FRE 502 Legal Privilege, Multimodal Document Burn-In) and air-gapped Ed25519 node licensing route to `https://privacyscrubber.com/pricing/` and `https://brandmeweb.com`.

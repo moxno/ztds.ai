@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { version: PKG_VERSION } = require('../package.json');
 
 const args = process.argv.slice(2);
 
@@ -30,7 +31,7 @@ function getArg(flag, defaultValue = '') {
 
 if (args.includes('--help') || args.includes('-h') || args.length === 0) {
   console.log(`
-ZTDS.ai CISO & Enterprise Executive Dossier Generator
+ZTDS.ai CISO & Enterprise Executive Dossier Generator (v${PKG_VERSION})
 
 Usage:
   node bin/ztds-ciso.js [options]
@@ -55,9 +56,9 @@ const currentDate = new Date().toISOString().split('T')[0];
 const industrySpecifics = {
   healthcare: {
     title: 'Healthcare & Clinical PHI Protection',
-    statute: 'HIPAA Safe Harbor (45 CFR § 164.514) & BAA Elimination',
+    statute: 'HIPAA Safe Harbor (45 CFR § 164.514) & Pre-Transit De-Identification',
     risk: 'Ingestion of 18 statutory clinical PHI identifiers into public LLM fine-tuning pipelines.',
-    resolution: 'Local memory stripping of clinical markers prior to WAN transmission eliminates BAA vendor liability.'
+    resolution: 'Local memory stripping of clinical markers prior to WAN transmission supports HIPAA Safe Harbor de-identification analysis (subject to counsel review).'
   },
   fintech: {
     title: 'Financial Services & Banking Privacy',
@@ -73,9 +74,9 @@ const industrySpecifics = {
   },
   enterprise: {
     title: 'Enterprise Multi-Cloud AI Governance',
-    statute: 'GDPR Article 28 DPA Statutory Exemption & EU AI Act Conformance',
+    statute: 'GDPR Article 28 Subprocessor Scope Exclusion, Art. 32 Technical Safe Harbor & EU AI Act Conformance',
     risk: 'Subprocessor chain liability under GDPR Art. 28 triggered by multi-tenant AI ingestion endpoints.',
-    resolution: 'Endpoint utility classification exempts customer from data processing agreement (DPA) requirements.'
+    resolution: 'Local volatile-RAM execution excludes intermediary sanitization subprocessor scope under GDPR Art. 28 and establishes GDPR Art. 32 technical due diligence.'
   }
 };
 

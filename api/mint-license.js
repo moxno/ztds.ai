@@ -97,34 +97,48 @@ function checkRateLimit(ip, fromHeader = true) {
   return { limited: false };
 }
 
-function getPrivateKey() {
-  const evalEnvKey = process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY;
-  if (evalEnvKey) {
-    return evalEnvKey.replace(/\\n/g, '\n');
-  }
-  const evalKeyName = ['ztds', 'eval', 'license', 'private.pem'].join('_');
-  const evalPath = path.join(__dirname, '..', 'keys', evalKeyName);
-  if (fs.existsSync(evalPath)) {
-    return fs.readFileSync(evalPath, 'utf8');
-  }
-  const legacyEnvKeyName = ['ZTDS', 'LICENSE', 'PRIVATE', 'KEY'].join('_');
-  if (process.env[legacyEnvKeyName]) {
-    return process.env[legacyEnvKeyName].replace(/\\n/g, '\n');
-  }
-  if (process.env.VERCEL_ENV !== 'production') {
-    const exampleKeyName = ['ztds', 'license', 'private.pem.example'].join('_');
-    const examplePath = path.join(__dirname, '..', 'keys', exampleKeyName);
-    if (fs.existsSync(examplePath)) {
-      return fs.readFileSync(examplePath, 'utf8');
+function getPrivateKey(tier = 'developer_eval', options = {}) {
+  const allowCommercial = Boolean(options && options.allowCommercial);
+  const isEvalTier = !allowCommercial || String(tier || '').toLowerCase().includes('eval');
+
+  if (isEvalTier) {
+    const evalEnvKey = process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY;
+    if (evalEnvKey) {
+      return evalEnvKey.replace(/\\n/g, '\n');
     }
+    const evalKeyName = ['ztds', 'eval', 'license', 'private.pem'].join('_');
+    const evalPath = path.join(__dirname, '..', 'keys', evalKeyName);
+    if (fs.existsSync(evalPath)) {
+      return fs.readFileSync(evalPath, 'utf8');
+    }
+    if (process.env.NODE_ENV === 'test') {
+      if (!global.__ZTDS_TEST_EVAL_PRIVATE_KEY__) {
+        const kp = crypto.generateKeyPairSync('ed25519');
+        global.__ZTDS_TEST_EVAL_PRIVATE_KEY__ = kp.privateKey.export({ type: 'pkcs8', format: 'pem' });
+        global.__ZTDS_TEST_EVAL_PUBLIC_KEY__ = kp.publicKey.export({ type: 'spki', format: 'pem' });
+      }
+      return global.__ZTDS_TEST_EVAL_PRIVATE_KEY__;
+    }
+    return null;
+  }
+
+  // Strict commercial key path — ONLY reachable for authenticated admin commercial mints
+  const commEnvKey = process.env.ZTDS_LICENSE_PRIVATE_KEY;
+  if (commEnvKey) {
+    return commEnvKey.replace(/\\n/g, '\n');
+  }
+  const commKeyName = ['ztds', 'license', 'private.pem'].join('_');
+  const commPath = path.join(__dirname, '..', 'keys', commKeyName);
+  if (fs.existsSync(commPath)) {
+    return fs.readFileSync(commPath, 'utf8');
   }
   if (process.env.NODE_ENV === 'test') {
-    if (!global.__ZTDS_TEST_PRIVATE_KEY__) {
+    if (!global.__ZTDS_TEST_COMM_PRIVATE_KEY__) {
       const kp = crypto.generateKeyPairSync('ed25519');
-      global.__ZTDS_TEST_PRIVATE_KEY__ = kp.privateKey.export({ type: 'pkcs8', format: 'pem' });
-      global.__ZTDS_TEST_PUBLIC_KEY__ = kp.publicKey.export({ type: 'spki', format: 'pem' });
+      global.__ZTDS_TEST_COMM_PRIVATE_KEY__ = kp.privateKey.export({ type: 'pkcs8', format: 'pem' });
+      global.__ZTDS_TEST_COMM_PUBLIC_KEY__ = kp.publicKey.export({ type: 'spki', format: 'pem' });
     }
-    return global.__ZTDS_TEST_PRIVATE_KEY__;
+    return global.__ZTDS_TEST_COMM_PRIVATE_KEY__;
   }
   return null;
 }
@@ -204,8 +218,8 @@ async function dispatchEvaluationKeyEmails(apiKey, { email, customerName, reques
         ${safeToken}
       </div>
       <p style="font-size: 13px; line-height: 1.6; color: #334155; font-family: monospace; background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px;">
-        export ZTDS_LICENSE="${safeToken}"<br>
-        npx -y @privacyscrubber/mcp-server
+        npx -y @privacyscrubber/mcp-server install<br>
+        npx -y @privacyscrubber/mcp-server activate "${safeToken}"
       </p>
       <p style="font-size: 13px; line-height: 1.6; color: #475569;">
         Specialized vertical regulatory profiles (HIPAA Safe Harbor, PCI-DSS v4, Legal Privilege, Defense, Banking) and multi-node production tokens are provisioned via commercial licensing at
@@ -254,53 +268,69 @@ function mintToken({
   nodes = 2,
   gracePeriodDays = 0,
   profile = 'universal',
+  allowCommercial = false,
   privateKeyPem: passedKey = null
 }) {
-  const privateKeyPem = passedKey || getPrivateKey();
+  const effectiveTier = (!passedKey && !allowCommercial && !String(tier || '').toLowerCase().includes('eval'))
+    ? 'developer_eval'
+    : tier;
+  const privateKeyPem = passedKey || getPrivateKey(effectiveTier, { allowCommercial });
   if (!privateKeyPem) {
     throw new Error('Signing key unavailable on host.');
   }
 
-  if (process.env.NODE_ENV === 'test' && !process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY) {
+  if (process.env.NODE_ENV === 'test') {
     try {
-      process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY = crypto.createPublicKey(privateKeyPem).export({ type: 'spki', format: 'pem' });
+      const derivedPub = crypto.createPublicKey(privateKeyPem).export({ type: 'spki', format: 'pem' });
+      if (String(effectiveTier || '').toLowerCase().includes('eval')) {
+        if (!process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY) {
+          process.env.ZTDS_EVAL_LICENSE_PUBLIC_KEY = derivedPub;
+        }
+      } else if (!process.env.ZTDS_LICENSE_PUBLIC_KEY) {
+        process.env.ZTDS_LICENSE_PUBLIC_KEY = derivedPub;
+      }
     } catch (_) {}
   }
 
   const now = new Date();
   const expiresDate = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-  const tierPrefix = tier.includes('eval') ? 'EVAL' : (tier === 'teams' ? 'TEAMS' : 'DEV');
+  const tierPrefix = String(effectiveTier || '').includes('eval') ? 'EVAL' : (effectiveTier === 'teams' ? 'TEAMS' : 'DEV');
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
   const licenseId = `ZTDS-2026-${tierPrefix}-${randomSuffix}`;
 
-  // Configure profile authorization
+  // Configure profile authorization (eval scope is restricted to universal baseline)
+  const isEvalTier = !passedKey && !allowCommercial
+    ? true
+    : String(effectiveTier || '').toLowerCase().includes('eval');
   let specializedProfiles = false;
   let allowedProfiles = ['universal'];
 
-  const normProfile = (profile || 'universal').toLowerCase().trim();
-  if (normProfile === 'fintech' || normProfile === 'financial') {
-    specializedProfiles = true;
-    allowedProfiles = ['fintech', 'financial'];
-  } else if (normProfile === 'healthcare' || normProfile === 'hipaa') {
-    specializedProfiles = true;
-    allowedProfiles = ['healthcare', 'hipaa'];
-  } else if (normProfile === 'legal' || normProfile === 'privilege') {
-    specializedProfiles = true;
-    allowedProfiles = ['legal', 'privilege'];
-  } else if (normProfile === 'all' || normProfile === '*' || normProfile === 'enterprise') {
-    specializedProfiles = true;
-    allowedProfiles = ['*'];
+  const normProfile = isEvalTier ? 'universal' : (profile || 'universal').toLowerCase().trim();
+  if (!isEvalTier) {
+    if (normProfile === 'fintech' || normProfile === 'financial') {
+      specializedProfiles = true;
+      allowedProfiles = ['fintech', 'financial'];
+    } else if (normProfile === 'healthcare' || normProfile === 'hipaa') {
+      specializedProfiles = true;
+      allowedProfiles = ['healthcare', 'hipaa'];
+    } else if (normProfile === 'legal' || normProfile === 'privilege') {
+      specializedProfiles = true;
+      allowedProfiles = ['legal', 'privilege'];
+    } else if (normProfile === 'all' || normProfile === '*' || normProfile === 'enterprise') {
+      specializedProfiles = true;
+      allowedProfiles = ['*'];
+    }
   }
 
   const payload = {
     license_id: licenseId,
     customer_id: `cust_${customerName.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 24)}`,
     customer_name: customerName,
-    tier: tier,
+    tier: effectiveTier,
     issued_at: now.toISOString(),
     expires_at: expiresDate.toISOString(),
     grace_period_days: typeof gracePeriodDays === 'number' ? gracePeriodDays : 0,
-    max_nodes: nodes,
+    max_nodes: isEvalTier ? Math.min(2, nodes) : nodes,
     features: {
       universal_pii: true,
       specialized_profiles: specializedProfiles,
@@ -323,63 +353,57 @@ function mintToken({
     licenseId,
     token,
     customerName,
-    tier,
+    tier: effectiveTier,
     profile: normProfile,
     expiresAt: expiresDate.toISOString(),
-    maxNodes: nodes,
+    maxNodes: payload.max_nodes,
     payload
   };
 }
 
 function buildQuickstartSnippets(tokenOrEnvRef) {
-  const mcpConfigJson = JSON.stringify({
-    mcpServers: {
-      privacyscrubber: {
-        command: 'npx',
-        args: ['-y', '@privacyscrubber/mcp-server'],
-        env: {
-          ZTDS_LICENSE: tokenOrEnvRef
-        }
-      }
-    }
-  }, null, 2);
+  const mcpSnippet = `# 1. Auto-register MCP server across IDE hosts (Claude, Cursor, Windsurf, Antigravity)
+npx -y @privacyscrubber/mcp-server install
+
+# 2. Persist signed license to ~/.privacyscrubber/license (chmod 0600)
+npx -y @privacyscrubber/mcp-server activate "${tokenOrEnvRef}"`;
 
   const nodeSnippet = `// npm install @privacyscrubber/sdk
-const { ZTDSEngine } = require("@privacyscrubber/sdk");
+// Activate once via CLI: npx -y @privacyscrubber/sdk activate "${tokenOrEnvRef}"
+const { PrivacyScrubberEngine } = require("@privacyscrubber/sdk");
 
-const engine = new ZTDSEngine({
-  license: process.env.ZTDS_LICENSE || "${tokenOrEnvRef}"
+const engine = new PrivacyScrubberEngine({
+  licenseKey: process.env.PRIVACYSCRUBBER_KEY || "${tokenOrEnvRef}"
 });
 
 // In-RAM zero-trust de-identification (<0.3ms)
-const sanitized = await engine.sanitize("Patient Alice Smith SSN 000-12-3456 wire IBAN IL00123");
-console.log(sanitized.text);
-// Output: Patient [PERSON_1] SSN [SSN_2] wire [IBAN_3]`;
+const { scrubbedText } = engine.sanitize("Patient Alice Smith SSN 000-12-3456 wire IBAN IL00123");
+console.log(scrubbedText);`;
 
   const pythonSnippet = `# pip install ztds
-from ztds import ZTDSEngine
+from ztds import NativeZtdsEngine
 
-engine = ZTDSEngine(license="${tokenOrEnvRef}")
-sanitized = engine.sanitize("Confidential patient diagnosis with SSN 000-12-3456")
-print(sanitized.text)`;
+engine = NativeZtdsEngine(profiles=["universal"])
+sanitized_text, token_map = engine.sanitize("Confidential patient diagnosis with SSN 000-12-3456")
+print(sanitized_text)`;
 
-  const dockerSnippet = `# Docker Container (Official Node 20 Alpine + Published MCP Package)
+  const dockerSnippet = `# Docker Container (Official Node 24 Alpine + Published MCP Package)
 docker run --rm -i \\
-  -e ZTDS_LICENSE="${tokenOrEnvRef}" \\
-  node:20-alpine npx -y @privacyscrubber/mcp-server
+  -e PRIVACYSCRUBBER_KEY="${tokenOrEnvRef}" \\
+  node:24-alpine npx -y @privacyscrubber/mcp-server
 
 # Kubernetes Secret
 apiVersion: v1
 kind: Secret
 metadata:
-  name: ztds-license
+  name: privacyscrubber-license
 type: Opaque
 stringData:
-  ZTDS_LICENSE: "${tokenOrEnvRef}"`;
+  PRIVACYSCRUBBER_KEY: "${tokenOrEnvRef}"`;
 
   return {
-    envVar: `export ZTDS_LICENSE="${tokenOrEnvRef}"`,
-    mcp: mcpConfigJson,
+    envVar: `export PRIVACYSCRUBBER_KEY="${tokenOrEnvRef}"`,
+    mcp: mcpSnippet,
     node: nodeSnippet,
     python: pythonSnippet,
     docker: dockerSnippet
@@ -487,7 +511,8 @@ module.exports = async (req, res) => {
       days: issuedDays,
       nodes: issuedNodes,
       gracePeriodDays: issuedGrace,
-      profile: issuedProfile
+      profile: issuedProfile,
+      allowCommercial: isAuthorizedAdmin
     });
 
     if (process.env.RESEND_API_KEY) {

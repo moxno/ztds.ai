@@ -3,7 +3,6 @@
 
 // Enhanced Search, Filter & Category Engine
     const searchInput = document.getElementById('registrySearch');
-    const filterTabsContainer = document.getElementById('filterTabs');
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('#registryGrid > div[data-category]');
     const resultsCountEl = document.getElementById('registryResultsCount');

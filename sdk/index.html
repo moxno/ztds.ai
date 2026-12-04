@@ -82,7 +82,7 @@
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://ztds.ai/sdk/#core",
-      "name": "@ztds/core",
+      "name": "ztds-core (packages/ztds-core)",
       "description": "Open reference implementation of the ZTDS RFC v1.0 zero-trust data sanitization standard under Apache 2.0.",
       "url": "https://ztds.ai/sdk/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -436,20 +436,20 @@
             </div>
           </div>
           <div class="p-3 overflow-x-auto leading-snug text-slate-200">
-            <pre id="quickstartTsBlock" class="overflow-x-auto"><code><span class="text-blue-400">import</span> { ZTDSEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
-<span class="text-blue-400">const</span> engine = <span class="text-blue-400">new</span> <span class="text-yellow-300">ZTDSEngine</span>({ profile: <span class="text-emerald-300">"dev"</span> });
-<span class="text-slate-400">// 1. Tokenize in local RAM (&lt;0.8ms, 0.00B egress) -&gt; "User [EMAIL_TOKEN_1] budget [FIN_TOKEN_1]"</span>
-<span class="text-blue-400">const</span> { sanitizedPrompt, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(<span class="text-emerald-300">"User ceo@acme.com budget $50,000"</span>);
+            <pre id="quickstartTsBlock" class="overflow-x-auto"><code><span class="text-blue-400">import</span> { PrivacyScrubberEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
+<span class="text-blue-400">const</span> engine = <span class="text-blue-400">new</span> <span class="text-yellow-300">PrivacyScrubberEngine</span>({ profile: <span class="text-emerald-300">"dev"</span> });
+<span class="text-slate-400">// 1. Tokenize in local RAM (&lt;0.8ms, 0.00B egress) -&gt; "User [EMAIL_1] budget [FIN_1]"</span>
+<span class="text-blue-400">const</span> { scrubbedText: sanitizedPrompt, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(<span class="text-emerald-300">"User ceo@acme.com budget $50,000"</span>);
 <span class="text-slate-400">// 2. Forward safe surrogate tokens to OpenAI, Anthropic, or Ollama, then restore locally</span>
 <span class="text-blue-400">const</span> llmResponse = <span class="text-blue-400">await</span> <span class="text-yellow-300">callLLM</span>(sanitizedPrompt);
-<span class="text-blue-400">const</span> clearOutput = engine.<span class="text-yellow-300">reveal</span>(llmResponse, tokenMap);</code></pre>
-            <pre id="quickstartPyBlock" class="hidden overflow-x-auto"><code><span class="text-blue-400">from</span> privacyscrubber <span class="text-blue-400">import</span> ZTDSEngine
-engine = <span class="text-yellow-300">ZTDSEngine</span>(profile=<span class="text-emerald-300">"dev"</span>)
-<span class="text-slate-400"># 1. Tokenize in local RAM (&lt;0.8ms, 0.00B egress) -&gt; "User [EMAIL_TOKEN_1] budget [FIN_TOKEN_1]"</span>
+<span class="text-blue-400">const</span> { restoredText: clearOutput } = engine.<span class="text-yellow-300">restore</span>(llmResponse, tokenMap);</code></pre>
+            <pre id="quickstartPyBlock" class="hidden overflow-x-auto"><code><span class="text-blue-400">from</span> ztds <span class="text-blue-400">import</span> NativeZtdsEngine
+engine = <span class="text-yellow-300">NativeZtdsEngine</span>(profiles=[<span class="text-emerald-300">"dev"</span>])
+<span class="text-slate-400"># 1. Tokenize in local RAM (&lt;0.8ms, 0.00B egress) -&gt; "User [EMAIL_1] budget [FIN_1]"</span>
 sanitized_prompt, token_map = engine.<span class="text-yellow-300">sanitize</span>(<span class="text-emerald-300">"User ceo@acme.com budget $50,000"</span>)
 <span class="text-slate-400"># 2. Forward safe surrogate tokens to OpenAI, Anthropic, or LlamaIndex, then restore locally</span>
 llm_response = <span class="text-yellow-300">call_llm</span>(sanitized_prompt)
-clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, token_map)</code></pre>
+clear_output = engine.<span class="text-yellow-300">restore</span>(llm_response, token_map)</code></pre>
           </div>
         </div>
         <!-- Hero Action Bar -->
@@ -863,23 +863,23 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
           <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500">// ztds-langchain-callback.ts</span>
 <span class="text-blue-400">import</span> { BaseCallbackHandler } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@langchain/core/callbacks/base"</span>;
 <span class="text-blue-400">import</span> { LLMResult } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@langchain/core/outputs"</span>;
-<span class="text-blue-400">import</span> { ZTDSEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
+<span class="text-blue-400">import</span> { PrivacyScrubberEngine } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@privacyscrubber/sdk"</span>;
 <span class="text-blue-400">import</span> { ChatOpenAI } <span class="text-blue-400">from</span> <span class="text-emerald-300">"@langchain/openai"</span>;
 
 <span class="text-blue-400">export class</span> <span class="text-yellow-300">ZTDSCallbackHandler</span> <span class="text-blue-400">extends</span> <span class="text-yellow-300">BaseCallbackHandler</span> {
   name = <span class="text-emerald-300">"ZTDSCallbackHandler"</span>;
-  <span class="text-blue-400">private</span> engine: ZTDSEngine;
+  <span class="text-blue-400">private</span> engine: PrivacyScrubberEngine;
   <span class="text-blue-400">private</span> tokenMaps: Map&lt;<span class="text-blue-400">string</span>, Record&lt;<span class="text-blue-400">string</span>, <span class="text-blue-400">string</span>&gt;&gt; = <span class="text-blue-400">new</span> Map();
 
   <span class="text-blue-400">constructor</span>(profile: <span class="text-emerald-300">"general"</span> | <span class="text-emerald-300">"healthcare"</span> | <span class="text-emerald-300">"fintech"</span> | <span class="text-emerald-300">"legal"</span> = <span class="text-emerald-300">"general"</span>) {
     <span class="text-blue-400">super</span>();
-    <span class="text-blue-400">this</span>.engine = <span class="text-blue-400">new</span> <span class="text-yellow-300">ZTDSEngine</span>({ profile });
+    <span class="text-blue-400">this</span>.engine = <span class="text-blue-400">new</span> <span class="text-yellow-300">PrivacyScrubberEngine</span>({ profile });
   }
 
   <span class="text-slate-500">// 1. Intercept and sanitize prompts in volatile RAM before socket creation</span>
   <span class="text-blue-400">async</span> <span class="text-yellow-300">handleLLMStart</span>(llm: { name: <span class="text-blue-400">string</span> }, prompts: <span class="text-blue-400">string</span>[], runId: <span class="text-blue-400">string</span>) {
     <span class="text-blue-400">for</span> (<span class="text-blue-400">let</span> i = <span class="text-purple-400">0</span>; i &lt; prompts.length; i++) {
-      <span class="text-blue-400">const</span> { sanitizedPrompt, tokenMap } = <span class="text-blue-400">this</span>.engine.<span class="text-yellow-300">sanitize</span>(prompts[i]);
+      <span class="text-blue-400">const</span> { scrubbedText: sanitizedPrompt, tokenMap } = <span class="text-blue-400">this</span>.engine.<span class="text-yellow-300">sanitize</span>(prompts[i]);
       prompts[i] = sanitizedPrompt; <span class="text-slate-500">// In-place payload replacement</span>
       <span class="text-blue-400">this</span>.tokenMaps.<span class="text-yellow-300">set</span>(runId, tokenMap);
     }
@@ -892,7 +892,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
 
     <span class="text-blue-400">for</span> (<span class="text-blue-400">const</span> generations <span class="text-blue-400">of</span> output.generations) {
       <span class="text-blue-400">for</span> (<span class="text-blue-400">const</span> gen <span class="text-blue-400">of</span> generations) {
-        gen.text = <span class="text-blue-400">this</span>.engine.<span class="text-yellow-300">reveal</span>(gen.text, tokenMap);
+        gen.text = <span class="text-blue-400">this</span>.engine.<span class="text-yellow-300">restore</span>(gen.text, tokenMap).restoredText;
       }
     }
     <span class="text-blue-400">this</span>.tokenMaps.<span class="text-yellow-300">delete</span>(runId); <span class="text-slate-500">// Wipe volatile RAM token map immediately</span>
@@ -917,7 +917,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
 <span class="text-blue-400">from</span> llama_index.core.schema <span class="text-blue-400">import</span> BaseNode, TransformComponent
 <span class="text-blue-400">from</span> llama_index.core.ingestion <span class="text-blue-400">import</span> IngestionPipeline
 <span class="text-blue-400">from</span> llama_index.core.node_parser <span class="text-blue-400">import</span> SentenceSplitter
-<span class="text-blue-400">from</span> privacyscrubber <span class="text-blue-400">import</span> ZTDSEngine
+<span class="text-blue-400">from</span> ztds <span class="text-blue-400">import</span> NativeZtdsEngine
 
 <span class="text-blue-400">class</span> <span class="text-yellow-300">ZTDSTransformation</span>(TransformComponent):
     <span class="text-emerald-300">"""Pre-indexing ingestion sanitizer preventing raw PII vector storage."""</span>
@@ -926,7 +926,7 @@ clear_output = engine.<span class="text-yellow-300">reveal</span>(llm_response, 
     <span class="text-blue-400">def</span> <span class="text-yellow-300">__init__</span>(self, profile: str = <span class="text-emerald-300">"fintech"</span>):
         super().__init__()
         self.profile = profile
-        self._engine = ZTDSEngine(profile=self.profile)
+        self._engine = NativeZtdsEngine(profiles=[self.profile])
 
     <span class="text-blue-400">def</span> <span class="text-yellow-300">__call__</span>(self, nodes: List[BaseNode], **kwargs) -&gt; List[BaseNode]:
         <span class="text-blue-400">for</span> node <span class="text-blue-400">in</span> nodes:
@@ -957,24 +957,24 @@ nodes = pipeline.run(documents=documents)</code></pre>
           </div>
           <pre data-ztds-copy-init="1" class="text-slate-100 overflow-x-auto"><code><span class="text-slate-500"># ztds_crewai_role_filter.py</span>
 <span class="text-blue-400">from</span> crewai <span class="text-blue-400">import</span> Agent, Task, Crew, Process
-<span class="text-blue-400">from</span> privacyscrubber <span class="text-blue-400">import</span> ZTDSEngine
+<span class="text-blue-400">from</span> ztds <span class="text-blue-400">import</span> NativeZtdsEngine
 
 <span class="text-blue-400">class</span> <span class="text-yellow-300">ZTDSCrewMiddleware</span>:
     <span class="text-blue-400">def</span> <span class="text-yellow-300">__init__</span>(self, profile: str = <span class="text-emerald-300">"bizops"</span>):
-        self.engine = ZTDSEngine()
+        self.engine = NativeZtdsEngine(profiles=[profile])
         self.profile = profile
         self.session_maps = {}
 
     <span class="text-blue-400">def</span> <span class="text-yellow-300">before_agent_execution</span>(self, task_description: str, task_id: str) -&gt; str:
         <span class="text-slate-500"># Sanitize task input before LLM agent sees it</span>
-        sanitized, token_map = self.engine.sanitize(task_description, profile=self.profile)
+        sanitized, token_map = self.engine.sanitize(task_description)
         self.session_maps[task_id] = token_map
         return sanitized
 
     <span class="text-blue-400">def</span> <span class="text-yellow-300">after_agent_execution</span>(self, task_output: str, task_id: str) -&gt; str:
         <span class="text-slate-500"># Restore surrogate tokens in RAM before returning to caller</span>
         token_map = self.session_maps.get(task_id, {})
-        revealed = self.engine.reveal(task_output, token_map)
+        revealed = self.engine.restore(task_output, token_map)
         self.session_maps.pop(task_id, None) <span class="text-slate-500"># Auto-purge RAM mapping</span>
         return revealed</code></pre>
         </div>
@@ -992,7 +992,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
 
 <span class="text-blue-400">async function</span> <span class="text-yellow-300">proxyOllamaPrompt</span>(prompt, profile = <span class="text-emerald-300">"dev"</span>) {
   <span class="text-slate-500">// 1. Sanitize prompt before local or remote Ollama call</span>
-  <span class="text-blue-400">const</span> { sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(prompt, { profile });
+  <span class="text-blue-400">const</span> { scrubbedText: sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(prompt, { profile });
 
   <span class="text-blue-400">const</span> response = <span class="text-blue-400">await</span> <span class="text-yellow-300">fetch</span>(<span class="text-emerald-300">"http://localhost:11434/api/generate"</span>, {
     method: <span class="text-emerald-300">"POST"</span>,
@@ -1012,7 +1012,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
   }
 
   <span class="text-slate-500">// 2. Instant RAM reverse scrub</span>
-  <span class="text-blue-400">return</span> engine.<span class="text-yellow-300">reveal</span>(fullOutput, tokenMap);
+  <span class="text-blue-400">return</span> engine.<span class="text-yellow-300">restore</span>(fullOutput, tokenMap).restoredText;
 }</code></pre>
         </div>
 
@@ -1057,7 +1057,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
 
 <span class="text-blue-400">export async function</span> <span class="text-yellow-300">indexDocumentSecurely</span>(docId: <span class="text-blue-400">string</span>, rawText: <span class="text-blue-400">string</span>, profile = <span class="text-emerald-300">"medical"</span>) {
   <span class="text-slate-500">// 1. Sanitize document client-side before embedding calculation</span>
-  <span class="text-blue-400">const</span> { sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(rawText, { profile });
+  <span class="text-blue-400">const</span> { scrubbedText: sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(rawText, { profile });
 
   <span class="text-slate-500">// 2. Generate vector embedding from sanitized text ONLY</span>
   <span class="text-blue-400">const</span> vector = <span class="text-blue-400">await</span> embeddings.<span class="text-yellow-300">embedQuery</span>(sanitizedText);
@@ -1096,7 +1096,7 @@ nodes = pipeline.run(documents=documents)</code></pre>
   <span class="text-blue-400">const</span> lastMessage = messages[messages.length - <span class="text-purple-400">1</span>];
 
   <span class="text-slate-500">// In-memory Edge sanitization (&lt;0.8ms)</span>
-  <span class="text-blue-400">const</span> { sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(lastMessage.content, {
+  <span class="text-blue-400">const</span> { scrubbedText: sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(lastMessage.content, {
     profile: profile || <span class="text-emerald-300">"general"</span>
   });
   messages[messages.length - <span class="text-purple-400">1</span>].content = sanitizedText;
@@ -1114,8 +1114,8 @@ nodes = pipeline.run(documents=documents)</code></pre>
   <span class="text-blue-400">const</span> completion = <span class="text-blue-400">await</span> upstreamRes.<span class="text-yellow-300">json</span>();
   <span class="text-blue-400">const</span> rawReply = completion.choices[<span class="text-purple-400">0</span>].message.content;
 
-  <span class="text-slate-500">// Reverse reveal before returning to client</span>
-  <span class="text-blue-400">const</span> revealedReply = engine.<span class="text-yellow-300">reveal</span>(rawReply, tokenMap);
+  <span class="text-slate-500">// Reverse restore before returning to client</span>
+  <span class="text-blue-400">const</span> { restoredText: revealedReply } = engine.<span class="text-yellow-300">restore</span>(rawReply, tokenMap);
   <span class="text-blue-400">return</span> NextResponse.<span class="text-yellow-300">json</span>({ reply: revealedReply });
 }</code></pre>
         </div>
@@ -1183,7 +1183,7 @@ static_resources:
     eachMessage: <span class="text-blue-400">async</span> ({ topic, partition, message }) =&gt; {
       <span class="text-blue-400">const</span> rawText = message.value.<span class="text-yellow-300">toString</span>();
       <span class="text-slate-500">// In-memory sanitization</span>
-      <span class="text-blue-400">const</span> { sanitizedText } = engine.<span class="text-yellow-300">sanitize</span>(rawText, { profile: <span class="text-emerald-300">"support"</span> });
+      <span class="text-blue-400">const</span> { scrubbedText: sanitizedText } = engine.<span class="text-yellow-300">sanitize</span>(rawText, { profile: <span class="text-emerald-300">"support"</span> });
 
       <span class="text-slate-500">// Publish clean data to downstream topic</span>
       <span class="text-blue-400">await</span> producer.<span class="text-yellow-300">send</span>({
@@ -1212,7 +1212,7 @@ static_resources:
       <span class="text-blue-400">const</span> target = e.target;
       <span class="text-blue-400">if</span> (target && (target.tagName === <span class="text-emerald-300">"TEXTAREA"</span> || target.isContentEditable)) {
         <span class="text-blue-400">const</span> rawText = target.value || target.innerText;
-        <span class="text-blue-400">const</span> { sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(rawText);
+        <span class="text-blue-400">const</span> { scrubbedText: sanitizedText, tokenMap } = engine.<span class="text-yellow-300">sanitize</span>(rawText);
         activeTokenMap = tokenMap;
         <span class="text-blue-400">if</span> (target.value) target.value = sanitizedText;
         <span class="text-blue-400">else</span> target.innerText = sanitizedText;
@@ -1471,18 +1471,18 @@ static_resources:
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- Code Activation Snippet -->
           <div class="code-container p-5 font-mono text-xs rounded-xl bg-slate-900 text-slate-200 space-y-3">
-            <div class="text-slate-400"># 1. Set 3-part ZTDS-LIC-v1 or 4-part hybrid PQC ZTDS-LIC-v2 (Node 24+) key:</div>
-            <div class="text-emerald-400 break-all">export ZTDS_LICENSE_KEY="ZTDS-LIC-v1.eyJjdXN0b21lci...wKfZEL5HHw"</div>
+            <div class="text-slate-400"># 1. Activate 3-part ZTDS-LIC-v1 or 4-part hybrid PQC ZTDS-LIC-v2 (Node 24+) key:</div>
+            <div class="text-emerald-400 break-all">npx -y @privacyscrubber/sdk activate "ZTDS-LIC-v1.eyJjdXN0b21lci...wKfZEL5HHw"</div>
             <div class="text-slate-400 pt-2"># 2. Or initialize directly in your microservice / LangChain handler:</div>
-            <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>const { ZTDSEngine } = require("@privacyscrubber/sdk");
+            <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>const { PrivacyScrubberEngine } = require("@privacyscrubber/sdk");
 
-const engine = new ZTDSEngine({
-  licenseKey: process.env.ZTDS_LICENSE_KEY,
+const engine = new PrivacyScrubberEngine({
+  licenseKey: process.env.PRIVACYSCRUBBER_KEY,
   profile: "healthcare" // Unlocked via Enterprise License
 });
 
 // Sanitizes prompts with zero external telemetry
-const sanitized = await engine.sanitize(patientPrompt);</code></pre>
+const { scrubbedText } = engine.sanitize(patientPrompt);</code></pre>
           </div>
 
           <!-- Feature & Operational Protections -->
@@ -1670,7 +1670,7 @@ const sanitized = await engine.sanitize(patientPrompt);</code></pre>
           To mathematically verify Invariant 1 (0.00 bytes socket egress), disconnect your host from Wi-Fi/Ethernet or run with kernel socket tracing. The ZTDS runtime executes completely with zero socket bind/connect syscalls:
         </p>
         <div class="bg-black/60 p-2.5 rounded-lg border border-slate-800 text-xs text-emerald-300 overflow-x-auto select-all">
-          AIRPLANE_MODE=1 strace -e trace=network node -e "const { ZTDSEngine } = require('@privacyscrubber/sdk'); const e = new ZTDSEngine(); console.log(e.sanitize('Patient John Doe SSN 000-12-3456'));"
+          AIRPLANE_MODE=1 strace -e trace=network node -e "const { PrivacyScrubberEngine } = require('@privacyscrubber/sdk'); const e = new PrivacyScrubberEngine(); console.log(e.sanitize('Patient John Doe SSN 000-12-3456').scrubbedText);"
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1 font-sans">
           <span>Syscall verification: <strong class="text-slate-200">0 network sockets opened</strong> &middot; Latency: <strong class="text-emerald-400">&lt; 0.8ms</strong></span>
@@ -2619,7 +2619,7 @@ jobs:
 
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono space-y-1">
               <div class="text-xs font-bold uppercase text-slate-400">Terminal Quickstart</div>
-              <div class="text-slate-800 select-all" id="trialQuickstartCmd">export ZTDS_LICENSE="..."</div>
+              <div class="text-slate-800 select-all" id="trialQuickstartCmd">npx -y @privacyscrubber/mcp-server activate "..."</div>
             </div>
           </div>
         </div>

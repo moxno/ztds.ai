@@ -18,15 +18,9 @@ export type IndustryProfile =
   | "realestate" 
   | "custom";
 
-export interface ZTDSConfig {
+export interface PrivacyScrubberConfig {
   profile?: IndustryProfile;
-  customRules?: Array<{
-    name: string;
-    regex: RegExp;
-    tokenType: string;
-  }>;
-  maxLatencyMs?: number; // Default: 2.0
-  preserveContextLabels?: boolean; // Default: true
+  licenseKey?: string;
 }
 
 export interface TokenMap {
@@ -34,44 +28,40 @@ export interface TokenMap {
 }
 
 export interface SanitizeResult {
-  sanitizedPrompt: string;
+  scrubbedText: string;
   tokenMap: TokenMap;
-  tokenCount: number;
-  entityBreakdown: Record<string, number>;
-  latencyMs: number;
-  auditHash: string; // SHA-256 digest of sanitization event
+  stats: {
+    entitiesRedacted: number;
+    profile: string;
+    tier: string;
+  };
+  receipt?: AuditReceipt;
+}
+
+export interface RestoreResult {
+  restoredText: string;
+  tokensRestored: number;
 }
 
 export interface AuditReceipt {
-  version: "1.0";
+  version: string;
   timestamp: string;
   auditHash: string;
   tokensIsolated: number;
-  frameworksTriggered: Array<"GDPR" | "HIPAA" | "SOC2" | "PCI_DSS" | "NIST">;
   networkEgressBytes: 0;
-  latencyMs: number;
 }
 ```
 
 ### 1.2 Core Class Methods
 ```typescript
-export class ZTDSEngine {
-  constructor(config?: ZTDSConfig);
+export class PrivacyScrubberEngine {
+  constructor(config?: PrivacyScrubberConfig);
 
   // 1. Forward In-Memory Sanitization (Egress: 0 bytes, Latency: <2ms)
-  public sanitize(rawText: string): SanitizeResult;
+  public sanitize(rawText: string, options?: { profile?: IndustryProfile; emitReceipt?: boolean }): SanitizeResult;
 
   // 2. Reverse Lossless De-tokenization (Restores cleartext in local RAM)
-  public reveal(sanitizedText: string, tokenMap: TokenMap): string;
-
-  // 3. Cryptographic Team Transport Export (Argon2id + XChaCha20-Poly1305)
-  public exportEncryptedSession(tokenMap: TokenMap, passphrase: string): Promise<string>;
-
-  // 4. Cryptographic Team Transport Import
-  public importEncryptedSession(encryptedPayload: string, passphrase: string): Promise<TokenMap>;
-
-  // 5. Generate CISO Audit Receipt
-  public generateAuditReceipt(result: SanitizeResult): AuditReceipt;
+  public restore(scrubbedText: string, tokenMap: TokenMap): RestoreResult;
 }
 ```
 

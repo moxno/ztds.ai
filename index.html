@@ -732,13 +732,13 @@
 
           <div id="qs-pane-node" role="tabpanel" aria-labelledby="qs-tab-node" class="qs-code-pane">
             <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono text-slate-200 leading-relaxed"><code>// npm install @privacyscrubber/sdk
-import { ZTDSEngine } from '@privacyscrubber/sdk';
+import { PrivacyScrubberEngine } from '@privacyscrubber/sdk';
 
-const engine = new ZTDSEngine({ license: process.env.ZTDS_LICENSE });
-const { text: safePrompt, tokenMap } = await engine.sanitize(rawCustomerPrompt);
+const engine = new PrivacyScrubberEngine({ licenseKey: process.env.PRIVACYSCRUBBER_KEY });
+const { scrubbedText: safePrompt, tokenMap } = engine.sanitize(rawCustomerPrompt);
 
 const llmReply = await openai.responses.create({ model: 'gpt-4.1', input: safePrompt });
-const finalOutput = engine.restore(llmReply.output_text, tokenMap); // Restored in host RAM</code></pre>
+const { restoredText: finalOutput } = engine.restore(llmReply.output_text, tokenMap); // Restored in host RAM</code></pre>
           </div>
 
           <div id="qs-pane-mcp" role="tabpanel" aria-labelledby="qs-tab-mcp" hidden="until-found" class="qs-code-pane">
@@ -747,7 +747,7 @@ const finalOutput = engine.restore(llmReply.output_text, tokenMap); // Restored 
     "privacyscrubber-ztds": {
       "command": "npx",
       "args": ["-y", "@privacyscrubber/mcp-server"],
-      "env": { "ZTDS_LICENSE": "${ZTDS_LICENSE}" }
+      "env": { "PRIVACYSCRUBBER_KEY": "${PRIVACYSCRUBBER_KEY}" }
     }
   }
 }</code></pre>
@@ -755,11 +755,11 @@ const finalOutput = engine.restore(llmReply.output_text, tokenMap); // Restored 
 
           <div id="qs-pane-python" role="tabpanel" aria-labelledby="qs-tab-python" hidden="until-found" class="qs-code-pane">
             <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono text-slate-200 leading-relaxed"><code># pip install ztds
-from ztds import ZTDSEngine
+from ztds import NativeZtdsEngine
 
-engine = ZTDSEngine(license=os.environ.get("ZTDS_LICENSE"))
-sanitized = engine.sanitize("Patient Alice Wright (SSN 219-45-8821) lab summary")
-vector_store.upsert(embed(sanitized.text))  # Zero raw PII stored in dense embeddings</code></pre>
+engine = NativeZtdsEngine(profiles=["healthcare"])
+sanitized_text, token_map = engine.sanitize("Patient Alice Wright (SSN 219-45-8821) lab summary")
+vector_store.upsert(embed(sanitized_text))  # Zero raw PII stored in dense embeddings</code></pre>
           </div>
 
           <div id="qs-pane-cicd" role="tabpanel" aria-labelledby="qs-tab-cicd" hidden="until-found" class="qs-code-pane">

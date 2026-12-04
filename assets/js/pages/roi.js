@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
           statutoryCeilingNote = 'HITECH Tier 4 statutory annual penalty cap ($2,067,813 per calendar year for uncorrected willful neglect)';
           actuarialFine = Math.min(2067813, (annualRecords * 0.012) + 48000);
           statutoryDefenseTitle = 'HIPAA Safe Harbor 45 CFR § 164.514(b):';
-          statutoryDefenseBody = ' All 18 statutory PHI identifiers are purged locally in workstation volatile RAM before API transmission. Zero Protected Health Information crosses external sockets, eliminating the requirement for third-party Business Associate Agreements (BAAs) with LLM vendors.';
+          statutoryDefenseBody = ' Direct statutory PHI identifiers are tokenized locally in workstation volatile RAM before API transmission. Zero direct Protected Health Information crosses external sockets, supporting de-identification safe harbor analysis under 45 CFR § 164.514(b) subject to qualified privacy counsel review.';
           regimeDescription.textContent = 'Enforces HIPAA Safe Harbor de-identification and HITECH statutory penalty ceilings for clinical healthcare.';
         } else if (regime === 'us_fintech') {
           regimeCode = 'US GLBA & SEC 106';

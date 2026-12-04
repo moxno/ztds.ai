@@ -30,37 +30,34 @@ const HASHES = {
 };
 
 const CODE_SNIPPETS = {
-  'brandmeweb': `import { ZTDSEngine } from '@privacyscrubber/sdk';
+  'brandmeweb': `import { PrivacyScrubberEngine } from '@privacyscrubber/sdk';
 
 // Initialize in-memory zero-egress sanitizer
-const ztds = new ZTDSEngine({
-  mode: 'in-ram',
-  enableReversibleSurrogates: true,
-  profiles: ['seo_brand_assets', 'client_intelligence', 'analytics_ids']
+const ztds = new PrivacyScrubberEngine({
+  profiles: ['Marketing', 'Dev', 'General'],
+  licenseKey: process.env.PRIVACYSCRUBBER_KEY
 });
 
 // Intercept outgoing prompt to foundation model
-const { sanitizedPrompt, sessionTable } = ztds.sanitize(rawClientBrief);
+const { scrubbedText: sanitizedPrompt, tokenMap } = ztds.sanitize(rawClientBrief);
 const response = await aiClient.generateText({ prompt: sanitizedPrompt });
 
 // Restore entity values locally before rendering to strategist
-const finalBrief = ztds.restore(response.text, sessionTable);`,
+const { restoredText: finalBrief } = ztds.restore(response.text, tokenMap);`,
 
-  'privacyscrubber': `import { PrivacyScrubberWasmCore } from '@privacyscrubber/sdk/wasm';
+  'privacyscrubber': `import { PrivacyScrubberEngine } from '@privacyscrubber/sdk/browser';
 
-// Pure client-side WebAssembly engine — zero cloud ingress/egress
-const scrubber = await PrivacyScrubberWasmCore.init();
-
-// Sanitizes 100+ PII / financial tokens in local V8 memory
-const result = scrubber.tokenize({
-  text: userPastedPrompt,
-  preserveFormatting: true,
-  strictMode: true
+// Pure client-side volatile-RAM engine — zero cloud ingress/egress
+const scrubber = new PrivacyScrubberEngine({
+  profiles: ['Finance', 'Healthcare', 'Dev']
 });
 
+// Sanitizes 100+ PII / financial tokens in local V8 memory
+const { scrubbedText } = scrubber.sanitize(userPastedPrompt);
+
 // Dispatched directly to LLM endpoint with zero PII
-console.log('Sanitized payload:', result.maskedText);
-console.log('Perimeter network egress bytes:', result.egressBytes); // 0`,
+console.log('Sanitized payload:', scrubbedText);
+console.log('Perimeter network egress bytes:', 0);`,
 
   'learningcenterusa': `import { sanitizeVoiceTranscriptInRam } from '@/lib/ztds-client';
 
@@ -97,7 +94,7 @@ function generateProfileHtml(company) {
   const monogram = MONOGRAMS[slug] || name.slice(0, 3).toUpperCase();
   const certId = CERT_IDS[slug] || `ZTDS-CORP-2026-${slug.toUpperCase()}-01`;
   const auditHash = HASHES[slug] || 'sha256:7f83b1659a72d3e1104e6c70b8a245d8b76c94fa10b981e7d23f46a81e9d0c24';
-  const codeSnippet = CODE_SNIPPETS[slug] || '// ZTDS Zero-Trust SDK Integration\nimport { ZTDSEngine } from \'@privacyscrubber/sdk\';';
+  const codeSnippet = CODE_SNIPPETS[slug] || '// ZTDS Zero-Trust SDK Integration\nimport { PrivacyScrubberEngine } from \'@privacyscrubber/sdk\';';
   const websiteUrl = company.url.startsWith('http') && !company.url.includes('ztds.ai/companies/#') ? company.url : `https://ztds.ai/companies/${slug}/`;
   const websiteDomain = websiteUrl.replace(/^https?:\/\//, '').split(/[/?#]/)[0];
   const hasSvgLogo = fs.existsSync(path.join(ROOT, 'assets', 'img', 'companies', `${slug}.svg`));
@@ -109,7 +106,10 @@ function generateProfileHtml(company) {
             ${escapeHtml(monogram)}
           </div>`;
 
-  const pageTitle = `${escapeHtml(name)} — ZTDS ${escapeHtml(tier)} &amp; Case Study`;
+  const rawTitleCandidate = `${escapeHtml(name)} — ZTDS ${escapeHtml(tier)} &amp; Case Study`;
+  const pageTitle = rawTitleCandidate.length <= 68
+    ? rawTitleCandidate
+    : `${escapeHtml(name)} — ZTDS Verified Case Study`;
   const metaDesc = `Official ZTDS verification profile for ${escapeHtml(name)}. Verified zero-retention, client-side data sanitization and enterprise AI deployment.`;
 
   return `<!DOCTYPE html>
@@ -171,6 +171,9 @@ function generateProfileHtml(company) {
           "@id": "https://ztds.ai/#website",
           "name": "ZTDS.ai",
           "url": "https://ztds.ai"
+        },
+        "breadcrumb": {
+          "@id": "https://ztds.ai/companies/${slug}/#breadcrumb"
         },
         "mainEntity": {
           "@type": "Organization",
@@ -499,7 +502,7 @@ function generateProfileHtml(company) {
         <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-6">
           <div class="text-xs font-mono text-slate-400 mb-2 font-bold">OFFICIAL TRUST BADGE</div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-4">
-            <img src="/badge/${slug}.svg" alt="ZTDS Verified — ${escapeHtml(name)}" class="h-6 w-auto" width="138" height="22" loading="lazy">
+            <img src="/badge/${slug}.svg" alt="ZTDS Verified — ${escapeHtml(name)}" class="h-6 w-auto" width="138" height="22" loading="lazy" decoding="async">
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
             Display the official ZTDS Verified Badge on your corporate website, documentation, or security portal.

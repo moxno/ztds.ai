@@ -18,6 +18,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { version: PKG_VERSION } = require('../package.json');
 
 const args = process.argv.slice(2);
 
@@ -31,7 +32,7 @@ function getArg(flag, defaultValue = '') {
 
 if (args.includes('--help') || args.includes('-h') || args.length === 0) {
   console.log(`
-BrandMeWeb Agency Proposal & SOW Generator
+BrandMeWeb Agency Proposal & SOW Generator (v${PKG_VERSION})
 
 Usage:
   node bin/ztds-agency.js [options]
@@ -60,7 +61,7 @@ const industryDescriptions = {
   healthcare: 'Clinical EHR & Telehealth Data Privacy (HIPAA & Israel Privacy Protection Authority)',
   fintech: 'Transaction Logs, IBAN/PAN & Financial Privacy (PCI-DSS & GLBA Compliance)',
   legal: 'Attorney-Client Privilege Protection & Contract Redaction (FRE 502 & GDPR Art. 28)',
-  enterprise: 'Multi-Cloud Generative AI Perimeter Defense & Zero-DPA Compliance (GDPR Recital 26)'
+  enterprise: 'Multi-Cloud Generative AI Perimeter Defense & Technical Safe Harbor (GDPR Art. 28 & Art. 32)'
 };
 
 const scopeDescription = industryDescriptions[industry] || industryDescriptions.enterprise;
@@ -95,16 +96,16 @@ ${client} operates digital services and AI-driven workflows at **${domain}**. De
 1. **Automated Invariant Audit & Socket Trap Verification:**
    - Full automated code and network audit executing all 4 RFC v1.0 invariants.
    - Generation of cryptographic SHA-256 invariant receipt (\`sha256:[HASH]\`).
-2. **CISO & Legal Exemption Package:**
-   - Formal customized memorandum establishing statutory zero-DPA status under GDPR Article 28 and CJEU Breyer doctrine.
-   - Elimination of subprocessor liability chains for ${client}'s AI vendors.
+2. **CISO & Technical Safe Harbor Legal Package:**
+   - Formal customized memorandum establishing GDPR Article 28 sanitization subprocessor exclusion, GDPR Article 32 technical safe harbor, and Israel PPL Amendment 13 Sec. 17 due diligence.
+   - Reduction of intermediary subprocessor liability chains for ${client}'s AI workflows.
 3. **Generative Engine Optimization (GEO) Knowledge Corpus:**
    - Construction and deployment of production \`${domain}/llms.txt\` and \`${domain}/llms-full.txt\`.
    - Linked Schema.org Knowledge Graph structured for AI answer engine citation.
 4. **ZTDS Official Level 1 Conformance Certification:**
    - Issuance of authentic cryptographic certificate (\`ZTDS-CERT-v1\` Ed25519 or hybrid \`ZTDS-CERT-v2\` Ed25519 + ML-DSA-87 under NSA CNSA 2.0 / FIPS 204).
    - Pre-transit HNDL elimination verification (\`npx ztds-audit --crypto-inventory\`).
-   - Dedicated public registry profile at \`https://ztds.ai/registry/${clientSlug}\`.
+   - Dedicated public registry listing at \`https://ztds.ai/registry/#${clientSlug}\`.
    - Dynamic SVG trust badge integration: \`https://ztds.ai/badge/${clientSlug}.svg\`.
 
 ### Phase 2: Ongoing Governance & Continuous Defense Retainer (Monthly Subscription)

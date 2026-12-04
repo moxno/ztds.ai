@@ -29,6 +29,14 @@ const ARGS = process.argv.slice(2);
 const IS_JSON = ARGS.includes("--json");
 const IS_STRICT = ARGS.includes("--strict");
 
+function emitJsonAndExit(payloadObj, exitCode) {
+  process.exitCode = exitCode;
+  const serialized = JSON.stringify(payloadObj, null, 2) + "\n";
+  process.stdout.write(serialized, () => {
+    process.exit(exitCode);
+  });
+}
+
 if (ARGS.includes("--help") || ARGS.includes("-h") || ARGS.length === 0) {
   console.log(`
 ZTDS.ai Cryptographic Certificate & License Verifier (v${PKG_VERSION})
@@ -42,6 +50,7 @@ Options:
   --license <path|token>  Offline license token file path or raw ZTDS-LIC-v1/v2 string
   --key <path>            Custom Ed25519 public key PEM
   --ml-dsa-key <path>     Custom ML-DSA-87 (FIPS 204) public key PEM for v2 tokens (requires Node 24+)
+  --krl <path>            Optional JSON Key Revocation List (SHA-256 digests of raw, lid:, or sub:)
   --strict                Enforce strict active conformance (reject expired or grace-window tokens)
   --json                  Output machine-readable JSON verification result
   -h, --help              Show this help message
@@ -135,6 +144,7 @@ function parseTokenInput() {
   let forceLicense = false;
   let keyPath = null;
   let mlDsaKeyPath = null;
+  let krlPath = null;
 
   for (let i = 0; i < ARGS.length; i++) {
     const arg = ARGS[i];
@@ -147,6 +157,8 @@ function parseTokenInput() {
       keyPath = ARGS[++i];
     } else if (arg === "--ml-dsa-key" && ARGS[i + 1]) {
       mlDsaKeyPath = ARGS[++i];
+    } else if (arg === "--krl" && ARGS[i + 1]) {
+      krlPath = ARGS[++i];
     } else if (arg === "--json" || arg === "--strict") {
       continue;
     } else if (!arg.startsWith("-") && !certArg) {
@@ -181,10 +193,10 @@ function parseTokenInput() {
   }
 
   const isLicenseToken = forceLicense || tokenString.startsWith("ZTDS-LIC-");
-  return { tokenString, certArg, wasFile, unresolvedLookup, isLicenseToken, keyPath, mlDsaKeyPath };
+  return { tokenString, certArg, wasFile, unresolvedLookup, isLicenseToken, keyPath, mlDsaKeyPath, krlPath };
 }
 
-const { tokenString, certArg, unresolvedLookup, isLicenseToken, keyPath, mlDsaKeyPath } = parseTokenInput();
+const { tokenString, certArg, unresolvedLookup, isLicenseToken, keyPath, mlDsaKeyPath, krlPath } = parseTokenInput();
 
 try {
   if (unresolvedLookup) {
@@ -195,7 +207,8 @@ try {
   if (isLicenseToken) {
     const result = verifyLicense(tokenString, {
       publicKeyPem: keyPath,
-      mlDsaPublicKeyPem: mlDsaKeyPath
+      mlDsaPublicKeyPem: mlDsaKeyPath,
+      krlPath
     });
     if (
       !result.valid ||
@@ -208,8 +221,7 @@ try {
     }
 
     if (IS_JSON) {
-      console.log(JSON.stringify(result, null, 2));
-      process.exit(0);
+      return emitJsonAndExit(result, 0);
     }
 
     const profilesLabel = (result.features && Array.isArray(result.features.allowed_profiles))
@@ -246,8 +258,7 @@ try {
   }
 
   if (IS_JSON) {
-    console.log(JSON.stringify(result, null, 2));
-    process.exit(0);
+    return emitJsonAndExit(result, 0);
   }
 
   console.log("\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1mCryptographic Conformance Certificate Verifier\x1b[0m \x1b[90m(RFC v1.0)\x1b[0m");
@@ -281,12 +292,11 @@ try {
   process.exit(0);
 } catch (err) {
   if (IS_JSON) {
-    console.log(JSON.stringify({
+    return emitJsonAndExit({
       valid: false,
       error: err.message,
       code: err.code || "ERR_VERIFICATION_FAILED"
-    }, null, 2));
-    process.exit(1);
+    }, 1);
   }
 
   const label = isLicenseToken ? "Cryptographic Offline License Verifier" : "Cryptographic Conformance Certificate Verifier";

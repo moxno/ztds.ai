@@ -31,14 +31,6 @@
       let activeModel = 'openai/gpt-4o';
       let searchQuery = '';
 
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
       function computeSanitized(prompt, entities) {
         let sanitized = prompt;
         const tokenMap = {};

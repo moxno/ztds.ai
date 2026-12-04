@@ -37,13 +37,13 @@
       medical: {
         title: "Healthcare / HealthTech",
         regulation: "HIPAA Safe Harbor 45 CFR § 164.514(b)(2)",
-        guidance: "Exclusion of 18 Statutory Health Identifiers & Zero BAA Requirement",
+        guidance: "De-Identification of 18 Statutory Health Identifiers (Subject to Counsel Review)",
         primaryScope: "Patient Electronic Health Records (EHR), clinical diagnostic prompts, and telehealth messaging"
       },
       finance: {
         title: "Financial Services / FinTech",
         regulation: "PCI-DSS v4.0 Requirement 3 & GLBA Safeguards Rule",
-        guidance: "Cryptographic PAN / IBAN Tokenization & SEC Artificial Intelligence Governance Exemption",
+        guidance: "Cryptographic PAN / IBAN Tokenization & GLBA Technical Safe Harbor",
         primaryScope: "Transaction settlement logs, trading algorithm prompts, and KYC client documentation"
       },
       saas: {
@@ -102,7 +102,7 @@
       proposalTitle.textContent = `BrandMeWeb Statement of Work — ${org}`;
       memoTargetOrg.textContent = org;
       memoTargetDomain.textContent = domain;
-      linkOpenCisoMemo.href = `/ciso/memo.html?org=${encodeURIComponent(org)}&domain=${encodeURIComponent(domain)}&profile=${encodeURIComponent(indKey)}`;
+      linkOpenCisoMemo.href = `/ciso/memo/?org=${encodeURIComponent(org)}&domain=${encodeURIComponent(domain)}&profile=${encodeURIComponent(indKey)}`;
 
       // 1. Synthesize Proposal Markdown
       const proposalMd = `# BrandMeWeb Statement of Work & Proposal
@@ -242,13 +242,19 @@ BrandMeWeb: Ilya Sibiryakov, Chief Architect (brandmeweb.com)`;
       window.print();
     });
 
-    // Submit Lead to /api/lead-capture/
-    btnSubmit.addEventListener('click', async () => {
+    // Submit Lead to /api/lead-capture/ (H1/H6 honeypot + speed-trap)
+    const agencyFormLoadedAt = Date.now();
+    const agencyLeadForm = document.getElementById('agencyLeadForm');
+    const submitAgencyLead = async () => {
       const domain = (inputDomain.value || '').trim().toLowerCase();
       const org = (inputCompanyName.value || '').trim();
       const email = (inputEmail.value || '').trim();
       const indKey = selectIndustry.value;
       const notes = (inputNotes.value || '').trim();
+      const hpWebsite = document.getElementById('agencyWebsiteConfirm')?.value || '';
+      const hpFax = document.getElementById('agencyFaxExt')?.value || '';
+      const hpBot = Boolean(document.getElementById('agencyBotCheck')?.checked);
+      const elapsedMs = Math.max(1, Date.now() - agencyFormLoadedAt);
 
       if (!email || !email.includes('@')) {
         feedbackBox.className = 'p-3 rounded-lg text-xs font-mono bg-red-100 text-red-800 border border-red-200 block';
@@ -270,7 +276,11 @@ BrandMeWeb: Ilya Sibiryakov, Chief Architect (brandmeweb.com)`;
             role: 'agency_client',
             source: (new URLSearchParams(window.location.search).get('source')) || 'agency_workbench',
             industryProfile: indKey,
-            notes: `BrandMeWeb Snapshot Audit & Governance Retainer. Org: ${org}, Industry: ${indKey}. Special Notes: ${notes}`
+            notes: `BrandMeWeb Snapshot Audit & Governance Retainer. Org: ${org}, Industry: ${indKey}. Special Notes: ${notes}`,
+            website_url_confirm: hpWebsite,
+            org_fax_ext: hpFax,
+            botcheck: hpBot,
+            elapsed_ms: elapsedMs
           })
         });
 
@@ -313,7 +323,16 @@ BrandMeWeb: Ilya Sibiryakov, Chief Architect (brandmeweb.com)`;
         btnSubmit.disabled = false;
         btnSubmit.textContent = 'Book BrandMeWeb 30-Min Audit →';
       }
-    });
+    };
+
+    if (agencyLeadForm) {
+      agencyLeadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitAgencyLead();
+      });
+    } else if (btnSubmit) {
+      btnSubmit.addEventListener('click', submitAgencyLead);
+    }
 
     // Initial synthesis
     synthesizeArtifacts();

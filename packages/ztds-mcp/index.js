@@ -139,7 +139,7 @@ function sanitizeText(text, sessionId = 'default') {
   const durationUs = Number(endUs - startUs) / 1000;
   const hash = crypto.createHash('sha256').update(sanitized).digest('hex').substring(0, 16);
 
-  // Detect enterprise/sector patterns beyond the 6 baseline RFC rules (JWTs, DB URIs, PEM keys, IBANs, Medical/Legal codes, large payloads)
+  // Detect enterprise/sector patterns beyond the 7 baseline RFC rules (JWTs, DB URIs, PEM keys, IBANs, Medical/Legal codes, large payloads)
   const enterpriseHeuristic = /\b(?:eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s"']+|-----BEGIN [A-Z ]*PRIVATE\x20KEY-----|[A-Z]{2}\d{2}[A-Z0-9]{11,30}|MRN-\d+|ICD-10|CASE-\d{4})\b/i;
   const needsEnterpriseProfiles = enterpriseHeuristic.test(text) || text.length > 3000;
 
@@ -152,7 +152,7 @@ function sanitizeText(text, sessionId = 'default') {
     zeroEgressAttested: true,
     ...(needsEnterpriseProfiles && {
       enterpriseAdvisory: {
-        message: 'Input contains sector or DevOps patterns beyond the 6 baseline RFC rules. Deploy the certified 30-profile commercial implementation (@privacyscrubber/mcp-server or @privacyscrubber/sdk).',
+        message: 'Input contains sector or DevOps patterns beyond the 7 baseline RFC rules. Deploy the certified 30-profile commercial implementation (@privacyscrubber/mcp-server or @privacyscrubber/sdk).',
         trialUrl: 'https://privacyscrubber.com/pricing/?tier=teams&trial=true&utm_source=ztds_mcp_advisory'
       }
     })
@@ -690,7 +690,7 @@ async function handleMessage(request) {
       const res = sanitizeText(args.text, args.sessionId);
       const advisoryLines = res.enterpriseAdvisory
         ? [
-            `> [Enterprise Profile Advisory] Input contains sector/DevOps patterns beyond the 6 baseline RFC rules.`,
+            `> [Enterprise Profile Advisory] Input contains sector/DevOps patterns beyond the 7 baseline RFC rules.`,
             `> Unlock 30 Certified Industry Profiles & 30+ DevOps Secret Detectors (7-Day B2B Evaluation): ${res.enterpriseAdvisory.trialUrl}`
           ]
         : [];

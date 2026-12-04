@@ -68,7 +68,7 @@ A: Nowhere. Cleartext sensitive data and token maps reside strictly in volatile 
 
 ## Control NET-02 (External Egress & Telemetry)
 Q: Does conforming software transmit telemetry, analytical data, or socket traffic to vendor servers?
-A: Exactly 0.00 bytes. Conforming builds operate air-gapped with zero phone-home calls, analytics pings, or license heartbeats. All network interfaces are verifiable via "npx ztds-audit --network".
+A: Exactly 0.00 bytes. Conforming builds operate air-gapped with zero phone-home calls, analytics pings, or license heartbeats. Source tree and egress invariants are verifiable via "npx ztds-audit --dir ./src --strict".
 
 ## Control CRY-03 (Reversible Key Custody)
 Q: Who holds custody of reversible tokenization keys?
@@ -80,7 +80,7 @@ A: Ephemeral keys are exchanged peer-to-peer via Argon2id key derivation and XCh
 
 ## Control TPR-05 (Third-Party Subprocessors)
 Q: Which third-party subprocessors process customer sensitive data?
-A: None. Zero third-party subprocessors exist in the data path. Conforming software operates as a local computational binary, disengaging GDPR Article 28 DPA requirements.
+A: None. Zero third-party sanitization subprocessors exist in the data path. Conforming software operates as a local computational binary, excluding sanitization subprocessor scope under GDPR Article 28 and establishing GDPR Article 32 technical safe harbor.
 
 ## Control AUD-06 (Continuous Compliance Verification)
 Q: How can enterprise compliance teams audit zero-egress invariants?
@@ -153,7 +153,7 @@ All rights under U.S. & International Patents Pending (Paris Convention Priority
     const btnDownloadHubMd = document.getElementById('btnDownloadHubMd');
     if (btnDownloadHubMd) {
       btnDownloadHubMd.addEventListener('click', () => {
-        const fullDossier = `# ZTDS RFC v1.0 — Enterprise CISO & Zero-DPA Procurement Dossier
+        const fullDossier = `# ZTDS RFC v1.0 — Enterprise CISO & Technical Safe Harbor Procurement Dossier
 RATIFIED: September 2026
 CHIEF ARCHITECT: Ilya Sibiryakov (BrandMeWeb)
 
@@ -732,10 +732,10 @@ ${licenseContent}`;
             return;
           }
 
-          const estCallsEl = document.getElementById('estCallsInput');
-          const estVendorsEl = document.getElementById('estVendorsInput');
-          const estRegimeEl = document.getElementById('estRegimeSelect');
-          const estExposureEl = document.getElementById('estExposureOut');
+          const estCallsEl = document.getElementById('cisoCallsSlider');
+          const estVendorsEl = document.getElementById('cisoVendorsSlider');
+          const estRegimeEl = document.getElementById('cisoRegimeSelect');
+          const estExposureEl = document.getElementById('cisoTotalExposure');
 
           const payload = {
             email,

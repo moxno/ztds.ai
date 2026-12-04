@@ -190,7 +190,7 @@ const CARDS = [
       { badge: 'GOLD', code: 'PrivacyScrubber (Web / SDK / MCP)', status: 'PIONEER REF', statusColor: '#10b981' },
       { badge: 'R&D', code: 'BrandMeWeb Digital Engineering', status: 'FOUNDING LAB', statusColor: '#38bdf8' },
       { badge: 'PROD', code: 'LearningCenterUsa.net · PSTN Voice', status: 'VERIFIED', statusColor: '#10b981' },
-      { badge: 'CORE', code: '@ztds/core & ztds Python Engine', status: 'RFC v1.0', statusColor: '#38bdf8' },
+      { badge: 'CORE', code: 'packages/ztds-core & ztds Python Engine', status: 'RFC v1.0', statusColor: '#38bdf8' },
       { badge: 'AUDIT', code: 'Ed25519 Signature & Zero-Egress', status: 'VERIFIED', statusColor: '#a78bfa' }
     ]
   },

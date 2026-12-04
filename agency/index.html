@@ -632,10 +632,18 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           <!-- Generator Form (Left Column) -->
-          <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+          <form id="agencyLeadForm" method="POST" novalidate class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
             <div class="border-b border-slate-200 pb-3">
               <h3 id="1-client-parameters" class="text-base font-bold text-slate-900 scroll-mt-24">1. Client Parameters</h3>
               <p class="text-xs text-slate-500 mt-0.5">Parameters customize deliverables and legal memo citations.</p>
+            </div>
+
+            <div class="hidden" aria-hidden="true">
+              <label for="agencyWebsiteConfirm">Confirm Website URL</label>
+              <input type="text" id="agencyWebsiteConfirm" name="website_url_confirm" value="" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+              <label for="agencyFaxExt">Organization Fax Extension</label>
+              <input type="text" id="agencyFaxExt" name="org_fax_ext" value="" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+              <input type="checkbox" id="agencyBotCheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             </div>
 
             <div class="space-y-4 text-xs">
@@ -653,7 +661,7 @@
                 <label for="selectIndustry" class="block font-bold text-slate-700 uppercase tracking-wider text-xs mb-1">Primary Industry &amp; Regulatory Vertical *</label>
                 <select id="selectIndustry" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-base sm:text-xs text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-medium">
                   <option value="medical" selected>Healthcare / HealthTech (HIPAA Safe Harbor &middot; 45 CFR &sect; 164.514)</option>
-                  <option value="finance">Financial Services / FinTech (PCI-DSS &middot; GLBA &middot; SEC Safe Harbor)</option>
+                  <option value="finance">Financial Services / FinTech (PCI-DSS &middot; GLBA Safeguards)</option>
                   <option value="saas">Enterprise Cloud SaaS (SOC 2 Type II &middot; ISO 27001 CC6.7)</option>
                   <option value="legal">LegalTech / Law Firms (FRE 502 &middot; Work-Product Privilege)</option>
                   <option value="ecommerce">eCommerce &amp; Retail (FTC Safeguards &middot; CCPA / CPRA)</option>
@@ -676,12 +684,12 @@
               <button type="button" id="btnRecalculateProposal" class="btn-navy w-full py-2.5 justify-center text-xs font-bold">
                 Update Deliverables &amp; Artifacts
               </button>
-              <button type="button" id="btnSubmitAgencyLead" class="btn-trust w-full py-2.5 justify-center text-xs font-bold">
+              <button type="submit" id="btnSubmitAgencyLead" class="btn-trust w-full py-2.5 justify-center text-xs font-bold">
                 Book BrandMeWeb 30-Min Audit &rarr;
               </button>
               <div id="leadFeedbackBox" class="hidden p-3 rounded-lg text-xs font-mono"></div>
             </div>
-          </div>
+          </form>
 
           <!-- Proposal Preview & Generated Artifacts (Right Column) -->
           <div class="lg:col-span-7 space-y-6">

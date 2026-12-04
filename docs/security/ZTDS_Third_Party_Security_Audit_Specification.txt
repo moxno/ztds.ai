@@ -40,7 +40,7 @@ The audit encompasses four core architectural tiers of the ZTDS reference implem
 +-----------------------------------------------------------------------------------+
 |                        AUDIT TARGET ARCHITECTURE (SSOT)                           |
 +-----------------------------------------------------------------------------------+
-| COMPONENT 1: In-Memory Tokenizer & Regex Engine (@ztds/core & @privacyscrubber/sdk)|
+| COMPONENT 1: In-Memory Tokenizer & Regex Engine (packages/ztds-core & @privacyscrubber/sdk) |
 | - Regex evaluation engine, entity boundaries, and surrogate token generators.     |
 +-----------------------------------------------------------------------------------+
 | COMPONENT 2: Cryptographic Core & Transport Vault (Ed25519, XChaCha20, Argon2id)  |
@@ -55,7 +55,7 @@ The audit encompasses four core architectural tiers of the ZTDS reference implem
 ```
 
 ### Specific Target Artifacts
-1. **Sanitization Core:** `@ztds/core` and `@privacyscrubber/sdk` runtime parsing loop.
+1. **Sanitization Core:** `packages/ztds-core` and `@privacyscrubber/sdk` runtime parsing loop.
 2. **Cryptographic Engine:** `lib/license-validator.js` and `lib/certificate-manager.js`.
 3. **IDE Integration:** `@privacyscrubber/mcp-server` stdio stream interceptor.
 4. **Audit Tooling:** `bin/ztds-audit.js`, `bin/ztds-verify.js`, and `bin/ztds-agent.js`.
