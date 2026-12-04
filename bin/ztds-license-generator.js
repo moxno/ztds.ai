@@ -28,16 +28,16 @@ Required Options:
   --customer <name>     Customer legal corporate name
 
 Optional Options:
-  --tier <tier>         developer_pro | enterprise_airgapped | global_site (default: enterprise_airgapped)
-  --nodes <number>      Maximum authorized nodes (default: 5)
-  --months <number>     Subscription duration in months (default: 12)
-  --profiles <list>     Allowed profiles: '*' for all, or comma-separated: healthcare,financial (default: '*')
-  --grace <days>        Grace period days past expiration (default: 60)
-  --key <path>          Path to Ed25519 private key PEM (default: keys/ztds_license_private.pem)
-  --pqc                 Mint hybrid post-quantum ZTDS-LIC-v2 token (Ed25519 + ML-DSA-87, FIPS 204)
-  --ml-dsa-key <path>   Path to ML-DSA-87 private key PEM (default: keys/ztds_license_mldsa87_private.pem)
-  --out <path>          Save license token to designated .lic file
-  --help                Show this help message
+  --tier <tier>           eval | developer_pro | teams | sdk | enterprise_airgapped | global_site (default: enterprise_airgapped)
+  --nodes <number>        Maximum authorized nodes (default: 5)
+  --months <number>       Subscription duration in months (default: 12)
+  --profiles <list>       Allowed profiles: '*' for all, or comma-separated: healthcare,financial (default: '*')
+  --grace <days>          Grace period days past expiration (default: 60)
+  --key <path>            Path to Ed25519 private key PEM (default: keys/ztds_license_private.pem for commercial, keys/ztds_eval_license_private.pem for eval)
+  --pqc, --hybrid-pqc     Mint hybrid post-quantum ZTDS-LIC-v2 token (Ed25519 + ML-DSA-87, FIPS 204; Node 24+)
+  --ml-dsa-key <path>     Path to ML-DSA-87 private key PEM (default: keys/ztds_license_mldsa87_private.pem)
+  --out <path>            Save license token to designated .lic file
+  --help                  Show this help message
 ------------------------------------------------------------
 `);
 }
@@ -89,24 +89,29 @@ function parseArgs() {
   return options;
 }
 
-function loadPrivateKey(specifiedPath) {
+function loadPrivateKey(specifiedPath, tier) {
   if (specifiedPath && fs.existsSync(specifiedPath)) {
     return fs.readFileSync(specifiedPath, "utf8");
   }
 
-  if (process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY) {
-    return process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY.replace(/\\n/g, "\n");
+  const isEvalTier = typeof tier === "string" && tier.toLowerCase().includes("eval");
+  if (isEvalTier) {
+    if (process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY) {
+      return process.env.ZTDS_EVAL_LICENSE_PRIVATE_KEY.replace(/\\n/g, "\n");
+    }
+    const evalKeyName = ["ztds", "eval", "license", "private.pem"].join("_");
+    const evalPath = path.join(__dirname, "..", "keys", evalKeyName);
+    if (fs.existsSync(evalPath)) {
+      return fs.readFileSync(evalPath, "utf8");
+    }
+    console.error("Error: Eval private signing key not found.");
+    console.error("Provide a key via --key <path> or set ZTDS_EVAL_LICENSE_PRIVATE_KEY.");
+    process.exit(1);
   }
 
-  const evalKeyName = ["ztds", "eval", "license", "private.pem"].join("_");
-  const evalPath = path.join(__dirname, "..", "keys", evalKeyName);
-  if (fs.existsSync(evalPath)) {
-    return fs.readFileSync(evalPath, "utf8");
-  }
-
-  const legacyEnvKeyName = ["ZTDS", "LICENSE", "PRIVATE", "KEY"].join("_");
-  if (process.env[legacyEnvKeyName]) {
-    return process.env[legacyEnvKeyName].replace(/\\n/g, "\n");
+  const commEnvKeyName = ["ZTDS", "LICENSE", "PRIVATE", "KEY"].join("_");
+  if (process.env[commEnvKeyName]) {
+    return process.env[commEnvKeyName].replace(/\\n/g, "\n");
   }
 
   const defaultKeyName = ["ztds", "license", "private.pem"].join("_");
@@ -115,8 +120,8 @@ function loadPrivateKey(specifiedPath) {
     return fs.readFileSync(defaultPath, "utf8");
   }
 
-  console.error("Error: Private signing key not found.");
-  console.error("Provide a key via --key <path> or set ZTDS_EVAL_LICENSE_PRIVATE_KEY.");
+  console.error("Error: Commercial private signing key not found.");
+  console.error("Provide a key via --key <path> or set ZTDS_LICENSE_PRIVATE_KEY.");
   process.exit(1);
 }
 
@@ -147,7 +152,7 @@ function main() {
     process.exit(1);
   }
 
-  const privateKeyPem = loadPrivateKey(options.keyPath);
+  const privateKeyPem = loadPrivateKey(options.keyPath, options.tier);
   const mlDsaPrivateKeyPem = options.pqc ? loadMlDsaPrivateKey(options.mlDsaKeyPath) : null;
 
   const now = new Date();
@@ -185,13 +190,16 @@ function main() {
 
   const canonicalPayload = canonicalizeJson(payload);
   const canonicalBytes = Buffer.from(JSON.stringify(canonicalPayload), "utf8");
+  const signingBytes = options.pqc
+    ? Buffer.concat([Buffer.from("ZTDS-LIC-v2:", "utf8"), canonicalBytes])
+    : canonicalBytes;
 
   let signatureBuffer;
   let mlDsaSignatureBuffer = null;
   try {
-    signatureBuffer = crypto.sign(null, canonicalBytes, privateKeyPem);
+    signatureBuffer = crypto.sign(null, signingBytes, privateKeyPem);
     if (options.pqc) {
-      mlDsaSignatureBuffer = crypto.sign(null, canonicalBytes, mlDsaPrivateKeyPem);
+      mlDsaSignatureBuffer = crypto.sign(null, signingBytes, mlDsaPrivateKeyPem);
     }
   } catch (err) {
     console.error("Signing failed: " + err.message);

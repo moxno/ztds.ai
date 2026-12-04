@@ -28,7 +28,7 @@ const {
 } = require('../lib/certificate-manager');
 
 // Ensure signing keypair is available for test verification in headless/CI environments
-const keyName = ['ztds', 'license', 'private.pem'].join('_');
+const keyName = ['ztds', 'cert', 'private.pem'].join('_');
 const defaultKeyPath = path.join(__dirname, '..', 'keys', keyName);
 if (!process.env.ZTDS_CERT_PRIVATE_KEY && !fs.existsSync(defaultKeyPath)) {
   const keypair = crypto.generateKeyPairSync('ed25519');
@@ -239,4 +239,88 @@ console.log('--> Test 6: ZTDS-CERT-v2 Hybrid Ed25519 + ML-DSA-87 Mint, Pinned Ro
   console.log(`    [PASS] Hybrid ZTDS-CERT-v2 minted, pinned-root & CLI verified: ${v2Cert.certificate_id}`);
 }
 
-console.log('\n[SUMMARY] ALL 6 CONFORMANCE CERTIFICATE TESTS PASSED WITH 100% SUCCESS.\n');
+// Test 7: v2 -> v1 Downgrade Attack, Payload Domain Guard & Strict expires_at Fail-Closed
+console.log('--> Test 7: v2 -> v1 Downgrade Attack, Payload Domain Guard & Strict expires_at');
+{
+  const { canonicalizeJson, base64urlEncode } = require('../lib/license-validator');
+  const { loadPrivateKey, loadMlDsaPrivateKey } = require('../lib/certificate-manager');
+
+  const v2Cert = mintCertificate({
+    applicant: 'Downgrade Guard Org',
+    product: 'PQC Cert Node',
+    auditHash: 'sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789',
+    hybridPqc: true
+  });
+  const v2Parts = v2Cert.token.split('.');
+
+  // 7a. Stripping segment 4 and renaming ZTDS-CERT-v2 -> ZTDS-CERT-v1 MUST fail closed
+  assert.throws(
+    () => verifyCertificate(`ZTDS-CERT-v1.${v2Parts[1]}.${v2Parts[2]}`),
+    CertificateTamperedError,
+    'Downgrading ZTDS-CERT-v2 -> ZTDS-CERT-v1 must throw CertificateTamperedError'
+  );
+
+  // 7b. Even a v1-signed cert whose payload claims ML-DSA / FIPS 204 or token_version: 2 must fail
+  const certPriv = loadPrivateKey();
+  const certMlDsaPriv = loadMlDsaPrivateKey();
+  const now = new Date();
+  const future = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+  const spoofPayload = {
+    certificate_id: 'ZTDS-CERT-2026-SPOOF-0001',
+    standard: 'ZTDS RFC v1.0',
+    crypto_suite: 'Ed25519+ML-DSA-87 (FIPS 204)',
+    issued_at: now.toISOString(),
+    expires_at: future.toISOString(),
+    subject: { applicant: 'Test', product: 'Test', audit_hash: 'sha256:00' }
+  };
+  const spoofBytes = Buffer.from(JSON.stringify(canonicalizeJson(spoofPayload)), 'utf8');
+  const spoofV1Token = `ZTDS-CERT-v1.${base64urlEncode(spoofBytes)}.${base64urlEncode(crypto.sign(null, spoofBytes, certPriv))}`;
+  assert.throws(
+    () => verifyCertificate(spoofV1Token),
+    CertificateTamperedError,
+    'ZTDS-CERT-v1 claiming ML-DSA / FIPS 204 must be rejected'
+  );
+
+  // 7c. Payload domain guard: license_id in cert or missing certificate_id
+  const licInCertPayload = {
+    certificate_id: 'ZTDS-CERT-2026-CROSS-0001',
+    license_id: 'ZTDS-2026-ENT-9999',
+    expires_at: future.toISOString()
+  };
+  const licInCertBytes = Buffer.from(JSON.stringify(canonicalizeJson(licInCertPayload)), 'utf8');
+  const licInCertToken = `ZTDS-CERT-v1.${base64urlEncode(licInCertBytes)}.${base64urlEncode(crypto.sign(null, licInCertBytes, certPriv))}`;
+  assert.throws(
+    () => verifyCertificate(licInCertToken),
+    CertificateMalformedError,
+    'Certificate verifier must reject payloads containing license_id'
+  );
+
+  // 7d. Strict expires_at fail-closed on v1 and v2
+  for (const badExp of [undefined, null, 'invalid-date']) {
+    const badCertPayload = {
+      certificate_id: 'ZTDS-CERT-2026-NOEXP-0001',
+      standard: 'ZTDS RFC v1.0',
+      issued_at: now.toISOString(),
+      subject: { applicant: 'Test', product: 'Test', audit_hash: 'sha256:00' }
+    };
+    if (badExp !== undefined) badCertPayload.expires_at = badExp;
+    const rawB = Buffer.from(JSON.stringify(canonicalizeJson(badCertPayload)), 'utf8');
+    const v1Bad = `ZTDS-CERT-v1.${base64urlEncode(rawB)}.${base64urlEncode(crypto.sign(null, rawB, certPriv))}`;
+    const v2SignBytes = Buffer.concat([Buffer.from('ZTDS-CERT-v2:', 'utf8'), rawB]);
+    const v2Bad = `ZTDS-CERT-v2.${base64urlEncode(rawB)}.${base64urlEncode(crypto.sign(null, v2SignBytes, certPriv))}.${base64urlEncode(crypto.sign(null, v2SignBytes, certMlDsaPriv))}`;
+    assert.throws(
+      () => verifyCertificate(v1Bad),
+      CertificateMalformedError,
+      `ZTDS-CERT-v1 with invalid expires_at (${String(badExp)}) must fail closed`
+    );
+    assert.throws(
+      () => verifyCertificate(v2Bad),
+      CertificateMalformedError,
+      `ZTDS-CERT-v2 with invalid expires_at (${String(badExp)}) must fail closed`
+    );
+  }
+
+  console.log('    [PASS] v2 -> v1 downgrade rejection, payload domain guard, and strict expires_at verified.');
+}
+
+console.log('\n[SUMMARY] ALL 7 CONFORMANCE CERTIFICATE TESTS PASSED WITH 100% SUCCESS.\n');

@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { version: PKG_VERSION } = require('../package.json');
 const { mintCertificate, verifyCertificate } = require('../lib/certificate-manager');
 
 const ARGS = process.argv.slice(2);
@@ -26,7 +27,7 @@ const TARGET_DIR = TARGET_DIR_IDX !== -1 && ARGS[TARGET_DIR_IDX] ? path.resolve(
 
 // Certificate options
 const WANT_CERT = ARGS.includes('--cert') || ARGS.includes('--generate-cert');
-const HYBRID_PQC = ARGS.includes('--hybrid-pqc');
+const HYBRID_PQC = ARGS.includes('--hybrid-pqc') || ARGS.includes('--pqc');
 const MLDSA_KEY_IDX = ARGS.indexOf('--ml-dsa-key') !== -1 ? ARGS.indexOf('--ml-dsa-key') + 1 : -1;
 const mlDsaKeyPath = (MLDSA_KEY_IDX !== -1 && ARGS[MLDSA_KEY_IDX]) ? ARGS[MLDSA_KEY_IDX] : null;
 const APPLICANT_IDX = ARGS.indexOf('--applicant') !== -1 ? ARGS.indexOf('--applicant') + 1 : -1;
@@ -151,7 +152,7 @@ if (IS_CONFORMANCE) {
 
 if (ARGS.includes('--help') || ARGS.includes('-h')) {
   console.log(`
-ZTDS.ai Codebase & Invariant Auditor (v1.0.0)
+ZTDS.ai Codebase & Invariant Auditor (v${PKG_VERSION})
 The in-memory Zero-Trust standard for AI prompt & RAG pipelines.
 
 Usage:
@@ -163,7 +164,7 @@ Options:
   --crypto-inventory   Inventory classical RSA/ECC asymmetric dependencies (NSA CNSA 2.0 / PQC readiness)
   --json               Output machine-readable JSON format
   --cert               Generate Ed25519-signed Conformance Certificate on pass
-  --hybrid-pqc         Mint hybrid Ed25519 + ML-DSA-87 (ZTDS-CERT-v2, FIPS 204) certificate
+  --hybrid-pqc, --pqc  Mint hybrid Ed25519 + ML-DSA-87 (ZTDS-CERT-v2, FIPS 204; Node 24+) certificate
   --ml-dsa-key <path>  Custom ML-DSA-87 key PEM path for --cert --hybrid-pqc or --verify
   --applicant <name>   Applicant name for certificate issuance
   --product <name>     Product name for certificate issuance

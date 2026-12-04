@@ -763,10 +763,10 @@ console.log('--> Test 10: Certificate Anti-Forgery, Rate-Limit Spoofing, Constan
   const cisoHtml = fs.readFileSync(path.join(ROOT, 'ciso/index.html'), 'utf8');
   const companiesHtml = fs.readFileSync(path.join(ROOT, 'companies/index.html'), 'utf8');
 
-  // 1. No unverified dynamic certificate minting in scan-domain & .pem.example gated by VERCEL_ENV !== production
+  // 1. No unverified dynamic certificate minting in scan-domain & strict cert-only key isolation (no ztds_license_* or .pem.example fallback)
   assert(!scanDomainSrc.includes('mintCertificate('), 'api/scan-domain.js must NEVER mint certificates dynamically for unverified external domains');
   assert(scanDomainSrc.includes("error: 'Restricted redirect target (SSRF Protection)'"), 'api/scan-domain.js must return HTTP 400 on unsafe SSRF redirects');
-  assert(certManagerSrc.includes('process.env.VERCEL_ENV !== "production"'), 'lib/certificate-manager.js must guard .pem.example fallback behind VERCEL_ENV !== "production"');
+  assert(!certManagerSrc.includes('pem.example') && !certManagerSrc.includes('ZTDS_LICENSE_PRIVATE_KEY') && !certManagerSrc.includes('ztds_license_'), 'lib/certificate-manager.js must strictly isolate cert keys from license/.pem.example fallbacks');
 
   // 2. Carbon V4 & V6: constant-time Bearer auth & non-leaky 500 error in api/mint-license.js; HTML escaping in api/lead-capture.js
   assert(mintLicenseSrc.includes('crypto.timingSafeEqual'), 'api/mint-license.js must verify admin Bearer secrets with crypto.timingSafeEqual');

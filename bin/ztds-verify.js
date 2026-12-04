@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 
 /**
- * ZTDS.ai — Cryptographic Conformance Certificate Verifier CLI
+ * ZTDS.ai — Cryptographic Conformance Certificate & Offline License Verifier CLI
  * 
  * Verifies authenticity, integrity, and validity of ZTDS RFC v1.0
- * Conformance Certificates issued by the ZTDS AI Consortium.
+ * Conformance Certificates (ZTDS-CERT-v1 / ZTDS-CERT-v2) and Offline License
+ * Tokens (ZTDS-LIC-v1 / ZTDS-LIC-v2).
  * 
- * Technology: Ed25519 (RFC 8032) / Zero-Telemetry Verification.
+ * Technology: Ed25519 (RFC 8032) & Hybrid ML-DSA-87 (FIPS 204, Node 24+) / Zero-Telemetry.
  * 
  * Usage:
  *   npx ztds-verify ZTDS-CERT-v1.<payload>.<sig>
+ *   npx ztds-verify ZTDS-LIC-v2.<payload>.<ed_sig>.<mldsa_sig>
  *   npx ztds-verify --cert path/to/certificate.cert
+ *   npx ztds-verify --license path/to/license.lic
  *   node bin/ztds-verify.js --json <token_or_file>
  */
 
@@ -18,7 +21,9 @@
 
 const fs = require("fs");
 const path = require("path");
+const { version: PKG_VERSION } = require("../package.json");
 const { verifyCertificate, CertificateError } = require("../lib/certificate-manager");
+const { verifyLicense, LicenseError } = require("../lib/license-validator");
 
 const ARGS = process.argv.slice(2);
 const IS_JSON = ARGS.includes("--json");
@@ -26,19 +31,20 @@ const IS_STRICT = ARGS.includes("--strict");
 
 if (ARGS.includes("--help") || ARGS.includes("-h") || ARGS.length === 0) {
   console.log(`
-ZTDS.ai Conformance Certificate Verifier (v1.1.1)
-Cryptographic Ed25519 (RFC 8032) verification for ZTDS RFC v1.0.
+ZTDS.ai Cryptographic Certificate & License Verifier (v${PKG_VERSION})
+Offline Ed25519 (RFC 8032) & Hybrid ML-DSA-87 (FIPS 204, Node 24+) verification.
 
 Usage:
   npx ztds-verify [options] <token_or_file_or_slug>
 
 Options:
-  --cert <path|token>  Certificate file path, entity slug, domain, or raw token string
-  --key <path>         Custom Ed25519 public key PEM
-  --ml-dsa-key <path>  Custom ML-DSA-87 (FIPS 204) public key PEM for ZTDS-CERT-v2
-  --strict             Enforce strict active conformance (reject expired or grace-window tokens)
-  --json               Output machine-readable JSON verification result
-  -h, --help           Show this help message
+  --cert <path|token>     Certificate file path, entity slug, domain, or raw token string
+  --license <path|token>  Offline license token file path or raw ZTDS-LIC-v1/v2 string
+  --key <path>            Custom Ed25519 public key PEM
+  --ml-dsa-key <path>     Custom ML-DSA-87 (FIPS 204) public key PEM for v2 tokens (requires Node 24+)
+  --strict                Enforce strict active conformance (reject expired or grace-window tokens)
+  --json                  Output machine-readable JSON verification result
+  -h, --help              Show this help message
 
 Specification: https://ztds.ai/standard/
 Registry:      https://ztds.ai/registry/
@@ -126,6 +132,7 @@ function resolveSlugOrDomainToken(rawInput) {
 
 function parseTokenInput() {
   let certArg = null;
+  let forceLicense = false;
   let keyPath = null;
   let mlDsaKeyPath = null;
 
@@ -133,6 +140,9 @@ function parseTokenInput() {
     const arg = ARGS[i];
     if (arg === "--cert" && ARGS[i + 1]) {
       certArg = ARGS[++i];
+    } else if (arg === "--license" && ARGS[i + 1]) {
+      certArg = ARGS[++i];
+      forceLicense = true;
     } else if (arg === "--key" && ARGS[i + 1]) {
       keyPath = ARGS[++i];
     } else if (arg === "--ml-dsa-key" && ARGS[i + 1]) {
@@ -145,7 +155,7 @@ function parseTokenInput() {
   }
 
   if (!certArg) {
-    console.error("Error: Missing certificate token, slug, domain, or file argument.");
+    console.error("Error: Missing certificate or license token, slug, domain, or file argument.");
     process.exit(1);
   }
 
@@ -155,24 +165,71 @@ function parseTokenInput() {
     try {
       tokenString = fs.readFileSync(tokenString, "utf8").trim();
     } catch (e) {
-      console.error(`Error reading certificate file '${certArg}': ${e.message}`);
+      console.error(`Error reading token file '${certArg}': ${e.message}`);
       process.exit(1);
     }
-  } else if (!tokenString.startsWith("ZTDS-CERT-")) {
+  } else if (!forceLicense && !tokenString.startsWith("ZTDS-CERT-") && !tokenString.startsWith("ZTDS-LIC-")) {
     const resolved = resolveSlugOrDomainToken(tokenString);
     if (resolved) {
       tokenString = resolved;
     }
   }
 
-  return { tokenString, keyPath, mlDsaKeyPath };
+  const isLicenseToken = forceLicense || tokenString.startsWith("ZTDS-LIC-");
+  return { tokenString, isLicenseToken, keyPath, mlDsaKeyPath };
 }
 
-const { tokenString, keyPath, mlDsaKeyPath } = parseTokenInput();
+const { tokenString, isLicenseToken, keyPath, mlDsaKeyPath } = parseTokenInput();
 
 try {
+  if (isLicenseToken) {
+    const result = verifyLicense(tokenString, {
+      publicKeyPem: keyPath,
+      mlDsaPublicKeyPem: mlDsaKeyPath
+    });
+    if (
+      !result.valid ||
+      typeof result.expiresAt !== "string" ||
+      !Number.isFinite(Date.parse(result.expiresAt)) ||
+      (IS_STRICT && result.inGracePeriod)
+    ) {
+      const strictErr = new LicenseError("License failed --strict active validity enforcement.", "ERR_STRICT_LICENSE_REJECTED");
+      throw strictErr;
+    }
+
+    if (IS_JSON) {
+      console.log(JSON.stringify(result, null, 2));
+      process.exit(0);
+    }
+
+    const profilesLabel = (result.features && Array.isArray(result.features.allowed_profiles))
+      ? (result.features.allowed_profiles.includes("*") ? "All 30 Regulatory Profiles (*)" : (result.features.allowed_profiles.join(", ") || "Universal PII Baseline"))
+      : "Universal PII Baseline";
+
+    console.log("\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1mCryptographic Offline License Verifier\x1b[0m \x1b[90m(RFC v1.0)\x1b[0m");
+    console.log("\x1b[90m----------------------------------------------------------------------\x1b[0m");
+    console.log(`License ID:     \x1b[1m\x1b[33m${result.licenseId}\x1b[0m`);
+    console.log(`Format:         \x1b[37m${result.format}\x1b[0m`);
+    console.log(`Key Scope:      \x1b[36m${result.key_scope || "commercial"}\x1b[0m`);
+    console.log(`Customer:       \x1b[37m${result.customerName || "Unknown"}\x1b[0m`);
+    console.log(`Tier:           \x1b[36m${result.tier}\x1b[0m`);
+    console.log(`Max Nodes:      \x1b[37m${result.maxNodes}\x1b[0m`);
+    console.log(`Profiles:       \x1b[37m${profilesLabel}\x1b[0m`);
+    console.log(`Validity:       ${result.inGracePeriod ? `\x1b[33mGrace Period (${result.graceDaysRemaining} days remaining)\x1b[0m` : "\x1b[32mActive\x1b[0m"}`);
+    console.log(`Expires At:     \x1b[90m${result.expiresAt}\x1b[0m`);
+    console.log("\x1b[90m----------------------------------------------------------------------\x1b[0m\n");
+    console.log(`\x1b[1m\x1b[32m[PASS] CRYPTOGRAPHIC SIGNATURE VALIDATED (${result.cryptoSuite})\x1b[0m`);
+    console.log("\x1b[90mPayload integrity confirmed: 0 tampering or bit alterations detected.\x1b[0m\n");
+    process.exit(0);
+  }
+
   const result = verifyCertificate(tokenString, { keyPath, mlDsaKeyPath });
-  if (IS_STRICT && (!result.valid || (typeof result.days_remaining === "number" && result.days_remaining <= 0))) {
+  if (
+    !result.valid ||
+    typeof result.expires_at !== "string" ||
+    !Number.isFinite(Date.parse(result.expires_at)) ||
+    (IS_STRICT && (typeof result.days_remaining !== "number" || !Number.isFinite(result.days_remaining) || result.days_remaining <= 0))
+  ) {
     const strictErr = new CertificateError("Certificate failed --strict active validity enforcement.");
     strictErr.code = "ERR_STRICT_CONFORMANCE_REJECTED";
     throw strictErr;
@@ -222,11 +279,13 @@ try {
     process.exit(1);
   }
 
-  console.log("\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1mCryptographic Conformance Certificate Verifier\x1b[0m");
+  const label = isLicenseToken ? "Cryptographic Offline License Verifier" : "Cryptographic Conformance Certificate Verifier";
+  const noun = isLicenseToken ? "LICENSE" : "CERTIFICATE";
+  console.log(`\n\x1b[1m\x1b[36m[ZTDS]\x1b[0m \x1b[1m${label}\x1b[0m`);
   console.log("\x1b[90m----------------------------------------------------------------------\x1b[0m");
-  console.log(`\x1b[1m\x1b[31m[FAIL] CERTIFICATE VERIFICATION REJECTED: ${err.message}\x1b[0m`);
+  console.log(`\x1b[1m\x1b[31m[FAIL] ${noun} VERIFICATION REJECTED: ${err.message}\x1b[0m`);
   console.log(`Error Code: \x1b[33m${err.code || "ERR_VERIFICATION_FAILED"}\x1b[0m\n`);
-  console.log("\x1b[90mThe certificate signature did not match the ZTDS Authority public key,");
-  console.log("or the token format has been corrupted or altered.\x1b[0m\n");
+  console.log("\x1b[90mThe cryptographic signature did not match the ZTDS public key,");
+  console.log("or the token format/expiration is invalid or altered.\x1b[0m\n");
   process.exit(1);
 }

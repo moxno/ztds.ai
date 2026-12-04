@@ -100,6 +100,7 @@ console.log('--> Test 4: npm Tarball Contents Whitelist');
 
   const filePaths = (pkg.files || []).map(f => f.path);
   assert(filePaths.includes('bin/ztds-audit.js'), 'Must include bin/ztds-audit.js');
+  assert(filePaths.includes('conformance/ztds-test-vectors.json'), 'Must include conformance/ztds-test-vectors.json');
   assert(filePaths.includes('README.md'), 'Must include README.md');
   assert(filePaths.includes('LICENSE'), 'Must include LICENSE');
   assert(!filePaths.includes('bin/ztds-license-generator.js'), 'Must NOT include founder license generator');

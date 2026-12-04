@@ -126,7 +126,7 @@ const ORG = {
   }
 };
 
-function pageNode(url, faq) {
+function pageNode(url, faq, dateModified = TS) {
   return {
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
@@ -141,7 +141,7 @@ function pageNode(url, faq) {
     isPartOf: { '@id': 'https://ztds.ai/#website' },
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'main h2'] },
     primaryImageOfPage: { '@type': 'ImageObject', url: OG, width: 1200, height: 630 },
-    dateModified: TS,
+    dateModified,
     publisher: { '@id': 'https://ztds.ai/#organization' }
   };
 }
@@ -157,7 +157,7 @@ function breadcrumbNode(url, crumbs) {
   };
 }
 
-function webPageNode(url, name, description, isHub = false) {
+function webPageNode(url, name, description, isHub = false, dateModified = TS) {
   return {
     '@type': isHub ? ['WebPage', 'CollectionPage'] : 'WebPage',
     '@id': `${url}#webpage`,
@@ -170,19 +170,19 @@ function webPageNode(url, name, description, isHub = false) {
     breadcrumb: { '@id': `${url}#breadcrumb` },
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'main h2'] },
     primaryImageOfPage: { '@type': 'ImageObject', url: OG, width: 1200, height: 630 },
-    dateModified: TS
+    dateModified
   };
 }
 
-function articleNode(url, headline, description) {
+function articleNode(url, headline, description, datePublished = TS, dateModified = TS) {
   return {
     '@type': ['Article', 'TechArticle'],
     '@id': `${url}#article`,
     headline,
     description,
     url,
-    datePublished: TS,
-    dateModified: TS,
+    datePublished,
+    dateModified,
     inLanguage: 'en-US',
     proficiencyLevel: 'Expert',
     author: { '@id': 'https://ztds.ai/#ilya-sibiryakov' },
@@ -319,17 +319,31 @@ for (const pg of PAGES) {
     { name: 'Framework Mappings', url: 'https://ztds.ai/frameworks/' },
     { name: pg.crumb, url }
   ];
+  const pgDatePub = pg.datePublished || TS;
+  const pgDateMod = pg.dateModified || pgDatePub;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [ORG, webPageNode(url, pg.headline, pg.desc, false), articleNode(url, pg.headline, pg.desc), breadcrumbNode(url, crumbs), pageNode(url, pg.faq)]
+    '@graph': [
+      ORG,
+      webPageNode(url, pg.headline, pg.desc, false, pgDateMod),
+      articleNode(url, pg.headline, pg.desc, pgDatePub, pgDateMod),
+      breadcrumbNode(url, crumbs),
+      pageNode(url, pg.faq, pgDateMod)
+    ]
   };
   const siblings = PAGES.filter((p) => p.slug !== pg.slug)
     .map((p) => ({ name: p.crumb, url: `/frameworks/${p.slug}/`, note: p.blurb }));
-  const relatedLinks = [
+  const rawRelatedLinks = [
     ...pg.related,
     { name: 'Framework Mappings Hub', url: '/frameworks/', note: 'All framework mappings in one index.' },
     ...siblings
   ];
+  const seenRelatedUrls = new Set();
+  const relatedLinks = rawRelatedLinks.filter((item) => {
+    if (!item || !item.url || seenRelatedUrls.has(item.url)) return false;
+    seenRelatedUrls.add(item.url);
+    return true;
+  });
 
   const body =
     hero({
@@ -377,9 +391,18 @@ for (const pg of PAGES) {
       url: `https://ztds.ai/frameworks/${p.slug}/`
     }))
   };
+  const hubDatePub = HUB.datePublished || TS;
+  const hubDateMod = HUB.dateModified || TS;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [ORG, webPageNode(url, HUB.headline, HUB.desc, true), articleNode(url, HUB.headline, HUB.desc), itemList, breadcrumbNode(url, crumbs), pageNode(url, HUB.faq)]
+    '@graph': [
+      ORG,
+      webPageNode(url, HUB.headline, HUB.desc, true, hubDateMod),
+      articleNode(url, HUB.headline, HUB.desc, hubDatePub, hubDateMod),
+      itemList,
+      breadcrumbNode(url, crumbs),
+      pageNode(url, HUB.faq, hubDateMod)
+    ]
   };
   const cards = PAGES.map(
     (p) => `<a href="/frameworks/${p.slug}/" class="block rounded-xl border border-slate-200 bg-white p-5 hover:border-emerald-400 hover:shadow-sm transition">

@@ -462,6 +462,8 @@ const PAGES = [
   },
   {
     slug: 'post-quantum-hndl-pre-transit-sanitization',
+    datePublished: '2026-12-03T00:00:00Z',
+    dateModified: '2026-12-03T00:00:00Z',
     crumb: 'Post-Quantum HNDL & Pre-Transit Sanitization',
     tag: 'NSA CNSA 2.0 · NIST PQC',
     blurb: 'Pairs NIST ML-KEM/ML-DSA transport encryption with pre-transit local RAM data elimination to neutralize Harvest Now, Decrypt Later risks on AI prompts.',
@@ -477,7 +479,7 @@ const PAGES = [
       'Cloud DLP proxies do not remove initial wire exposure because raw payloads still cross a network socket to reach the inspection proxy. ZTDS RFC v1.0 complements PQC transport by stripping sensitive identifiers in local volatile memory prior to transmission, paired with SHA-256 receipts and hybrid Ed25519 + ML-DSA-87 token agility.'
     ],
     mapTitle: 'Control Map: HNDL Exposure Paths vs. Transport PQC and ZTDS',
-    mapHeaders: ['Architecture layer', 'HNDL &amp; post-AI risk', 'ZTDS Defense-in-Depth posture'],
+    mapHeaders: ['Architecture layer', 'HNDL & post-AI risk', 'ZTDS Defense-in-Depth posture'],
     mapRows: [
       ['Plain HTTPS LLM prompt', 'Classical TLS sessions captured today can be stored for future decryption; provider logs hold raw PII.', 'High risk without pre-transit masking. Raw identifiers must be tokenized before leaving the host.'],
       ['Cloud DLP / AI gateway proxy', 'Raw PII and secrets still cross the initial WAN hop to the inspection server and enter proxy queues.', 'Residual HNDL and GDPR Art. 28 subprocessor surface remains open on the first network hop.'],
@@ -518,6 +520,7 @@ const PAGES = [
 ];
 
 const HUB = {
+  dateModified: '2026-12-03T00:00:00Z',
   title: 'OWASP LLM02, NIST AI RMF, GDPR & HIPAA Mappings | ZTDS.ai',
   desc: 'Technical control mappings from the ZTDS client-side sanitization standard to OWASP LLM02, NIST AI RMF, EU AI Act Art. 10, GDPR, HIPAA, MCP, and RAG.',
   keywords: 'ZTDS framework mappings, OWASP LLM02, NIST AI RMF, EU AI Act Article 10, GDPR Article 32, HIPAA Safe Harbor, MCP security, RAG privacy',

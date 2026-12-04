@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cryptographic Certificate Validator &mdash; ZTDS.ai</title>
-  <meta name="description" content="Client-side Ed25519 cryptographic certificate validator. Verify ZTDS conformance tokens, 4 invariants, and SHA-256 build receipts in local browser RAM.">
+  <meta name="description" content="Client-side Ed25519 &amp; ML-DSA-87 certificate validator. Verify ZTDS-CERT-v1/v2 tokens, 4 invariants, and SHA-256 digests in local RAM.">
   <link rel="canonical" href="https://ztds.ai/verify/">
   <link rel="alternate" hreflang="en" href="https://ztds.ai/verify/">
   <link rel="alternate" hreflang="x-default" href="https://ztds.ai/verify/">
@@ -26,7 +26,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://ztds.ai/verify/">
   <meta property="og:title" content="Cryptographic Certificate Validator &mdash; ZTDS.ai">
-  <meta property="og:description" content="Client-side Ed25519 cryptographic certificate validator. Verify ZTDS conformance tokens, 4 invariants, and SHA-256 build receipts in local browser RAM.">
+  <meta property="og:description" content="Client-side Ed25519 &amp; ML-DSA-87 certificate validator. Verify ZTDS-CERT-v1/v2 tokens, 4 invariants, and SHA-256 digests in local RAM.">
   <meta property="og:image" content="https://ztds.ai/assets/img/og/og-default.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="Cryptographic Certificate Validator &mdash; ZTDS.ai">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cryptographic Certificate Validator &mdash; ZTDS.ai">
-  <meta name="twitter:description" content="Client-side Ed25519 offline verification engine for ZTDS Conformance Certificates with zero network egress.">
+  <meta name="twitter:description" content="Offline Ed25519 (v1) and Hybrid ML-DSA-87 (v2, Node 24+ CLI) verification engine for ZTDS Conformance Certificates and Licenses.">
   <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-default.png">
   <meta name="twitter:image:alt" content="Cryptographic Certificate Validator &mdash; ZTDS.ai">
 
@@ -52,7 +52,7 @@
       "@id": "https://ztds.ai/verify/#webpage",
       "url": "https://ztds.ai/verify/",
       "name": "Cryptographic Certificate Validator — ZTDS.ai",
-      "description": "Client-side Ed25519 cryptographic certificate validator. Verify ZTDS conformance tokens, 4 invariants, and SHA-256 build receipts in local browser RAM.",
+      "description": "Client-side Ed25519 & ML-DSA-87 certificate validator. Verify ZTDS-CERT-v1/v2 tokens, 4 invariants, and SHA-256 digests in local RAM.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://ztds.ai/#website"
@@ -83,7 +83,7 @@
       "@id": "https://ztds.ai/verify/#app",
       "name": "ZTDS Cryptographic Certificate Validator",
       "url": "https://ztds.ai/verify/",
-      "description": "Offline client-side Ed25519 digital signature and conformance validator for ZTDS certificates.",
+      "description": "Offline Ed25519 (RFC 8032) and hybrid ML-DSA-87 (FIPS 204, Node 24+ CLI) signature and conformance validator for ZTDS certificates.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "All",
       "offers": {
@@ -127,15 +127,15 @@
           "name": "How does the ZTDS Cryptographic Certificate Validator verify conformance tokens offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The validator parses the ZTDS-CERT-v1 token, canonicalizes the JSON payload according to RFC 8785 (JSON Canonicalization Scheme), and verifies the detached Ed25519 signature (RFC 8032) directly in browser volatile RAM using the Web Crypto API (window.crypto.subtle) with zero external server calls."
+            "text": "The validator supports both 3-part ZTDS-CERT-v1 (Ed25519, RFC 8032) and 4-part hybrid ZTDS-CERT-v2 (Ed25519 + ML-DSA-87, NIST FIPS 204) tokens. It canonicalizes the JSON payload under RFC 8785 (JCS) and verifies the Ed25519 signature directly in browser RAM via Web Crypto API with zero network calls; for full dual-signature ML-DSA-87 verification on v2 tokens, run npx ztds-verify on Node 24+."
           }
         },
         {
           "@type": "Question",
-          "name": "What public key is used to authenticate official ZTDS-CERT-v1 certificates?",
+          "name": "What public key is used to authenticate official ZTDS-CERT-v1 and ZTDS-CERT-v2 certificates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All official ZTDS conformance certificates are verified against the consortium SPKI Ed25519 root public key (MCowBQYDK2VwAyEAg3N98ZgL4Uqbu0PmqvG8KN8vUicYkgKfUNVgwlLObr4=), which is published in the open specification and machine-readable llms.txt corpus for independent air-gapped verification."
+            "text": "All official ZTDS conformance certificates are verified against the consortium SPKI Ed25519 root public key (MCowBQYDK2VwAyEAg3N98ZgL4Uqbu0PmqvG8KN8vUicYkgKfUNVgwlLObr4=) and, for hybrid ZTDS-CERT-v2 tokens, the Consortium ML-DSA-87 (FIPS 204) public key verified offline via npx ztds-verify on Node 24+."
           }
         },
         {
@@ -143,7 +143,7 @@
           "name": "Can enterprise procurement teams verify certificates via the command line in CI/CD pipelines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Security engineers and procurement auditors can validate any certificate token or registry slug in air-gapped environments by running npx ztds-verify <token-or-slug> --strict, which exits with code 0 only when the Ed25519 signature and all four invariants are mathematically valid."
+            "text": "Yes. Security engineers and procurement auditors can validate both ZTDS-CERT-v1/v2 conformance certificates and ZTDS-LIC-v1/v2 offline licenses in air-gapped environments by running npx ztds-verify <token-or-slug> --strict (on Node 24+ for hybrid ML-DSA-87 v2 tokens), which exits with code 0 only when all cryptographic signatures and invariants are valid."
           }
         },
         {
@@ -295,6 +295,7 @@
 
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
       <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, AI Act, GDPR)</a>
+      <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Post-Quantum HNDL &amp; CNSA 2.0</a>
       <a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>
       <a href="/ciso/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Shadow AI Governance &amp; CISO Pack</a>
       <a href="/benchmarks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI DLP Latency Benchmarks</a>
@@ -327,19 +328,19 @@
       </nav>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-emerald-400 text-xs font-mono font-semibold mb-2 border border-slate-800 shadow-xs">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Offline Cryptographic Validator &middot; RFC 8032</span>
+        <span>Offline Cryptographic Validator &middot; RFC 8032 &amp; FIPS 204</span>
       </div>
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.14]">
         <span>ZTDS<sup class="text-emerald-700 font-bold text-sm sm:text-lg ml-0.5">&trade;</sup> Conformance Certificate</span>
-        <span class="hero-display-line block text-emerald-700 mt-1 font-extrabold tracking-tight">Offline Ed25519 Signature Validator</span>
+        <span class="hero-display-line block text-emerald-700 mt-1 font-extrabold tracking-tight">Offline Ed25519 &amp; Hybrid PQC Validator</span>
       </h1>
       <p class="hero-lead mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl mx-auto">
-        Verify Ed25519 signatures, RFC v1.0 invariant conformance, and SHA&#8209;256 build digests in browser RAM &mdash; 100% offline with 0.00 bytes egress.
+        Verify 3&#8209;part Ed25519 (ZTDS&#8209;CERT&#8209;v1) and 4&#8209;part hybrid Ed25519 + ML&#8209;DSA&#8209;87 (ZTDS&#8209;CERT&#8209;v2) tokens, RFC v1.0 invariants, and SHA&#8209;256 build digests with 0.00 bytes egress.
       </p>
 
       <!-- Compact Single-Row Trust Telemetry Bar -->
       <div class="mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-xs text-xs font-mono text-slate-600">
-        <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">Algorithm:</span> <strong class="text-slate-900 font-bold">Ed25519 (RFC 8032)</strong></span>
+        <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">Algorithm:</span> <strong class="text-slate-900 font-bold">Ed25519 + ML-DSA-87 (FIPS 204)</strong></span>
         <span class="text-slate-300" aria-hidden="true">&middot;</span>
         <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">Privacy:</span> <strong class="text-emerald-700 font-bold">0.00 Bytes Egress</strong></span>
         <span class="text-slate-300" aria-hidden="true">&middot;</span>
@@ -395,7 +396,7 @@
             <label for="certInput" class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">
               Certificate Token Input
             </label>
-            <span class="text-xs font-mono text-slate-400">ZTDS-CERT-v1</span>
+            <span class="text-xs font-mono text-slate-400">ZTDS-CERT-v1 / v2</span>
           </div>
 
           <!-- Drag & Drop Dropzone Container -->
@@ -423,7 +424,7 @@
               id="certInput"
               rows="4"
               class="w-full bg-transparent p-1 text-base sm:text-xs font-mono text-slate-800 border-0 focus:ring-0 focus:outline-none resize-y leading-relaxed placeholder:text-slate-400"
-              placeholder="Paste 3-part ZTDS certificate token here:&#10;ZTDS-CERT-v1.{payload_b64url}.{sig_b64url}&#10;Or drop a .cert/.json file, or click a Preset Test Token below."
+              placeholder="Paste 3-part ZTDS-CERT-v1 or 4-part hybrid ZTDS-CERT-v2 token here:&#10;ZTDS-CERT-v1.{payload_b64url}.{sig_b64url}&#10;ZTDS-CERT-v2.{payload}.{ed25519_sig}.{mldsa87_sig}&#10;Or drop a .cert/.json file, or click a Preset Test Token below."
               autocorrect="off"
               autocapitalize="none"
               spellcheck="false"
@@ -528,10 +529,15 @@
             Independent CLI Verification
           </div>
           <p class="text-slate-400 mb-3">
-            To verify this certificate inside an air-gapped terminal or automated CI/CD pipeline without opening a web browser:
+            To verify a <code class="text-slate-200">ZTDS-CERT-v1/v2</code> certificate or <code class="text-slate-200">ZTDS-LIC-v1/v2</code> offline license inside an air-gapped terminal or CI/CD pipeline (requires <strong class="text-white">Node 24+</strong> for full ML-DSA-87 FIPS 204 verification on v2 tokens):
           </p>
           <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-xs text-emerald-300 overflow-x-auto select-all">
-            npx ztds-verify &lt;TOKEN_STRING&gt;
+            npx ztds-verify &lt;TOKEN_STRING&gt; --strict
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-800">
+            <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="text-emerald-400 hover:text-emerald-300 font-mono underline underline-offset-2">
+              Read Post-Quantum HNDL &amp; CNSA 2.0 Technical Note &rarr;
+            </a>
           </div>
         </div>
 
@@ -940,9 +946,9 @@
           <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 font-mono font-bold text-sm flex items-center justify-center mb-3">
             02
           </div>
-          <h3 id="rfc-8032-ed25519-signatures" class="text-sm font-bold text-slate-900 mb-1 scroll-mt-24">RFC 8032 Ed25519 Signatures</h3>
+          <h3 id="rfc-8032-ed25519-signatures" class="text-sm font-bold text-slate-900 mb-1 scroll-mt-24">RFC 8032 Ed25519 &amp; FIPS 204 ML-DSA-87 Signatures</h3>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Signatures are computed over the Edwards-curve Digital Signature Algorithm (Ed25519). The 64-byte signature is immune to side-channel timing attacks and cannot be forged without the Consortium master key.
+            v1 tokens carry a 64-byte Ed25519 signature; hybrid v2 tokens add a NIST FIPS 204 ML-DSA-87 post-quantum signature verified offline via <code class="font-mono text-slate-800">npx ztds-verify</code> on Node 24+ (<a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="text-emerald-700 font-semibold underline">CNSA 2.0 HNDL Note</a>).
           </p>
         </div>
 
@@ -974,17 +980,17 @@
               <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 ml-4 font-mono text-xs">&darr;</span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              The validator parses the ZTDS-CERT-v1 token, canonicalizes the JSON payload according to RFC 8785 (JSON Canonicalization Scheme), and verifies the detached Ed25519 signature (RFC 8032) directly in browser volatile RAM using the Web Crypto API (window.crypto.subtle) with zero external server calls.
+              The validator supports both 3-part ZTDS-CERT-v1 (Ed25519, RFC 8032) and 4-part hybrid ZTDS-CERT-v2 (Ed25519 + ML-DSA-87, NIST FIPS 204) tokens. It canonicalizes the JSON payload under RFC 8785 (JCS) and verifies the Ed25519 signature directly in browser RAM via Web Crypto API with zero network calls; for full dual-signature ML-DSA-87 verification on v2 tokens, run npx ztds-verify on Node 24+.
             </div>
           </details>
 
           <details id="faq-what-public-key-is-used-to-authenticate-official" class="group bg-white border border-slate-200 rounded-xl p-5 shadow-xs scroll-mt-24">
             <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base select-none">
-              <span>What public key is used to authenticate official ZTDS-CERT-v1 certificates?</span>
+              <span>What public key is used to authenticate official ZTDS-CERT-v1 and ZTDS-CERT-v2 certificates?</span>
               <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 ml-4 font-mono text-xs">&darr;</span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 break-words">
-              All official ZTDS conformance certificates are verified against the consortium SPKI Ed25519 root public key (MCowBQYDK2VwAyEAg3N98ZgL4Uqbu0PmqvG8KN8vUicYkgKfUNVgwlLObr4=), which is published in the open specification and machine-readable llms.txt corpus for independent air-gapped verification.
+              All official ZTDS conformance certificates are verified against the consortium SPKI Ed25519 root public key (MCowBQYDK2VwAyEAg3N98ZgL4Uqbu0PmqvG8KN8vUicYkgKfUNVgwlLObr4=) and, for hybrid ZTDS-CERT-v2 tokens, the Consortium ML-DSA-87 (FIPS 204) public key verified offline via npx ztds-verify on Node 24+.
             </div>
           </details>
 
@@ -994,7 +1000,7 @@
               <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 ml-4 font-mono text-xs">&darr;</span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              Yes. Security engineers and procurement auditors can validate any certificate token or registry slug in air-gapped environments by running npx ztds-verify <token-or-slug> --strict, which exits with code 0 only when the Ed25519 signature and all four invariants are mathematically valid.
+              Yes. Security engineers and procurement auditors can validate both ZTDS-CERT-v1/v2 conformance certificates and ZTDS-LIC-v1/v2 offline licenses in air-gapped environments by running npx ztds-verify &lt;token-or-slug&gt; --strict (on Node 24+ for hybrid ML-DSA-87 v2 tokens), which exits with code 0 only when all cryptographic signatures and invariants are valid.
             </div>
           </details>
 

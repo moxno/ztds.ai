@@ -253,7 +253,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const resValidity = document.getElementById('resValidity');
       const resProfiles = document.getElementById('resProfiles');
 
-      const LICENSE_SPKI_B64 = 'MCowBQYDK2VwAyEA4aQfaGa+ZbbAGWDjKBblHpO71vEqQaDsUG8FPhtYBJU=';
+      const LICENSE_COMMERCIAL_SPKI_B64 = 'MCowBQYDK2VwAyEAg3N98ZgL4Uqbu0PmqvG8KN8vUicYkgKfUNVgwlLObr4=';
+      const LICENSE_SPKI_B64 = 'MCowBQYDK2VwAyEA4aQfaGa+ZbbAGWDjKBblHpO71vEqQaDsUG8FPhtYBJU='; // Eval root
       const SAMPLE_ENT_TOKEN = 'ZTDS-LIC-v1.eyJjdXN0b21lcl9uYW1lIjoiQWNtZSBHbG9iYWwgSGVhbHRoIiwiZXhwaXJlc19hdCI6IjIwMjgtMDktMTVUMDA6MDA6MDAuMDAwWiIsImZlYXR1cmVzIjp7ImFsbG93ZWRfcHJvZmlsZXMiOlsiKiJdLCJldmlkZW5jZV9iaW5kZXIiOnRydWUsInNwZWNpYWxpemVkX3Byb2ZpbGVzIjp0cnVlLCJ1bml2ZXJzYWxfcGlpIjp0cnVlfSwiZ3JhY2VfcGVyaW9kX2RheXMiOjYwLCJpc3N1ZWRfYXQiOiIyMDI2LTA5LTE1VDAwOjAwOjAwLjAwMFoiLCJsaWNlbnNlX2lkIjoiWlREUy0yMDI2LUVOVC0wMDAxIiwibWF4X25vZGVzIjo1LCJ0aWVyIjoiZW50ZXJwcmlzZV9haXJnYXBwZWQifQ.pYZlq_Vn0B6DPHord9GUiocE5sPzuVkw6yI6vqskXVHr43qrujJREaBsa2VusgX1CyGzVoM4eYWDprM5VCVTBA';
       const SAMPLE_DEV_TOKEN = 'ZTDS-LIC-v1.eyJjdXN0b21lcl9uYW1lIjoiU3RhcnR1cCBBSSBMYWJzIiwiZXhwaXJlc19hdCI6IjIwMjgtMDktMTZUMDA6MDA6MDAuMDAwWiIsImZlYXR1cmVzIjp7ImFsbG93ZWRfcHJvZmlsZXMiOlsidW5pdmVyc2FsIl0sInNwZWNpYWxpemVkX3Byb2ZpbGVzIjpmYWxzZSwidW5pdmVyc2FsX3BpaSI6dHJ1ZX0sImdyYWNlX3BlcmlvZF9kYXlzIjowLCJpc3N1ZWRfYXQiOiIyMDI2LTA5LTE2VDAwOjAwOjAwLjAwMFoiLCJsaWNlbnNlX2lkIjoiWlREUy0yMDI2LUVWQUwtMDAwMiIsIm1heF9ub2RlcyI6MiwidGllciI6ImRldmVsb3Blcl9ldmFsIn0.jpkhNbUz8O917wM5ofoC6XVfnPrHmr_AWF9JK8hx6ihUe8gCX-7NcoH6DFC1YUP-3WhD8pppXXX8iUUqmoEdDw';
 
@@ -304,13 +305,57 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           const payloadJson = new TextDecoder().decode(payloadBytes);
           const payload = JSON.parse(payloadJson);
-          const canonicalBytes = new TextEncoder().encode(JSON.stringify(canonicalizeJsonBrowser(payload)));
+
+          // Payload domain guard & v2 -> v1 downgrade protection
+          if (!payload || typeof payload !== 'object' || Array.isArray(payload) || typeof payload.license_id !== 'string' || !payload.license_id || payload.certificate_id) {
+            licenseResultContainer.classList.remove('hidden');
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+            licenseStatusBadge.textContent = 'FAIL: INVALID LICENSE PAYLOAD DOMAIN (EXPECTED license_id)';
+            resLicenseId.textContent = 'INVALID';
+            resCustomer.textContent = 'REJECTED';
+            resTier.textContent = 'UNAUTHORIZED';
+            resMaxNodes.textContent = '0';
+            resValidity.textContent = 'License payload must include license_id and must not contain certificate_id';
+            resProfiles.textContent = 'None';
+            licenseVerifyMetric.textContent = 'Verification Latency: < 0.05 ms';
+            return;
+          }
+
+          const suiteStr = typeof payload.crypto_suite === 'string' ? payload.crypto_suite.toUpperCase() : '';
+          if (isV1 && (suiteStr.includes('ML-DSA') || suiteStr.includes('FIPS 204') || payload.token_version === 2)) {
+            licenseResultContainer.classList.remove('hidden');
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+            licenseStatusBadge.textContent = 'FAIL: DOWNGRADE REJECTED (v1 CANNOT CARRY ML-DSA / v2 METADATA)';
+            resLicenseId.textContent = 'REJECTED';
+            resCustomer.textContent = 'DOWNGRADE_BLOCKED';
+            resTier.textContent = 'UNAUTHORIZED';
+            resMaxNodes.textContent = '0';
+            resValidity.textContent = 'v2 -> v1 downgrade protection triggered';
+            resProfiles.textContent = 'None';
+            licenseVerifyMetric.textContent = 'Verification Latency: < 0.05 ms';
+            return;
+          }
+
+          const canonicalJson = JSON.stringify(canonicalizeJsonBrowser(payload));
+          const signingBytes = new TextEncoder().encode(isV2 ? ('ZTDS-LIC-v2:' + canonicalJson) : canonicalJson);
 
           let sigValid = false;
+          let keyScope = null;
           if (window.crypto && window.crypto.subtle) {
-            const spkiBytes = base64UrlToBytes(LICENSE_SPKI_B64);
-            const pubKey = await window.crypto.subtle.importKey('spki', spkiBytes.buffer, { name: 'Ed25519' }, false, ['verify']);
-            sigValid = await window.crypto.subtle.verify('Ed25519', pubKey, sigBytes.buffer, canonicalBytes.buffer);
+            const spkiCandidates = [
+              { scope: 'commercial', b64: LICENSE_COMMERCIAL_SPKI_B64 },
+              { scope: 'eval', b64: LICENSE_SPKI_B64 }
+            ];
+            for (const cand of spkiCandidates) {
+              const spkiBytes = base64UrlToBytes(cand.b64);
+              const pubKey = await window.crypto.subtle.importKey('spki', spkiBytes.buffer, { name: 'Ed25519' }, false, ['verify']);
+              const ok = await window.crypto.subtle.verify('Ed25519', pubKey, sigBytes.buffer, signingBytes.buffer);
+              if (ok) {
+                sigValid = true;
+                keyScope = cand.scope;
+                break;
+              }
+            }
           }
 
           const t1 = performance.now();
@@ -330,26 +375,43 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
           }
 
-          const expMs = payload.expires_at ? Date.parse(payload.expires_at) : 0;
-          const graceMs = ((payload.grace_period_days || 0) * 86400000);
-          if (expMs && Date.now() > expMs + graceMs) {
-            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
-            licenseStatusBadge.textContent = 'FAIL: LICENSE EXPIRED PAST GRACE WINDOW';
-          } else if (isV2) {
-            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
-            licenseStatusBadge.textContent = 'PARTIAL (BROWSER): ED25519 VALID - RUN NODE 24+ SDK/CLI TO VERIFY ML-DSA-87 SIGNATURE';
-          } else {
-            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-            licenseStatusBadge.textContent = 'PASS: VALID ED25519 CRYPTOGRAPHIC SIGNATURE';
+          // Strict fail-closed expires_at validation
+          if (typeof payload.expires_at !== 'string' || !Number.isFinite(Date.parse(payload.expires_at))) {
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+            licenseStatusBadge.textContent = 'FAIL: MISSING OR INVALID EXPIRES_AT TIMESTAMP';
+            resLicenseId.textContent = payload.license_id || 'INVALID';
+            resCustomer.textContent = 'REJECTED';
+            resTier.textContent = 'UNAUTHORIZED';
+            resMaxNodes.textContent = '0';
+            resValidity.textContent = 'Missing or unparseable expires_at timestamp (fail-closed)';
+            resProfiles.textContent = 'None';
+            licenseVerifyMetric.textContent = `Verification Latency: ${latencyUs} μs (WebCrypto Ed25519 · key_scope: ${keyScope})`;
+            return;
           }
 
-          resLicenseId.textContent = payload.license_id || 'ZTDS-CUSTOM';
+          const expMs = Date.parse(payload.expires_at);
+          const parsedGrace = Number(payload.grace_period_days);
+          const graceDays = Number.isFinite(parsedGrace) && parsedGrace >= 0 ? parsedGrace : 0;
+          const graceMs = graceDays * 86400000;
+          const scopeLabel = keyScope === 'commercial' ? 'COMMERCIAL' : 'EVAL';
+          if (Date.now() > expMs + graceMs) {
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            licenseStatusBadge.textContent = `FAIL: LICENSE EXPIRED PAST GRACE WINDOW (key_scope: ${keyScope})`;
+          } else if (isV2) {
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            licenseStatusBadge.textContent = `PARTIAL (BROWSER · ${scopeLabel}): ED25519 VALID — RUN npx ztds-verify ON NODE 24+ TO VERIFY ML-DSA-87`;
+          } else {
+            licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            licenseStatusBadge.textContent = `PASS: VALID ED25519 CRYPTOGRAPHIC SIGNATURE (key_scope: ${keyScope})`;
+          }
+
+          resLicenseId.textContent = payload.license_id;
           resCustomer.textContent = payload.customer_name || 'Enterprise Customer';
-          resTier.textContent = (payload.tier || 'standard').toUpperCase();
+          resTier.textContent = `${(payload.tier || 'standard').toUpperCase()} (${scopeLabel})`;
           resMaxNodes.textContent = `${payload.max_nodes || 1} Microservice Nodes`;
 
-          const expDate = payload.expires_at ? payload.expires_at.split('T')[0] : 'PERPETUAL';
-          resValidity.textContent = `Valid through ${expDate} · ${payload.grace_period_days ?? 0}-day Grace Window`;
+          const expDate = payload.expires_at.split('T')[0];
+          resValidity.textContent = `Valid through ${expDate} · ${graceDays}-day Grace Window`;
 
           if (payload.features && payload.features.specialized_profiles) {
             resProfiles.textContent = 'Wildcard [*] · All 30 Regulatory Profiles (HIPAA, PCI-DSS, Legal, Telecom, Energy)';
@@ -357,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
             resProfiles.textContent = 'Universal PII Baseline (14-Day Eval / Standard)';
           }
 
-          licenseVerifyMetric.textContent = `Verification Latency: ${latencyUs} μs (WebCrypto Ed25519)`;
+          licenseVerifyMetric.textContent = `Verification Latency: ${latencyUs} μs (WebCrypto Ed25519 · key_scope: ${keyScope})`;
         } catch (err) {
           licenseResultContainer.classList.remove('hidden');
           licenseStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';

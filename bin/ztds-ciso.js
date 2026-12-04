@@ -119,7 +119,7 @@ By executing sanitization strictly inside client volatile RAM prior to network s
 
 ## 4. Institutional Authority & Intellectual Property Anchors
 
-* **IETF Standards Track:** Published under Internet-Draft \`draft-sibiryakov-ztds-protocol-02\` (RFC 8785 Canonical JSON, RFC 8032 Ed25519 Signatures, and NIST FIPS 204 ML-DSA-87 CNSA 2.0 hybrid agility).  
+* **IETF Standards Track:** Published under Internet-Draft \`draft-sibiryakov-ztds-protocol-02\` (RFC 8785 Canonical JSON & RFC 8032 Ed25519 Signatures). Post-quantum NIST FIPS 204 ML-DSA-87 CNSA 2.0 hybrid agility is specified in the **ZTDS Post-Quantum HNDL & Crypto-Agility Technical Note** (\`ZTDS-TN-2026-PQC-01\`, https://ztds.ai/frameworks/post-quantum-hndl-pre-transit-sanitization/).  
   *Live Datatracker:* https://datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol/ | *Text Mirror:* https://ztds.ai/docs/ietf/draft-sibiryakov-ztds-protocol-02.txt
 * **Patent Status:** U.S. & International Patents Pending (Paris Convention & 35 U.S.C. § 119 Priority). Full claims tree and priority dossier provided to authorized institutional counterparties under mutual NDA.
 * **WIPO International Trademark:** ILPO Order **#182655957** (Nice Classes 9 & 42, Madrid System Form MM2).  

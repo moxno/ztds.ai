@@ -132,6 +132,7 @@ function getMobileDrawerHtml(relPath) {
 
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
       ${dLink('/frameworks/', 'Framework Mappings (OWASP, AI Act, GDPR)', 'frameworks-root')}
+      ${dLink('/frameworks/post-quantum-hndl-pre-transit-sanitization/', 'Post-Quantum HNDL &amp; CNSA 2.0', 'frameworks/post-quantum-hndl-pre-transit-sanitization/')}
       ${dLink('/compliance/', 'GDPR, HIPAA &amp; NIST Matrix', 'compliance/')}
       ${dLink('/ciso/', 'Shadow AI Governance &amp; CISO Pack', 'ciso/')}
       ${dLink('/benchmarks/', 'AI DLP Latency Benchmarks', 'benchmarks/')}

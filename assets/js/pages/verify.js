@@ -311,9 +311,19 @@
           throw new Error("Failed to decode token payload or signature: " + err.message);
         }
 
-        // Canonicalize payload for byte-exact verification
+        // Payload domain guard & v2 -> v1 downgrade protection
+        if (!payload || typeof payload !== "object" || Array.isArray(payload) || typeof payload.certificate_id !== "string" || !payload.certificate_id || payload.license_id) {
+          throw new Error("Certificate payload must include certificate_id and must not contain license_id.");
+        }
+        const suiteStr = typeof payload.crypto_suite === "string" ? payload.crypto_suite.toUpperCase() : "";
+        if (isV1 && (suiteStr.includes("ML-DSA") || suiteStr.includes("FIPS 204") || payload.token_version === 2)) {
+          throw new Error("Downgrade rejected: ZTDS-CERT-v1 cannot carry ML-DSA / FIPS 204 or token_version 2 metadata.");
+        }
+
+        // Canonicalize payload for byte-exact verification (v2 uses domain-separated prefix)
         const canonical = canonicalizeJson(payload);
-        const canonicalBytes = new TextEncoder().encode(JSON.stringify(canonical));
+        const canonicalJson = JSON.stringify(canonical);
+        const signingBytes = new TextEncoder().encode(isV2 ? ("ZTDS-CERT-v2:" + canonicalJson) : canonicalJson);
 
         // Import Public SPKI Key via Web Crypto
         let isSignatureValid = false;
@@ -331,14 +341,18 @@
             { name: "Ed25519" },
             cryptoKey,
             signatureBytes,
-            canonicalBytes
+            signingBytes
           );
         } catch (cryptoErr) {
           throw new Error("SubtleCrypto Ed25519 execution error: " + cryptoErr.message);
         }
 
+        if (typeof payload.expires_at !== "string" || !Number.isFinite(Date.parse(payload.expires_at))) {
+          throw new Error("Certificate payload is missing a valid ISO-8601 expires_at timestamp.");
+        }
+
         const now = new Date();
-        const expiresAt = new Date(payload.expires_at);
+        const expiresAt = new Date(Date.parse(payload.expires_at));
         const isExpired = now > expiresAt;
         const daysRemaining = Math.max(0, Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24)));
 
@@ -665,12 +679,18 @@
       btnCopyReport.addEventListener("click", () => {
         if (!currentVerificationResult) return;
         const res = currentVerificationResult;
+        const statusLabel = res.valid
+          ? "AUTHENTIC & VALID"
+          : (res.hybridPendingCli
+              ? "PARTIAL — ED25519 VALID (RUN CLI ON NODE 24+ FOR ML-DSA-87)"
+              : (res.isExpired ? "EXPIRED" : "TAMPERED / INVALID"));
         const report = [
           "===========================================================",
           "ZTDS.AI CRYPTOGRAPHIC CONFORMANCE VERIFICATION REPORT",
           "===========================================================",
           `Certificate ID:   ${res.payload.certificate_id}`,
-          `Status:           ${res.valid ? "AUTHENTIC & VALID" : (res.isExpired ? "EXPIRED" : "TAMPERED / INVALID")}`,
+          `Format:           ${res.format || "ZTDS-CERT-v1"}`,
+          `Status:           ${statusLabel}`,
           `Applicant:        ${res.payload.subject?.applicant}`,
           `Product:          ${res.payload.subject?.product}`,
           `Conformance Level:${res.payload.level}`,
@@ -678,6 +698,7 @@
           `Issued Timestamp: ${res.payload.issued_at}`,
           `Expires At:       ${res.payload.expires_at} (${res.daysRemaining} days remaining)`,
           `RFC 8032 Sig:    ${res.signatureValid ? "VALID" : "INVALID"}`,
+          ...(res.format === "ZTDS-CERT-v2" ? [`ML-DSA-87 (FIPS 204): ${res.hybridPendingCli ? "PENDING CLI (Run: npx ztds-verify on Node 24+)" : "NOT VERIFIED IN BROWSER"}`] : []),
           "-----------------------------------------------------------",
           "Four Foundational Invariants:",
           "  [x] Invariant 1: Zero External Egress Prior to Sanitization",
@@ -949,7 +970,7 @@
             }
             if (elTier) elTier.textContent = "Registry Lookup";
             if (elName) elName.textContent = `Entity "${targetSlug}" Not Found in Verified Ledger`;
-            if (elDesc) elDesc.textContent = "No active cryptographic conformance record matches this identifier. Browse the official Verified Registry or paste a 3-part ZTDS-CERT-v1 token below to verify offline.";
+            if (elDesc) elDesc.textContent = "No active cryptographic conformance record matches this identifier. Browse the official Verified Registry or paste a 3-part ZTDS-CERT-v1 or 4-part hybrid ZTDS-CERT-v2 token below to verify offline.";
             if (btnPdf) btnPdf.classList.add("hidden");
             if (elLink) {
               elLink.href = "/registry/";

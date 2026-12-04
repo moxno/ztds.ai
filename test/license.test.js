@@ -38,8 +38,9 @@ function mintTestToken(payload, privateKeyPem) {
 
 function mintTestHybridV2Token(payload, ed25519PrivateKeyPem, mlDsaPrivateKeyPem) {
   const canonicalBytes = Buffer.from(JSON.stringify(canonicalizeJson(payload)), "utf8");
-  const edSig = crypto.sign(null, canonicalBytes, ed25519PrivateKeyPem);
-  const pqSig = crypto.sign(null, canonicalBytes, mlDsaPrivateKeyPem);
+  const signingBytes = Buffer.concat([Buffer.from("ZTDS-LIC-v2:", "utf8"), canonicalBytes]);
+  const edSig = crypto.sign(null, signingBytes, ed25519PrivateKeyPem);
+  const pqSig = crypto.sign(null, signingBytes, mlDsaPrivateKeyPem);
   return `ZTDS-LIC-v2.${base64urlEncode(canonicalBytes)}.${base64urlEncode(edSig)}.${base64urlEncode(pqSig)}`;
 }
 
@@ -279,9 +280,109 @@ async function runTests() {
   );
   console.log("    [PASS] ZTDS-LIC-v2 hybrid Ed25519 + ML-DSA-87 verification and dual tamper rejection verified.");
 
+  // Test 9: v2 -> v1 Downgrade Attack & Payload Domain Guard
+  console.log("--> Test 9: v2 -> v1 Downgrade Attack & Payload Domain Guard");
+  const v2PayloadWithSuite = {
+    ...entPayload,
+    crypto_suite: "Ed25519+ML-DSA-87 (FIPS 204 / CNSA 2.0)"
+  };
+  const v2WithSuiteToken = mintTestHybridV2Token(v2PayloadWithSuite, privateKeyPem, mlDsaPrivPem);
+  const v2SuiteParts = v2WithSuiteToken.split(".");
+  // Strip ML-DSA-87 segment and rename prefix to ZTDS-LIC-v1
+  const downgradedV1Token = `ZTDS-LIC-v1.${v2SuiteParts[1]}.${v2SuiteParts[2]}`;
+  assert.throws(
+    () => verifyLicense(downgradedV1Token, { publicKeyPem }),
+    LicenseTamperedError,
+    "Downgrading ZTDS-LIC-v2 -> ZTDS-LIC-v1 must fail closed"
+  );
+  // Even without crypto_suite in payload, domain-separated v2 signature cannot verify as v1
+  const downgradedBareV1 = `ZTDS-LIC-v1.${v2Parts[1]}.${v2Parts[2]}`;
+  assert.throws(
+    () => verifyLicense(downgradedBareV1, { publicKeyPem }),
+    LicenseTamperedError,
+    "Domain separation must prevent v2 Ed25519 signature from verifying under v1"
+  );
+  // Re-signed v1 carrying ML-DSA / token_version: 2 must also be rejected
+  const maliciousV1 = mintTestToken({ ...entPayload, token_version: 2 }, privateKeyPem);
+  assert.throws(
+    () => verifyLicense(maliciousV1, { publicKeyPem }),
+    LicenseTamperedError,
+    "ZTDS-LIC-v1 carrying token_version: 2 must be rejected"
+  );
+  // Payload domain guard: certificate_id rejected in license verifier
+  const certLikePayloadToken = mintTestToken({
+    license_id: "ZTDS-2026-ENT-0001",
+    certificate_id: "ZTDS-CERT-2026-FAKE",
+    expires_at: future.toISOString()
+  }, privateKeyPem);
+  assert.throws(
+    () => verifyLicense(certLikePayloadToken, { publicKeyPem }),
+    LicenseMalformedError,
+    "License verifier must reject payloads containing certificate_id"
+  );
+  console.log("    [PASS] v2 -> v1 downgrade attacks and payload domain cross-use rejected.");
+
+  // Test 10: Commercial vs Eval Key Scope, Strict expires_at, & CLI License Verification
+  console.log("--> Test 10: Commercial/Eval Key Scope, Strict expires_at & ztds-verify CLI");
+  // Strict expires_at fail-closed on v1 and v2
+  for (const badExpiry of [undefined, null, 1234567890, "not-an-iso-date", ""]) {
+    const badPayload = { ...entPayload };
+    if (badExpiry === undefined) {
+      delete badPayload.expires_at;
+    } else {
+      badPayload.expires_at = badExpiry;
+    }
+    const badV1 = mintTestToken(badPayload, privateKeyPem);
+    const badV2 = mintTestHybridV2Token(badPayload, privateKeyPem, mlDsaPrivPem);
+    assert.throws(
+      () => verifyLicense(badV1, { publicKeyPem }),
+      LicenseMalformedError,
+      `ZTDS-LIC-v1 with invalid expires_at (${String(badExpiry)}) must fail closed`
+    );
+    assert.throws(
+      () => verifyLicense(badV2, { publicKeyPem, mlDsaPublicKeyPem: mlDsaPubPem }),
+      LicenseMalformedError,
+      `ZTDS-LIC-v2 with invalid expires_at (${String(badExpiry)}) must fail closed`
+    );
+  }
+
+  // Commercial vs Eval auto-detection without explicit options.publicKeyPem
+  const commPrivPath = path.join(__dirname, "../keys/ztds_license_private.pem");
+  if (fs.existsSync(commPrivPath) && fs.existsSync(privPath)) {
+    const { execSync } = require("child_process");
+    const commPrivPem = fs.readFileSync(commPrivPath, "utf8");
+    const commV2 = mintTestHybridV2Token({ ...v2PayloadWithSuite, tier: "enterprise_airgapped" }, commPrivPem, mlDsaPrivPem);
+    const commRes = verifyLicense(commV2);
+    assert.strictEqual(commRes.valid, true);
+    assert.strictEqual(commRes.key_scope, "commercial");
+
+    const evalV1 = mintTestToken({ ...devPayload, tier: "developer_eval" }, privateKeyPem);
+    const evalRes = verifyLicense(evalV1);
+    assert.strictEqual(evalRes.valid, true);
+    assert.strictEqual(evalRes.key_scope, "eval");
+
+    // Verify ztds-verify CLI supports ZTDS-LIC-v2 in JSON mode
+    const cliOut = execSync(`node bin/ztds-verify.js --json "${commV2}"`, { cwd: path.join(__dirname, ".."), encoding: "utf8" });
+    const cliJson = JSON.parse(cliOut);
+    assert.strictEqual(cliJson.valid, true);
+    assert.strictEqual(cliJson.format, "ZTDS-LIC-v2");
+    assert.strictEqual(cliJson.key_scope, "commercial");
+
+    // Verify --strict rejects grace-period license via CLI
+    const graceComm = mintTestToken({ ...entPayload, expires_at: pastDate.toISOString(), grace_period_days: 60 }, commPrivPem);
+    let strictGraceFailed = false;
+    try {
+      execSync(`node bin/ztds-verify.js --strict --json "${graceComm}"`, { cwd: path.join(__dirname, ".."), encoding: "utf8" });
+    } catch (_) {
+      strictGraceFailed = true;
+    }
+    assert.strictEqual(strictGraceFailed, true, "ztds-verify --strict must reject grace-period license");
+  }
+  console.log("    [PASS] Commercial/eval key_scope, strict expires_at fail-closed, and CLI license verification passed.");
+
   // Summary
   console.log("------------------------------------------------------------");
-  console.log("[SUMMARY] ALL 8 TESTS PASSED WITH 100% INVARIANT CONFORMANCE.");
+  console.log("[SUMMARY] ALL 10 TESTS PASSED WITH 100% INVARIANT CONFORMANCE.");
 }
 
 runTests().catch(err => {
