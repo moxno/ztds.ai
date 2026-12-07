@@ -314,6 +314,7 @@ console.log('--> Test 7: Schema.org Strict Type Guard, Article AI Discoverabilit
       const items = data['@graph'] || [data];
       for (const node of items) {
         const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+        assert(!types.includes('Product'), `Non-commerce standard page ${rel} must not emit Schema.org Product (triggers bogus Google Merchant listings warnings)`);
         if (types.includes('TechArticle') || types.includes('ScholarlyArticle')) {
           assert(types.includes('Article'), `TechArticle/ScholarlyArticle in ${rel} must include "Article" in @type array for AI Discoverability`);
         }

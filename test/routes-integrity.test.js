@@ -370,6 +370,17 @@ for (const relPath of prodPages) {
   const diskRel = ogImgUrl.replace('https://ztds.ai/', '');
   assert(fs.existsSync(path.join(rootDir, diskRel)), `Missing physical OG PNG file: ${diskRel}`);
   assert(fs.existsSync(path.join(rootDir, 'public', diskRel)), `Missing public mirror OG PNG file: public/${diskRel}`);
+
+  // Verify every ztds.ai/assets/* image/file referenced inside JSON-LD exists on disk (prevents GSC 404 crawl drain)
+  const ldBlocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const blk of ldBlocks) {
+    const ldAssets = [...blk[1].matchAll(/https:\/\/ztds\.ai\/(assets\/[^\s"'<>)]+)/g)];
+    for (const m of ldAssets) {
+      const ldRel = m[1].split('?')[0];
+      assert(fs.existsSync(path.join(rootDir, ldRel)), `Broken JSON-LD asset URL in ${relPath}: https://ztds.ai/${ldRel}`);
+      assert(fs.existsSync(path.join(rootDir, 'public', ldRel)), `Missing public mirror for JSON-LD asset in ${relPath}: public/${ldRel}`);
+    }
+  }
 }
 console.log(`    [PASS] All ${prodPages.length} production routes use verified 1200x630 raster PNG Open Graph & Twitter cards.`);
 
