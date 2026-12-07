@@ -292,7 +292,7 @@
       <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI Agent Credential Hygiene</a>
 
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
-      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, AI Act, GDPR)</a>
+      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">Framework Mappings (OWASP, AI Act, GDPR)</a>
       <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Post-Quantum HNDL &amp; CNSA 2.0</a>
       <a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>
       <a href="/ciso/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Shadow AI Governance &amp; CISO Pack</a>
@@ -368,40 +368,6 @@
     </section>
     <section class="py-7 sm:py-9 border-b border-slate-200 bg-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="eighteen-safe-harbor-identifiers" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Complete 18 HIPAA Safe Harbor Identifiers (45 CFR 164.514(b)(2))</h2>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-          Before submitting clinical summaries, discharge notes, or prior-authorization drafts to an external LLM, local RAM sanitization must remove or normalize every applicable statutory identifier listed under 45 CFR 164.514(b)(2)(i):
-        </p>
-        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white mb-5" tabindex="0" role="region" aria-labelledby="hipaa-18-identifiers-caption">
-          <table class="ztds-scroll-table w-full">
-            <caption id="hipaa-18-identifiers-caption" class="ztds-sr-only">Complete 18 HIPAA Safe Harbor statutory identifiers and local pre-egress handling rules</caption>
-            <thead class="bg-slate-50">
-              <tr>
-                <th scope="col" class="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-slate-600">#</th>
-                <th scope="col" class="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-slate-600">Statutory Category</th>
-                <th scope="col" class="px-4 py-3 text-left text-xs font-mono uppercase tracking-wider text-slate-600">Pre-Egress Local RAM Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-2.5 text-left text-xs font-mono text-slate-600">1&ndash;3</th><td class="px-4 py-2.5 text-sm text-slate-800">Names; Geographic subdivisions smaller than a State (ZIP kept only to initial 3 digits when Census unit &gt;20,000, otherwise 000); Dates directly related to an individual (except year; ages &gt;89 aggregated to 90+).</td><td class="px-4 py-2.5 text-sm text-slate-700">Replace names with session surrogates (<code class="font-mono">[NAME_1]</code>), strip street/city/sub-threshold ZIPs, generalize dates to year or <code class="font-mono">[AGE_90_PLUS]</code>.</td></tr>
-              <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-2.5 text-left text-xs font-mono text-slate-600">4&ndash;7</th><td class="px-4 py-2.5 text-sm text-slate-800">Telephone numbers; Fax numbers; Electronic mail addresses; Social Security numbers.</td><td class="px-4 py-2.5 text-sm text-slate-700">Replace with typed session tokens (<code class="font-mono">[PHONE_1]</code>, <code class="font-mono">[EMAIL_1]</code>, <code class="font-mono">[SSN_1]</code>) inside local RAM.</td></tr>
-              <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-2.5 text-left text-xs font-mono text-slate-600">8&ndash;11</th><td class="px-4 py-2.5 text-sm text-slate-800">Medical record numbers (MRN); Health plan beneficiary numbers; Account numbers; Certificate and license numbers.</td><td class="px-4 py-2.5 text-sm text-slate-700">Tokenize structured and prefixed healthcare IDs prior to JSON serialization so payer/EHR keys never traverse the wire.</td></tr>
-              <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-2.5 text-left text-xs font-mono text-slate-600">12&ndash;15</th><td class="px-4 py-2.5 text-sm text-slate-800">Vehicle identifiers/VINs; Medical device identifiers &amp; serial numbers (UDI); Web URLs; Internet Protocol (IP) addresses.</td><td class="px-4 py-2.5 text-sm text-slate-700">Strip patient portal links, diagnostic image URLs, implant serials, and endpoint IP addresses before prompt dispatch.</td></tr>
-              <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-2.5 text-left text-xs font-mono text-slate-600">16&ndash;18</th><td class="px-4 py-2.5 text-sm text-slate-800">Biometric identifiers (voiceprints, fingerprints); Full-face photographic images; Any other unique identifying number, characteristic, or code.</td><td class="px-4 py-2.5 text-sm text-slate-700">Block unredacted multimodal uploads; scrub custom hospital encounter codes and apply human review for rare clinical narratives.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3 id="clinical-pre-egress-audit-checklist" class="text-lg font-bold text-slate-900 mb-2.5 scroll-mt-24">Healthcare Privacy Officer Pre-Egress Verification Checklist</h3>
-        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <li>Verify in Airplane Mode or network capture that 0.00 bytes of raw clinical text reach any third-party sanitization server.</li>
-          <li>Confirm surrogate tokens are sequential session counters under 45 CFR 164.514(c), never deterministic hashes of MRNs or SSNs.</li>
-          <li>Confirm non-BAA desktop agent channels (such as IDE plugins, MCP stdio tools, and local document assistants) route through local sanitization first.</li>
-          <li>Archive only the local SHA-256 execution receipt recording entity counts and timestamp, without retaining cleartext PHI.</li>
-        </ul>
-      </div>
-    </section>
-    <section class="py-7 sm:py-9 border-b border-slate-200 bg-white">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="how-ztds-applies" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">How ZTDS Applies</h2>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">To keep the re-identification code consistent with Section 164.514(c):</p>
         <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4"><li>Generate surrogates as session counters, not as hashes or transforms of the original values.</li><li>Keep the mapping on the covered entity side in volatile memory and never transmit it.</li><li>Zeroize the mapping when the session ends unless the covered entity has a documented reason to retain it.</li><li>Retain a local receipt of entity categories and counts as evidence of the step.</li></ul>
@@ -453,7 +419,8 @@
       </div>
     </section>
   </main>
-  <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
+
+    <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
     <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
       <div class="space-y-1 min-w-0">

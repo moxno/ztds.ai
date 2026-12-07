@@ -55,7 +55,8 @@ const mirrorPairs = [
   ['docs/legal/order-form/index.html', 'docs/legal/order-form.html'],
   ['docs/legal/order-form/index.html', 'public/docs/legal/order-form/index.html'],
   ['docs/legal/order-form/index.html', 'public/docs/legal/order-form.html'],
-  ['docs/enterprise/ZTDS_Enterprise_Security_Pack.zip', 'public/docs/ZTDS_Enterprise_Security_Pack.zip']
+  ['docs/enterprise/ZTDS_Enterprise_Security_Pack.zip', 'public/docs/ZTDS_Enterprise_Security_Pack.zip'],
+  ['schemas/network-attestation/v1.json', 'public/schemas/network-attestation/v1.json']
 ];
 
 let syncedCount = 0;

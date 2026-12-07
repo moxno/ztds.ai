@@ -1,0 +1,244 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ztds.ai/schemas/network-attestation/v1.json",
+  "title": "ZTDS Network Attestation Receipt (NAR v1.0)",
+  "description": "Vendor-neutral cryptographic attestation schema certifying zero-egress container runtime isolation and hybrid post-quantum supply-chain provenance under ZTDS RFC v1.0.",
+  "type": "object",
+  "required": [
+    "attestation_version",
+    "issued_at",
+    "issuer",
+    "subject",
+    "identity_claims",
+    "network_policy",
+    "sbom",
+    "supply_chain",
+    "cryptographic_proof"
+  ],
+  "properties": {
+    "attestation_version": {
+      "type": "string",
+      "enum": ["1.0"],
+      "description": "Schema version of this NAR document"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when NAR was generated"
+    },
+    "issuer": {
+      "type": "object",
+      "required": ["name", "public_key_id", "uri"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "public_key_id": {
+          "type": "string",
+          "pattern": "^(sha256:[a-f0-9]{64}|unsigned-local-manifest)$",
+          "description": "Fingerprint of signing public key (sha256:...) or unsigned-local-manifest"
+        },
+        "uri": { "type": "string", "format": "uri" }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": ["image_name", "image_tag", "image_digest", "platforms"],
+      "properties": {
+        "image_name": { "type": "string", "minLength": 1 },
+        "image_tag": { "type": "string", "minLength": 1 },
+        "image_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "digest_scope": {
+          "type": "string",
+          "enum": ["oci-image-digest", "reproducible-build-context-manifest"]
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["linux/amd64", "linux/arm64", "linux/arm/v7", "linux/ppc64le", "linux/s390x"]
+          },
+          "minItems": 1
+        },
+        "size_bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "identity_claims": {
+      "type": "object",
+      "required": ["build_system", "source_commit", "build_timestamp", "reproducible"],
+      "properties": {
+        "build_system": { "type": "string" },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^git:commit:[a-f0-9]{40}$"
+        },
+        "build_timestamp": { "type": "string", "format": "date-time" },
+        "reproducible": { "type": "boolean" },
+        "source_date_epoch": { "type": "string" }
+      }
+    },
+    "network_policy": {
+      "type": "object",
+      "required": [
+        "egress_class",
+        "exposed_ports",
+        "linux_capabilities_dropped",
+        "linux_namespaces",
+        "filesystem",
+        "user",
+        "verified_at_build_time",
+        "verification_method",
+        "verification_test_count"
+      ],
+      "properties": {
+        "egress_class": {
+          "type": "string",
+          "enum": ["deny-all", "allow-list", "unrestricted"],
+          "description": "ZTDS requires 'deny-all'"
+        },
+        "exposed_ports": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "maxItems": 0,
+          "description": "ZTDS requires zero exposed ports"
+        },
+        "linux_capabilities_dropped": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "ALL" }
+        },
+        "security_opts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "linux_namespaces": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "filesystem": {
+          "type": "object",
+          "required": ["read_only_rootfs", "tmpfs_paths"],
+          "properties": {
+            "read_only_rootfs": { "type": "boolean", "const": true },
+            "tmpfs_paths": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "user": {
+          "type": "string",
+          "pattern": "^(65532:65532|node:node|node|ztds:ztds|ztds|10001:10001)$"
+        },
+        "verified_at_build_time": { "type": "boolean", "const": true },
+        "verification_method": {
+          "type": "string",
+          "enum": ["ebpf-socket-connect-hook", "seccomp-bpf", "manual-audit"]
+        },
+        "verification_test_count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sbom": {
+      "type": "object",
+      "required": ["format", "uri", "total_components"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["CycloneDX-1.5", "CycloneDX-1.6", "SPDX-2.3"]
+        },
+        "uri": { "type": "string" },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version", "license"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" },
+              "license": { "type": "string" }
+            }
+          }
+        },
+        "total_components": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "supply_chain": {
+      "type": "object",
+      "required": ["slsa_level", "provenance_uri", "signing_method"],
+      "properties": {
+        "slsa_level": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4],
+          "minimum": 1,
+          "description": "SLSA build provenance level (1 for local unsigned reproducible manifest, 3+ for signed releases)"
+        },
+        "provenance_uri": { "type": "string" },
+        "signing_method": {
+          "type": "string",
+          "enum": ["cosign-keyless+OIDC", "cosign-key", "gpg", "x509", "sha256-canonical-manifest", "ed25519-local", "ed25519+mldsa87-hybrid"]
+        },
+        "signing_identity": { "type": "string" },
+        "transparency_log_uri": { "type": "string", "format": "uri" }
+      }
+    },
+    "cryptographic_proof": {
+      "type": "object",
+      "required": ["nar_digest", "signature_algorithm", "signature_value"],
+      "properties": {
+        "nar_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "signature_algorithm": {
+          "type": "string",
+          "enum": ["ECDSA-P256-SHA256", "Ed25519", "Ed25519+ML-DSA-87", "RSA-PSS-SHA256", "SHA256-CANONICAL-MANIFEST"]
+        },
+        "crypto_suite": {
+          "type": "string"
+        },
+        "signing_domain": {
+          "type": "string"
+        },
+        "signature_status": {
+          "type": "string",
+          "enum": ["signed", "unsigned-local-manifest"]
+        },
+        "canonicalization": {
+          "type": "string"
+        },
+        "signature_value": { "type": "string" },
+        "signing_cert_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "mldsa87_signature": { "type": "string" },
+        "mldsa87_public_key_id": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "compliance_mapping": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence"],
+        "properties": {
+          "status": { "type": "string", "enum": ["supported", "partial", "not-supported"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "linked_artifacts": {
+      "type": "object",
+      "properties": {
+        "image_manifest": { "type": "string" },
+        "sbom_uri": { "type": "string" },
+        "provenance_uri": { "type": "string" },
+        "verification_script": { "type": "string" },
+        "verification_script_sha256": { "type": "string" }
+      }
+    }
+  }
+}

@@ -115,6 +115,7 @@ const PAGES = [
   },
   {
     slug: 'eu-ai-act-article-10-data-governance',
+    dateModified: '2026-12-07T00:00:00Z',
     crumb: 'EU AI Act Article 10 Data Governance',
     tag: 'EU AI Act',
     blurb: 'Describes how pre-ingestion sanitization supports Article 10 data governance practices.',
@@ -128,7 +129,8 @@ const PAGES = [
     summary: [
       'Article 10 requires providers of high-risk AI systems to apply data governance across collection, annotation, labelling, cleaning, aggregation, suitability checks, and bias examination.',
       'These duties cover training, validation, and testing sets for trained models, and testing sets alone for non-training systems.',
-      'Where datasets are assembled from operational records, removing direct identifiers before the data reaches annotation tools, fine-tuning jobs, or external model services reduces the personal data in scope. ZTDS provides that step as a deterministic, reversible, client-side operation.'
+      'Where datasets are assembled from operational records, removing direct identifiers before the data reaches annotation tools, fine-tuning jobs, or external model services reduces the personal data in scope. ZTDS provides that step as a deterministic, reversible, client-side operation.',
+      'Under the Digital Omnibus on AI (Regulation (EU) 2026/1744, in force July 2026), compliance dates for stand-alone Annex III high-risk AI obligations—including Article 10 data governance and logging—apply from December 2, 2027 (and August 2, 2028 for Annex I embedded regulated products), while prohibited AI practices (February 2025), GPAI provider rules (August 2025), and Article 50 transparency duties remain in force.'
     ],
     mapTitle: 'Dataset Lifecycle Mapping',
     mapHeaders: ['Lifecycle stage', 'Governance concern', 'ZTDS position'],
@@ -153,7 +155,8 @@ const PAGES = [
     faq: [
       { q: 'Does EU AI Act Article 10 require removing personal data from training sets?', a: 'Article 10 requires appropriate data governance and management practices for datasets used by high-risk AI systems. Minimizing personal data is one practice that supports it, but the Article does not prescribe a single technique and the obligation stays with the provider.' },
       { q: 'Can sanitization make a system compliant with the EU AI Act?', a: 'No. Sanitization supports one area, data handling. Compliance requires a full assessment of the system classification and every applicable obligation.' },
-      { q: 'Why use reversible tokens instead of deleting identifiers?', a: 'Reversible surrogates keep text coherent for annotation and model use, and the controller can restore original values locally when a legitimate need arises, while the external party never holds them.' }
+      { q: 'Why use reversible tokens instead of deleting identifiers?', a: 'Reversible surrogates keep text coherent for annotation and model use, and the controller can restore original values locally when a legitimate need arises, while the external party never holds them.' },
+      { q: 'What is the current EU AI Act high-risk enforcement timeline under Regulation (EU) 2026/1744?', a: 'Under the Digital Omnibus on AI (Regulation (EU) 2026/1744), stand-alone Annex III high-risk AI obligations (including Article 10 data governance and logging) apply from December 2, 2027, and Annex I embedded regulated products from August 2, 2028, while prohibited practices, GPAI duties, and Article 50 transparency obligations remain active.' }
     ],
     related: [REL_STD, REL_COMP, REL_BLUE, REL_WP, REL_CISO]
   },
@@ -463,7 +466,7 @@ const PAGES = [
   {
     slug: 'post-quantum-hndl-pre-transit-sanitization',
     datePublished: '2026-12-03T00:00:00Z',
-    dateModified: '2026-12-03T00:00:00Z',
+    dateModified: '2026-12-07T00:00:00Z',
     crumb: 'Post-Quantum HNDL & Pre-Transit Sanitization',
     tag: 'NSA CNSA 2.0 · NIST PQC',
     blurb: 'Pairs NIST ML-KEM/ML-DSA transport encryption with pre-transit local RAM data elimination to neutralize Harvest Now, Decrypt Later risks on AI prompts.',
@@ -475,8 +478,8 @@ const PAGES = [
     h1: 'Post-Quantum HNDL &amp; AI Prompts: <span class="block text-emerald-700 hero-display-line mt-0.5">Eliminating Sensitive Data Before the Wire</span>',
     lead: 'PQC transport encryption protects network pipes against future decryption; ZTDS eliminates raw PII and secrets in host RAM before any packet enters the pipe.',
     summary: [
-      'On December 2, 2026, NSA, CISA, and ONCD issued urgent post-quantum migration guidance alongside a joint Big Tech statement endorsing NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). While agencies confirmed no immediate collapse of active internet encryption, Harvest Now, Decrypt Later (HNDL) remains an active threat for long-lived AI prompts containing source code, personal data, and trade secrets.',
-      'Cloud DLP proxies do not remove initial wire exposure because raw payloads still cross a network socket to reach the inspection proxy. ZTDS RFC v1.0 complements PQC transport by stripping sensitive identifiers in local volatile memory prior to transmission, paired with SHA-256 receipts and hybrid Ed25519 + ML-DSA-87 token agility.'
+      'On December 2, 2026, NSA, CISA, and ONCD issued urgent post-quantum migration guidance alongside a joint Big Tech statement endorsing NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). In parallel, the EU Coordinated Implementation Roadmap for Post-Quantum Cryptography (paired with the late-2026 EU Quantum Act proposal) sets end-2026 milestones for national cryptographic inventories and pilots, end-2030 transitions for high-risk systems and quantum-safe software/firmware updates, and a 2035 completion horizon aligned with NIST IR 8547 (which deprecates quantum-vulnerable asymmetric algorithms after 2030 and disallows them by 2035).',
+      'While agencies confirmed no immediate collapse of active internet encryption, Harvest Now, Decrypt Later (HNDL) remains an active threat for long-lived AI prompts containing source code, personal data, and trade secrets. Cloud DLP proxies do not remove initial wire exposure because raw payloads still cross a network socket to reach the inspection proxy. ZTDS RFC v1.0 complements PQC transport by stripping sensitive identifiers in local volatile memory prior to transmission, paired with SHA-256 receipts and hybrid Ed25519 + ML-DSA-87 token agility across ZTDS-CERT-v2, ZTDS-LIC-v2, and Network Attestation Receipts (NAR v1.0).'
     ],
     mapTitle: 'Control Map: HNDL Exposure Paths vs. Transport PQC and ZTDS',
     mapHeaders: ['Architecture layer', 'HNDL & post-AI risk', 'ZTDS Defense-in-Depth posture'],
@@ -485,7 +488,7 @@ const PAGES = [
       ['Cloud DLP / AI gateway proxy', 'Raw PII and secrets still cross the initial WAN hop to the inspection server and enter proxy queues.', 'Residual HNDL and GDPR Art. 28 subprocessor surface remains open on the first network hop.'],
       ['Hybrid PQC TLS 1.3 (ML-KEM)', 'Protects channel confidentiality in transit, but endpoint or vendor log compromise still exposes cleartext.', 'Necessary transport layer. Does not strip raw PII from upstream AI inference payloads.'],
       ['ZTDS In-RAM + PQC Transport', 'Raw PII/PHI/secrets stay inside local volatile memory (0.00 B wire egress); traffic carries surrogates.', 'Eliminates sensitive identifier value in captured traffic while preserving PQC transport protection.'],
-      ['Offline Attestation &amp; Licensing', 'Classical 256-bit ECC signatures face compressed CNSA 2.0 migration timelines.', 'Supports hybrid ZTDS-CERT-v2 and ZTDS-LIC-v2 tokens combining Ed25519 with ML-DSA-87 (FIPS 204).']
+      ['Offline Attestation &amp; Licensing', 'Classical 256-bit ECC signatures face compressed CNSA 2.0, NIST IR 8547 (2030/2035), and EU PQC Roadmap timelines.', 'Supports hybrid ZTDS-CERT-v2, ZTDS-LIC-v2, and NAR v1.0 (<a href="/schemas/network-attestation/v1.json" class="text-emerald-700 underline">schema</a>) combining Ed25519 with ML-DSA-87 (FIPS 204).']
     ],
     apply: [
       'Security and platform engineering teams combine transport migration with pre-transit elimination in four steps:',
@@ -493,7 +496,7 @@ const PAGES = [
         'Run <code>npx ztds-audit --dir ./src --crypto-inventory</code> to flag exposed RSA/EC private keys and map classical asymmetric dependencies against NSA CNSA 2.0.',
         'Upgrade external AI gateways and web origins to TLS 1.3 with hybrid ML-KEM key exchange (FIPS 203).',
         'Place ZTDS local-RAM tokenization ahead of LLM prompts, RAG ingestion, and MCP stdio tool loops so 0.00 bytes of raw PII or credentials ever hit the network socket.',
-        'Archive local SHA-256 compliance receipts (CNSA 2.0 safe) and adopt hybrid Ed25519 + ML-DSA-87 (FIPS 204) attestation tokens for air-gapped nodes.'
+        'Archive local SHA-256 compliance receipts (CNSA 2.0 safe) and enforce hybrid Ed25519 + ML-DSA-87 (FIPS 204) attestation tokens across ZTDS-CERT-v2, ZTDS-LIC-v2, and air-gapped NAR v1.0 manifests aligned with EU PQC Roadmap (2026/2030/2035) and NIST IR 8547.'
       ]
     ],
     limits: [
@@ -506,7 +509,7 @@ const PAGES = [
       { q: 'Did the December 2, 2026 NSA advisory mean HTTPS and RSA broke overnight?', a: 'No. The joint NSA, CISA, and ONCD statement explicitly clarified that recent AI-driven mathematical discoveries do not create an immediate, widespread failure of deployed encryption. The operational urgency targets Harvest Now, Decrypt Later collection and accelerated CNSA 2.0 migration away from classical 256-bit elliptic curves and RSA.' },
       { q: 'Does post-quantum TLS 1.3 make client-side ZTDS sanitization unnecessary?', a: 'No. PQC TLS encrypts the network tunnel, whereas ZTDS removes raw PII and secrets before the payload enters the tunnel or reaches third-party AI model logs. Together they provide layered defense against both wire harvesting and upstream vendor breaches.' },
       { q: 'Why do cloud DLP proxies still leave an HNDL gap?', a: 'Cloud DLP proxies require transmitting unmasked prompts across a network socket to an external inspection endpoint. Local-RAM sanitization removes raw identifiers prior to any outbound socket call.' },
-      { q: 'How does ZTDS handle its own offline cryptographic tokens under CNSA 2.0?', a: 'Local audit receipts use canonical SHA-256 digests (approved under CNSA 2.0), while ZTDS-LIC-v2 and ZTDS-CERT-v2 enforce fail-closed dual signatures combining Ed25519 (RFC 8032) and ML-DSA-87 (NIST FIPS 204).' }
+      { q: 'How does ZTDS handle its own offline cryptographic tokens under CNSA 2.0, NIST IR 8547, and the EU PQC Roadmap?', a: 'Local audit receipts use canonical SHA-256 digests (approved under CNSA 2.0), while ZTDS-LIC-v2, ZTDS-CERT-v2, and NAR v1.0 (https://ztds.ai/schemas/network-attestation/v1.json) enforce fail-closed dual signatures combining Ed25519 (RFC 8032) and ML-DSA-87 (NIST FIPS 204) to support crypto-agility ahead of 2030 deprecation milestones.' }
     ],
     related: [
       REL_STD,
@@ -520,7 +523,7 @@ const PAGES = [
 ];
 
 const HUB = {
-  dateModified: '2026-12-03T00:00:00Z',
+  dateModified: '2026-12-07T00:00:00Z',
   title: 'OWASP LLM02, NIST AI RMF, GDPR & HIPAA Mappings | ZTDS.ai',
   desc: 'Technical control mappings from the ZTDS client-side sanitization standard to OWASP LLM02, NIST AI RMF, EU AI Act Art. 10, GDPR, HIPAA, MCP, and RAG.',
   keywords: 'ZTDS framework mappings, OWASP LLM02, NIST AI RMF, EU AI Act Article 10, GDPR Article 32, HIPAA Safe Harbor, MCP security, RAG privacy',

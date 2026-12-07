@@ -111,10 +111,9 @@ synthesizes clinical logic, contraindications, and formatting identically to cle
 - Safe Harbor Direct-Identifier Removal: Local extraction and removal of all 18 specified Protected Health Information (PHI) identifiers supports HIPAA 45 CFR § 164.514(b)(2) Safe Harbor de-identification workflows prior to cloud transmission.
 - Covered Entity Governance: Covered entities retain responsibility for validating absence of actual knowledge of contextual re-identification and maintaining required Business Associate Agreements (BAAs) with downstream infrastructure where applicable.
 
-### 5.3 European Union AI Act (Regulation (EU) 2024/1689)
-- Article 50 (Transparency and Traceability): ZTDS engines generate cryptographically verifiable audit receipts (anchored by SHA-256 digests and Ed25519 signatures) confirming the entity types sanitized and regulatory frameworks triggered, without persisting or recording cleartext.
-- Article 10 (Data and Data Governance): For high-risk AI deployments and General-Purpose AI (GPAI) model integration, ZTDS provides pre-egress sanitization preventing training set contamination, prompt leakage, and inadvertent ingestion of proprietary assets.
-- Phase 2 AI Agentic Governance (August 2026+ Enforcement): Prohibits autonomous AI agents and Tool Use / Model Context Protocol (MCP) clients from executing unauthenticated, unmasked egress of enterprise credentials, secrets, or identifiable customer records to foundation model providers.
+### 5.3 European Union AI Act (Regulation (EU) 2024/1689, amended by Regulation (EU) 2026/1744)
+- Article 50 (Transparency and Traceability): Active obligations supported by ZTDS cryptographically verifiable audit receipts (anchored by SHA-256 digests and hybrid Ed25519 + ML-DSA-87 attestations) confirming the entity types sanitized and regulatory frameworks triggered, without persisting or recording cleartext.
+- Article 10 (Data Governance & High-Risk Logging — Digital Omnibus Deadline December 2, 2027): Under Regulation (EU) 2026/1744, stand-alone Annex III high-risk AI obligations apply from December 2, 2027 (and Annex I embedded regulated products from August 2, 2028), while prohibited AI practices (February 2025) and GPAI duties (August 2025) remain active. ZTDS provides deterministic pre-egress sanitization preventing training set contamination, prompt leakage, and unmasked egress across autonomous AI agents and Model Context Protocol (MCP) tool loops.
 
 ### 5.4 NIST AI Risk Management Framework (NIST AI RMF 1.0 & NIST SP 600-1)
 - NIST SP 600-1 (Generative AI Profile - July 2024): Directly fulfills mitigation requirements for Generative AI Risk 12 (Sensitive Data Disclosure) and Risk 1 (CBRN and Cybersecurity Vulnerabilities):
