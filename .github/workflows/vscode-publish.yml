@@ -18,10 +18,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
 
@@ -41,4 +41,10 @@ jobs:
             echo "OVSX_PAT secret not set; skipping OpenVSX publish."
             exit 0
           fi
-          npx --yes ovsx publish --no-dependencies --skip-duplicate -p "$OVSX_PAT"
+          VERSION=$(node -p "require('./package.json').version")
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://open-vsx.org/api/ztds/ztds-guard/${VERSION}")
+          if [ "$HTTP_CODE" = "200" ]; then
+            echo "OpenVSX ztds.ztds-guard@${VERSION} is already published; skipping."
+            exit 0
+          fi
+          npx --yes ovsx publish --no-dependencies -p "$OVSX_PAT"
