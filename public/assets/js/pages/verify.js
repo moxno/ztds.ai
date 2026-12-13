@@ -73,6 +73,8 @@
       const btnCopyReport = document.getElementById("btnCopyReport");
 
       let currentVerificationResult = null;
+      let verifySeq = 0;
+      let debounceTimer = null;
 
       // Base64URL Decoders
       function base64urlToBytes(b64url) {
@@ -555,6 +557,7 @@
 
       // Primary Verification Controller
       async function triggerVerification() {
+        const seq = ++verifySeq;
         const rawToken = certInput.value.trim();
         if (!rawToken) {
           emptyState.classList.remove("hidden");
@@ -565,8 +568,10 @@
 
         try {
           const result = await executeVerification(rawToken);
+          if (seq !== verifySeq) return;
           renderResult(result);
         } catch (err) {
+          if (seq !== verifySeq) return;
           renderError(err.message);
         }
       }
@@ -575,6 +580,9 @@
       btnVerify.addEventListener("click", triggerVerification);
       
       btnClear.addEventListener("click", () => {
+        verifySeq++;
+        clearTimeout(debounceTimer);
+        currentVerificationResult = null;
         certInput.value = "";
         clearLoadedFile();
         updateDiagnostics("");
@@ -586,6 +594,9 @@
 
       if (btnRemoveFile) {
         btnRemoveFile.addEventListener("click", () => {
+          verifySeq++;
+          clearTimeout(debounceTimer);
+          currentVerificationResult = null;
           certInput.value = "";
           clearLoadedFile();
           updateDiagnostics("");
@@ -627,7 +638,6 @@
       });
 
       // Live typing debounce & diagnostics
-      let debounceTimer = null;
       certInput.addEventListener("input", () => {
         updateDiagnostics(certInput.value);
         clearTimeout(debounceTimer);

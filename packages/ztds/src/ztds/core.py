@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import gc
 import re
+import threading
 import unicodedata
 import uuid
 from types import MappingProxyType
@@ -76,6 +77,7 @@ class NativeZtdsEngine:
 
     def __init__(self, profiles: Optional[List[str]] = None, **kwargs: Any) -> None:
         self.profiles: List[str] = list(profiles) if profiles else ["universal"]
+        self._lock: threading.RLock = threading.RLock()
         # Volatile RAM state: session_id -> { token: original_value }
         self._session_maps: Dict[str, Dict[str, str]] = {}
         # Coreference map: session_id -> { original_value: token }
@@ -89,27 +91,28 @@ class NativeZtdsEngine:
         entity_type: str,
         session_id: str
     ) -> str:
-        if session_id not in self._session_maps:
-            self._session_maps[session_id] = {}
-            self._entity_maps[session_id] = {}
-            self._type_counters[session_id] = {}
+        with self._lock:
+            if session_id not in self._session_maps:
+                self._session_maps[session_id] = {}
+                self._entity_maps[session_id] = {}
+                self._type_counters[session_id] = {}
 
-        token_map = self._session_maps[session_id]
-        entity_map = self._entity_maps[session_id]
-        counters = self._type_counters[session_id]
+            token_map = self._session_maps[session_id]
+            entity_map = self._entity_maps[session_id]
+            counters = self._type_counters[session_id]
 
-        # Coreference Check: if entity already has a surrogate in this session, reuse it
-        if original_value in entity_map:
-            return entity_map[original_value]
+            # Coreference Check: if entity already has a surrogate in this session, reuse it
+            if original_value in entity_map:
+                return entity_map[original_value]
 
-        # Increment type counter and mint canonical [TYPE_N] surrogate
-        current_count = counters.get(entity_type, 0) + 1
-        counters[entity_type] = current_count
-        surrogate = f"[{entity_type}_{current_count}]"
+            # Increment type counter and mint canonical [TYPE_N] surrogate
+            current_count = counters.get(entity_type, 0) + 1
+            counters[entity_type] = current_count
+            surrogate = f"[{entity_type}_{current_count}]"
 
-        token_map[surrogate] = original_value
-        entity_map[original_value] = surrogate
-        return surrogate
+            token_map[surrogate] = original_value
+            entity_map[original_value] = surrogate
+            return surrogate
 
     def sanitize(
         self,
@@ -132,34 +135,35 @@ class NativeZtdsEngine:
         sanitized = normalized_text
         minted_in_call: Dict[str, str] = {}
 
-        # Phase 1: Explicit Scenario Entities (sorted by length descending to prevent substring collisions)
-        if explicit_entities:
-            sorted_entities = sorted(
-                explicit_entities,
-                key=lambda x: len(x.get("value") or x.get("text") or ""),
-                reverse=True
-            )
-            for ent in sorted_entities:
-                val = ent.get("value") or ent.get("text") or ""
-                etype = ent.get("type", "SENSITIVE")
-                if not val or val not in sanitized:
-                    continue
-                surrogate = self._get_or_create_surrogate(val, etype, sess_id)
-                minted_in_call[surrogate] = val
-                sanitized = sanitized.replace(val, surrogate)
+        with self._lock:
+            # Phase 1: Explicit Scenario Entities (sorted by length descending to prevent substring collisions)
+            if explicit_entities:
+                sorted_entities = sorted(
+                    explicit_entities,
+                    key=lambda x: len(x.get("value") or x.get("text") or ""),
+                    reverse=True
+                )
+                for ent in sorted_entities:
+                    val = ent.get("value") or ent.get("text") or ""
+                    etype = ent.get("type", "SENSITIVE")
+                    if not val or val not in sanitized:
+                        continue
+                    surrogate = self._get_or_create_surrogate(val, etype, sess_id)
+                    minted_in_call[surrogate] = val
+                    sanitized = sanitized.replace(val, surrogate)
 
-        # Phase 2: Canonical RFC Baseline Regular Expressions
-        for entity_type, pattern in BASELINE_PATTERNS.items():
-            def _replace_match(match: re.Match) -> str:
-                matched_val = match.group(0)
-                # Ignore already bracketed tokens
-                if matched_val.startswith("[") and matched_val.endswith("]"):
-                    return matched_val
-                surrogate = self._get_or_create_surrogate(matched_val, entity_type, sess_id)
-                minted_in_call[surrogate] = matched_val
-                return surrogate
+            # Phase 2: Canonical RFC Baseline Regular Expressions
+            for entity_type, pattern in BASELINE_PATTERNS.items():
+                def _replace_match(match: re.Match) -> str:
+                    matched_val = match.group(0)
+                    # Ignore already bracketed tokens
+                    if matched_val.startswith("[") and matched_val.endswith("]"):
+                        return matched_val
+                    surrogate = self._get_or_create_surrogate(matched_val, entity_type, sess_id)
+                    minted_in_call[surrogate] = matched_val
+                    return surrogate
 
-            sanitized = pattern.sub(_replace_match, sanitized)
+                sanitized = pattern.sub(_replace_match, sanitized)
 
         return sanitized, minted_in_call
 
@@ -171,12 +175,13 @@ class NativeZtdsEngine:
         """
         if not text:
             return text
-        if isinstance(session_id_or_map, dict):
-            token_map = session_id_or_map
-        elif isinstance(session_id_or_map, str) and session_id_or_map in self._session_maps:
-            token_map = self._session_maps[session_id_or_map]
-        else:
-            return text
+        with self._lock:
+            if isinstance(session_id_or_map, dict):
+                token_map = dict(session_id_or_map)
+            elif isinstance(session_id_or_map, str) and session_id_or_map in self._session_maps:
+                token_map = dict(self._session_maps[session_id_or_map])
+            else:
+                return text
 
         def _replace_token(match: re.Match) -> str:
             token = match.group(0)
@@ -193,21 +198,22 @@ class NativeZtdsEngine:
         Ephemeral In-RAM Zeroization (Theorem 2):
         Destructively wipes cryptographic mapping dictionaries and forces garbage collection.
         """
-        if session_id in self._session_maps:
-            # Overwrite values before deletion to ensure RAM scrub
-            token_map = self._session_maps[session_id]
-            for k in list(token_map.keys()):
-                token_map[k] = "\x00" * len(token_map[k])
-            token_map.clear()
-            del self._session_maps[session_id]
+        with self._lock:
+            if session_id in self._session_maps:
+                # Overwrite values before deletion to ensure RAM scrub
+                token_map = self._session_maps[session_id]
+                for k in list(token_map.keys()):
+                    token_map[k] = "\x00" * len(token_map[k])
+                token_map.clear()
+                del self._session_maps[session_id]
 
-        if session_id in self._entity_maps:
-            self._entity_maps[session_id].clear()
-            del self._entity_maps[session_id]
+            if session_id in self._entity_maps:
+                self._entity_maps[session_id].clear()
+                del self._entity_maps[session_id]
 
-        if session_id in self._type_counters:
-            self._type_counters[session_id].clear()
-            del self._type_counters[session_id]
+            if session_id in self._type_counters:
+                self._type_counters[session_id].clear()
+                del self._type_counters[session_id]
 
         gc.collect()
         return True

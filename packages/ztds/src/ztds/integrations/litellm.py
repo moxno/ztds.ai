@@ -42,22 +42,26 @@ class ZTDSGuardrail(CustomGuardrail):
 
     def _get_call_id(self, data: Dict[str, Any]) -> str:
         metadata = data.get("litellm_params", {}).get("metadata", {}) or {}
-        return (
+        base_id = (
             metadata.get("session_id")
             or metadata.get("trace_id")
             or data.get("litellm_call_id")
-            or str(uuid.uuid4())
+            or "call"
         )
+        return f"{base_id}_{uuid.uuid4().hex}"
 
     async def async_pre_call_hook(
         self,
-        user_api_key_dict: Any,
-        cache: Any,
+        user_api_key_dict: object,
+        cache: object,
         data: Dict[str, Any],
         call_type: str
     ) -> Dict[str, Any]:
         """Intercepts input messages before WAN dispatch and sanitizes sensitive tokens."""
         call_id = self._get_call_id(data)
+        metadata = data.setdefault("litellm_params", {}).setdefault("metadata", {})
+        metadata["_ztds_call_id"] = call_id
+        metadata["ztds_session_id"] = call_id
         messages = data.get("messages")
         if not messages:
             return data
@@ -77,38 +81,48 @@ class ZTDSGuardrail(CustomGuardrail):
             sanitized_messages.append(msg_copy)
 
         data["messages"] = sanitized_messages
-        data.setdefault("litellm_params", {}).setdefault("metadata", {})["ztds_session_id"] = call_id
         return data
 
     async def async_post_call_success_hook(
         self,
         data: Dict[str, Any],
-        user_api_key_dict: Any,
-        response: Any
-    ) -> Any:
+        user_api_key_dict: object,
+        response: object
+    ) -> object:
         """Restores surrogate tokens on outbound response to user, then zeroizes session RAM."""
-        if not self.reverse_on_output or not response:
-            return response
-
-        call_id = data.get("litellm_params", {}).get("metadata", {}).get("ztds_session_id")
+        metadata = data.get("litellm_params", {}).get("metadata", {}) if isinstance(data, dict) else {}
+        call_id = (metadata.get("_ztds_call_id") or metadata.get("ztds_session_id")) if isinstance(metadata, dict) else None
         if not call_id:
             return response
 
         try:
-            choices = getattr(response, "choices", None)
-            if choices:
-                for choice in choices:
-                    message = getattr(choice, "message", None)
-                    if message and getattr(message, "content", None):
-                        message.content = self.engine.reveal(message.content, call_id)
-            elif isinstance(response, dict) and "choices" in response:
-                for choice in response["choices"]:
-                    if "message" in choice and "content" in choice["message"]:
-                        choice["message"]["content"] = self.engine.reveal(
-                            choice["message"]["content"], call_id
-                        )
+            if self.reverse_on_output and response:
+                choices = getattr(response, "choices", None)
+                if choices:
+                    for choice in choices:
+                        message = getattr(choice, "message", None)
+                        if message and getattr(message, "content", None):
+                            message.content = self.engine.reveal(message.content, call_id)
+                elif isinstance(response, dict) and "choices" in response:
+                    for choice in response["choices"]:
+                        if "message" in choice and "content" in choice["message"]:
+                            choice["message"]["content"] = self.engine.reveal(
+                                choice["message"]["content"], call_id
+                            )
         finally:
-            # Ephemeral Invariant 3: Zeroize session from memory after completion
+            # Ephemeral Invariant 3: Zeroize per-call session from memory after completion
             self.engine.zeroize(call_id)
 
         return response
+
+    async def async_post_call_failure_hook(
+        self,
+        data: Dict[str, Any],
+        user_api_key_dict: object,
+        error: Exception
+    ) -> None:
+        """Theorem 2: Ensure per-call volatile RAM is zeroized when upstream provider fails."""
+        metadata = data.get("litellm_params", {}).get("metadata", {}) if isinstance(data, dict) else {}
+        call_id = (metadata.get("_ztds_call_id") or metadata.get("ztds_session_id")) if isinstance(metadata, dict) else None
+        if call_id:
+            self.engine.zeroize(call_id)

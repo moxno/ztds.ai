@@ -14,6 +14,8 @@
 
 'use strict';
 
+const crypto = require('crypto');
+
 const PATTERNS = {
   EMAIL: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}\b/g,
   IPV4: /\b(?:\d{1,3}\.){3}\d{1,3}\b/g,
@@ -37,6 +39,7 @@ class ZTDSFastMCPMiddleware {
     this.sanitizeOutputs = options.sanitizeOutputs !== false;
     this._sessionMaps = new Map();
     this._entityMaps = new Map();
+    this._activeSessions = new Map();
   }
 
   /**
@@ -67,7 +70,16 @@ class ZTDSFastMCPMiddleware {
         for (const k of tokenMap.keys()) {
           if (k.startsWith(`[${entityType}_TOKEN_`)) count++;
         }
-        const token = `[${entityType}_TOKEN_${count + 1}]`;
+        let token = '';
+        let attempt = count + 1;
+        while (true) {
+          const candidate = `[${entityType}_TOKEN_${attempt}]`;
+          if (!text.includes(candidate) && !tokenMap.has(candidate)) {
+            token = candidate;
+            break;
+          }
+          attempt++;
+        }
         tokenMap.set(token, match);
         entityMap.set(match, token);
         return token;
@@ -146,7 +158,11 @@ class ZTDSFastMCPMiddleware {
   wrapTool(toolName, handler) {
     const self = this;
     return async function (args, context) {
-      const sessionId = (context && context.sessionId) || `mcp-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+      const explicitSessionId = context && typeof context.sessionId === 'string' && context.sessionId.trim()
+        ? context.sessionId.trim()
+        : null;
+      const sessionId = explicitSessionId || `mcp-${crypto.randomUUID()}`;
+      self._activeSessions.set(sessionId, (self._activeSessions.get(sessionId) || 0) + 1);
 
       try {
         let processedArgs = args;
@@ -172,7 +188,13 @@ class ZTDSFastMCPMiddleware {
 
         return finalResult;
       } finally {
-        self.zeroizeSession(sessionId);
+        const remaining = (self._activeSessions.get(sessionId) || 1) - 1;
+        if (remaining <= 0) {
+          self._activeSessions.delete(sessionId);
+          self.zeroizeSession(sessionId);
+        } else {
+          self._activeSessions.set(sessionId, remaining);
+        }
       }
     };
   }

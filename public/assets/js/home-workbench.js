@@ -332,6 +332,18 @@
     const timerEl = document.getElementById('heroScanTickerTimer');
     let currentHeroMemoData = null;
     let timerInterval = null;
+    let domainScanSeq = 0;
+    let activeScanAbort = null;
+    let activeScanTimers = [];
+
+    function clearDomainScanTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      activeScanTimers.forEach((id) => clearTimeout(id));
+      activeScanTimers = [];
+    }
 
     const leadModalController = (window.ZTDSScanner && typeof window.ZTDSScanner.initCisoLeadModal === 'function')
       ? window.ZTDSScanner.initCisoLeadModal({
@@ -671,6 +683,14 @@
 
     async function runDomainScan(domain) {
       if (!submitBtn || !btnText || !spinner || !resultBox || !progressBox || !window.ZTDSScanner) return;
+      const seq = ++domainScanSeq;
+      if (activeScanAbort) {
+        try { activeScanAbort.abort(); } catch (_) {}
+      }
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      activeScanAbort = controller;
+      clearDomainScanTimers();
+
       submitBtn.disabled = true;
       btnText.textContent = 'Auditing...';
       spinner.classList.remove('hidden');
@@ -678,8 +698,8 @@
       progressBox.classList.remove('hidden');
 
       const startTime = Date.now();
-      if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
+        if (seq !== domainScanSeq) return;
         const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
         if (timerEl) timerEl.textContent = elapsed + 's';
       }, 100);
@@ -689,32 +709,46 @@
       updateProgressStep('heroStepSinks', false, false);
       updateProgressStep('heroStepSynthesize', false, false);
 
-      const t1 = setTimeout(() => { updateProgressStep('heroStepDns', true); updateProgressStep('heroStepHeaders', false, true); }, 350);
-      const t2 = setTimeout(() => { updateProgressStep('heroStepHeaders', true); updateProgressStep('heroStepSinks', false, true); }, 700);
-      const t3 = setTimeout(() => { updateProgressStep('heroStepSinks', true); updateProgressStep('heroStepSynthesize', false, true); }, 1050);
+      activeScanTimers.push(setTimeout(() => { if (seq === domainScanSeq) { updateProgressStep('heroStepDns', true); updateProgressStep('heroStepHeaders', false, true); } }, 350));
+      activeScanTimers.push(setTimeout(() => { if (seq === domainScanSeq) { updateProgressStep('heroStepHeaders', true); updateProgressStep('heroStepSinks', false, true); } }, 700));
+      activeScanTimers.push(setTimeout(() => { if (seq === domainScanSeq) { updateProgressStep('heroStepSinks', true); updateProgressStep('heroStepSynthesize', false, true); } }, 1050));
 
       try {
-        const data = await window.ZTDSScanner.scanDomain(domain);
-        clearTimeout(t1);
-        clearTimeout(t2);
-        clearTimeout(t3);
-        clearInterval(timerInterval);
+        const scanPromise = window.ZTDSScanner.scanDomain(domain);
+        const data = controller
+          ? await Promise.race([
+              scanPromise,
+              new Promise((_, reject) => {
+                controller.signal.addEventListener('abort', () => {
+                  const abortErr = new Error('Scan aborted');
+                  abortErr.name = 'AbortError';
+                  reject(abortErr);
+                }, { once: true });
+              })
+            ])
+          : await scanPromise;
+
+        if (seq !== domainScanSeq) return;
+        clearDomainScanTimers();
         updateProgressStep('heroStepDns', true);
         updateProgressStep('heroStepHeaders', true);
         updateProgressStep('heroStepSinks', true);
         updateProgressStep('heroStepSynthesize', true);
         renderScanResult(data, domain);
       } catch (err) {
-        clearTimeout(t1);
-        clearTimeout(t2);
-        clearTimeout(t3);
-        clearInterval(timerInterval);
+        if (seq !== domainScanSeq || (err && err.name === 'AbortError')) return;
+        clearDomainScanTimers();
         renderFallbackSelector(domain, err && err.message ? err.message : 'Request failed');
       } finally {
-        submitBtn.disabled = false;
-        btnText.textContent = 'Audit Perimeter \u2192';
-        spinner.classList.add('hidden');
-        setTimeout(() => progressBox.classList.add('hidden'), 350);
+        if (seq === domainScanSeq) {
+          clearDomainScanTimers();
+          submitBtn.disabled = false;
+          btnText.textContent = 'Audit Perimeter \u2192';
+          spinner.classList.add('hidden');
+          setTimeout(() => {
+            if (seq === domainScanSeq) progressBox.classList.add('hidden');
+          }, 350);
+        }
       }
     }
 

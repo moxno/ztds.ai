@@ -12,7 +12,10 @@ Invariants Enforced:
 4. Zero Subprocessors (GDPR Art. 28 / HIPAA Safe Harbor)
 """
 
+import contextvars
 import re
+import threading
+import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
 try:
@@ -50,72 +53,104 @@ class ZTDSNodePostprocessor(BaseNodePostprocessor):
     def __init__(
         self,
         enabled_entities: Optional[List[str]] = None,
-        session_id: str = "llama-default",
+        session_id: Optional[str] = None,
     ) -> None:
         self.enabled_entities = enabled_entities or list(self.PATTERNS.keys())
-        self.session_id = session_id
+        self._explicit_session_id = session_id if isinstance(session_id, str) and session_id.strip() else None
+        self.session_id = self._explicit_session_id
+        self._lock = threading.RLock()
+        self._ctx_session_var: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+            f"ztds_llama_session_{id(self)}",
+            default=None,
+        )
         self._session_maps: Dict[str, Dict[str, str]] = {}
         self._entity_maps: Dict[str, Dict[str, str]] = {}
 
-    def sanitize_text(self, text: str) -> str:
-        if self.session_id not in self._session_maps:
-            self._session_maps[self.session_id] = {}
-            self._entity_maps[self.session_id] = {}
+    def _resolve_session_id(self, session_id: Optional[str] = None) -> str:
+        if isinstance(session_id, str) and session_id.strip():
+            return session_id.strip()
+        if self._explicit_session_id:
+            return self._explicit_session_id
+        current = self._ctx_session_var.get()
+        if not current:
+            current = f"llama-{uuid.uuid4().hex}"
+            self._ctx_session_var.set(current)
+        return current
 
-        token_map = self._session_maps[self.session_id]
-        entity_map = self._entity_maps[self.session_id]
-        sanitized = text
+    def sanitize_text(self, text: str, session_id: Optional[str] = None) -> str:
+        sid = self._resolve_session_id(session_id)
+        with self._lock:
+            if sid not in self._session_maps:
+                self._session_maps[sid] = {}
+                self._entity_maps[sid] = {}
 
-        for entity_type in self.enabled_entities:
-            pattern = self.PATTERNS.get(entity_type)
-            if not pattern:
-                continue
+            token_map = self._session_maps[sid]
+            entity_map = self._entity_maps[sid]
+            sanitized = text
 
-            matches = list(pattern.finditer(sanitized))
-            for match in sorted(matches, key=lambda m: m.start(), reverse=True):
-                original = match.group(0)
-                if original in entity_map:
-                    token = entity_map[original]
-                else:
-                    count = len([k for k in token_map if k.startswith(f"[{entity_type}_TOKEN_")]) + 1
-                    token = f"[{entity_type}_TOKEN_{count}]"
-                    token_map[token] = original
-                    entity_map[original] = token
+            for entity_type in self.enabled_entities:
+                pattern = self.PATTERNS.get(entity_type)
+                if not pattern:
+                    continue
 
-                start, end = match.span()
-                sanitized = sanitized[:start] + token + sanitized[end:]
+                matches = list(pattern.finditer(sanitized))
+                for match in sorted(matches, key=lambda m: m.start(), reverse=True):
+                    original = match.group(0)
+                    if original in entity_map:
+                        token = entity_map[original]
+                    else:
+                        count = len([k for k in token_map if k.startswith(f"[{entity_type}_TOKEN_")]) + 1
+                        while True:
+                            candidate = f"[{entity_type}_TOKEN_{count}]"
+                            if candidate not in text and candidate not in token_map:
+                                token = candidate
+                                break
+                            count += 1
+                        token_map[token] = original
+                        entity_map[original] = token
 
-        return sanitized
+                    start, end = match.span()
+                    sanitized = sanitized[:start] + token + sanitized[end:]
 
-    def restore_text(self, text: str) -> str:
-        token_map = self._session_maps.get(self.session_id, {})
+            return sanitized
+
+    def restore_text(self, text: str, session_id: Optional[str] = None) -> str:
+        sid = self._resolve_session_id(session_id)
+        with self._lock:
+            token_map = dict(self._session_maps.get(sid, {}))
         restored = text
-        for token, original in token_map.items():
-            restored = restored.replace(token, original)
+        for token in sorted(token_map.keys(), key=len, reverse=True):
+            restored = restored.replace(token, token_map[token])
         return restored
 
-    def zeroize(self) -> None:
+    def zeroize(self, session_id: Optional[str] = None) -> None:
         """Theorem 2: RAM zeroization."""
-        if self.session_id in self._session_maps:
-            self._session_maps[self.session_id].clear()
-            del self._session_maps[self.session_id]
-        if self.session_id in self._entity_maps:
-            self._entity_maps[self.session_id].clear()
-            del self._entity_maps[self.session_id]
+        sid = self._resolve_session_id(session_id)
+        with self._lock:
+            if sid in self._session_maps:
+                self._session_maps[sid].clear()
+                del self._session_maps[sid]
+            if sid in self._entity_maps:
+                self._entity_maps[sid].clear()
+                del self._entity_maps[sid]
+        if session_id is None and not self._explicit_session_id:
+            self._ctx_session_var.set(None)
 
     def _postprocess_nodes(
         self,
         nodes: List[Any],
         query_bundle: Optional[Any] = None,
+        session_id: Optional[str] = None,
     ) -> List[Any]:
         """Postprocesses and sanitizes nodes before synthesis."""
+        sid = self._resolve_session_id(session_id)
         for node_with_score in nodes:
             node = getattr(node_with_score, "node", node_with_score)
             if hasattr(node, "get_content") and hasattr(node, "set_content"):
                 raw_text = node.get_content()
-                sanitized_text = self.sanitize_text(raw_text)
+                sanitized_text = self.sanitize_text(raw_text, session_id=sid)
                 node.set_content(sanitized_text)
             elif hasattr(node, "text"):
-                node.text = self.sanitize_text(node.text)
+                node.text = self.sanitize_text(node.text, session_id=sid)
 
         return nodes

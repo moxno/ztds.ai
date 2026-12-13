@@ -12,6 +12,8 @@
     let lastSimulatedResponse = "";
     let packetHistoryLog = [];
     let activeLeakScenario = 'llm';
+    let mode1VerifySeq = 0;
+    let debounceTimer = null;
 
     const DEMO_SSN_1 = ['123', '45', '6789'].join('-');
     const DEMO_SSN_2 = ['334', '09', '8821'].join('-');
@@ -542,6 +544,7 @@ async function ingestDocument(patientDoc: string) {
 
     // Execute Verification Cycle
     async function executeVerification() {
+      const seq = ++mode1VerifySeq;
       const raw = inputText ? inputText.value : '';
       if (!raw) {
         setOutputPlaceholder('Surrogate tokens will appear here after in-RAM sanitization...');
@@ -555,6 +558,7 @@ async function ingestDocument(patientDoc: string) {
       }
 
       const result = await sanitizeInRAM(raw);
+      if (seq !== mode1VerifySeq) return;
       lastSanitizedText = result.sanitized;
       currentTokenMap = result.tokenMap;
 
@@ -602,9 +606,13 @@ async function ingestDocument(patientDoc: string) {
 
       // Generate Cryptographic SHA-256 Digest & Audit Receipt
       const inputDigest = await computeSha256(raw);
+      if (seq !== mode1VerifySeq) return;
       const sanitizedDigest = await computeSha256(result.sanitized);
+      if (seq !== mode1VerifySeq) return;
       const tokenMapDigest = await computeSha256(JSON.stringify(currentTokenMap));
+      if (seq !== mode1VerifySeq) return;
       const auditDigest = await computeSha256(`${inputDigest}:${sanitizedDigest}:${tokenMapDigest}`);
+      if (seq !== mode1VerifySeq) return;
 
       if (auditDigestEl) auditDigestEl.innerText = `sha256:${auditDigest.slice(0, 16)}...`;
 
@@ -1230,7 +1238,6 @@ fi`
       executeVerification();
 
       // Real-time debounced sanitization as-you-type
-      let debounceTimer = null;
       inputText.addEventListener('input', () => {
         const charLen = inputText.value.length;
         const byteLen = new TextEncoder().encode(inputText.value).length;
@@ -1309,10 +1316,14 @@ fi`
       if (btnLeakPresetAnalytics) btnLeakPresetAnalytics.addEventListener('click', () => simulateLeakAttempt('analytics'));
       if (btnLeakPresetHttp) btnLeakPresetHttp.addEventListener('click', () => simulateLeakAttempt('http'));
       btnResetScanner.addEventListener('click', () => {
+        mode1VerifySeq++;
+        clearTimeout(debounceTimer);
         inputText.value = '';
         inputLength.innerText = '0 chars (0 B)';
         lastSanitizedText = '';
         currentTokenMap = {};
+        latestReceiptJson = null;
+        if (auditDigestEl) auditDigestEl.innerText = 'sha256:pending';
         setOutputPlaceholder('Surrogate tokens will appear here after in-RAM sanitization...');
         tokenMapDisplay.innerText = '{}';
         simulatedLlmResponseText.innerText = 'Buffer cleared.';
@@ -1692,6 +1703,18 @@ Public Verification: https://ztds.ai/verify/`;
       }
 
       let m0Interval = null;
+      let m0ScanSeq = 0;
+      let m0AbortController = null;
+      let m0Timers = [];
+
+      function clearM0Timers() {
+        if (m0Interval) {
+          clearInterval(m0Interval);
+          m0Interval = null;
+        }
+        m0Timers.forEach((id) => clearTimeout(id));
+        m0Timers = [];
+      }
 
       function updateM0Step(stepId, isComplete, isActive) {
         const el = document.getElementById(stepId);
@@ -1715,6 +1738,14 @@ Public Verification: https://ztds.ai/verify/`;
 
       async function executeMode0Scan(domain) {
         if (!m0SubmitBtn) return;
+        const seq = ++m0ScanSeq;
+        if (m0AbortController) {
+          try { m0AbortController.abort(); } catch (_) {}
+        }
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        m0AbortController = controller;
+        clearM0Timers();
+
         m0SubmitBtn.disabled = true;
         m0BtnText.textContent = 'Auditing...';
         m0Spinner.classList.remove('hidden');
@@ -1722,8 +1753,8 @@ Public Verification: https://ztds.ai/verify/`;
         m0Progress.classList.remove('hidden');
 
         const startTime = Date.now();
-        if (m0Interval) clearInterval(m0Interval);
         m0Interval = setInterval(() => {
+          if (seq !== m0ScanSeq) return;
           const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
           if (m0Timer) m0Timer.textContent = elapsed + 's';
         }, 100);
@@ -1733,17 +1764,28 @@ Public Verification: https://ztds.ai/verify/`;
         updateM0Step('m0StepSinks', false, false);
         updateM0Step('m0StepSynthesize', false, false);
 
-        const t1 = setTimeout(() => { updateM0Step('m0StepDns', true); updateM0Step('m0StepHeaders', false, true); }, 400);
-        const t2 = setTimeout(() => { updateM0Step('m0StepHeaders', true); updateM0Step('m0StepSinks', false, true); }, 800);
-        const t3 = setTimeout(() => { updateM0Step('m0StepSinks', true); updateM0Step('m0StepSynthesize', false, true); }, 1200);
+        m0Timers.push(setTimeout(() => { if (seq === m0ScanSeq) { updateM0Step('m0StepDns', true); updateM0Step('m0StepHeaders', false, true); } }, 400));
+        m0Timers.push(setTimeout(() => { if (seq === m0ScanSeq) { updateM0Step('m0StepHeaders', true); updateM0Step('m0StepSinks', false, true); } }, 800));
+        m0Timers.push(setTimeout(() => { if (seq === m0ScanSeq) { updateM0Step('m0StepSinks', true); updateM0Step('m0StepSynthesize', false, true); } }, 1200));
 
         try {
-          const data = await ZTDSScanner.scanDomain(domain);
+          const scanPromise = ZTDSScanner.scanDomain(domain);
+          const data = controller
+            ? await Promise.race([
+                scanPromise,
+                new Promise((_, reject) => {
+                  controller.signal.addEventListener('abort', () => {
+                    const abortErr = new Error('Scan aborted');
+                    abortErr.name = 'AbortError';
+                    reject(abortErr);
+                  }, { once: true });
+                })
+              ])
+            : await scanPromise;
 
-          clearTimeout(t1);
-          clearTimeout(t2);
-          clearTimeout(t3);
-          clearInterval(m0Interval);
+          if (seq !== m0ScanSeq) return;
+
+          clearM0Timers();
 
           updateM0Step('m0StepDns', true);
           updateM0Step('m0StepHeaders', true);
@@ -1752,13 +1794,19 @@ Public Verification: https://ztds.ai/verify/`;
 
           renderMode0Results(data, domain);
         } catch (err) {
-          clearInterval(m0Interval);
+          if (seq !== m0ScanSeq || (err && err.name === 'AbortError')) return;
+          clearM0Timers();
           renderMode0Fallback(domain, err.message);
         } finally {
-          m0SubmitBtn.disabled = false;
-          m0BtnText.textContent = 'Execute Perimeter Audit \u2192';
-          m0Spinner.classList.add('hidden');
-          setTimeout(() => m0Progress.classList.add('hidden'), 400);
+          if (seq === m0ScanSeq) {
+            clearM0Timers();
+            m0SubmitBtn.disabled = false;
+            m0BtnText.textContent = 'Execute Perimeter Audit \u2192';
+            m0Spinner.classList.add('hidden');
+            setTimeout(() => {
+              if (seq === m0ScanSeq) m0Progress.classList.add('hidden');
+            }, 400);
+          }
         }
       }
 

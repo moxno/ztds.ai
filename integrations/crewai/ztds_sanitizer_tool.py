@@ -12,7 +12,10 @@ Invariants Enforced:
 4. Zero Subprocessors (GDPR Art. 28 / HIPAA Safe Harbor)
 """
 
+import contextvars
 import re
+import threading
+import uuid
 from typing import Any, ClassVar, Dict, List, Optional, Tuple, Type
 
 try:
@@ -39,7 +42,7 @@ except ImportError:
 class ZTDSSanitizerSchema(BaseModel):
     """Input schema for ZTDSSanitizerTool."""
     text: str = Field(..., description="The sensitive text to sanitize before model reasoning or delegation")
-    session_id: Optional[str] = Field(default="crew-default", description="Ephemeral session scope for surrogate mapping")
+    session_id: Optional[str] = Field(default=None, description="Ephemeral session scope for surrogate mapping (defaults to an isolated per-context session)")
 
 
 class ZTDSSanitizerTool(BaseTool):
@@ -67,6 +70,8 @@ class ZTDSSanitizerTool(BaseTool):
 
     _session_maps: Dict[str, Dict[str, str]] = PrivateAttr(default_factory=dict)
     _entity_maps: Dict[str, Dict[str, str]] = PrivateAttr(default_factory=dict)
+    _lock: Any = PrivateAttr(default_factory=threading.RLock)
+    _ctx_session_var: Any = PrivateAttr(default=None)
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
@@ -74,58 +79,82 @@ class ZTDSSanitizerTool(BaseTool):
             self._session_maps = {}
         if not hasattr(self, "_entity_maps") or self._entity_maps is None:
             self._entity_maps = {}
+        if not hasattr(self, "_lock") or self._lock is None:
+            self._lock = threading.RLock()
+        if not hasattr(self, "_ctx_session_var") or self._ctx_session_var is None:
+            self._ctx_session_var = contextvars.ContextVar(
+                f"ztds_crew_session_{id(self)}",
+                default=None,
+            )
 
-    def _run(self, text: str, session_id: str = "crew-default") -> str:
-        if session_id not in self._session_maps:
-            self._session_maps[session_id] = {}
-            self._entity_maps[session_id] = {}
+    def _resolve_session_id(self, session_id: Optional[str] = None) -> str:
+        if isinstance(session_id, str) and session_id.strip():
+            return session_id.strip()
+        current = self._ctx_session_var.get()
+        if not current:
+            current = f"crew-{uuid.uuid4().hex}"
+            self._ctx_session_var.set(current)
+        return current
 
-        token_map = self._session_maps[session_id]
-        entity_map = self._entity_maps[session_id]
-        sanitized = text
+    def _run(self, text: str, session_id: Optional[str] = None) -> str:
+        sid = self._resolve_session_id(session_id)
+        with self._lock:
+            if sid not in self._session_maps:
+                self._session_maps[sid] = {}
+                self._entity_maps[sid] = {}
 
-        for entity_type, pattern in self.PATTERNS.items():
-            matches = list(pattern.finditer(sanitized))
-            if not matches:
-                continue
+            token_map = self._session_maps[sid]
+            entity_map = self._entity_maps[sid]
+            sanitized = text
 
-            # Pass 1: Assign deterministic surrogates in ascending document order (left-to-right)
-            for match in sorted(matches, key=lambda m: m.start()):
-                original = match.group(0)
-                if original not in entity_map:
-                    count = len([k for k in token_map if k.startswith(f"[{entity_type}_TOKEN_")]) + 1
-                    while True:
-                        candidate = f"[{entity_type}_TOKEN_{count}]"
-                        if candidate not in text and candidate not in token_map:
-                            token = candidate
-                            break
-                        count += 1
-                    token_map[token] = original
-                    entity_map[original] = token
+            for entity_type, pattern in self.PATTERNS.items():
+                matches = list(pattern.finditer(sanitized))
+                if not matches:
+                    continue
 
-            # Pass 2: Substitute surrogates in descending span offset order (right-to-left) to preserve indices
-            for match in sorted(matches, key=lambda m: m.start(), reverse=True):
-                original = match.group(0)
-                token = entity_map[original]
-                start, end = match.span()
-                sanitized = sanitized[:start] + token + sanitized[end:]
+                # Pass 1: Assign deterministic surrogates in ascending document order (left-to-right)
+                for match in sorted(matches, key=lambda m: m.start()):
+                    original = match.group(0)
+                    if original not in entity_map:
+                        count = len([k for k in token_map if k.startswith(f"[{entity_type}_TOKEN_")]) + 1
+                        while True:
+                            candidate = f"[{entity_type}_TOKEN_{count}]"
+                            if candidate not in text and candidate not in token_map:
+                                token = candidate
+                                break
+                            count += 1
+                        token_map[token] = original
+                        entity_map[original] = token
 
-        return sanitized
+                # Pass 2: Substitute surrogates in descending span offset order (right-to-left) to preserve indices
+                for match in sorted(matches, key=lambda m: m.start(), reverse=True):
+                    original = match.group(0)
+                    token = entity_map[original]
+                    start, end = match.span()
+                    sanitized = sanitized[:start] + token + sanitized[end:]
 
-    def restore(self, text: str, session_id: str = "crew-default") -> str:
+            return sanitized
+
+    def restore(self, text: str, session_id: Optional[str] = None) -> str:
         """Restores bracketed surrogate tokens strictly in volatile RAM."""
-        token_map = self._session_maps.get(session_id, {})
+        sid = self._resolve_session_id(session_id)
+        with self._lock:
+            token_map = dict(self._session_maps.get(sid, {}))
         restored = text
         # Descending length sort ensures [TOKEN_1] never corrupts [TOKEN_10]
         for token in sorted(token_map.keys(), key=len, reverse=True):
             restored = restored.replace(token, token_map[token])
         return restored
 
-    def zeroize(self, session_id: str = "crew-default") -> None:
+    def zeroize(self, session_id: Optional[str] = None) -> None:
         """Theorem 2: RAM zeroization of mapping tables."""
-        if session_id in self._session_maps:
-            self._session_maps[session_id].clear()
-            del self._session_maps[session_id]
-        if session_id in self._entity_maps:
-            self._entity_maps[session_id].clear()
-            del self._entity_maps[session_id]
+        sid = self._resolve_session_id(session_id)
+        with self._lock:
+            if sid in self._session_maps:
+                self._session_maps[sid].clear()
+                del self._session_maps[sid]
+            if sid in self._entity_maps:
+                self._entity_maps[sid].clear()
+                del self._entity_maps[sid]
+        if session_id is None:
+            self._ctx_session_var.set(None)

@@ -65,6 +65,8 @@ class ZTDSEngine {
       customRules: options.customRules || []
     };
     this.tokenStore = new Map();
+    this._entityStore = new Map();
+    this._tokenSeq = 0;
   }
 
   /**
@@ -106,10 +108,20 @@ class ZTDSEngine {
         if (match.startsWith('[') && match.endsWith(']')) {
           return match;
         }
+        if (this._entityStore.has(match)) {
+          const existingToken = this._entityStore.get(match);
+          tokenMap[existingToken] = match;
+          return existingToken;
+        }
+        let token;
+        do {
+          this._tokenSeq++;
+          token = `[${rule.prefix}_TOKEN_${this._tokenSeq}]`;
+        } while (cleartext.includes(token) || this.tokenStore.has(token));
         count++;
-        const token = `[${rule.prefix}_TOKEN_${count}]`;
         tokenMap[token] = match;
         this.tokenStore.set(token, match);
+        this._entityStore.set(match, token);
         return token;
       });
     }
@@ -146,7 +158,7 @@ class ZTDSEngine {
     let restored = maskedText;
     let tokensRestored = 0;
 
-    for (const [token, original] of Object.entries(lookup)) {
+    for (const [token, original] of Object.entries(lookup).sort((a, b) => b[0].length - a[0].length)) {
       if (restored.includes(token)) {
         restored = restored.split(token).join(original);
         tokensRestored++;
@@ -169,6 +181,12 @@ class ZTDSEngine {
    */
   flush() {
     this.tokenStore.clear();
+    this._entityStore.clear();
+    this._tokenSeq = 0;
+  }
+
+  reset() {
+    this.flush();
   }
 
   /**

@@ -10,6 +10,8 @@
  * 4. Zero Subprocessors (GDPR Art. 28 / HIPAA Safe Harbor)
  */
 
+import { randomUUID } from "node:crypto";
+
 export interface ZTDSMetadata {
   sessionId: string;
   standard: string;
@@ -39,6 +41,7 @@ export class ZTDSFastMCPMiddleware {
   public sanitizeOutputs: boolean;
   private _entityMaps: Map<string, Map<string, string>> = new Map();
   private _sessionMaps: Map<string, Map<string, string>> = new Map();
+  private _activeSessions: Map<string, number> = new Map();
 
   public constructor(options: ZTDSOptions = {}) {
     this.enabledEntities =
@@ -151,9 +154,15 @@ export class ZTDSFastMCPMiddleware {
       args: TArgs,
       context?: { sessionId?: string },
     ): Promise<{ _ztds: ZTDSMetadata } & TResult> => {
-      const sessionId =
-        context?.sessionId ||
-        `mcp-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+      const explicitSessionId =
+        context?.sessionId && typeof context.sessionId === "string" && context.sessionId.trim()
+          ? context.sessionId.trim()
+          : null;
+      const sessionId = explicitSessionId || `mcp-${randomUUID()}`;
+      this._activeSessions.set(
+        sessionId,
+        (this._activeSessions.get(sessionId) || 0) + 1,
+      );
 
       try {
         let processedArgs = args;
@@ -179,7 +188,13 @@ export class ZTDSFastMCPMiddleware {
 
         return resultWithZtds;
       } finally {
-        this.zeroizeSession(sessionId);
+        const remaining = (this._activeSessions.get(sessionId) || 1) - 1;
+        if (remaining <= 0) {
+          this._activeSessions.delete(sessionId);
+          this.zeroizeSession(sessionId);
+        } else {
+          this._activeSessions.set(sessionId, remaining);
+        }
       }
     };
   }

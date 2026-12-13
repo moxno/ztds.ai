@@ -6,6 +6,9 @@ Standard Track: IETF draft-sibiryakov-ztds-protocol-02 / RFC v1.0
 
 from __future__ import annotations
 
+import contextvars
+import threading
+import uuid
 from typing import Any, Dict, Optional, Type
 
 from ..core import NativeZtdsEngine
@@ -30,7 +33,7 @@ except ImportError:
 class ZTDSSanitizerSchema(BaseModel):
     """Input schema for ZTDSSanitizerTool."""
     text: str = Field(..., description="The sensitive text to sanitize before model reasoning or delegation")
-    session_id: Optional[str] = Field(default="crew-default", description="Ephemeral session scope for surrogate mapping")
+    session_id: Optional[str] = Field(default=None, description="Ephemeral session scope for surrogate mapping (defaults to an isolated per-context session)")
 
 
 class ZTDSSanitizerTool(BaseTool):
@@ -49,20 +52,41 @@ class ZTDSSanitizerTool(BaseTool):
     def __init__(self, engine: Optional[NativeZtdsEngine] = None, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._engine = engine or NativeZtdsEngine()
+        self._lock = threading.RLock()
+        self._ctx_session_var: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+            f"ztds_pkg_crew_session_{id(self)}",
+            default=None,
+        )
 
-    def _run(self, text: str, session_id: str = "crew-default") -> str:
+    def _resolve_session_id(self, session_id: Optional[str] = None) -> str:
+        if isinstance(session_id, str) and session_id.strip():
+            return session_id.strip()
+        with self._lock:
+            current = self._ctx_session_var.get()
+            if not current:
+                current = f"crew-{uuid.uuid4().hex}"
+                self._ctx_session_var.set(current)
+            return current
+
+    def _run(self, text: str, session_id: Optional[str] = None) -> str:
         """Synchronous execution of in-memory sanitization."""
-        sanitized, _ = self._engine.sanitize(text, session_id)
+        sid = self._resolve_session_id(session_id)
+        sanitized, _ = self._engine.sanitize(text, sid)
         return sanitized
 
-    async def _arun(self, text: str, session_id: str = "crew-default") -> str:
+    async def _arun(self, text: str, session_id: Optional[str] = None) -> str:
         """Asynchronous execution of in-memory sanitization."""
-        return self._run(text, session_id)
+        return self._run(text, session_id=session_id)
 
-    def restore(self, text: str, session_id: str = "crew-default") -> str:
+    def restore(self, text: str, session_id: Optional[str] = None) -> str:
         """Restore tokens back to original values."""
-        return self._engine.reveal(text, session_id)
+        sid = self._resolve_session_id(session_id)
+        return self._engine.reveal(text, sid)
 
-    def zeroize(self, session_id: str = "crew-default") -> bool:
+    def zeroize(self, session_id: Optional[str] = None) -> bool:
         """Zeroize memory map for session."""
-        return self._engine.zeroize(session_id)
+        sid = self._resolve_session_id(session_id)
+        ok = self._engine.zeroize(sid)
+        if session_id is None:
+            self._ctx_session_var.set(None)
+        return ok
