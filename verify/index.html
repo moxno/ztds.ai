@@ -214,6 +214,138 @@
         max-width: 100% !important;
       }
     }
+    .ztds-entity-prestige {
+      border-color: rgba(200, 164, 93, 0.72) !important;
+      background: linear-gradient(135deg, #ffffff 0%, #fffef9 75%, #faf6eb 100%) !important;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .ztds-medallion-slot {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ztds-seal-showcase {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #1e293b;
+    }
+    .ztds-seal-showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.875rem;
+    }
+    .ztds-seal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+    .ztds-seal-tile {
+      border-radius: 0.875rem;
+      padding: 0.875rem 1rem;
+      border: 1px solid #1e293b;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .ztds-seal-tile--light {
+      background: linear-gradient(135deg, #fffef9 0%, #faf5e8 100%);
+      border-color: rgba(184, 146, 66, 0.55);
+      color: #0f172a;
+    }
+    .ztds-seal-tile-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ztds-seal-tile-title {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+    .ztds-seal-tile--light .ztds-seal-tile-title {
+      color: #334155;
+    }
+    .ztds-seal-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(200, 164, 93, 0.65);
+      background: #0f172a;
+      color: #f3df9e;
+      transition: background-color 150ms ease;
+    }
+    .ztds-seal-dl-btn:hover {
+      background: #1e293b;
+    }
+    .ztds-seal-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.25rem;
+      overflow-x: auto;
+    }
+    .ztds-seal-stage img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .ztds-seal-caption {
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+    .ztds-seal-tile--light .ztds-seal-caption {
+      color: #475569;
+    }
+    .ztds-cert-paper {
+      background: linear-gradient(135deg, #fffef9 0%, #faf6eb 65%, #f4ecd7 100%) !important;
+      border-color: #0f172a !important;
+    }
+    .ztds-cert-inner {
+      border-color: rgba(184, 146, 66, 0.68) !important;
+      position: relative;
+    }
+    .ztds-cert-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: #b89242;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .ztds-cert-tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+    .ztds-cert-tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+    .ztds-cert-bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+    .ztds-cert-br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+    .ztds-cert-footnote {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(184, 146, 66, 0.35);
+      font-size: 0.72rem;
+      color: #64748b;
+      line-height: 1.45;
+      text-align: center;
+    }
   </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans">
@@ -353,23 +485,27 @@
     <!-- Dynamic Target Entity Accreditation Banner (Shown when ?target=... is in URL) -->
     <div id="targetEntityBanner" class="hidden mb-8 p-5 sm:p-6 rounded-2xl bg-white border border-emerald-300 shadow-sm transition-all" role="region" aria-label="Verified Entity Certificate Summary">
       <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-        <div class="space-y-1.5 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
-            <span id="targetEntitySector" class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              Official Accredited Entity
-            </span>
-            <span id="targetEntityTier" class="text-xs font-mono text-slate-600 font-semibold">
-              Corporate Member
-            </span>
-          </div>
-          <h2 id="targetEntityName" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Entity Name
-          </h2>
-          <p id="targetEntityDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl"></p>
-          <div id="targetEntityHumanAssurance" class="hidden mt-2.5 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-950 leading-relaxed max-w-2xl space-y-1.5">
-            <div><strong class="font-bold text-emerald-900">What this means when you submit a form here:</strong> Sensitive entries are masked directly inside your browser memory (&lt;0.4ms) before transmission, and the website database stores <strong>100% tokenized Zero-PII records</strong> (e.g., <code class="font-mono text-emerald-900">[EMAIL_1]</code>, <code class="font-mono text-emerald-900">[PHONE_1]</code>) &mdash; leaving nothing to steal if the site database is ever breached.</div>
-            <div class="text-emerald-800">Authorized staff unlock inquiries locally via isolated, zero-server <code class="font-mono">#ztds_seal</code> cryptographic envelopes without exposing raw records to third-party trackers or external AI clouds.</div>
+        <div class="flex items-start gap-4 min-w-0">
+          <div id="targetEntityMedallion" class="hidden ztds-medallion-slot"></div>
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+              <span id="targetEntitySector" class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                Official Accredited Entity
+              </span>
+              <span id="targetEntityTier" class="text-xs font-mono text-slate-600 font-semibold">
+                Corporate Member
+              </span>
+            </div>
+            <h2 id="targetEntityName" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Entity Name
+            </h2>
+            <div id="targetEntityLocation" class="hidden text-xs font-mono text-slate-500"></div>
+            <p id="targetEntityDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl"></p>
+            <div id="targetEntityHumanAssurance" class="hidden mt-2.5 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-950 leading-relaxed max-w-2xl space-y-1.5">
+              <div><strong class="font-bold text-emerald-900">What this means when you submit a form here:</strong> Sensitive entries are masked directly inside your browser memory (&lt;0.4ms) before transmission, and the website database stores <strong>100% tokenized Zero-PII records</strong> (e.g., <code class="font-mono text-emerald-900">[EMAIL_1]</code>, <code class="font-mono text-emerald-900">[PHONE_1]</code>) &mdash; leaving nothing to steal if the site database is ever breached.</div>
+              <div class="text-emerald-800">Authorized staff unlock inquiries locally via isolated, zero-server <code class="font-mono">#ztds_seal</code> cryptographic envelopes without exposing raw records to third-party trackers or external AI clouds.</div>
+            </div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 lg:shrink-0">
@@ -382,6 +518,9 @@
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
+      </div>
+      <div id="targetEntityDisclosure" class="hidden mt-4 pt-3 border-t border-slate-200/80 text-xs text-slate-500 leading-relaxed">
+        <strong class="text-slate-700">Transparency Note (<a href="/terms/" class="underline hover:text-slate-800">terms &sect; 3.3</a>):</strong> ZTDS.ai is an open technical specification registry maintained alongside PrivacyScrubber &mdash; not an ISO/IEC 17065 accredited certification body or legal counsel. Technical verification reflects client-side conformance for the inspected deployment scope.
       </div>
     </div>
 
@@ -718,13 +857,13 @@
                 </div>
                 <h3 id="cryptographically-certified-vector-badge" class="text-base font-bold text-white tracking-tight scroll-mt-24">Cryptographically Certified Vector Badge</h3>
                 <p class="text-xs text-slate-400 max-w-2xl leading-relaxed">
-                  Generated directly from verified Ed25519 signature payload. Embed this vector seal in your GitHub README, documentation, and enterprise trust portal.
+                  Generated directly from verified Ed25519 signature payload. Embed this vector seal in your website footer, Trust Center, GitHub README, or B2B procurement documentation.
                 </p>
               </div>
 
               <!-- Live Badge Mount & Quick Download Buttons -->
               <div class="flex flex-wrap items-center justify-between gap-3">
-                <div id="verifiedBadgeMount" class="p-2 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-center shadow-inner min-h-[44px] shrink-0">
+                <div id="verifiedBadgeMount" class="p-2 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-center shadow-inner min-h-[44px] max-w-full overflow-x-auto shrink-0">
                   <!-- SVG dynamically rendered here -->
                 </div>
                 <div class="flex flex-wrap gap-2 w-full sm:w-auto">
@@ -759,6 +898,19 @@
                     <span>Download PDF</span>
                   </button>
                 </div>
+              </div>
+
+              <!-- Security-Print Prestige Vector Seals Gallery (Self-Hostable, Zero-Tracking) -->
+              <div id="prestigeSealsShowcase" class="hidden ztds-seal-showcase">
+                <div class="ztds-seal-showcase-head">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+                    Security-Print Vector Seals (Self-Hostable &middot; Zero Telemetry)
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">
+                    Click seal to inspect or download crisp vector SVG
+                  </span>
+                </div>
+                <div id="prestigeSealsGrid" class="ztds-seal-grid"></div>
               </div>
             </div>
 
@@ -1189,9 +1341,13 @@
       <!-- Scrollable Container for Preview -->
       <div class="overflow-y-auto p-4 sm:p-8 bg-slate-100 flex items-start justify-center">
         <!-- Printable Certificate Sheet (Strict A4 Layout) -->
-        <div id="certificatePrintArea" class="w-full max-w-[794px] bg-white border-2 border-slate-900 p-4 sm:p-12 print:p-10 shadow-md relative text-slate-900 font-sans flex flex-col justify-between sm:min-h-[960px] print:min-h-[1050px]">
+        <div id="certificatePrintArea" class="ztds-cert-paper w-full max-w-[794px] bg-white border-2 border-slate-900 p-4 sm:p-12 print:p-10 shadow-md relative text-slate-900 font-sans flex flex-col justify-between sm:min-h-[960px] print:min-h-[1050px]">
           <!-- Inner Decorative Border -->
-          <div class="border border-slate-300 p-4 sm:p-6 print:p-6 flex flex-col justify-between h-full relative">
+          <div class="ztds-cert-inner border border-slate-300 p-4 sm:p-6 print:p-6 flex flex-col justify-between h-full relative">
+            <span class="ztds-cert-corner ztds-cert-tl" aria-hidden="true"></span>
+            <span class="ztds-cert-corner ztds-cert-tr" aria-hidden="true"></span>
+            <span class="ztds-cert-corner ztds-cert-bl" aria-hidden="true"></span>
+            <span class="ztds-cert-corner ztds-cert-br" aria-hidden="true"></span>
             
             <!-- Header -->
             <div class="text-center pb-6 border-b border-slate-200">
@@ -1236,7 +1392,7 @@
                   </div>
                   <div>
                     <span class="text-xs font-mono uppercase text-slate-400 block">Certificate Identifier</span>
-                    <span id="certModalId" class="font-mono font-bold text-slate-800 text-xs break-all">--</span>
+                    <span id="certModalId" class="font-mono font-bold text-slate-800 text-xs tracking-tight break-words">--</span>
                   </div>
                   <div>
                     <span class="text-xs font-mono uppercase text-slate-400 block">Conformance Level</span>
@@ -1298,17 +1454,21 @@
 
             <!-- Footer Attestation & Cryptographic Signature Box -->
             <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-              <div class="space-y-1 text-center sm:text-left">
+              <div class="space-y-1 text-center sm:text-left min-w-0">
                 <div class="font-bold text-slate-900 text-xs">ZTDS AI Consortium Standards Board</div>
                 <div class="text-xs font-mono text-slate-500">Root SPKI: SPKI-Ed25519-ZTDS-01 &middot; RFC 8032</div>
                 <div class="text-xs text-slate-400">Independent Consortium Verification Authority &middot; ZTDS RFC v1.0</div>
               </div>
-              <div class="text-center sm:text-right">
+              <div id="certModalFoilSealMount" class="hidden shrink-0"></div>
+              <div class="text-center sm:text-right min-w-0">
                 <div class="text-xs font-mono uppercase text-slate-400">Online Attestation Ledger</div>
-                <a id="certModalVerifyUrl" href="https://ztds.ai/verify/" target="_blank" rel="noopener" class="text-xs font-mono font-bold text-emerald-700 hover:underline break-all">
+                <a id="certModalVerifyUrl" href="https://ztds.ai/verify/" target="_blank" rel="noopener" class="text-xs font-mono font-bold text-emerald-700 hover:underline tracking-tight break-words">
                   https://ztds.ai/verify/
                 </a>
               </div>
+            </div>
+            <div class="ztds-cert-footnote">
+              ZTDS.ai is an open technical specification registry (ztds.ai/terms &sect; 3.3), not an ISO/IEC 17065 accredited certification body or legal counsel. Conformance verified locally in client browser RAM via Ed25519.
             </div>
 
           </div>

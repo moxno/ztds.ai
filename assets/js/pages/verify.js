@@ -58,6 +58,8 @@
 
       const badgeShowcaseCard = document.getElementById("badgeShowcaseCard");
       const verifiedBadgeMount = document.getElementById("verifiedBadgeMount");
+      const prestigeSealsShowcase = document.getElementById("prestigeSealsShowcase");
+      const prestigeSealsGrid = document.getElementById("prestigeSealsGrid");
       const btnDownloadBadgeSvg = document.getElementById("btnDownloadBadgeSvg");
       const btnDownloadCertJson = document.getElementById("btnDownloadCertJson");
       const badgeMarkdownInput = document.getElementById("badgeMarkdownInput");
@@ -73,8 +75,38 @@
       const btnCopyReport = document.getElementById("btnCopyReport");
 
       let currentVerificationResult = null;
+      let currentTargetEntity = null;
+      let currentTargetType = null;
       let verifySeq = 0;
       let debounceTimer = null;
+
+      function createSvgImageEl(src, alt, width, height, className) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = alt || "ZTDS Cryptographic Seal";
+        if (width) img.width = width;
+        if (height) img.height = height;
+        img.decoding = "async";
+        img.loading = "eager";
+        if (className) img.className = className;
+        return img;
+      }
+
+      async function downloadStaticSvg(url, filename) {
+        try {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const svgText = await resp.text();
+            if (svgText && svgText.includes("<svg")) {
+              downloadFile(filename, svgText, "image/svg+xml;charset=utf-8");
+              return;
+            }
+          }
+        } catch (err) {
+          // Fallback if fetch blocked or offline
+        }
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
 
       // Base64URL Decoders
       function base64urlToBytes(b64url) {
@@ -393,7 +425,8 @@
         }
 
         metaHash.textContent = p.subject?.audit_hash || "sha256:unknown";
-        metaFilesCount.textContent = p.subject?.scanned_files_count ? `${p.subject.scanned_files_count} files audited` : "Automated AST scan";
+        const fc = p.subject?.scanned_files_count;
+        metaFilesCount.textContent = fc ? `${fc} ${fc === 1 ? "file" : "files"} audited` : "Automated AST scan";
         jsonPayloadMount.textContent = result.canonicalJson;
 
         const setStatusIconPath = (pathData) => {
@@ -412,6 +445,11 @@
           statusIconMount.replaceChildren(svg);
         };
 
+        const hidePrestigeSeals = () => {
+          if (prestigeSealsGrid) prestigeSealsGrid.replaceChildren();
+          if (prestigeSealsShowcase) prestigeSealsShowcase.classList.add("hidden");
+        };
+
         // Update Dynamic Banner & Trust Seal
         if (result.valid) {
           statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-emerald-50/90 border-emerald-300 text-emerald-900";
@@ -425,23 +463,112 @@
           // Activate Verified Trust Seal Showcase Card
           if (badgeShowcaseCard) {
             badgeShowcaseCard.classList.remove("hidden");
+            const matchesEntity = Boolean(
+              currentTargetEntity &&
+              currentTargetEntity.certificate?.id === p.certificate_id &&
+              Array.isArray(currentTargetEntity.seals) &&
+              currentTargetEntity.seals.length > 0
+            );
+            const primarySeal = matchesEntity ? currentTargetEntity.seals[0] : null;
             const productSlug = (p.subject?.product || "verified").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-");
             const svgXml = generateVerifiedBadgeSvg("VERIFIED");
-            if (verifiedBadgeMount && window.ztdsMountBadgeSvg) {
-              window.ztdsMountBadgeSvg(verifiedBadgeMount, "VERIFIED", "#059669");
+
+            if (verifiedBadgeMount) {
+              if (primarySeal) {
+                const primaryImg = createSvgImageEl(
+                  primarySeal.src,
+                  `ZTDS RFC v1.0 Verified \u2014 ${currentTargetEntity.name || currentTargetEntity.domain || productSlug}`,
+                  primarySeal.width || 248,
+                  primarySeal.height || 44,
+                  "block max-w-full h-auto"
+                );
+                verifiedBadgeMount.replaceChildren(primaryImg);
+              } else if (window.ztdsMountBadgeSvg) {
+                window.ztdsMountBadgeSvg(verifiedBadgeMount, "VERIFIED", "#059669");
+              }
             }
 
-            const certUrl = `https://ztds.ai/verify/#cert=${encodeURIComponent(result.token)}`;
-            const badgeUrl = `https://ztds.ai/badge/${productSlug}.svg`;
+            if (matchesEntity && prestigeSealsShowcase && prestigeSealsGrid) {
+              const sealCards = currentTargetEntity.seals.map((seal) => {
+                const isLight = seal.surface === "light";
+                const tile = document.createElement("div");
+                tile.className = isLight ? "ztds-seal-tile ztds-seal-tile--light" : "ztds-seal-tile";
+
+                const top = document.createElement("div");
+                top.className = "ztds-seal-tile-top";
+
+                const title = document.createElement("span");
+                title.className = "ztds-seal-tile-title";
+                title.textContent = seal.label || seal.id;
+
+                const dlBtn = document.createElement("button");
+                dlBtn.type = "button";
+                dlBtn.className = "ztds-seal-dl-btn";
+                dlBtn.textContent = "Download SVG";
+                dlBtn.addEventListener("click", () => {
+                  const filename = seal.src.split("/").pop() || `${currentTargetEntity.id || productSlug}-${seal.id}.svg`;
+                  downloadStaticSvg(seal.src, filename);
+                });
+
+                top.append(title, dlBtn);
+
+                const stage = document.createElement("div");
+                stage.className = "ztds-seal-stage";
+                const link = document.createElement("a");
+                link.href = seal.src;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.setAttribute("aria-label", `Inspect ${seal.label || seal.id} vector SVG`);
+
+                const img = createSvgImageEl(
+                  seal.src,
+                  `${currentTargetEntity.name || currentTargetEntity.domain || "ZTDS"} \u2014 ${seal.label || seal.id}`,
+                  seal.width || 360,
+                  seal.height || 96,
+                  ""
+                );
+                img.loading = "lazy";
+                link.appendChild(img);
+                stage.appendChild(link);
+
+                const cap = document.createElement("div");
+                cap.className = "ztds-seal-caption";
+                cap.textContent = seal.caption || "Self-hosted crisp vector SVG \u00b7 zero external scripts \u00b7 zero visitor telemetry.";
+
+                tile.append(top, stage, cap);
+                return tile;
+              });
+              prestigeSealsGrid.replaceChildren(...sealCards);
+              prestigeSealsShowcase.classList.remove("hidden");
+            } else {
+              hidePrestigeSeals();
+            }
+
+            const domainIdentifier = matchesEntity
+              ? (currentTargetEntity.domain || currentTargetEntity.slug)
+              : null;
+            const certUrl = matchesEntity && currentTargetType === "domain" && domainIdentifier
+              ? (currentTargetEntity.certificate.verify_url || `https://ztds.ai/verify/?domain=${encodeURIComponent(domainIdentifier)}`)
+              : `https://ztds.ai/verify/#cert=${encodeURIComponent(result.token)}`;
+            const badgeUrl = primarySeal
+              ? `https://ztds.ai${primarySeal.src}`
+              : `https://ztds.ai/badge/${productSlug}.svg`;
+            const embedWidth = primarySeal ? (primarySeal.width || 248) : 168;
+            const embedHeight = primarySeal ? (primarySeal.height || 44) : 22;
             const mdSnippet = `[![ZTDS Verified](${badgeUrl})](${certUrl})`;
-            const htmlSnippet = `<a href="${certUrl}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="ZTDS Verified" width="168" height="22" decoding="async" /></a>`;
+            const htmlSnippet = `<a href="${certUrl}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="ZTDS Verified" width="${embedWidth}" height="${embedHeight}" decoding="async" /></a>`;
 
             if (badgeMarkdownInput) badgeMarkdownInput.value = mdSnippet;
             if (badgeHtmlInput) badgeHtmlInput.value = htmlSnippet;
 
             if (btnDownloadBadgeSvg) {
               btnDownloadBadgeSvg.onclick = () => {
-                downloadFile(`${productSlug}-ztds-verified.svg`, svgXml, "image/svg+xml;charset=utf-8");
+                if (primarySeal) {
+                  const filename = primarySeal.src.split("/").pop() || `${productSlug}-ztds.svg`;
+                  downloadStaticSvg(primarySeal.src, filename);
+                } else {
+                  downloadFile(`${productSlug}-ztds-verified.svg`, svgXml, "image/svg+xml;charset=utf-8");
+                }
               };
             }
 
@@ -481,6 +608,7 @@
             }
           }
         } else if (!result.signatureValid) {
+          hidePrestigeSeals();
           if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");
           statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-rose-50/90 border-rose-300 text-rose-900";
           statusIconMount.className = "w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm";
@@ -490,6 +618,7 @@
           statusPill.textContent = "INVALID SIGNATURE";
           statusDescription.textContent = "The cryptographic signature does NOT match the payload contents. The certificate payload has been mutated, corrupted, or forged by an unauthorized party.";
         } else if (result.hybridPendingCli) {
+          hidePrestigeSeals();
           if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");
           statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-amber-50/90 border-amber-300 text-amber-900";
           statusIconMount.className = "w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm";
@@ -499,6 +628,7 @@
           statusPill.textContent = "HYBRID PQC v2 (BROWSER PARTIAL)";
           statusDescription.textContent = "ED25519 LAYER VERIFIED - VERIFY ML-DSA-87 OFFLINE VIA CLI (npx ztds-verify on Node 24+). Browser WebCrypto does not yet expose NIST FIPS 204 ML-DSA-87 verification.";
         } else if (result.isExpired) {
+          hidePrestigeSeals();
           if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");
           statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-amber-50/90 border-amber-300 text-amber-900";
           statusIconMount.className = "w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm";
@@ -520,6 +650,8 @@
         currentVerificationResult = null;
         emptyState.classList.add("hidden");
         resultsCard.classList.remove("hidden");
+        if (prestigeSealsGrid) prestigeSealsGrid.replaceChildren();
+        if (prestigeSealsShowcase) prestigeSealsShowcase.classList.add("hidden");
         if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");
 
         statusBanner.className = "p-4 sm:p-6 rounded-2xl border bg-rose-50/90 border-rose-300 text-rose-900";
@@ -763,6 +895,31 @@
           elVerifyUrl.textContent = certUrl;
         }
 
+        const elFoilMount = document.getElementById("certModalFoilSealMount");
+        const matchesEntityFoil = Boolean(
+          currentTargetEntity &&
+          currentTargetEntity.foil_seal_svg &&
+          currentTargetEntity.certificate?.id === p.certificate_id
+        );
+        if (elFoilMount) {
+          if (matchesEntityFoil) {
+            const foilImg = createSvgImageEl(
+              currentTargetEntity.foil_seal_svg,
+              `ZTDS Embossed Conformance Foil Seal (${currentTargetEntity.country || "CA"} v1.0)`,
+              84,
+              84,
+              "block"
+            );
+            foilImg.style.width = "84px";
+            foilImg.style.height = "84px";
+            elFoilMount.replaceChildren(foilImg);
+            elFoilMount.classList.remove("hidden");
+          } else {
+            elFoilMount.replaceChildren();
+            elFoilMount.classList.add("hidden");
+          }
+        }
+
         if (window.ztdsModal) {
           window.ztdsModal.open(modal, '#btnPrintCertAction');
         } else {
@@ -811,21 +968,75 @@
       });
 
       function showTargetEntityBanner(entity, type) {
+        currentTargetEntity = entity;
+        currentTargetType = type;
+
         const banner = document.getElementById("targetEntityBanner");
         if (!banner) return;
 
         const elSector = document.getElementById("targetEntitySector");
         const elTier = document.getElementById("targetEntityTier");
         const elName = document.getElementById("targetEntityName");
+        const elLocation = document.getElementById("targetEntityLocation");
+        const elMedallion = document.getElementById("targetEntityMedallion");
         const elDesc = document.getElementById("targetEntityDesc");
         const elHuman = document.getElementById("targetEntityHumanAssurance");
+        const elDisclosure = document.getElementById("targetEntityDisclosure");
         const elLink = document.getElementById("targetEntityProfileLink");
+        const btnPdf = document.getElementById("bannerDownloadCertPdf");
+
+        if (entity.medallion_svg || type === "domain") {
+          banner.classList.add("ztds-entity-prestige");
+        } else {
+          banner.classList.remove("ztds-entity-prestige");
+        }
+
+        if (btnPdf) btnPdf.classList.remove("hidden");
+
+        if (elMedallion) {
+          if (entity.medallion_svg) {
+            const medImg = createSvgImageEl(
+              entity.medallion_svg,
+              `${entity.name || entity.domain || "Entity"} Security-Print Medallion`,
+              76,
+              76,
+              "block"
+            );
+            medImg.style.width = "76px";
+            medImg.style.height = "76px";
+            elMedallion.replaceChildren(medImg);
+            elMedallion.classList.remove("hidden");
+          } else {
+            elMedallion.replaceChildren();
+            elMedallion.classList.add("hidden");
+          }
+        }
+
+        if (elLocation) {
+          if (entity.headquarters) {
+            elLocation.textContent = entity.country
+              ? `${entity.headquarters} \u00b7 ISO ${entity.country}`
+              : entity.headquarters;
+            elLocation.classList.remove("hidden");
+          } else {
+            elLocation.textContent = "";
+            elLocation.classList.add("hidden");
+          }
+        }
 
         if (elHuman) {
           if (type === "domain") {
             elHuman.classList.remove("hidden");
           } else {
             elHuman.classList.add("hidden");
+          }
+        }
+
+        if (elDisclosure) {
+          if (type === "domain" || entity.medallion_svg) {
+            elDisclosure.classList.remove("hidden");
+          } else {
+            elDisclosure.classList.add("hidden");
           }
         }
 
