@@ -370,8 +370,30 @@ for (const relPath of prodPages) {
   const diskRel = ogImgUrl.replace('https://ztds.ai/', '');
   assert(fs.existsSync(path.join(rootDir, diskRel)), `Missing physical OG PNG file: ${diskRel}`);
   assert(fs.existsSync(path.join(rootDir, 'public', diskRel)), `Missing public mirror OG PNG file: public/${diskRel}`);
+  const webpRel = diskRel.replace(/\.png$/i, '.webp');
+  assert(fs.existsSync(path.join(rootDir, webpRel)), `Missing physical OG WebP companion: ${webpRel}`);
+  assert(fs.existsSync(path.join(rootDir, 'public', webpRel)), `Missing public mirror OG WebP companion: public/${webpRel}`);
 
-  // Verify every ztds.ai/assets/* image/file referenced inside JSON-LD exists on disk (prevents GSC 404 crawl drain)
+  // Verify dedicated per-framework OG & unique alt on /frameworks/{slug}/ spokes
+  const fwMatch = relPath.match(/^frameworks\/([^/]+)\/index\.html$/);
+  if (fwMatch) {
+    const expectedFwOg = `https://ztds.ai/assets/img/og/og-framework-${fwMatch[1]}.png`;
+    assert.strictEqual(ogImgUrl, expectedFwOg, `${relPath} must use dedicated OG image ${expectedFwOg}, got ${ogImgUrl}`);
+    const ogAltMatch = html.match(/<meta\s+[^>]*property=["']og:image:alt["'][^>]*content=["']([^"']+)["']/i);
+    assert(
+      ogAltMatch && ogAltMatch[1] !== 'ZTDS Framework Mappings for Client-Side AI Data Sanitization | ZTDS.ai',
+      `${relPath} must have unique og:image:alt instead of generic framework alt`
+    );
+  }
+
+  // Verify every <source srcset="/assets/img/og/..."> and <img src="/assets/img/..."> exists in root and public/
+  for (const srcMatch of html.matchAll(/<(?:source|img)\b[^>]*\b(?:srcset|src)=["'](\/assets\/img\/[^"'?\s]+)(?:\?[^"']*)?["']/gi)) {
+    const assetRel = srcMatch[1].replace(/^\//, '');
+    assert(fs.existsSync(path.join(rootDir, assetRel)), `Broken image reference in ${relPath}: ${srcMatch[1]}`);
+    assert(fs.existsSync(path.join(rootDir, 'public', assetRel)), `Missing public mirror for image in ${relPath}: public/${assetRel}`);
+  }
+
+  // Verify every ztds.ai/assets/* image/file referenced inside JSON-LD exists on disk & primaryImageOfPage matches og:image
   const ldBlocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   for (const blk of ldBlocks) {
     const ldAssets = [...blk[1].matchAll(/https:\/\/ztds\.ai\/(assets\/[^\s"'<>)]+)/g)];
@@ -379,6 +401,28 @@ for (const relPath of prodPages) {
       const ldRel = m[1].split('?')[0];
       assert(fs.existsSync(path.join(rootDir, ldRel)), `Broken JSON-LD asset URL in ${relPath}: https://ztds.ai/${ldRel}`);
       assert(fs.existsSync(path.join(rootDir, 'public', ldRel)), `Missing public mirror for JSON-LD asset in ${relPath}: public/${ldRel}`);
+    }
+    if (relPath !== '404.html') {
+      const parsed = JSON.parse(blk[1]);
+      const nodes = parsed['@graph'] || [parsed];
+      for (const node of nodes) {
+        if (node.primaryImageOfPage) {
+          assert.strictEqual(
+            node.primaryImageOfPage.url,
+            ogImgUrl,
+            `primaryImageOfPage.url mismatch in ${relPath}: ${node.primaryImageOfPage.url} vs ${ogImgUrl}`
+          );
+          assert.strictEqual(
+            node.primaryImageOfPage.contentUrl,
+            ogImgUrl,
+            `primaryImageOfPage.contentUrl missing or mismatched in ${relPath}`
+          );
+          assert(
+            typeof node.primaryImageOfPage.caption === 'string' && node.primaryImageOfPage.caption.length > 5,
+            `primaryImageOfPage.caption missing in ${relPath}`
+          );
+        }
+      }
     }
   }
 }
@@ -550,7 +594,18 @@ const sitemapXml = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
 assert(sitemapXml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), 'sitemap.xml missing xmlns:image namespace');
 const sitemapUrlCount = (sitemapXml.match(/<url>/g) || []).length;
 const sitemapImgCount = (sitemapXml.match(/<image:image>/g) || []).length;
+const sitemapCaptionCount = (sitemapXml.match(/<image:caption>/g) || []).length;
 assert.strictEqual(sitemapImgCount, sitemapUrlCount, `sitemap.xml <image:image> count (${sitemapImgCount}) must match <url> count (${sitemapUrlCount})`);
+assert.strictEqual(sitemapCaptionCount, sitemapUrlCount, `sitemap.xml <image:caption> count (${sitemapCaptionCount}) must match <url> count (${sitemapUrlCount})`);
+for (const urlBlk of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const inner = urlBlk[1];
+  const loc = (inner.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+  const smImg = (inner.match(/<image:loc>([^<]+)<\/image:loc>/) || [])[1];
+  const relPage = loc === 'https://ztds.ai/' ? 'index.html' : loc.replace('https://ztds.ai/', '') + 'index.html';
+  const pageHtml = fs.readFileSync(path.join(rootDir, relPage), 'utf8');
+  const ogImg = (pageHtml.match(/<meta\s+[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i) || [])[1];
+  assert.strictEqual(smImg, ogImg, `sitemap.xml <image:loc> mismatch for ${loc}: ${smImg} vs ${ogImg}`);
+}
 
 console.log('\n[SUMMARY] ALL 10 ROUTES INTEGRITY & COMPLIANCE TESTS PASSED.');
 

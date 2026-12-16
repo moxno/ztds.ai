@@ -27,12 +27,11 @@ const mirrorPairs = [
   ['assets/img/cliford-fanyuy.jpg', 'public/assets/img/cliford-fanyuy.jpg'],
   ['site.webmanifest', 'public/site.webmanifest'],
   ['og-image.png', 'public/og-image.png'],
-  ['assets/img/og/og-incidents.png', 'public/assets/img/og/og-incidents.png'],
   ...(() => {
     const ogDir = path.join(rootDir, 'assets/img/og');
     if (!fs.existsSync(ogDir)) return [];
     return fs.readdirSync(ogDir)
-      .filter(f => /^og-incident-.+\.png$/.test(f))
+      .filter(f => /\.(png|webp)$/i.test(f))
       .sort()
       .map(f => [`assets/img/og/${f}`, `public/assets/img/og/${f}`]);
   })(),

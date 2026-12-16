@@ -16,8 +16,27 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const TODAY = '2026-11-03';
 const TS = '2026-11-03T00:00:00Z';
-const OG = 'https://ztds.ai/assets/img/og/og-compliance.png';
-const OG_ALT = 'ZTDS Framework Mappings for Client-Side AI Data Sanitization | ZTDS.ai';
+const HUB_OG = 'https://ztds.ai/assets/img/og/og-frameworks.png';
+const HUB_OG_ALT = 'ZTDS Framework Mappings Hub: OWASP LLM02, NIST AI RMF, EU AI Act, GDPR & HIPAA | ZTDS.ai';
+
+function spokeOgUrl(slug) {
+  return `https://ztds.ai/assets/img/og/og-framework-${slug}.png`;
+}
+
+function makeImageObject(ogUrl, ogAlt) {
+  return {
+    '@type': 'ImageObject',
+    url: ogUrl,
+    contentUrl: ogUrl,
+    encodingFormat: 'image/png',
+    width: 1200,
+    height: 630,
+    caption: ogAlt,
+    representativeOfPage: true,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creditText: 'ZTDS AI Consortium (https://ztds.ai)'
+  };
+}
 
 const { PAGES, HUB } = require('./data/framework-pages.js');
 
@@ -66,7 +85,7 @@ const fontsBlock = (() => {
 const esc = (s) => s.replace(/&/g, '&amp;');
 const jsonStr = (s) => JSON.stringify(s);
 
-function headBlock({ url, title, desc, keywords, jsonLd }) {
+function headBlock({ url, title, desc, keywords, jsonLd, ogUrl, ogAlt }) {
   return `${head1}<title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <meta name="keywords" content="${esc(keywords)}">
@@ -92,17 +111,17 @@ function headBlock({ url, title, desc, keywords, jsonLd }) {
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:site_name" content="ZTDS.ai">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="${OG}">
+  <meta property="og:image" content="${ogUrl}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(OG_ALT)}">
+  <meta property="og:image:alt" content="${esc(ogAlt)}">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
-  <meta name="twitter:image" content="${OG}">
-  <meta name="twitter:image:alt" content="${esc(OG_ALT)}">
+  <meta name="twitter:image" content="${ogUrl}">
+  <meta name="twitter:image:alt" content="${esc(ogAlt)}">
 
   ${fontsBlock}<script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
@@ -126,7 +145,7 @@ const ORG = {
   }
 };
 
-function pageNode(url, faq, dateModified = TS) {
+function pageNode(url, faq, ogUrl, ogAlt, dateModified = TS) {
   return {
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
@@ -140,7 +159,7 @@ function pageNode(url, faq, dateModified = TS) {
     inLanguage: 'en-US',
     isPartOf: { '@id': 'https://ztds.ai/#website' },
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'main h2'] },
-    primaryImageOfPage: { '@type': 'ImageObject', url: OG, width: 1200, height: 630 },
+    primaryImageOfPage: makeImageObject(ogUrl, ogAlt),
     dateModified,
     publisher: { '@id': 'https://ztds.ai/#organization' }
   };
@@ -157,7 +176,7 @@ function breadcrumbNode(url, crumbs) {
   };
 }
 
-function webPageNode(url, name, description, isHub = false, dateModified = TS) {
+function webPageNode(url, name, description, ogUrl, ogAlt, isHub = false, dateModified = TS) {
   return {
     '@type': isHub ? ['WebPage', 'CollectionPage'] : 'WebPage',
     '@id': `${url}#webpage`,
@@ -169,12 +188,12 @@ function webPageNode(url, name, description, isHub = false, dateModified = TS) {
     publisher: { '@id': 'https://ztds.ai/#organization' },
     breadcrumb: { '@id': `${url}#breadcrumb` },
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'main h2'] },
-    primaryImageOfPage: { '@type': 'ImageObject', url: OG, width: 1200, height: 630 },
+    primaryImageOfPage: makeImageObject(ogUrl, ogAlt),
     dateModified
   };
 }
 
-function articleNode(url, headline, description, datePublished = TS, dateModified = TS) {
+function articleNode(url, headline, description, ogUrl, datePublished = TS, dateModified = TS) {
   return {
     '@type': ['Article', 'TechArticle'],
     '@id': `${url}#article`,
@@ -188,9 +207,19 @@ function articleNode(url, headline, description, datePublished = TS, dateModifie
     author: { '@id': 'https://ztds.ai/#ilya-sibiryakov' },
     publisher: { '@id': 'https://ztds.ai/#organization' },
     isPartOf: { '@id': 'https://ztds.ai/standard/#specification' },
-    image: OG,
+    image: ogUrl,
     mainEntityOfPage: { '@id': `${url}#webpage` }
   };
+}
+
+function architectureFigure({ imgBase, alt, caption }) {
+  return `<figure class="mt-6 mb-2 bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
+          <picture>
+            <source srcset="/assets/img/og/${imgBase}.webp" type="image/webp">
+            <img src="/assets/img/og/${imgBase}.png" alt="${esc(alt)}" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-slate-200/80">
+          </picture>
+          <figcaption class="mt-3 px-1 text-xs font-mono text-slate-500 leading-relaxed">${esc(caption)}</figcaption>
+        </figure>`;
 }
 
 function breadcrumbHtml(items) {
@@ -315,6 +344,9 @@ const tail = `
 // ---------- Spokes ----------
 for (const pg of PAGES) {
   const url = `https://ztds.ai/frameworks/${pg.slug}/`;
+  const ogUrl = spokeOgUrl(pg.slug);
+  const ogAlt = pg.headline;
+  const imgBase = `og-framework-${pg.slug}`;
   const crumbs = [
     { name: 'Framework Mappings', url: 'https://ztds.ai/frameworks/' },
     { name: pg.crumb, url }
@@ -325,10 +357,10 @@ for (const pg of PAGES) {
     '@context': 'https://schema.org',
     '@graph': [
       ORG,
-      webPageNode(url, pg.headline, pg.desc, false, pgDateMod),
-      articleNode(url, pg.headline, pg.desc, pgDatePub, pgDateMod),
+      webPageNode(url, pg.headline, pg.desc, ogUrl, ogAlt, false, pgDateMod),
+      articleNode(url, pg.headline, pg.desc, ogUrl, pgDatePub, pgDateMod),
       breadcrumbNode(url, crumbs),
-      pageNode(url, pg.faq, pgDateMod)
+      pageNode(url, pg.faq, ogUrl, ogAlt, pgDateMod)
     ]
   };
   const siblings = PAGES.filter((p) => p.slug !== pg.slug)
@@ -345,6 +377,12 @@ for (const pg of PAGES) {
     return true;
   });
 
+  const figHtml = architectureFigure({
+    imgBase,
+    alt: `${pg.crumb} — ZTDS RFC v1.0 pre-egress sanitization control crosswalk schematic`,
+    caption: `Architectural control diagram: ${pg.headline}. Enforces Invariants 1–4 in volatile client RAM with 0.00 B raw PII network egress.`
+  });
+
   const body =
     hero({
       crumbs: [
@@ -356,7 +394,7 @@ for (const pg of PAGES) {
       h1: pg.h1,
       lead: pg.lead
     }) +
-    section('summary', 'Summary', pg.summary.map(P).join('\n        ') + '\n        ' + SCOPE_NOTICE, true) +
+    section('summary', 'Summary', pg.summary.map(P).join('\n        ') + '\n        ' + SCOPE_NOTICE + '\n        ' + figHtml, true) +
     section('control-mapping', pg.mapTitle, table(pg.mapHeaders, pg.mapRows), false) +
     section('how-ztds-applies', 'How ZTDS Applies', pg.apply.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        '), true) +
     section('limits', 'What This Control Does Not Cover', UL(pg.limits), false) +
@@ -366,7 +404,7 @@ for (const pg of PAGES) {
     footer;
 
   const html =
-    headBlock({ url, title: pg.title, desc: pg.desc, keywords: pg.keywords, jsonLd }) +
+    headBlock({ url, title: pg.title, desc: pg.desc, keywords: pg.keywords, jsonLd, ogUrl, ogAlt }) +
     bodyOpen +
     '\n  ' +
     chrome +
@@ -397,11 +435,11 @@ for (const pg of PAGES) {
     '@context': 'https://schema.org',
     '@graph': [
       ORG,
-      webPageNode(url, HUB.headline, HUB.desc, true, hubDateMod),
-      articleNode(url, HUB.headline, HUB.desc, hubDatePub, hubDateMod),
+      webPageNode(url, HUB.headline, HUB.desc, HUB_OG, HUB_OG_ALT, true, hubDateMod),
+      articleNode(url, HUB.headline, HUB.desc, HUB_OG, hubDatePub, hubDateMod),
       itemList,
       breadcrumbNode(url, crumbs),
-      pageNode(url, HUB.faq, hubDateMod)
+      pageNode(url, HUB.faq, HUB_OG, HUB_OG_ALT, hubDateMod)
     ]
   };
   const cards = PAGES.map(
@@ -411,6 +449,11 @@ for (const pg of PAGES) {
           <p class="text-sm text-slate-600 leading-relaxed">${esc(p.blurb)}</p>
         </a>`
   ).join('\n        ');
+  const hubFigHtml = architectureFigure({
+    imgBase: 'og-frameworks',
+    alt: 'ZTDS Regulatory & Security Framework Control Mappings Overview — OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, and Post-Quantum HNDL',
+    caption: 'Unified control mapping across 10 security, privacy, and compliance frameworks governed by ZTDS RFC v1.0 Invariants 1–4.'
+  });
   const body =
     hero({
       crumbs: [
@@ -422,13 +465,13 @@ for (const pg of PAGES) {
       lead: HUB.lead
     }) +
     section('mappings-index', 'Framework Mappings Index', `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">\n        ${cards}\n      </div>`, true, 'max-w-6xl') +
-    section('method', 'Mapping Method', HUB.method.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + '\n        ' + SCOPE_NOTICE, false) +
+    section('method', 'Mapping Method', HUB.method.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + '\n        ' + SCOPE_NOTICE + '\n        ' + hubFigHtml, false) +
     faqSection(HUB.faq, true) +
     related(HUB.related, false) +
     '  </main>\n\n  ' +
     footer;
   const html =
-    headBlock({ url, title: HUB.title, desc: HUB.desc, keywords: HUB.keywords, jsonLd }) +
+    headBlock({ url, title: HUB.title, desc: HUB.desc, keywords: HUB.keywords, jsonLd, ogUrl: HUB_OG, ogAlt: HUB_OG_ALT }) +
     bodyOpen +
     '\n  ' +
     chrome +
@@ -442,10 +485,10 @@ for (const sm of ['sitemap.xml']) {
   const p = path.join(ROOT, sm);
   let xml = fs.readFileSync(p, 'utf8');
   const entries = [
-    { u: '/frameworks/', t: HUB.title },
-    ...PAGES.map((x) => ({ u: `/frameworks/${x.slug}/`, t: x.title }))
+    { u: '/frameworks/', t: HUB.title, og: HUB_OG },
+    ...PAGES.map((x) => ({ u: `/frameworks/${x.slug}/`, t: x.title, og: spokeOgUrl(x.slug) }))
   ];
-  for (const { u, t } of entries) {
+  for (const { u, t, og } of entries) {
     if (xml.includes(`<loc>https://ztds.ai${u}</loc>`)) continue;
     const xmlTitle = String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const entry = `  <url>
@@ -454,7 +497,7 @@ for (const sm of ['sitemap.xml']) {
     <changefreq>monthly</changefreq>
     <priority>${u === '/frameworks/' ? '0.8' : '0.7'}</priority>
     <image:image>
-      <image:loc>${OG}</image:loc>
+      <image:loc>${og}</image:loc>
       <image:title>${xmlTitle}</image:title>
     </image:image>
   </url>

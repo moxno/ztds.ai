@@ -237,6 +237,160 @@ const CARDS = [
       { badge: 'EXPOSED', code: 'External Vendor Bucket / Escaped Tool', status: '0.00 B CLEARTEXT', statusColor: '#10b981' },
       { badge: 'RECEIPT', code: 'npx ztds-audit · SHA-256 Attestation', status: 'REPRODUCIBLE', statusColor: '#38bdf8' }
     ]
+  },
+  {
+    filename: 'og-standard.png',
+    kicker: 'NORMATIVE SPECIFICATION · ZTDS™ RFC V1.0',
+    routeLabel: 'ztds.ai/standard',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'ZTDS™ Protocol Specification RFC v1.0',
+    subtitle: 'Formal Four-Invariant Protocol Defining Pre-Egress Volatile RAM Surrogate Tokenization, Bijective Local Restoration & Cryptographic Memory Scrubbing.',
+    metrics: [
+      { value: '4 Invariants', label: 'Normative Protocol Law' },
+      { value: 'Theorems 1–2', label: 'Zero Mutual Info & Wipe' },
+      { value: 'RFC 8785', label: 'Ed25519 Canonical Proof' }
+    ],
+    diagramTitle: 'RFC V1.0 PROTOCOL STATE MACHINE // INVARIANTS 1–4',
+    diagramRows: [
+      { badge: 'INV-1', code: 'Zero External Egress Before Tokenization', status: '0.00 B RAW', statusColor: '#10b981' },
+      { badge: 'INV-2', code: 'Deterministic Bijective Surrogates [TYPE_N]', status: 'REVERSIBLE', statusColor: '#10b981' },
+      { badge: 'INV-3', code: 'Volatile RAM Isolation & Ephemeral Wipe', status: 'THEOREM 2', statusColor: '#38bdf8' },
+      { badge: 'INV-4', code: 'Zero Intermediary Sanitization Subprocessors', status: 'GDPR ART. 28', statusColor: '#a78bfa' },
+      { badge: 'VERIFY', code: 'conformance/ztds-test-vectors.json', status: 'SIGNED', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-ietf.png',
+    kicker: 'IETF INTERNET-DRAFT · STANDARDS TRACK 02',
+    routeLabel: 'ztds.ai/ietf',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'IETF draft-sibiryakov-ztds-protocol-02',
+    subtitle: 'Vendor-Neutral Wire & Boundary Protocol Standardizing Client-Side Pre-Egress Sanitization Across Browser DOM, Headless SDK, MCP Stdio & Edge Surfaces.',
+    metrics: [
+      { value: 'Draft-02', label: 'Active IETF Datatracker' },
+      { value: '4 Surfaces', label: 'DOM · SDK · MCP · Edge' },
+      { value: 'Apache-2.0', label: 'Open Reference Spec' }
+    ],
+    diagramTitle: 'IETF FOUR-SURFACE DEPLOYMENT MODEL // DRAFT-02',
+    diagramRows: [
+      { badge: 'SURF-1', code: 'Client Browser DOM & Volatile Extension RAM', status: '< 0.4 ms', statusColor: '#10b981' },
+      { badge: 'SURF-2', code: 'Headless RAG & LLM Pipeline SDK Connectors', status: 'IN-PROCESS', statusColor: '#10b981' },
+      { badge: 'SURF-3', code: 'MCP Stdio JSON-RPC 2.0 Stream Proxy', status: 'AGENT GUARD', statusColor: '#38bdf8' },
+      { badge: 'SURF-4', code: 'Zero-Trust Edge & Hybrid Enclave Boundary', status: 'ATTESTED', statusColor: '#a78bfa' },
+      { badge: 'TRACK', code: 'datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol', status: 'PUBLISHED', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-whitepaper.png',
+    kicker: 'PEER-ARCHIVED RESEARCH · ZENODO · OSF · SSRN',
+    routeLabel: 'ztds.ai/whitepaper',
+    accent: '#a78bfa',
+    accentSecondary: '#10b981',
+    title: 'Academic Foundation & Formal Proofs',
+    subtitle: 'Information-Theoretic Zero Mutual Information Proofs, Sub-Millisecond Latency Studies & Statutory Privilege Treatises Across Indexed Open DOIs.',
+    metrics: [
+      { value: '5 DOIs', label: 'Zenodo · OSF · SSRN · RS' },
+      { value: 'I(X;Z)=0', label: 'Zero Mutual Information' },
+      { value: 'UNESCO SWH', label: 'Archival Code Snapshots' }
+    ],
+    diagramTitle: 'INDEXED ACADEMIC CORPUS & FORMAL PROOFS // SSOT',
+    diagramRows: [
+      { badge: 'ZENODO', code: 'DOI: 10.5281/zenodo.22058770 Foundation', status: 'INDEXED', statusColor: '#10b981' },
+      { badge: 'OSF', code: 'DOI: 10.17605/OSF.IO/5BYJF Latency Study', status: 'PREPRINT', statusColor: '#10b981' },
+      { badge: 'SSRN', code: 'Abstract #7335581 Compliance Treatise', status: 'ELSEVIER', statusColor: '#38bdf8' },
+      { badge: 'LAW', code: 'OSF LawArchive 4wc86 · FRE 502(b) Privilege', status: 'VERIFIED', statusColor: '#a78bfa' },
+      { badge: 'CLINICAL', code: 'Research Square rs-11117457 HIPAA PHI', status: 'INDEXED', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-verify.png',
+    kicker: 'CRYPTOGRAPHIC ATTESTATION · ED25519 + ML-DSA-87',
+    routeLabel: 'ztds.ai/verify',
+    accent: '#10b981',
+    accentSecondary: '#a78bfa',
+    title: 'Cryptographic Certificate & Seal Validator',
+    subtitle: 'Offline Browser-RAM Verification of ZTDS-CERT-v1 Ed25519 (RFC 8032) & ZTDS-CERT-v2 Hybrid Post-Quantum ML-DSA-87 (NIST FIPS 204) Seals.',
+    metrics: [
+      { value: 'Ed25519', label: 'RFC 8032 Signature' },
+      { value: 'ML-DSA-87', label: 'NIST FIPS 204 PQC' },
+      { value: '0.00 B', label: 'Zero Verification Egress' }
+    ],
+    diagramTitle: 'OFFLINE CRYPTOGRAPHIC ATTESTATION PIPELINE',
+    diagramRows: [
+      { badge: 'INGEST', code: '.cert / .json / ZTDS-CERT-v1 & v2 Token', status: 'LOCAL RAM', statusColor: '#38bdf8' },
+      { badge: 'RFC8785', code: 'Canonical JSON Payload Normalization', status: 'DETERMINISTIC', statusColor: '#10b981' },
+      { badge: 'SIG-1', code: 'Ed25519 Public Key Signature Verification', status: 'VERIFIED', statusColor: '#10b981' },
+      { badge: 'SIG-2', code: 'Hybrid ML-DSA-87 Dual-Signature Attestation', status: 'FIPS 204', statusColor: '#a78bfa' },
+      { badge: 'SEAL', code: 'Dynamic SVG Trust Seal & Audit Receipt', status: 'TAMPER-EVIDENT', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-sdk.png',
+    kicker: 'DEVELOPER ENGINE · NODE.JS · PYTHON · WASM',
+    routeLabel: 'ztds.ai/sdk',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'Headless In-RAM LLM Sanitization SDK',
+    subtitle: 'Zero-Dependency Client-Memory Tokenization Connectors for Node.js, TypeScript, Python & WebAssembly Pipelines With Bijective Local Restoration.',
+    metrics: [
+      { value: 'pip / npm', label: 'ztds · ztds-audit · core' },
+      { value: '< 0.05 ms', label: 'Sub-Millisecond Tokenize' },
+      { value: '0 Deps', label: 'Air-Gapped Runtime' }
+    ],
+    diagramTitle: 'IN-PROCESS SDK EXECUTION LIFECYCLE // LOCAL RAM',
+    diagramRows: [
+      { badge: 'PYTHON', code: 'pip install ztds · with engine.session() as s:', status: 'PYPI v1.1.3', statusColor: '#38bdf8' },
+      { badge: 'NODE.JS', code: 'npx ztds-audit ./src --strict --json', status: 'NPM v1.2.0', statusColor: '#10b981' },
+      { badge: 'MASK', code: 's.sanitize(prompt) -> [EMAIL_1], [IBAN_1]', status: 'IN-RAM ONLY', statusColor: '#10b981' },
+      { badge: 'REVEAL', code: 's.reveal(llm_response) -> Bijective Restore', status: 'EXACT MATCH', statusColor: '#10b981' },
+      { badge: 'EXIT', code: 'Context Exit -> Automatic Theorem 2 Zeroize', status: 'RAM WIPED', statusColor: '#a78bfa' }
+    ]
+  },
+  {
+    filename: 'og-ciso.png',
+    kicker: 'CISO PROCUREMENT & EVIDENTIARY SOVEREIGNTY',
+    routeLabel: 'ztds.ai/ciso',
+    accent: '#38bdf8',
+    accentSecondary: '#a78bfa',
+    title: 'CISO Procurement, SOC 2 & Zero-DPA Pack',
+    subtitle: 'Statutory Risk Minimization & Technical Safe Harbor Architecture Mapping GDPR Art. 28/32, AICPA SOC 2 CC6/CC7, SIG Lite, CAIQ & Judicial FRE 502(b).',
+    metrics: [
+      { value: 'Zero DPAs', label: 'No Intermediary Proxy' },
+      { value: 'CC6 / CC7', label: 'SOC 2 Control Evidence' },
+      { value: 'FRE 502(b)', label: 'Privilege Preservation' }
+    ],
+    diagramTitle: 'ENTERPRISE GOVERNANCE & PROCUREMENT CONTROLS',
+    diagramRows: [
+      { badge: 'GDPR', code: 'Art. 28 Subprocessor Scope & Art. 32 Security', status: 'RISK MINIMIZED', statusColor: '#10b981' },
+      { badge: 'SOC 2', code: 'Trust Services Criteria CC6.1 / CC6.6 / CC6.7', status: 'EVIDENCE PACK', statusColor: '#38bdf8' },
+      { badge: 'SIG/CAIQ', code: 'Pre-Mapped Vendor Security Assessment', status: 'CISO READY', statusColor: '#10b981' },
+      { badge: 'EVIDENCE', code: 'SHA-256 Receipt Chain Without Raw Cleartext', status: 'NON-DISCLOSURE', statusColor: '#a78bfa' },
+      { badge: 'PRIVILEGE', code: 'FRE 502(b) & ABA Rule 1.6(c) Technical Guard', status: 'DEFENSE-IN-DEPTH', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-frameworks.png',
+    kicker: 'TECHNICAL CONTROL CROSSWALKS · 10 STANDARDS',
+    routeLabel: 'ztds.ai/frameworks',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'ZTDS Regulatory & Security Framework Maps',
+    subtitle: 'Article-by-Article Control Mappings Connecting ZTDS Pre-Egress Sanitization to OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, MCP, RAG & PQC.',
+    metrics: [
+      { value: '10 Guides', label: 'Framework Crosswalks' },
+      { value: 'Honest Scope', label: 'Explicit Coverage Limits' },
+      { value: 'JSON-LD', label: 'FAQ & TechArticle Graph' }
+    ],
+    diagramTitle: 'FRAMEWORK CONTROL MATRIX // ZTDS.AI/FRAMEWORKS',
+    diagramRows: [
+      { badge: 'OWASP', code: 'LLM02:2025 Sensitive Information Disclosure', status: 'PRE-EGRESS', statusColor: '#10b981' },
+      { badge: 'NIST', code: 'AI RMF GenAI Profile (AI 600-1) Controls', status: 'GOVERN/MANAGE', statusColor: '#38bdf8' },
+      { badge: 'EU / UK', code: 'EU AI Act Art. 10 & GDPR Art. 25/32', status: 'SAFE HARBOR', statusColor: '#10b981' },
+      { badge: 'HIPAA', code: '45 CFR §164.514(b)(2) 18 PHI Identifiers', status: 'DE-IDENTIFIED', statusColor: '#10b981' },
+      { badge: 'PQC', code: 'NSA CNSA 2.0 HNDL Pre-Transit Elimination', status: 'QUANTUM SAFE', statusColor: '#a78bfa' }
+    ]
   }
 ];
 
@@ -632,6 +786,29 @@ function buildCardHtml(card) {
 
 function resolveOgImageForFile(relPath) {
   const p = relPath.replace(/\\/g, '/');
+  if (p.startsWith('standard/')) return 'https://ztds.ai/assets/img/og/og-standard.png';
+  if (p.startsWith('ietf/')) return 'https://ztds.ai/assets/img/og/og-ietf.png';
+  if (p.startsWith('whitepaper/')) return 'https://ztds.ai/assets/img/og/og-whitepaper.png';
+  if (p.startsWith('verify/')) return 'https://ztds.ai/assets/img/og/og-verify.png';
+  if (p.startsWith('sdk/')) return 'https://ztds.ai/assets/img/og/og-sdk.png';
+  if (
+    p.startsWith('ciso/') ||
+    p.startsWith('soc2/') ||
+    p.startsWith('evidentiary-sovereignty/') ||
+    p.startsWith('roi/')
+  ) {
+    return 'https://ztds.ai/assets/img/og/og-ciso.png';
+  }
+  if (p === 'frameworks/index.html') return 'https://ztds.ai/assets/img/og/og-frameworks.png';
+  const fwMatch = p.match(/^frameworks\/([^/]+)\/index\.html$/);
+  if (fwMatch) {
+    const fwCandidate = path.join(ROOT, 'assets', 'img', 'og', `og-framework-${fwMatch[1]}.png`);
+    if (fs.existsSync(fwCandidate)) {
+      return `https://ztds.ai/assets/img/og/og-framework-${fwMatch[1]}.png`;
+    }
+    return 'https://ztds.ai/assets/img/og/og-frameworks.png';
+  }
+  if (p.startsWith('frameworks/')) return 'https://ztds.ai/assets/img/og/og-frameworks.png';
   if (p.startsWith('blueprints/')) return 'https://ztds.ai/assets/img/og/og-blueprints.png';
   const incMatch = p.match(/^incidents\/([^/]+)\/index\.html$/);
   if (incMatch) {
@@ -641,18 +818,11 @@ function resolveOgImageForFile(relPath) {
     }
   }
   if (p.startsWith('incidents/')) return 'https://ztds.ai/assets/img/og/og-incidents.png';
-  if (
-    p.startsWith('compliance/') ||
-    p.startsWith('ciso/') ||
-    p.startsWith('soc2/') ||
-    p.startsWith('evidentiary-sovereignty/') ||
-    p.startsWith('roi/') ||
-    p.includes('docs/legal/')
-  ) {
+  if (p.startsWith('compliance/') || p.includes('docs/legal/')) {
     return 'https://ztds.ai/assets/img/og/og-compliance.png';
   }
   if (p.startsWith('benchmarks/')) return 'https://ztds.ai/assets/img/og/og-benchmarks.png';
-  if (p.startsWith('mcp/') || p.startsWith('sdk/')) return 'https://ztds.ai/assets/img/og/og-mcp.png';
+  if (p.startsWith('mcp/')) return 'https://ztds.ai/assets/img/og/og-mcp.png';
   if (p.startsWith('scanner/') || p.startsWith('inspector/')) return 'https://ztds.ai/assets/img/og/og-scanner.png';
   if (
     p.startsWith('registry/') ||
@@ -666,12 +836,52 @@ function resolveOgImageForFile(relPath) {
   return 'https://ztds.ai/assets/img/og/og-default.png';
 }
 
+function generateWebpCompanions(pngPaths) {
+  const targets = (pngPaths && pngPaths.length)
+    ? pngPaths
+    : fs.readdirSync(OUT_DIRS[0]).filter(f => f.endsWith('.png')).map(f => path.join(OUT_DIRS[0], f));
+
+  if (targets.length === 0) return 0;
+
+  const pyScript = [
+    'import os, sys, shutil',
+    'from PIL import Image',
+    'pub_dir = sys.argv[1]',
+    'count = 0',
+    'for p in sys.argv[2:]:',
+    '    if not p.endswith(".png") or not os.path.exists(p): continue',
+    '    webp_path = p[:-4] + ".webp"',
+    '    with Image.open(p) as im:',
+    '        im.convert("RGB").save(webp_path, "WEBP", quality=88, method=6)',
+    '    shutil.copy2(webp_path, os.path.join(pub_dir, os.path.basename(webp_path)))',
+    '    count += 1',
+    'print(count)'
+  ].join('\n');
+
+  const out = execFileSync('python3', ['-c', pyScript, OUT_DIRS[1], ...targets], { encoding: 'utf8' }).trim();
+  const converted = parseInt(out, 10) || targets.length;
+  console.log(`[OG Generator] Generated & mirrored ${converted} WebP companion images.`);
+  return converted;
+}
+
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&trade;/g, '™');
+}
+
 function syncHtmlOgMeta() {
   const { execSync } = require('child_process');
   const files = execSync('git ls-files "*.html"', { cwd: ROOT, encoding: 'utf8' })
     .trim()
     .split('\n')
-    .filter((f) => f && f !== 'public/logo-foundry.html');
+    .filter((f) => f && f !== 'public/logo-foundry.html' && !f.startsWith('docs/legal/internal/'));
 
   let updatedCount = 0;
 
@@ -705,17 +915,16 @@ function syncHtmlOgMeta() {
       );
     }
 
-    // 2. Ensure <meta name="theme-color" content="#020617"> is present
+    // 2. Ensure <meta name="theme-color"> is present (do not overwrite existing light #f8fafc)
     if (!/<meta[^>]+name=["']theme-color["'][^>]*>/i.test(html)) {
       html = html.replace(
         /(^[ \t]*<meta name="robots"[^>]*>)/im,
-        `$1\n  <meta name="theme-color" content="#020617">`
+        `$1\n  <meta name="theme-color" content="#f8fafc">`
       );
     }
 
-    // 3. Ensure raster favicon-48.png and apple-touch-icon.png follow /favicon.svg
-    html = html.replace(/^[ \t]*<link[^>]+href=["']\/assets\/img\/(favicon-48|apple-touch-icon)\.png["'][^>]*>\r?\n?/gim, '');
-    if (/<link[^>]+href=["']\/favicon\.svg["'][^>]*>/i.test(html)) {
+    // 3. Ensure raster favicon-48.png and apple-touch-icon.png exist if /favicon.svg is present
+    if (/<link[^>]+href=["']\/favicon\.svg["'][^>]*>/i.test(html) && !/favicon-48\.png/i.test(html)) {
       html = html.replace(
         /^[ \t]*<link[^>]+href=["']\/favicon\.svg["'][^>]*>/im,
         [
@@ -769,13 +978,71 @@ function syncHtmlOgMeta() {
       );
     }
 
+    // 7. Synchronize JSON-LD primaryImageOfPage (enriched ImageObject) and Article.image
+    const ogAltMatch = html.match(/<meta[^>]+property=["']og:image:alt["'][^>]*content=["']([^"']+)["']/i);
+    const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+    const pageOgAlt = decodeHtmlEntities(ogAltMatch ? ogAltMatch[1] : (titleMatch ? titleMatch[1] : 'ZTDS.ai Zero-Trust Data Sanitization'));
+
+    html = html.replace(
+      /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
+      (full, openTag, rawJson, closeTag) => {
+        let parsed;
+        try {
+          parsed = JSON.parse(rawJson);
+        } catch (_) {
+          return full;
+        }
+        const nodes = parsed['@graph'] || [parsed];
+        let changed = false;
+        const enrichedImageObj = {
+          '@type': 'ImageObject',
+          url: ogUrl,
+          contentUrl: ogUrl,
+          encodingFormat: 'image/png',
+          width: 1200,
+          height: 630,
+          caption: pageOgAlt,
+          representativeOfPage: true,
+          license: 'https://creativecommons.org/licenses/by/4.0/',
+          creditText: 'ZTDS AI Consortium (https://ztds.ai)'
+        };
+
+        for (const node of nodes) {
+          const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+          if (node.primaryImageOfPage) {
+            node.primaryImageOfPage = Object.assign({}, enrichedImageObj);
+            changed = true;
+          }
+          if (types.some((t) => ['Article', 'TechArticle', 'ScholarlyArticle'].includes(t))) {
+            if (typeof node.image === 'string' || !node.image) {
+              if (node.image !== ogUrl) {
+                node.image = ogUrl;
+                changed = true;
+              }
+            } else if (node.image && typeof node.image === 'object' && node.image['@type'] === 'ImageObject') {
+              node.image = Object.assign({}, enrichedImageObj);
+              changed = true;
+            }
+          }
+        }
+        if (!changed) return full;
+        const indentMatch = rawJson.match(/\n([ \t]+)"@context"/);
+        const baseIndent = indentMatch ? indentMatch[1] : '  ';
+        const formatted = JSON.stringify(parsed, null, 2)
+          .split('\n')
+          .map((line) => (baseIndent ? baseIndent + line : line))
+          .join('\n');
+        return `${openTag}\n${formatted}\n  ${closeTag}`;
+      }
+    );
+
     if (html !== orig) {
       fs.writeFileSync(absPath, html, 'utf8');
       updatedCount++;
     }
   }
 
-  console.log(`[OG Generator] Synchronized OG, robots, raster icons & JSON-LD logo across ${updatedCount} HTML files.`);
+  console.log(`[OG Generator] Synchronized OG, robots, raster icons & JSON-LD ImageObjects across ${updatedCount} HTML files.`);
 }
 
 function main() {
@@ -787,6 +1054,7 @@ function main() {
     }
 
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ztds-og-'));
+    const renderedPngs = [];
 
     try {
       for (const card of CARDS) {
@@ -811,6 +1079,7 @@ function main() {
         );
 
         fs.copyFileSync(outPrimary, outPublic);
+        renderedPngs.push(outPrimary);
 
         if (card.alsoRootOg) {
           fs.copyFileSync(outPrimary, path.join(ROOT, 'og-image.png'));
@@ -823,6 +1092,8 @@ function main() {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+
+    generateWebpCompanions();
   }
 
   syncHtmlOgMeta();
@@ -832,5 +1103,5 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { buildCardHtml, findChrome, resolveOgImageForFile };
+module.exports = { buildCardHtml, findChrome, resolveOgImageForFile, generateWebpCompanions };
 
