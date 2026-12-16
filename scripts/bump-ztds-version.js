@@ -242,14 +242,7 @@ function main() {
     }
   });
 
-  // Target 9b: standard/index.html & index.html & scanner.js version labels
-  updates.push({
-    name: 'Standard Specification (standard/index.html)',
-    file: 'standard/index.html',
-    apply: (content) => {
-      return content.replace(/(ztds-mcp<\/code>\s+v)\d+\.\d+\.\d+/g, `$1${nextVersion}`);
-    }
-  });
+  // Target 9b: index.html & scanner.js version labels
 
   updates.push({
     name: 'Landing Page (index.html)',
@@ -275,8 +268,30 @@ function main() {
     file: '.agents/catalogs-registry.md',
     apply: (content) => {
       return content
-        .replace(/\|\s*\*\*PyPI Registry \(ztds\)\*\*\s*\|[^|]+\|\s*([^|]+)\(v\d+\.\d+\.\d+\)/g, `| **PyPI Registry (ztds)** | https://pypi.org/project/ztds/ | $1(v${nextVersion})`)
-        .replace(/\|\s*\*\*GitHub Standalone Repo \(ztds-python\)\*\*\s*\|[^|]+\|\s*([^|]+)\(v\d+\.\d+\.\d+\)/g, `| **GitHub Standalone Repo (ztds-python)** | https://github.com/moxno/ztds-python | $1(v${nextVersion})`);
+        .replace(/(\|\s*\*\*GitHub Main Repository\*\*\s*\|[^|]+\|\s*[^|]+\|\s*`)\d+\.\d+\.\d+(`)/g, `$1${nextVersion}$2`)
+        .replace(/(\|\s*\*\*npm Registry \(ztds-audit\)\*\*\s*\|[^|]+\|\s*Published & Live \(`v)\d+\.\d+\.\d+(`\)\s*\|\s*`)\d+\.\d+\.\d+(`)/g, `$1${nextVersion}$2${nextVersion}$3`)
+        .replace(/\|\s*\*\*PyPI Registry \(ztds\)\*\*\s*\|[^|]+\|\s*([^|]+)\(v\d+\.\d+\.\d+\)\s*\|\s*`\d+\.\d+\.\d+`/g, `| **PyPI Registry (ztds)** | https://pypi.org/project/ztds/ | $1(v${nextVersion}) | \`${nextVersion}\``)
+        .replace(/\|\s*\*\*GitHub Standalone Repo \(ztds-python\)\*\*\s*\|[^|]+\|\s*([^|]+)\(v\d+\.\d+\.\d+\)\s*\|\s*`\d+\.\d+\.\d+`/g, `| **GitHub Standalone Repo (ztds-python)** | https://github.com/moxno/ztds-python | $1(v${nextVersion}) | \`${nextVersion}\``);
+    }
+  });
+
+  // Target 10b: .agents/publications-ztds.json
+  updates.push({
+    name: 'Publications SSOT (.agents/publications-ztds.json)',
+    file: '.agents/publications-ztds.json',
+    apply: (content) => {
+      const data = JSON.parse(content);
+      if (Array.isArray(data.entries)) {
+        for (const entry of data.entries) {
+          if (entry.id === 'npm-ztds-audit') {
+            entry.version_published = nextVersion;
+            entry.status = `Published (v${nextVersion})`;
+          } else if (entry.id === 'github-main-ztds-ai') {
+            entry.version_published = nextVersion;
+          }
+        }
+      }
+      return JSON.stringify(data, null, 2) + '\n';
     }
   });
 

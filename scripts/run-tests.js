@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ZTDS.ai — Parallel Verification Suite Orchestrator
- * Executes all 40 repository verification and test suites concurrently across CPU cores.
+ * Executes all repository verification and test suites concurrently across CPU cores.
  */
 
 'use strict';
@@ -17,6 +17,8 @@ const TASKS = [
   ['scripts/audit-memory-ttl.js'],
   ['scripts/sync-registry.js', '--check'],
   ['scripts/entity-manager.js', 'audit'],
+  ['scripts/audit-publications.js'],
+  ['scripts/audit-honeypots.js'],
   ['test/consortium-neutrality.test.js'],
   ['test/license.test.js'],
   ['test/certificate.test.js'],

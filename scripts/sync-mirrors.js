@@ -39,7 +39,12 @@ const mirrorPairs = [
   ['mcp_config.json', 'public/mcp_config.json'],
   ['plugin.json', 'public/plugin.json'],
   ['server-card.json', 'public/server-card.json'],
+  ['server-card.json', '.well-known/mcp/server-card.json'],
   ['server-card.json', 'public/.well-known/mcp/server-card.json'],
+  ['docs/ietf/draft-sibiryakov-ztds-protocol-02.txt', 'public/docs/ietf/draft-sibiryakov-ztds-protocol-02.txt'],
+  ['docs/ietf/draft-sibiryakov-ztds-protocol-02.xml', 'public/docs/ietf/draft-sibiryakov-ztds-protocol-02.xml'],
+  ['ietf/rfc-local.css', 'public/ietf/rfc-local.css'],
+  ['data/domains.json', 'public/data/domains.json'],
   ['.well-known/security.txt', 'public/.well-known/security.txt'],
   ['.well-known/pgp-key.txt', 'public/.well-known/pgp-key.txt'],
   ['.well-known/mcp.json', 'public/.well-known/mcp.json'],
@@ -135,6 +140,24 @@ if (fs.existsSync(legalDir) && fs.existsSync(pubLegalDir)) {
     if (!file.endsWith('.md') && !file.endsWith('.txt')) continue;
     const src = path.join(legalDir, file);
     const dst = path.join(pubLegalDir, file);
+    if (!fs.statSync(src).isFile()) continue;
+    const srcBuf = fs.readFileSync(src);
+    if (!fs.existsSync(dst) || !srcBuf.equals(fs.readFileSync(dst))) {
+      fs.writeFileSync(dst, srcBuf);
+      syncedCount++;
+    }
+  }
+}
+
+// Synchronize schemas/*.json <-> public/schemas/*.json
+const schemasDir = path.join(rootDir, 'schemas');
+const pubSchemasDir = path.join(rootDir, 'public/schemas');
+if (fs.existsSync(schemasDir)) {
+  fs.mkdirSync(pubSchemasDir, { recursive: true });
+  for (const file of fs.readdirSync(schemasDir)) {
+    if (!file.endsWith('.json')) continue;
+    const src = path.join(schemasDir, file);
+    const dst = path.join(pubSchemasDir, file);
     if (!fs.statSync(src).isFile()) continue;
     const srcBuf = fs.readFileSync(src);
     if (!fs.existsSync(dst) || !srcBuf.equals(fs.readFileSync(dst))) {

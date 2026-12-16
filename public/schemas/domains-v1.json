@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ztds.ai/schemas/domains-v1.json",
+  "title": "ZTDS Protected Web Domains Schema v1.0",
+  "description": "Schema for verified web domains protected by ZTDS RFC v1.0 Plane 6 client-side form intake guards.",
+  "type": "object",
+  "required": [
+    "version",
+    "domains"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "last_updated": {
+      "type": "string"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "domain",
+          "name",
+          "tier",
+          "url",
+          "verified_date",
+          "audit_hash",
+          "certificate"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "domain": { "type": "string" },
+          "name": { "type": "string" },
+          "tier": { "type": "string" },
+          "url": { "type": "string" },
+          "verified_date": { "type": "string" },
+          "audit_hash": { "type": "string" },
+          "certificate": { "type": "object" }
+        }
+      }
+    }
+  }
+}

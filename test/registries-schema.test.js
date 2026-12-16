@@ -112,4 +112,45 @@ for (const f of fellows.fellows) {
 }
 console.log(`    [PASS] Verified ${fellows.fellows.length} research fellows and working group chairs.`);
 
-console.log('\n[SUMMARY] ALL 3 REGISTRY & ECOSYSTEM SCHEMA TESTS PASSED.');
+// Test 4: Protected Web Domains (data/domains.json) & JSON Schema Mirrors
+console.log('--> Test 4: data/domains.json Conformance & Schema Mirrors');
+const schemasDir = path.join(__dirname, '..', 'schemas');
+const publicSchemasDir = path.join(__dirname, '..', 'public', 'schemas');
+for (const schemaFile of ['registry-v1.json', 'companies-v1.json', 'fellows-v1.json', 'domains-v1.json']) {
+  const rootSchemaPath = path.join(schemasDir, schemaFile);
+  const pubSchemaPath = path.join(publicSchemasDir, schemaFile);
+  assert(fs.existsSync(rootSchemaPath), `Missing root schema file: schemas/${schemaFile}`);
+  assert(fs.existsSync(pubSchemaPath), `Missing public schema mirror: public/schemas/${schemaFile}`);
+  assert(fs.readFileSync(rootSchemaPath).equals(fs.readFileSync(pubSchemaPath)), `Schema mirror drift: ${schemaFile}`);
+}
+
+const domainsRaw = fs.readFileSync(path.join(dataDir, 'domains.json'), 'utf8');
+const domainsData = JSON.parse(domainsRaw);
+assert.strictEqual(domainsData.$schema, 'https://ztds.ai/schemas/domains-v1.json');
+assert(Array.isArray(domainsData.domains) && domainsData.domains.length >= 1, 'domains must be a non-empty array');
+
+const domainIds = new Set();
+for (const dom of domainsData.domains) {
+  assert(dom.id && slugRegex.test(dom.id), `Invalid domain id: ${dom.id}`);
+  assert(!domainIds.has(dom.id), `Duplicate domain id: ${dom.id}`);
+  domainIds.add(dom.id);
+
+  assert(dom.slug, `Missing slug for ${dom.id}`);
+  assert(dom.domain, `Missing domain for ${dom.id}`);
+  assert(dom.name, `Missing name for ${dom.id}`);
+  assert(dom.tier, `Missing tier for ${dom.id}`);
+  assert(dom.url && dom.url.startsWith('http'), `Invalid url for ${dom.id}`);
+  assert(isoDateRegex.test(dom.verified_date), `Invalid verified_date for ${dom.id}`);
+  assert(sha256Regex.test(dom.audit_hash), `Invalid audit_hash for ${dom.id}`);
+  assert(dom.certificate && typeof dom.certificate === 'object', `Missing certificate for ${dom.id}`);
+  assert(dom.certificate.id && dom.certificate.id.startsWith('ZTDS-CERT-'), `Invalid certificate id for ${dom.id}`);
+  assert(dom.certificate.token && dom.certificate.token.startsWith('ZTDS-CERT-v1.'), `Invalid certificate token for ${dom.id}`);
+
+  const domCertVerification = verifyCertificate(dom.certificate.token);
+  assert(domCertVerification.valid, `Cryptographic signature validation failed for domain ${dom.id}`);
+  assert.strictEqual(domCertVerification.invariants.invariant_1_zero_egress, 'PASS');
+  assert.strictEqual(domCertVerification.invariants.invariant_4_zero_subprocessors, 'PASS');
+}
+console.log(`    [PASS] Verified ${domainsData.domains.length} protected web domain(s) and 4/4 schema mirrors.`);
+
+console.log('\n[SUMMARY] ALL 4 REGISTRY & ECOSYSTEM SCHEMA TESTS PASSED.');
