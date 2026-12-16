@@ -485,11 +485,11 @@
       <!-- Compact Single-Row Trust Telemetry Bar -->
       <div class="mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-xs text-xs font-mono text-slate-600">
         <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">Algorithm:</span> <strong class="text-slate-900 font-bold">Ed25519 + ML-DSA-87 (FIPS 204)</strong></span>
-        <span class="text-slate-300" aria-hidden="true">&middot;</span>
+        <span class="hidden sm:inline text-slate-300" aria-hidden="true">&middot;</span>
         <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">Privacy:</span> <strong class="text-emerald-700 font-bold">0.00 Bytes Egress</strong></span>
-        <span class="text-slate-300" aria-hidden="true">&middot;</span>
+        <span class="hidden sm:inline text-slate-300" aria-hidden="true">&middot;</span>
         <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">Canonical:</span> <strong class="text-slate-900 font-bold">RFC 8785 JCS</strong></span>
-        <span class="text-slate-300" aria-hidden="true">&middot;</span>
+        <span class="hidden sm:inline text-slate-300" aria-hidden="true">&middot;</span>
         <span class="inline-flex items-center gap-1.5"><span class="text-slate-400">SubtleCrypto:</span> <strong class="text-slate-900 font-bold">Web Crypto Native</strong></span>
       </div>
     </div>
@@ -497,13 +497,15 @@
     <!-- Dynamic Target Entity Accreditation Banner (Shown when ?target=... is in URL) -->
     <div id="targetEntityBanner" class="hidden mb-8 p-5 sm:p-6 rounded-2xl bg-white border border-emerald-300 shadow-sm transition-all" role="region" aria-label="Verified Entity Certificate Summary">
       <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-        <div class="flex items-start gap-4 min-w-0">
+        <div class="flex flex-col sm:flex-row items-start gap-3.5 sm:gap-4 min-w-0">
           <div id="targetEntityMedallion" class="hidden ztds-medallion-slot"></div>
           <div class="space-y-1.5 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
-              <span id="targetEntitySector" class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                Official Accredited Entity
+              <span class="inline-flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" aria-hidden="true"></span>
+                <span id="targetEntitySector" class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  Official Accredited Entity
+                </span>
               </span>
               <span id="targetEntityTier" class="text-xs font-mono text-slate-600 font-semibold">
                 Corporate Member

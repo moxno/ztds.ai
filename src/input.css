@@ -1759,6 +1759,26 @@ nav[aria-label="Page Sections"] a {
     inset-inline: 0;
   }
 
+  .ciso-step-btn,
+  .quick-step-btn {
+    min-inline-size: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body > footer a:not(.btn-trust):not([class*="min-h-"]),
+  main h2 > a:not(.hidden),
+  main h3 > a:not(.hidden) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  body > footer > div > div:last-child a {
+    padding-block: 0.375rem;
+  }
+
   body > footer ul li > a {
     display: flex;
     align-items: center;
@@ -1784,16 +1804,23 @@ nav[aria-label="Page Sections"] a {
     min-block-size: 44px;
   }
 
-  nav[aria-label="Breadcrumb"] a,
-  nav[aria-label="breadcrumb"] a {
+  nav[aria-label="Breadcrumb"] a:not(.hidden),
+  nav[aria-label="breadcrumb"] a:not(.hidden) {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
+    min-inline-size: 44px;
+    padding-inline: 0.25rem;
   }
 
-  :is(main, [role="dialog"], header.no-print) a:is(.flex, .inline-flex):not(.ztds-card),
-  aside a:is(.flex, .inline-flex):not(.ztds-card),
-  :is(main, [role="dialog"]) div.border-t.flex.justify-between > a:not(.ztds-card) {
+  nav[aria-label="Breadcrumb"] ol,
+  nav[aria-label="breadcrumb"] ol {
+    row-gap: 0;
+  }
+
+  :is(main, [role="dialog"], header.no-print) a:is(.flex, .inline-flex):not(.ztds-card):not(.hidden),
+  aside a:is(.flex, .inline-flex):not(.ztds-card):not(.hidden),
+  :is(main, [role="dialog"]) div.border-t.flex.justify-between > a:not(.ztds-card):not(.hidden) {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
