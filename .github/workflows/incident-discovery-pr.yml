@@ -10,6 +10,10 @@ on:
         required: false
         type: string
 
+concurrency:
+  group: incident-discovery-pr-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -20,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: 'npm'
@@ -32,23 +36,27 @@ jobs:
         run: npm ci
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
+      - name: Install System Utilities (libxml2-utils for xmllint)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
 
       - name: Run Primary-Source Discovery & Extraction Gate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_SOURCE_URL: ${{ inputs.source_url }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "GEMINI_API_KEY secret is not configured — skipping candidate extraction."
             exit 0
           fi
-          SOURCE_FLAG=""
-          if [ -n "${{ inputs.source_url }}" ]; then
-            SOURCE_FLAG="--source-url=${{ inputs.source_url }}"
+          ARGS=(--max-candidates=1 --summary-out=/tmp/ztds-incident-pr-summary.md)
+          if [ -n "$INPUT_SOURCE_URL" ]; then
+            ARGS+=("--source-url=$INPUT_SOURCE_URL")
           fi
-          node scripts/discover-incident-candidate.js $SOURCE_FLAG --max-candidates=1 --summary-out=/tmp/ztds-incident-pr-summary.md
+          node scripts/discover-incident-candidate.js "${ARGS[@]}"
 
       - name: Verify Full Suite & Security Gates Before PR
         env:

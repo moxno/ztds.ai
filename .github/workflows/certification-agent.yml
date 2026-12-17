@@ -47,10 +47,10 @@ jobs:
 
     steps:
       - name: Checkout ZTDS Infrastructure
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "24"
 
@@ -58,29 +58,41 @@ jobs:
         id: ztds_agent
         env:
           ZTDS_CERT_PRIVATE_KEY: ${{ secrets.ZTDS_CERT_PRIVATE_KEY }}
+          INPUT_APPLICANT: ${{ inputs.applicant || 'PR Applicant' }}
+          INPUT_PRODUCT: ${{ inputs.product || 'PR Submission' }}
+          INPUT_CATEGORY: ${{ inputs.category || 'AI Agent' }}
+          INPUT_REPO_URL: ${{ inputs.repo_url }}
+          INPUT_GITOPS_REGISTER: ${{ inputs.gitops_register }}
         run: |
           mkdir -p .agent-output
 
-          CMD="node bin/ztds-agent.js --applicant \"${{ inputs.applicant || 'PR Applicant' }}\" --product \"${{ inputs.product || 'PR Submission' }}\" --category \"${{ inputs.category || 'AI Agent' }}\" --out-report .agent-output/report.md --out-cert .agent-output/certificate.cert --json"
+          ARGS=(
+            --applicant "$INPUT_APPLICANT"
+            --product "$INPUT_PRODUCT"
+            --category "$INPUT_CATEGORY"
+            --out-report .agent-output/report.md
+            --out-cert .agent-output/certificate.cert
+            --json
+          )
 
-          if [ -n "${{ inputs.repo_url }}" ]; then
-            CMD="$CMD --repo \"${{ inputs.repo_url }}\""
+          if [ -n "$INPUT_REPO_URL" ]; then
+            ARGS+=(--repo "$INPUT_REPO_URL")
           else
-            CMD="$CMD --dir ./data"
+            ARGS+=(--dir ./data)
           fi
 
-          if [ "${{ inputs.gitops_register }}" = "true" ]; then
-            CMD="$CMD --gitops"
+          if [ "$INPUT_GITOPS_REGISTER" = "true" ]; then
+            ARGS+=(--gitops)
           fi
 
           echo "Running agent command..."
-          eval $CMD > .agent-output/summary.json || {
-            echo "STATUS=FAIL" >> $GITHUB_ENV
+          node bin/ztds-agent.js "${ARGS[@]}" > .agent-output/summary.json || {
+            echo "STATUS=FAIL" >> "$GITHUB_ENV"
             cat .agent-output/summary.json || true
             exit 1
           }
 
-          echo "STATUS=PASS" >> $GITHUB_ENV
+          echo "STATUS=PASS" >> "$GITHUB_ENV"
           cat .agent-output/summary.json
 
       - name: Publish GitHub Step Summary
@@ -95,7 +107,7 @@ jobs:
 
       - name: Upload Attestation Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ztds-certification-artifacts
           path: .agent-output/

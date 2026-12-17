@@ -10,6 +10,10 @@ on:
         required: false
         type: string
 
+concurrency:
+  group: incident-syndicate-24h-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -19,10 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: 'npm'
@@ -32,12 +36,13 @@ jobs:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
           HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+          INPUT_SLUG: ${{ inputs.slug }}
         run: |
-          SLUG_ARG=""
-          if [ -n "${{ inputs.slug }}" ]; then
-            SLUG_ARG="--slug=${{ inputs.slug }}"
+          ARGS=()
+          if [ -n "$INPUT_SLUG" ]; then
+            ARGS+=("--slug=$INPUT_SLUG")
           fi
-          node scripts/syndicate-incidents.js $SLUG_ARG
+          node scripts/syndicate-incidents.js "${ARGS[@]}"
 
       - name: Persist Verified Syndication URLs to SSOT
         run: |
