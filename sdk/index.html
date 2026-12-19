@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Client-Side LLM PII Tokenization SDK &amp; MCP Gateway | ZTDS.ai</title>
-  <meta name="description" content="Headless Node.js, WebAssembly (WASM), and Python SDK reference architecture for sub-millisecond in-RAM PII tokenization, RAG sanitization, and AI gateways.">
-  <meta name="keywords" content="PII Tokenization, Model Context Protocol, MCP server, Cursor IDE privacy, Claude Desktop MCP, ztds-mcp, in-memory sanitization, RAG vector database PII, LangChain ZTDS, zero egress SDK">
+  <title>PII Tokenization &amp; PII Masking SDK for LLMs &amp; MCP | ZTDS.ai</title>
+  <meta name="description" content="Headless Node.js, WASM, and Python SDK for sub-millisecond in-RAM PII tokenization, deterministic PII masking, RAG sanitization, and local MCP gateways.">
+  <meta name="keywords" content="pii tokenization, pii masking, data masking vs tokenization, Model Context Protocol, MCP server, ztds-mcp, in-memory sanitization, RAG vector database PII, LangChain ZTDS, zero egress SDK">
   <link rel="canonical" href="https://ztds.ai/sdk/">
   <link rel="alternate" hreflang="en" href="https://ztds.ai/sdk/">
   <link rel="alternate" hreflang="x-default" href="https://ztds.ai/sdk/">
@@ -26,16 +26,16 @@
   <meta property="og:site_name" content="ZTDS.ai">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://ztds.ai/sdk/">
-  <meta property="og:title" content="Client-Side LLM PII Tokenization SDK &amp; MCP Gateway | ZTDS.ai">
-  <meta property="og:description" content="Headless Node.js, WebAssembly (WASM), and Python SDK reference architecture for sub-millisecond in-RAM PII tokenization, RAG sanitization, and AI gateways.">
+  <meta property="og:title" content="PII Tokenization &amp; PII Masking SDK for LLMs &amp; MCP | ZTDS.ai">
+  <meta property="og:description" content="Headless Node.js, WASM, and Python SDK for sub-millisecond in-RAM PII tokenization, deterministic PII masking, RAG sanitization, and local MCP gateways.">
   <meta property="og:image" content="https://ztds.ai/assets/img/og/og-sdk.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ZTDS Developer SDK &amp; MCP Gateway — In-RAM AI Engine">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Client-Side LLM PII Tokenization SDK &amp; MCP Gateway | ZTDS.ai">
-  <meta name="twitter:description" content="Headless Node.js, WebAssembly (WASM), and Python SDK reference architecture for sub-millisecond in-RAM PII tokenization, RAG sanitization, and AI gateways.">
+  <meta name="twitter:title" content="PII Tokenization &amp; PII Masking SDK for LLMs &amp; MCP | ZTDS.ai">
+  <meta name="twitter:description" content="Headless Node.js, WASM, and Python SDK for sub-millisecond in-RAM PII tokenization, deterministic PII masking, RAG sanitization, and local MCP gateways.">
   <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-sdk.png">
   <meta name="twitter:image:alt" content="ZTDS Developer SDK &amp; MCP Gateway — In-RAM AI Engine">
 
@@ -52,8 +52,8 @@
         "@type": "WebPage",
         "@id": "https://ztds.ai/sdk/#webpage",
         "url": "https://ztds.ai/sdk/",
-        "name": "Client-Side LLM PII Tokenization SDK & MCP Gateway | ZTDS.ai",
-        "description": "Headless Node.js, WebAssembly (WASM), and Python SDK reference architecture for sub-millisecond in-RAM PII tokenization, RAG sanitization, and AI gateways.",
+        "name": "PII Tokenization & PII Masking SDK for LLMs & MCP | ZTDS.ai",
+        "description": "Headless Node.js, WASM, and Python SDK for sub-millisecond in-RAM PII tokenization, deterministic PII masking, RAG sanitization, and local MCP gateways.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@id": "https://ztds.ai/#website"
@@ -80,7 +80,7 @@
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "creditText": "ZTDS AI Consortium (https://ztds.ai)"
         },
-        "dateModified": "2026-11-22T00:00:00Z",
+        "dateModified": "2026-12-19T00:00:00Z",
         "publisher": {
           "@id": "https://ztds.ai/#organization"
         }
@@ -102,7 +102,7 @@
           "JavaScript"
         ],
         "datePublished": "2026-09-18T00:00:00Z",
-        "dateModified": "2026-11-22T00:00:00Z",
+        "dateModified": "2026-12-19T00:00:00Z",
         "publisher": {
           "@type": "Organization",
           "name": "ZTDS AI Consortium",
@@ -121,7 +121,7 @@
           "Python"
         ],
         "datePublished": "2026-09-16T00:00:00Z",
-        "dateModified": "2026-11-22T00:00:00Z",
+        "dateModified": "2026-12-19T00:00:00Z",
         "publisher": {
           "@type": "Organization",
           "name": "ZTDS AI Consortium",
@@ -171,7 +171,7 @@
         "description": "Technical documentation, API specifications, Model Context Protocol (MCP) stdio setup, and framework blueprints for in-memory zero-trust data sanitization.",
         "url": "https://ztds.ai/sdk/",
         "datePublished": "2026-09-16T00:00:00Z",
-        "dateModified": "2026-11-22T00:00:00Z",
+        "dateModified": "2026-12-19T00:00:00Z",
         "author": {
           "@type": "Person",
           "name": "Ilya Sibiryakov",
@@ -1501,7 +1501,7 @@ const { scrubbedText } = engine.sanitize(patientPrompt);</code></pre>
             <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
               <div class="font-bold text-slate-900 mb-1">Cryptographic Vertical Profile Gating</div>
               <p class="text-slate-600 leading-relaxed">
-                Baseline consumer PII runs on the open tier. Specialized enterprise profiles (HIPAA Clinical PHI, Financial IBAN, Legal Privilege) are unlocked cryptographically via the Enterprise Air-Gapped license.
+                Baseline consumer PII runs on the open tier. Specialized enterprise profiles (HIPAA Clinical PHI, Financial IBAN, Legal Privilege) are unlocked cryptographically via the Enterprise Air-Gapped license. <a href="/frameworks/data-masking-vs-tokenization/" class="text-emerald-700 font-semibold underline underline-offset-2">Data Masking vs Tokenization &rarr;</a>
               </p>
             </div>
 
@@ -2341,7 +2341,7 @@ jobs:
         </p>
       </div>
       <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
-        <button type="button" data-ztds-copy-llm="# Client-Side LLM PII Tokenization SDK & MCP Gateway&#10;Canonical URL: https://ztds.ai/sdk/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# PII Tokenization & PII Masking SDK for LLMs & MCP&#10;Canonical URL: https://ztds.ai/sdk/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>

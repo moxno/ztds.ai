@@ -162,12 +162,13 @@ const PAGES = [
   },
   {
     slug: 'gdpr-article-25-32-ai-prompts',
+    dateModified: '2026-12-19T00:00:00Z',
     crumb: 'GDPR Articles 25 and 32 for AI Prompts',
     tag: 'GDPR',
     blurb: 'Explains data protection by design and security of processing for prompts sent to AI providers.',
-    title: 'GDPR Articles 25 and 32 for AI Prompts: Pseudonymization',
-    desc: 'How client-side pseudonymization of AI prompts supports GDPR Article 25 data protection by design and Article 32 security under Recital 26 boundaries.',
-    keywords: 'GDPR Article 25, GDPR Article 32, AI prompts personal data, pseudonymisation, Recital 26, data minimisation, data protection by design, ZTDS',
+    title: 'GDPR Pseudonymization for AI Prompts (Art. 25 & 32) | ZTDS.ai',
+    desc: 'How client-side GDPR pseudonymization of AI prompts supports Article 25 design and Article 32 security under Recital 26 risk-minimization boundaries.',
+    keywords: 'gdpr pseudonymization, gdpr article 32 ai prompts, gdpr article 25 ai, pseudonymization vs anonymization, llm privacy, ZTDS',
     headline: 'GDPR Articles 25 and 32 applied to prompts sent to AI providers through client-side pseudonymization',
     badge: 'GDPR · ARTICLE 25 · ARTICLE 32 · RECITAL 26',
     h1: 'GDPR Articles 25 and 32 for AI Prompts: <span class="block text-emerald-700 hero-display-line mt-0.5">Pseudonymization Before Egress</span>',
@@ -205,7 +206,7 @@ const PAGES = [
       { q: 'Does pre-egress sanitization remove the need for a data processing agreement?', a: 'Not automatically. It reduces the personal data a provider receives, which can change the analysis, but the controller must make that determination with counsel for its own facts.' },
       { q: 'Which GDPR articles does client-side sanitization support?', a: 'It supports the minimisation principle in Article 5(1)(c), data protection by design in Article 25, and the security of processing in Article 32, which names pseudonymisation as an example of an appropriate measure.' }
     ],
-    related: [REL_COMP, REL_CISO, REL_WP, REL_STD]
+    related: [{ name: 'Pseudonymization vs Anonymization', url: '/frameworks/pseudonymization-vs-anonymization/', note: 'Compare reversible GDPR pseudonymization against irreversible anonymization for AI.' }, REL_COMP, REL_CISO, REL_WP, REL_STD]
   },
   {
     slug: 'hipaa-safe-harbor-llm-prompts',
@@ -260,15 +261,16 @@ const PAGES = [
   },
   {
     slug: 'mcp-stdio-pii-sanitization',
+    dateModified: '2026-12-19T00:00:00Z',
     crumb: 'MCP stdio PII Sanitization',
     tag: 'Model Context Protocol',
     blurb: 'Describes a local gateway that sanitizes JSON-RPC traffic over the MCP stdio transport.',
-    title: 'MCP Server Security: stdio PII Sanitization Gateway',
-    desc: 'How a local gateway sanitizes JSON-RPC messages on the Model Context Protocol stdio transport so tool results and prompts carry surrogates, not raw PII.',
-    keywords: 'MCP security, Model Context Protocol, stdio transport, JSON-RPC, MCP PII leakage, MCP gateway, agent tool output, ZTDS',
+    title: 'How to Secure an MCP Server: stdio PII Sanitization | ZTDS.ai',
+    desc: 'How to secure an MCP server on stdio: wrap JSON-RPC tool calls with an in-RAM PII sanitization gateway so prompts and tool results never leak cleartext.',
+    keywords: 'mcp server security, how to secure mcp server, mcp security best practices, model context protocol stdio, json-rpc pii sanitization, ZTDS',
     headline: 'Sanitizing Model Context Protocol stdio traffic with a local in-memory gateway',
     badge: 'MODEL CONTEXT PROTOCOL · STDIO · JSON-RPC',
-    h1: 'MCP Server Security: <span class="block text-emerald-700 hero-display-line mt-0.5">PII Sanitization on the stdio Transport</span>',
+    h1: 'MCP Server Security: <span class="block text-emerald-700 hero-display-line mt-0.5">How to Secure stdio JSON-RPC Without Leaking PII</span>',
     lead: 'The Model Context Protocol exchanges newline-delimited JSON-RPC 2.0 messages over local stdio subprocess pipes. Wrapping this boundary tokenizes tool outputs and restores arguments before model egress.',
     summary: [
       'With stdio, the MCP client starts the server as a child process and writes JSON-RPC messages to its stdin while reading responses from its stdout. The server may write logs to stderr. Nothing other than valid MCP messages may be written to stdin or stdout.',
@@ -308,15 +310,16 @@ const PAGES = [
   },
   {
     slug: 'rag-pipeline-pii-sanitization',
+    dateModified: '2026-12-19T00:00:00Z',
     crumb: 'RAG Pipeline PII Sanitization',
     tag: 'Retrieval-Augmented Generation',
     blurb: 'Places sanitization at ingestion, retrieval, and prompt assembly stages of a RAG pipeline.',
-    title: 'RAG Pipeline PII Sanitization: Ingestion to Prompt Assembly',
-    desc: 'Where to sanitize PII in a retrieval-augmented generation pipeline: at ingestion, in the vector store, and at prompt assembly, with coverage limits stated.',
-    keywords: 'RAG PII sanitization, retrieval augmented generation privacy, vector database PII, embedding leakage, prompt assembly, LangChain privacy, ZTDS',
+    title: 'RAG Security & PII Sanitization: Ingestion to Prompt | ZTDS.ai',
+    desc: 'RAG security architecture for PII sanitization across document ingestion, vector stores, retrieval, and prompt assembly, with explicit access-control limits.',
+    keywords: 'rag security, rag pipeline pii sanitization, retrieval augmented generation privacy, vector database pii, llm privacy, ZTDS',
     headline: 'PII sanitization stages in a retrieval-augmented generation pipeline',
     badge: 'RAG · VECTOR STORES · PROMPT ASSEMBLY',
-    h1: 'RAG Pipeline PII Sanitization: <span class="block text-emerald-700 hero-display-line mt-0.5">Three Places To Intervene</span>',
+    h1: 'RAG Security &amp; PII Sanitization: <span class="block text-emerald-700 hero-display-line mt-0.5">Three Places To Intervene</span>',
     lead: 'RAG pipelines handle personal data across ingestion, embedding, storage, retrieval, and prompt assembly. Deterministic client-side tokenization intervenes before storage and egress, within documented retrieval limits.',
     summary: [
       'Source documents often contain identifiers that the retrieval task does not need. If they are embedded as-is, the vector store becomes a second copy of sensitive data, and retrieved chunks carry those identifiers into every prompt.',
@@ -355,15 +358,16 @@ const PAGES = [
   },
   {
     slug: 'client-side-sanitization-vs-proxy-dlp',
+    dateModified: '2026-12-19T00:00:00Z',
     crumb: 'Client-Side Sanitization vs Proxy DLP',
     tag: 'Architecture Comparison',
     blurb: 'Compares client-side in-memory sanitization with network proxy and cloud DLP approaches.',
-    title: 'Client-Side AI Sanitization vs Proxy DLP: Comparison',
-    desc: 'Compare client-side in-memory PII sanitization with network proxy and cloud DLP for AI traffic across data path, subprocessors, latency, and failure modes.',
-    keywords: 'AI DLP comparison, proxy DLP vs client-side, cloud DLP AI prompts, shadow AI, PII redaction architecture, zero egress, ZTDS',
+    title: 'AI DLP & DLP for AI: Client-Side vs Proxy DLP | ZTDS.ai',
+    desc: 'Compare client-side AI DLP in volatile RAM vs cloud proxy DLP for AI prompts and MCP traffic across raw data path, subprocessors, latency, and bypass failure modes.',
+    keywords: 'ai dlp, dlp for ai, ai dlp comparison, proxy dlp vs client-side, cloud dlp ai prompts, shadow ai, zero egress, ZTDS',
     headline: 'Client-side in-memory sanitization compared with network proxy and cloud DLP for AI traffic',
     badge: 'ARCHITECTURE COMPARISON · AI DLP',
-    h1: 'Client-Side AI Sanitization vs Proxy DLP: <span class="block text-emerald-700 hero-display-line mt-0.5">Where The Data Path Differs</span>',
+    h1: 'AI DLP Architecture: <span class="block text-emerald-700 hero-display-line mt-0.5">Client-Side Sanitization vs Proxy DLP for AI</span>',
     lead: 'Teams control AI exposure via network proxies, provider filters, or client-side sanitization. Placement determines who handles cleartext, subprocessor scope, latency, and bypass failure modes.',
     summary: [
       'A network proxy or cloud redaction service must receive the raw content to inspect it. That adds a processing party and a data path that carries cleartext. A client-side step removes identifiers before any outbound call, so no additional party receives the raw values.',
@@ -405,15 +409,16 @@ const PAGES = [
   },
   {
     slug: 'ai-agent-credential-leakage-prevention',
+    dateModified: '2026-12-19T00:00:00Z',
     crumb: 'AI Agent Credential Leakage Prevention',
     tag: 'Autonomous Agents & Secrets',
     blurb: 'Controls for preventing API keys, tokens, and session credentials from leaking through AI coding agents, MCP tools, and telemetry traces.',
-    title: 'AI Agent Credential Leakage Prevention: In-RAM Secret Controls',
-    desc: 'How pre-egress in-RAM tokenization prevents API keys, OAuth tokens, and secrets from leaking across AI coding agents, MCP tool loops, and provider traces.',
-    keywords: 'AI agent credential leakage prevention, coding agent secrets, MCP credential hygiene, agent trace exposure, out-of-band secret isolation, zero egress, ZTDS',
+    title: 'AI Agent Security Risks & Zero Trust for AI Agents | ZTDS.ai',
+    desc: 'Mitigate AI agent security risks and enforce zero trust for AI agents with out-of-band in-RAM secret tokenization across coding IDEs, MCP tools, and traces.',
+    keywords: 'ai agent security risks, zero trust for ai agents, ai agent credential leakage prevention, coding agent secrets, mcp credential hygiene, ZTDS',
     headline: 'Preventing credential leakage in autonomous AI agents and coding IDEs with out-of-band in-RAM sanitization',
     badge: 'AUTONOMOUS AGENTS · CREDENTIAL HYGIENE',
-    h1: 'AI Agent Credential Leakage Prevention: <span class="block text-emerald-700 hero-display-line mt-0.5">Keeping Secrets Out of Prompts, Traces &amp; Tool Loops</span>',
+    h1: 'AI Agent Security Risks &amp; Zero Trust: <span class="block text-emerald-700 hero-display-line mt-0.5">In-RAM Credential Isolation for Agents &amp; Tool Loops</span>',
     lead: 'Pre-egress in-RAM sanitization replaces live API keys, OAuth tokens, and secrets with reversible surrogates before coding agents or MCP tools transmit payloads upstream.',
     summary: [
       'AI agent credential leakage occurs whenever an assistant, coding IDE, or Model Context Protocol (MCP) tool ingests live API keys, bearer tokens, private keys, or database URIs from workspace files, terminal output, or third-party integrations and transmits them upstream to a foundation model or external telemetry bucket. Once raw credentials leave the local process boundary, retention logs, trace replay stores, and indirect prompt injection can expose every environment that secret authorizes.',
@@ -519,17 +524,137 @@ const PAGES = [
       REL_SCAN,
       REL_WP
     ]
+  },
+  {
+    slug: 'pseudonymization-vs-anonymization',
+    datePublished: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-19T00:00:00Z',
+    crumb: 'Pseudonymization vs Anonymization',
+    tag: 'Privacy Engineering & GDPR',
+    blurb: 'Compares reversible GDPR pseudonymization and irreversible anonymization for LLM prompts, RAG pipelines, and Recital 26 boundaries.',
+    title: 'Pseudonymization vs Anonymization for AI & GDPR | ZTDS.ai',
+    desc: 'Compare pseudonymization vs anonymization for LLM privacy and GDPR compliance: reversibility, Recital 26 boundaries, Article 32 controls, and in-RAM tokenization.',
+    keywords: 'pseudonymization vs anonymization, gdpr pseudonymization, llm privacy, data anonymization ai, reversible tokenization, GDPR Recital 26, ZTDS',
+    headline: 'Pseudonymization vs anonymization for LLM privacy and GDPR technical safe harbor',
+    badge: 'PRIVACY ENGINEERING · GDPR · LLM PRIVACY',
+    h1: 'Pseudonymization vs Anonymization: <span class="block text-emerald-700 hero-display-line mt-0.5">GDPR &amp; LLM Privacy Architecture</span>',
+    lead: 'GDPR Article 4(5) treats pseudonymization and anonymization differently. Choosing the right transform determines whether an LLM workflow stays reversible, preserves reasoning utility, and meets Article 32 risk minimization.',
+    summary: [
+      'Teams protecting LLM privacy often use "anonymization" and "pseudonymization" interchangeably. Under GDPR, the distinction is statutory: anonymization irreversibly strips any reasonable means of re-identification (Recital 26), placing the output outside personal-data scope, whereas pseudonymization replaces identifiers with surrogates that can still be re-linked using separately held additional information (Article 4(5)).',
+      'For interactive AI prompts, customer support triage, legal review, and MCP tool loops, pure anonymization breaks the workflow whenever the system must act on the model response or send a reply back to the real person. ZTDS RFC v1.0 implements client-side pseudonymization in volatile host RAM: the external model receives deterministic surrogates such as <code>[EMAIL_1]</code> and <code>[PERSON_1]</code>, while the controller keeps the reversible token dictionary exclusively in local memory and destroys it when the session ends.'
+    ],
+    mapTitle: 'Pseudonymization vs Anonymization: Technical and Regulatory Comparison',
+    mapHeaders: ['Dimension', 'Pseudonymization (In-RAM ZTDS)', 'Irreversible Anonymization'],
+    mapRows: [
+      ['Reversibility', 'Reversible solely inside local host memory via an ephemeral token dictionary.', 'Irreversible by design; original identities cannot be restored for follow-up actions.'],
+      ['GDPR legal scope', 'Remains personal data under Art. 4(5) &amp; Recital 26 while re-linking info exists; explicitly recognized as an Art. 25 / Art. 32 technical measure.', 'Outside GDPR scope under Recital 26 only when re-identification is not reasonably likely by any party.'],
+      ['LLM semantic utility', 'High. Format-preserving deterministic surrogates keep entity co-reference intact across multi-turn prompts and RAG chunks.', 'Lower for operational tasks; aggressive generalization or suppression degrades entity linking and reasoning accuracy.'],
+      ['Re-identification risk', 'Minimized at the external provider boundary when raw values never cross the socket; residual free-text context still requires evaluation.', 'Lowest when combined with statistical disclosure controls (k-anonymity, aggregation), though narrative free text remains difficult to guarantee.'],
+      ['Key &amp; mapping custody', 'Retained strictly in volatile client RAM outside third-party cloud storage; zeroized upon session termination (Invariant 3).', 'No mapping table exists; suitable for static analytics releases, training corpora, and public research datasets.'],
+      ['Audit evidence', 'Local SHA-256 compliance receipts log entity categories and token counts without storing cleartext identifiers.', 'Statistical disclosure assessment documenting re-identification testing and contextual quasi-identifier removal.']
+    ],
+    apply: [
+      'ZTDS applies four invariants when implementing reversible pseudonymization for live AI workflows:',
+      INVARIANTS,
+      'Practical selection rule for privacy engineering teams:',
+      [
+        'Use irreversible anonymization for bulk analytics, public benchmarks, and secondary model training datasets where no record ever needs to be restored.',
+        'Use client-side in-RAM pseudonymization for live LLM prompts, coding agents, support drafts, and clinical or legal reviews where the operator needs a usable, re-linkable output without exposing direct identifiers upstream.',
+        'Document the Recital 26 perspective accurately in Records of Processing Activities (RoPA) and DPIAs: treat pseudonymization as Statutory Risk Minimization and Technical Safe Harbor, not automatic legal exemption.',
+        'Verify outbound network payloads with a local perimeter scanner to confirm zero cleartext identifiers leave the host boundary.'
+      ]
+    ],
+    limits: [
+      'Client-side pseudonymization does not convert personal data into anonymous data under GDPR Recital 26 while the controller retains the reversible mapping table.',
+      'Free-text descriptions (rare diagnoses, niche job titles, project codenames) can act as quasi-identifiers even after direct identifiers are replaced.',
+      'It does not replace lawful-basis analysis, purpose limitation, or legal review of vendor agreements and international transfers.',
+      'Statistical anonymization guarantees for tabular datasets require dedicated disclosure-control methods beyond pre-egress prompt sanitization.'
+    ],
+    faq: [
+      { q: 'What is the core difference between pseudonymization and anonymization under GDPR?', a: 'Anonymization irreversibly removes the ability to link data back to a person so GDPR Recital 26 no longer treats it as personal data. Pseudonymization replaces direct identifiers with surrogates while keeping additional re-linking information separate; it remains personal data under Article 4(5) but strengthens security under Articles 25 and 32.' },
+      { q: 'Which approach is better for LLM prompts and AI agents?', a: 'Live LLM prompts, RAG queries, and agent tool calls usually require reversible pseudonymization so deterministic surrogates keep entity relationships intact and authorized local software can restore real values in the final output. Irreversible anonymization fits static analytics and training datasets.' },
+      { q: 'Does reversible in-RAM tokenization mean the AI provider receives anonymous data?', a: 'Under strict GDPR guidance, the data remains pseudonymized from the controller perspective because the controller can restore the mapping locally. However, because raw identifiers and the token dictionary never leave host RAM, the external provider exposure is materially minimized as a Technical Safe Harbor measure.' },
+      { q: 'How should teams prove pseudonymization operated before an AI API call?', a: 'Generate a local SHA-256 compliance receipt at sanitization time that records entity categories, rule profile, and counts without recording original values, and retain it alongside your Article 32 security documentation.' }
+    ],
+    related: [
+      { name: 'GDPR Articles 25 and 32 for AI Prompts', url: '/frameworks/gdpr-article-25-32-ai-prompts/', note: 'Statutory mapping of pseudonymization for prompts under GDPR.' },
+      { name: 'Data Masking vs Tokenization', url: '/frameworks/data-masking-vs-tokenization/', note: 'Compare static masking, dynamic masking, cloud vaults, and in-RAM tokenization.' },
+      REL_STD,
+      REL_COMP,
+      REL_SDK,
+      REL_SCAN
+    ]
+  },
+  {
+    slug: 'data-masking-vs-tokenization',
+    datePublished: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-19T00:00:00Z',
+    crumb: 'Data Masking vs Tokenization',
+    tag: 'PII Tokenization & Masking',
+    blurb: 'Compares static masking, dynamic masking, cloud vault tokenization, and client-side in-RAM tokenization for PII in LLM and agent workflows.',
+    title: 'Data Masking vs Tokenization for PII & LLMs | ZTDS.ai',
+    desc: 'Compare data masking vs tokenization for PII in AI prompts, RAG pipelines, and MCP agents: irreversibility, semantic fidelity, RAM vaults, and latency.',
+    keywords: 'data masking vs tokenization, pii masking, pii tokenization, reversible tokenization llm, ai data protection, zero egress, ZTDS',
+    headline: 'Data masking vs tokenization architectures for protecting PII in LLM prompts and agent pipelines',
+    badge: 'PII MASKING · PII TOKENIZATION · ZERO EGRESS',
+    h1: 'Data Masking vs Tokenization: <span class="block text-emerald-700 hero-display-line mt-0.5">Choosing PII Masking or Reversible Tokens for LLMs</span>',
+    lead: 'Static PII masking destroys original values, while cloud vault tokenization adds a third-party data store. Client-side in-RAM tokenization bridges both for LLM reasoning, RAG ingestion, and local MCP workflows.',
+    summary: [
+      'Security teams evaluating PII protection for AI pipelines generally weigh two families of techniques: data masking (obscuring or replacing sensitive characters with synthetic or redacted placeholders) and tokenization (substituting sensitive values with surrogate tokens linked to a protected mapping). Traditional database masking works well for non-production testing, yet breaking entity consistency inside prompts degrades multi-turn AI accuracy.',
+      'Traditional vault-based tokenization solves reversibility, but centralizing raw PII inside a remote cloud token vault creates a new high-value breach target, network latency overhead, and subprocessor obligation. ZTDS RFC v1.0 specifies client-side, in-RAM reversible tokenization: deterministic typed surrogates leave the host while the token dictionary stays strictly in volatile local memory with zero external vault persistence.'
+    ],
+    mapTitle: 'Data Masking vs Tokenization: Architectural Trade-Off Matrix',
+    mapHeaders: ['Dimension', 'Static &amp; Dynamic Masking', 'Cloud Vault Tokenization', 'Client-Side In-RAM Tokenization (ZTDS)'],
+    mapRows: [
+      ['Reversibility', 'Static masking is irreversible; dynamic masking hides values only at view time while raw data remains underneath.', 'Reversible via remote API call to a centralized token vault holding raw PII.', 'Reversible locally inside host RAM via an ephemeral token dictionary; zeroized at session close.'],
+      ['LLM reasoning fidelity', 'Low to moderate when redactions like <code>[REDACTED]</code> merge distinct people or accounts into identical placeholders.', 'High if tokens are format-preserving and consistent across a document or session.', 'High. Typed deterministic surrogates (<code>[EMAIL_1]</code>, <code>[EMAIL_2]</code>) preserve entity co-reference and syntax.'],
+      ['Subprocessor footprint', 'Zero when executed locally; adds a processor if delegated to a SaaS masking endpoint.', 'Adds a third-party vault operator handling raw cleartext values.', 'Zero external subprocessors for the sanitization step (Invariant 4).'],
+      ['Storage &amp; vault persistence', 'No vault required for static masking; raw data persists in primary store for dynamic masking.', 'Persistent centralized vault database storing high-value sensitive mappings.', 'No persistent vault. Mapping exists solely in volatile local memory during active session (Invariant 3).'],
+      ['Failure mode &amp; latency', 'Minimal local overhead; irreversible masking prevents downstream recovery if over-redacted.', 'Network hop latency plus single point of failure or credential compromise at the vault.', 'Local sub-millisecond in-memory transform; protection depends on enforcing the step on every outbound channel.'],
+      ['Best AI &amp; security use case', 'Permanent archival scrubbing, QA test fixtures, and read-only analytics dashboards.', 'PCI-DSS payment card storage and multi-system persistent cross-database joins.', 'Live LLM prompts, RAG ingestion, coding agents, and local MCP stdio tool loops.']
+    ],
+    apply: [
+      'ZTDS turns reversible tokenization into a zero-trust boundary using four normative invariants:',
+      INVARIANTS,
+      'Implementation guidance for engineering and AppSec teams:',
+      [
+        'Avoid collapsing every entity into a generic <code>***</code> or <code>[REDACTED]</code> mask in prompts; assign unique deterministic typed tokens so the model can track distinct subjects reliably.',
+        'Scope every ephemeral token dictionary to a single user session or tenant so tokens cannot collide or leak across authorization boundaries.',
+        'Keep masking strictly for irreversible pipelines (public exports, model training, QA dumps) where re-identification is explicitly undesirable.',
+        'Benchmark local in-memory overhead against remote vault or proxy round-trips on your own document sizes before committing to a central gateway.'
+      ]
+    ],
+    limits: [
+      'In-RAM tokenization is session-scoped by design; it is not intended as a persistent enterprise database vault for multi-year payment card PAN storage.',
+      'Over-aggressive masking or incorrect entity boundaries can still reduce model output quality or miss contextual identifiers in unstructured prose.',
+      'If an application bypasses the local sanitization step on one API path or plugin, cleartext reaches the upstream provider.',
+      'Tokenization minimizes exposure of direct PII and secrets; it does not replace access control, prompt-injection defense, or retention governance.'
+    ],
+    faq: [
+      { q: 'What is the difference between data masking and tokenization for AI prompts?', a: 'Data masking obscures or replaces characters—often irreversibly with generic placeholders like [REDACTED]—which protects static copies but can confuse LLMs tracking multiple entities. Tokenization replaces each unique value with a deterministic surrogate linked to a mapping table so models retain context and authorized software can restore real values.' },
+      { q: 'Why avoid a centralized cloud token vault for LLM prompts?', a: 'Sending raw prompts to a remote token vault adds network round-trip latency, introduces a new subprocessor handling cleartext PII, and creates a high-value persistent target. Client-side in-RAM tokenization keeps both raw values and the ephemeral dictionary inside local host memory.' },
+      { q: 'Does PII masking work better than tokenization for training datasets?', a: 'Yes, when reversibility is unwanted. Permanent masking or irreversible anonymization prevents training corpora from storing recoverable personal records, whereas reversible in-RAM tokenization is designed for active inference, support, RAG, and agent workflows.' },
+      { q: 'How do deterministic surrogates improve multi-turn LLM outputs?', a: 'Assigning stable typed tokens such as [PERSON_1] and [PERSON_2] across a conversation lets the model reason about relationships, comparisons, and drafts accurately without ever processing the underlying real names, emails, or account identifiers.' }
+    ],
+    related: [
+      { name: 'Pseudonymization vs Anonymization', url: '/frameworks/pseudonymization-vs-anonymization/', note: 'Statutory GDPR distinction between reversible and irreversible transforms.' },
+      { name: 'AI DLP: Client-Side vs Proxy DLP', url: '/frameworks/client-side-sanitization-vs-proxy-dlp/', note: 'Compare raw data paths, latency, and subprocessor footprints.' },
+      REL_SDK,
+      REL_STD,
+      REL_BENCH,
+      REL_SCAN
+    ]
   }
 ];
 
 const HUB = {
-  dateModified: '2026-12-07T00:00:00Z',
-  title: 'OWASP LLM02, NIST AI RMF, GDPR & HIPAA Mappings | ZTDS.ai',
-  desc: 'Technical control mappings from the ZTDS client-side sanitization standard to OWASP LLM02, NIST AI RMF, EU AI Act Art. 10, GDPR, HIPAA, MCP, and RAG.',
-  keywords: 'ZTDS framework mappings, OWASP LLM02, NIST AI RMF, EU AI Act Article 10, GDPR Article 32, HIPAA Safe Harbor, MCP security, RAG privacy',
+  dateModified: '2026-12-19T00:00:00Z',
+  title: 'OWASP LLM02, AI DLP, MCP, RAG & Privacy Mappings | ZTDS.ai',
+  desc: 'Control mappings from ZTDS RFC v1.0 to AI DLP, MCP server security, RAG security, pseudonymization, tokenization, OWASP LLM02, NIST AI RMF, GDPR, and HIPAA.',
+  keywords: 'ZTDS framework mappings, ai dlp, mcp server security, rag security, pseudonymization vs anonymization, data masking vs tokenization, gdpr pseudonymization, OWASP LLM02, NIST AI RMF',
   headline: 'ZTDS Framework Mappings: how a client-side sanitization control maps to published security and privacy frameworks',
-  h1: 'AI Security &amp; Privacy Framework Mappings <span class="block text-emerald-700 hero-display-line mt-0.5">OWASP LLM02, NIST AI RMF, EU AI Act, GDPR &amp; HIPAA</span>',
-  lead: 'Audit-ready control mappings from ZTDS RFC v1.0 to OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, MCP, and RAG—stating exact coverage limits.',
+  h1: 'AI Security &amp; Privacy Framework Mappings <span class="block text-emerald-700 hero-display-line mt-0.5">AI DLP, MCP, RAG, GDPR &amp; Tokenization</span>',
+  lead: 'Audit-ready ZTDS RFC v1.0 control mappings for AI DLP, MCP server security, RAG, pseudonymization, tokenization, OWASP LLM02, NIST AI RMF, GDPR, and HIPAA—with explicit limits.',
   method: [
     'Every mapping follows the same structure: a summary, a control-mapping table, how ZTDS applies, and an explicit list of limits. The four ZTDS invariants are the common vocabulary:',
     [

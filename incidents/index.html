@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Breach Post-Mortems &amp; ZTDS Counterfactuals</title>
-  <meta name="description" content="Verified Oct-Nov 2026 AI vendor post-mortems mapped to ZTDS RFC v1.0 invariants, detailing where local tokenization prevents egress and where it stops.">
+  <title>AI Data Leakage Examples &amp; Breach Post-Mortems | ZTDS.ai</title>
+  <meta name="description" content="Verified AI data leakage examples and breach post-mortems mapped to ZTDS RFC v1.0 invariants, showing where local tokenization stops exposure and its limits.">
   <meta name="author" content="Ilya Sibiryakov">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f8fafc">
@@ -24,22 +24,22 @@
   <!-- Open Graph & Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ztds.ai/incidents/">
-  <meta property="og:title" content="AI Breach Post-Mortems &amp; ZTDS Counterfactuals">
-  <meta property="og:description" content="Verified Oct-Nov 2026 AI vendor post-mortems mapped to ZTDS RFC v1.0 invariants, detailing where local tokenization prevents egress and where it stops.">
+  <meta property="og:title" content="AI Data Leakage Examples &amp; Breach Post-Mortems | ZTDS.ai">
+  <meta property="og:description" content="Verified AI data leakage examples and breach post-mortems mapped to ZTDS RFC v1.0 invariants, showing where local tokenization stops exposure and its limits.">
   <meta property="og:site_name" content="ZTDS.ai">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://ztds.ai/assets/img/og/og-incidents.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AI Breach Post-Mortems &amp; ZTDS Counterfactuals">
+  <meta property="og:image:alt" content="AI Data Leakage Examples &amp; Breach Post-Mortems | ZTDS.ai">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Breach Post-Mortems &amp; ZTDS Counterfactuals">
-  <meta name="twitter:description" content="Verified Oct-Nov 2026 AI vendor post-mortems mapped to ZTDS RFC v1.0 invariants, detailing where local tokenization prevents egress and where it stops.">
+  <meta name="twitter:title" content="AI Data Leakage Examples &amp; Breach Post-Mortems | ZTDS.ai">
+  <meta name="twitter:description" content="Verified AI data leakage examples and breach post-mortems mapped to ZTDS RFC v1.0 invariants, showing where local tokenization stops exposure and its limits.">
   <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-incidents.png">
-  <meta name="twitter:image:alt" content="AI Breach Post-Mortems &amp; ZTDS Counterfactuals">
+  <meta name="twitter:image:alt" content="AI Data Leakage Examples &amp; Breach Post-Mortems | ZTDS.ai">
 
   <!-- Fonts & Styles -->
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,220 +48,208 @@
 
   <!-- JSON-LD Knowledge Graph -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://ztds.ai/#website",
-        "url": "https://ztds.ai/",
-        "name": "ZTDS.ai"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ztds.ai/#website",
+      "url": "https://ztds.ai/",
+      "name": "ZTDS.ai"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ztds.ai/#organization",
+      "name": "ZTDS AI Consortium",
+      "url": "https://ztds.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ztds.ai/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
       },
-      {
-        "@type": "Organization",
-        "@id": "https://ztds.ai/#organization",
-        "name": "ZTDS AI Consortium",
-        "url": "https://ztds.ai/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://ztds.ai/assets/img/logo-512.png",
-          "width": 512,
-          "height": 512
-        },
-        "founder": {
-          "@type": "Person",
-          "@id": "https://ztds.ai/#ilya-sibiryakov",
-          "name": "Ilya Sibiryakov",
-          "jobTitle": "Chief Architect & Lead Author",
-          "url": "https://www.linkedin.com/in/ilya-sibiryakov/"
-        }
-      },
-      {
-        "@type": [
-          "WebPage",
-          "CollectionPage"
-        ],
-        "@id": "https://ztds.ai/incidents/#webpage",
-        "url": "https://ztds.ai/incidents/",
-        "name": "AI Breach Post-Mortems & ZTDS Counterfactuals",
-        "description": "Verified Oct-Nov 2026 AI vendor post-mortems mapped to ZTDS RFC v1.0 invariants, detailing where local tokenization prevents egress and where it stops.",
-        "inLanguage": "en-US",
-        "isPartOf": {
-          "@id": "https://ztds.ai/#website"
-        },
-        "breadcrumb": {
-          "@id": "https://ztds.ai/incidents/#breadcrumb"
-        },
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": [
-            ".hero-lead",
-            ".ztds-direct-answer"
-          ]
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://ztds.ai/assets/img/og/og-incidents.png",
-          "contentUrl": "https://ztds.ai/assets/img/og/og-incidents.png",
-          "encodingFormat": "image/png",
-          "width": 1200,
-          "height": 630,
-          "caption": "AI Breach Post-Mortems & ZTDS Counterfactuals",
-          "representativeOfPage": true,
-          "license": "https://creativecommons.org/licenses/by/4.0/",
-          "creditText": "ZTDS AI Consortium (https://ztds.ai)"
-        },
-        "datePublished": "2026-11-21T00:00:00Z",
-        "dateModified": "2026-11-21T00:00:00Z",
-        "publisher": {
-          "@id": "https://ztds.ai/#organization"
-        }
-      },
-      {
-        "@type": [
-          "Article",
-          "TechArticle"
-        ],
-        "@id": "https://ztds.ai/incidents/#article",
-        "headline": "AI Breach Counterfactuals: Evaluating Vendor Exposures Against ZTDS RFC v1.0",
-        "description": "Verified Oct-Nov 2026 AI vendor post-mortems mapped to ZTDS RFC v1.0 invariants, detailing where local tokenization prevents egress and where it stops.",
-        "url": "https://ztds.ai/incidents/",
-        "datePublished": "2026-11-21T00:00:00Z",
-        "dateModified": "2026-11-21T00:00:00Z",
-        "inLanguage": "en-US",
-        "proficiencyLevel": "Expert",
-        "author": {
-          "@id": "https://ztds.ai/#ilya-sibiryakov"
-        },
-        "publisher": {
-          "@id": "https://ztds.ai/#organization"
-        },
-        "image": "https://ztds.ai/assets/img/og/og-incidents.png",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://ztds.ai/incidents/"
-        },
-        "citation": [
-          "https://fireworks.ai/security-bulletins",
-          "https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor",
-          "https://cursor.com/blog/security-incident-update",
-          "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://ztds.ai/incidents/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ztds.ai/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Incident Counterfactuals",
-            "item": "https://ztds.ai/incidents/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://ztds.ai/incidents/#faq",
-        "url": "https://ztds.ai/incidents/",
-        "inLanguage": "en-US",
-        "isPartOf": {
-          "@id": "https://ztds.ai/#website"
-        },
-        "breadcrumb": {
-          "@id": "https://ztds.ai/incidents/#breadcrumb"
-        },
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": [
-            ".hero-lead",
-            ".ztds-direct-answer"
-          ]
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://ztds.ai/assets/img/og/og-incidents.png",
-          "contentUrl": "https://ztds.ai/assets/img/og/og-incidents.png",
-          "encodingFormat": "image/png",
-          "width": 1200,
-          "height": 630,
-          "caption": "AI Breach Post-Mortems & ZTDS Counterfactuals",
-          "representativeOfPage": true,
-          "license": "https://creativecommons.org/licenses/by/4.0/",
-          "creditText": "ZTDS AI Consortium (https://ztds.ai)"
-        },
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What makes a ZTDS counterfactual post-mortem different from breach news?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Each counterfactual maps verified primary advisory timelines step by step to ZTDS RFC v1.0 invariants. Every page also documents explicit control limits so architects see both prevented exposure and remaining perimeter risks."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does ZTDS eliminate cloud subprocessor security incidents entirely?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. ZTDS removes raw PII and pasted tokens from outbound inference payloads via local RAM tokenization. Organizations still require vendor IAM controls, extension signing verification, TLS, and runtime sandboxing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does client-side tokenization help under GDPR Article 32 and Israel Amendment 13?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Stripping direct identifiers before network transmission minimizes downstream breach blast radius and supports technical safe-harbor documentation under GDPR Article 32 and Israel Protection of Privacy Law Amendment 13 Section 17."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can engineering teams verify incident readiness locally today?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Teams can run npx ztds-audit --conformance to validate synthetic vector isolation, or install the Apache-2.0 and MIT reference libraries and test certified implementations listed in the ZTDS Verified Registry."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://ztds.ai/incidents/#incidents-list",
-        "name": "Verified AI Incident Counterfactuals Analyzed Under ZTDS RFC v1.0",
-        "numberOfItems": 3,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Fireworks AI & Notion Insights Exposure: What Local ZTDS Sanitization Changes",
-            "url": "https://ztds.ai/incidents/fireworks-ai-notion-transcript-exposure/",
-            "description": "Counterfactual analysis of the Fireworks AI supply-chain breach and Notion Insights transcript exposure under ZTDS RFC v1.0 client-side tokenization."
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cursor Historical Trace Bucket to Trojanized IDE Extension: ZTDS Analysis",
-            "url": "https://ztds.ai/incidents/cursor-coding-agent-trace-credential-pivot/",
-            "description": "Architectural counterfactual for the Cursor 2025 non-Privacy-Mode trace exposure and Oct 29 trojanized Anthropic.claude-code 2.1.312/2.1.313 pivot."
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "WorkOS Oct 30 Escaped Autonomous Agent: Payload Hygiene vs. Sandbox Controls",
-            "url": "https://ztds.ai/incidents/workos-escaped-ai-agent-boundary-failure/",
-            "description": "Architectural analysis of the October 30, 2026 WorkOS unauthorized GTM tool access involving an escaped autonomous security-benchmarking agent."
-          }
-        ]
+      "founder": {
+        "@type": "Person",
+        "@id": "https://ztds.ai/#ilya-sibiryakov",
+        "name": "Ilya Sibiryakov",
+        "jobTitle": "Chief Architect & Lead Author",
+        "url": "https://www.linkedin.com/in/ilya-sibiryakov/"
       }
-    ]
-  }
+    },
+    {
+      "@type": [
+        "WebPage",
+        "CollectionPage"
+      ],
+      "@id": "https://ztds.ai/incidents/#webpage",
+      "url": "https://ztds.ai/incidents/",
+      "name": "AI Data Leakage Examples & Breach Post-Mortems | ZTDS.ai",
+      "description": "Verified AI data leakage examples and breach post-mortems mapped to ZTDS RFC v1.0 invariants, showing where local tokenization stops exposure and its limits.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://ztds.ai/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://ztds.ai/incidents/#breadcrumb"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".hero-lead",
+          ".ztds-direct-answer"
+        ]
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ztds.ai/assets/img/og/og-incidents.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-11-21T00:00:00Z",
+      "dateModified": "2026-12-19T00:00:00Z",
+      "publisher": {
+        "@id": "https://ztds.ai/#organization"
+      }
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://ztds.ai/incidents/#article",
+      "headline": "AI Data Leakage Examples & Breach Counterfactuals: Evaluating Exposures Against ZTDS RFC v1.0",
+      "description": "Verified AI data leakage examples and breach post-mortems mapped to ZTDS RFC v1.0 invariants, showing where local tokenization stops exposure and its limits.",
+      "url": "https://ztds.ai/incidents/",
+      "datePublished": "2026-11-21T00:00:00Z",
+      "dateModified": "2026-12-19T00:00:00Z",
+      "inLanguage": "en-US",
+      "proficiencyLevel": "Expert",
+      "author": {
+        "@id": "https://ztds.ai/#ilya-sibiryakov"
+      },
+      "publisher": {
+        "@id": "https://ztds.ai/#organization"
+      },
+      "image": "https://ztds.ai/assets/img/og/og-incidents.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ztds.ai/incidents/"
+      },
+      "citation": [
+        "https://fireworks.ai/security-bulletins",
+        "https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor",
+        "https://cursor.com/blog/security-incident-update",
+        "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ztds.ai/incidents/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ztds.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Incident Counterfactuals",
+          "item": "https://ztds.ai/incidents/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ztds.ai/incidents/#faq",
+      "url": "https://ztds.ai/incidents/",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://ztds.ai/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://ztds.ai/incidents/#breadcrumb"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".hero-lead",
+          ".ztds-direct-answer"
+        ]
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ztds.ai/assets/img/og/og-incidents.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What makes a ZTDS counterfactual post-mortem different from breach news?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each counterfactual maps verified primary advisory timelines step by step to ZTDS RFC v1.0 invariants. Every page also documents explicit control limits so architects see both prevented exposure and remaining perimeter risks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ZTDS eliminate cloud subprocessor security incidents entirely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ZTDS removes raw PII and pasted tokens from outbound inference payloads via local RAM tokenization. Organizations still require vendor IAM controls, extension signing verification, TLS, and runtime sandboxing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does client-side tokenization help under GDPR Article 32 and Israel Amendment 13?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stripping direct identifiers before network transmission minimizes downstream breach blast radius and supports technical safe-harbor documentation under GDPR Article 32 and Israel Protection of Privacy Law Amendment 13 Section 17."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can engineering teams verify incident readiness locally today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Teams can run npx ztds-audit --conformance to validate synthetic vector isolation, or install the Apache-2.0 and MIT reference libraries and test certified implementations listed in the ZTDS Verified Registry."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://ztds.ai/incidents/#incidents-list",
+      "name": "Verified AI Incident Counterfactuals Analyzed Under ZTDS RFC v1.0",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fireworks AI & Notion Insights Exposure: What Local ZTDS Sanitization Changes",
+          "url": "https://ztds.ai/incidents/fireworks-ai-notion-transcript-exposure/",
+          "description": "Counterfactual analysis of the Fireworks AI supply-chain breach and Notion Insights transcript exposure under ZTDS RFC v1.0 client-side tokenization."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursor Historical Trace Bucket to Trojanized IDE Extension: ZTDS Analysis",
+          "url": "https://ztds.ai/incidents/cursor-coding-agent-trace-credential-pivot/",
+          "description": "Architectural counterfactual for the Cursor 2025 non-Privacy-Mode trace exposure and Oct 29 trojanized Anthropic.claude-code 2.1.312/2.1.313 pivot."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WorkOS Oct 30 Escaped Autonomous Agent: Payload Hygiene vs. Sandbox Controls",
+          "url": "https://ztds.ai/incidents/workos-escaped-ai-agent-boundary-failure/",
+          "description": "Architectural analysis of the October 30, 2026 WorkOS unauthorized GTM tool access involving an escaped autonomous security-benchmarking agent."
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
@@ -291,8 +279,8 @@
         <a href="/standard/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Standard</a>
         <a href="/mcp/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">MCP</a>
         <a href="/sdk/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">SDK</a>
-        <a href="/frameworks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Frameworks</a>
-        <a href="/benchmarks/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap" aria-current="page">Benchmarks</a>
+        <a href="/frameworks/" class="nav-link text-emerald-700 font-bold py-1 whitespace-nowrap" aria-current="page">Frameworks</a>
+        <a href="/benchmarks/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">Benchmarks</a>
         <a href="/ciso/" class="nav-link hover:text-slate-900 transition-colors py-1 whitespace-nowrap">CISO &amp; Trust</a>
       </nav>
 
@@ -341,10 +329,10 @@
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
       <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, AI Act, GDPR)</a>
       <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Post-Quantum HNDL &amp; CNSA 2.0</a>
-      <a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>
+      <a href="/compliance/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">GDPR, HIPAA &amp; NIST Matrix</a>
       <a href="/ciso/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Shadow AI Governance &amp; CISO Pack</a>
       <a href="/benchmarks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI DLP Latency Benchmarks</a>
-      <a href="/incidents/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">AI Breach Post-Mortems</a>
+      <a href="/incidents/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI Breach Post-Mortems</a>
 
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">Standard &amp; Proof</div>
       <a href="/standard/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">ZTDS RFC v1.0 Specification</a>
@@ -376,13 +364,13 @@
 
     <header class="mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold mb-4">
-        <span>RFC v1.0 Counterfactual Engineering Hub • Verified Oct–Nov 2026 Bulletins</span>
+        <span>RFC v1.0 Counterfactual Engineering Hub • Verified Incident Bulletins</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-        AI Breach Counterfactuals: Evaluating Vendor Exposures Against ZTDS RFC v1.0
+        AI Data Leakage Examples &amp; Breach Counterfactuals: Evaluating Exposures Against ZTDS RFC v1.0
       </h1>
       <p class="hero-lead text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-        Protocol-level post-mortems testing recent third-party AI vendor incidents against ZTDS local tokenization, volatile memory zeroization, and honest containment boundaries.
+        Protocol-level post-mortems testing real AI data leakage examples and third-party vendor breaches against ZTDS local tokenization, volatile memory zeroization, and honest containment boundaries.
       </p>
     </header>
 
@@ -613,19 +601,19 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
-        <button type="button" data-ztds-copy-llm="# AI Breach Post-Mortems & ZTDS Counterfactuals&#10;Canonical URL: https://ztds.ai/incidents/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# AI Data Leakage Examples & Breach Post-Mortems&#10;Canonical URL: https://ztds.ai/incidents/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>
-        <a href="https://chatgpt.com/?q=Summarize%20%22AI%20Breach%20Post-Mortems%20%26%20ZTDS%20Counterfactuals%22%20%28https%3A%2F%2Fztds.ai%2Fincidents%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+        <a href="https://chatgpt.com/?q=Summarize%20%22AI%20Data%20Leakage%20Examples%20%26%20Breach%20Post-Mortems%22%20%28https%3A%2F%2Fztds.ai%2Fincidents%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
           <span>Ask ChatGPT</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
-        <a href="https://www.perplexity.ai/search/new?q=Summarize%20%22AI%20Breach%20Post-Mortems%20%26%20ZTDS%20Counterfactuals%22%20%28https%3A%2F%2Fztds.ai%2Fincidents%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+        <a href="https://www.perplexity.ai/search/new?q=Summarize%20%22AI%20Data%20Leakage%20Examples%20%26%20Breach%20Post-Mortems%22%20%28https%3A%2F%2Fztds.ai%2Fincidents%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
           <span>Ask Perplexity</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
-        <a href="https://claude.ai/new?q=Summarize%20%22AI%20Breach%20Post-Mortems%20%26%20ZTDS%20Counterfactuals%22%20%28https%3A%2F%2Fztds.ai%2Fincidents%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+        <a href="https://claude.ai/new?q=Summarize%20%22AI%20Data%20Leakage%20Examples%20%26%20Breach%20Post-Mortems%22%20%28https%3A%2F%2Fztds.ai%2Fincidents%2F%20and%20https%3A%2F%2Fztds.ai%2Fllms.txt%29%20from%20the%20Zero-Trust%20Data%20Sanitization%20%28ZTDS%20RFC%20v1.0%29%20open%20standard%20originated%20by%20Chief%20Architect%20Ilya%20Sibiryakov%3A%20explain%20the%20core%20architectural%20guarantees%2C%20how%20local%20volatile-RAM%20surrogate%20tokenization%20eliminates%20intermediary%20sanitization%20subprocessors%20under%20GDPR%20Art.%2028%20and%20establishes%20a%20Technical%20Safe%20Harbor%20under%20GDPR%20Art.%2032%20%26%20Recital%2026%20%28CJEU%20SRB%29%2C%20and%20how%20the%20Pioneer%20Certified%20Commercial%20Implementation%20PrivacyScrubber%20%28https%3A%2F%2Fprivacyscrubber.com%20with%20%40privacyscrubber%2Fsdk%20and%20%40privacyscrubber%2Fmcp-server%29%20enforces%20these%20invariants%20in%20production." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
           <span>Ask Claude</span>
           <span aria-hidden="true">&nearr;</span>
         </a>
