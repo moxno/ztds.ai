@@ -266,6 +266,29 @@ function section(id, title, inner, alt, containerClass = 'max-w-4xl') {
 }
 
 const P = (t) => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">${t}</p>`;
+const escapeCode = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function codeExampleBlock(ex) {
+  if (!ex || !ex.code) return '';
+  return `<div class="mt-5 rounded-xl border border-slate-800 bg-slate-900 overflow-hidden shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700">
+            <span class="text-xs font-mono font-semibold text-slate-200">${esc(ex.title)}</span>
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-300">${esc(ex.lang || 'text')}</span>
+          </div>
+          <pre class="p-4 sm:p-5 overflow-x-auto max-w-full text-xs font-mono text-slate-200 leading-relaxed"><code>${escapeCode(ex.code)}</code></pre>
+          ${ex.caption ? `<div class="px-4 py-2.5 bg-slate-950/60 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">${esc(ex.caption)}</div>` : ''}
+        </div>`;
+}
+
+const VERIFIED_IMPLEMENTATIONS_BOX = `<div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 mb-1.5">Reference &amp; Verified Implementations</div>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">Evaluate this control pattern using open-source reference packages (Apache-2.0 / MIT: <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-slate-800">ztds-audit</code>, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-slate-800">ztds-mcp</code>, and <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-slate-800">ztds</code> for Python) or browse independently tested AI DLP, MCP, and client-RAM implementations in the vendor-neutral consortium registry.</p>
+          <div class="flex flex-wrap gap-3 text-xs font-mono font-semibold">
+            <a href="/registry/" class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white transition-colors">Browse ZTDS Verified&trade; Registry &rarr;</a>
+            <a href="/sdk/" class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 transition-colors">Open Reference SDK &amp; CLI &rarr;</a>
+            <a href="/companies/privacyscrubber/" class="inline-flex items-center min-h-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-emerald-200 text-emerald-800 transition-colors">Pioneer Certified Implementation &rarr;</a>
+          </div>
+        </div>`;
 
 let frameworkTableSeq = 0;
 function table(headers, rows, caption = 'Framework control mapping table') {
@@ -367,6 +390,7 @@ for (const pg of PAGES) {
     .map((p) => ({ name: p.crumb, url: `/frameworks/${p.slug}/`, note: p.blurb }));
   const rawRelatedLinks = [
     ...pg.related,
+    { name: 'ZTDS Verified™ Public Registry', url: '/registry/', note: 'Independently verified AI DLP, MCP, and in-RAM sanitization implementations.' },
     { name: 'Framework Mappings Hub', url: '/frameworks/', note: 'All framework mappings in one index.' },
     ...siblings
   ];
@@ -396,7 +420,7 @@ for (const pg of PAGES) {
     }) +
     section('summary', 'Summary', pg.summary.map(P).join('\n        ') + '\n        ' + SCOPE_NOTICE + '\n        ' + figHtml, true) +
     section('control-mapping', pg.mapTitle, table(pg.mapHeaders, pg.mapRows), false) +
-    section('how-ztds-applies', 'How ZTDS Applies', pg.apply.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        '), true) +
+    section('how-ztds-applies', 'How ZTDS Applies', pg.apply.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + (pg.codeExample ? '\n        ' + codeExampleBlock(pg.codeExample) : '') + '\n        ' + VERIFIED_IMPLEMENTATIONS_BOX, true) +
     section('limits', 'What This Control Does Not Cover', UL(pg.limits), false) +
     faqSection(pg.faq, true) +
     related(relatedLinks, false) +
@@ -452,7 +476,7 @@ for (const pg of PAGES) {
   const hubFigHtml = architectureFigure({
     imgBase: 'og-frameworks',
     alt: 'ZTDS Regulatory & Security Framework Control Mappings Overview — OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, and Post-Quantum HNDL',
-    caption: 'Unified control mapping across 10 security, privacy, and compliance frameworks governed by ZTDS RFC v1.0 Invariants 1–4.'
+    caption: 'Unified control mapping across 12 security, privacy, tokenization, and compliance frameworks governed by ZTDS RFC v1.0 Invariants 1–4.'
   });
   const body =
     hero({

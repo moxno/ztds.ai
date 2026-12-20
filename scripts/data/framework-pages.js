@@ -162,7 +162,7 @@ const PAGES = [
   },
   {
     slug: 'gdpr-article-25-32-ai-prompts',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'GDPR Articles 25 and 32 for AI Prompts',
     tag: 'GDPR',
     blurb: 'Explains data protection by design and security of processing for prompts sent to AI providers.',
@@ -206,6 +206,33 @@ const PAGES = [
       { q: 'Does pre-egress sanitization remove the need for a data processing agreement?', a: 'Not automatically. It reduces the personal data a provider receives, which can change the analysis, but the controller must make that determination with counsel for its own facts.' },
       { q: 'Which GDPR articles does client-side sanitization support?', a: 'It supports the minimisation principle in Article 5(1)(c), data protection by design in Article 25, and the security of processing in Article 32, which names pseudonymisation as an example of an appropriate measure.' }
     ],
+    codeExample: {
+      title: 'GDPR Art. 32 Pre-Egress Prompt Pseudonymization + Local SHA-256 Receipt (Python)',
+      lang: 'python',
+      code: `import hashlib, json
+from ztds import sanitize, restore, zeroize
+
+session_id = "gdpr-support-req-42"
+prompt = "Draft a follow-up for alice@example.com regarding contract renewal."
+
+# Step 1: Pseudonymize in local volatile RAM before network egress
+clean_prompt, token_map = sanitize(prompt, session_id=session_id)
+# -> "Draft a follow-up for [EMAIL_1] regarding contract renewal."
+
+# Step 2: Emit local Art. 32 audit receipt (categories & counts only — zero PII)
+receipt = {
+    "session_ref": hashlib.sha256(session_id.encode()).hexdigest()[:16],
+    "token_count": len(token_map),
+    "payload_sha256": hashlib.sha256(clean_prompt.encode()).hexdigest(),
+}
+print(json.dumps(receipt))
+
+# Step 3: Send only clean_prompt to the LLM, restore locally, then zeroize RAM
+llm_reply = f"Sent renewal summary to {list(token_map.keys())[0]}."
+final_reply = restore(llm_reply, session_id=session_id)
+zeroize(session_id)`,
+      caption: 'Uses the MIT-licensed ztds Python reference package. The reversible mapping remains strictly inside local host memory and is destroyed when zeroize() runs.'
+    },
     related: [{ name: 'Pseudonymization vs Anonymization', url: '/frameworks/pseudonymization-vs-anonymization/', note: 'Compare reversible GDPR pseudonymization against irreversible anonymization for AI.' }, REL_COMP, REL_CISO, REL_WP, REL_STD]
   },
   {
@@ -261,7 +288,7 @@ const PAGES = [
   },
   {
     slug: 'mcp-stdio-pii-sanitization',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'MCP stdio PII Sanitization',
     tag: 'Model Context Protocol',
     blurb: 'Describes a local gateway that sanitizes JSON-RPC traffic over the MCP stdio transport.',
@@ -306,11 +333,31 @@ const PAGES = [
       { q: 'Does stdio sanitization protect against malicious tool output?', a: 'No. It reduces personal data exposure. Injection and tool authorization risks need separate controls.' },
       { q: 'Does stdio sanitization stop CVE-2026-120779 or Unit 42 cascading-trust attacks?', a: 'CVE-2026-120779 is an IDE command-injection flaw in VS Code 1.145.2 and earlier that requires updating to 1.145.3+. ZTDS addresses the data-exposure side of untrusted or cascading MCP chains (78.3% success across five servers in Unit 42 testing) so external tools and prompts only see surrogate tokens.' }
     ],
+    codeExample: {
+      title: 'Local MCP stdio Configuration (Cursor / Claude Desktop) + Sanitized Tool Result',
+      lang: 'json',
+      code: `// 1-command auto-setup: npx ztds-mcp init
+// Manual mcp.json / claude_desktop_config.json entry:
+{
+  "mcpServers": {
+    "ztds": {
+      "command": "npx",
+      "args": ["-y", "ztds-mcp"]
+    }
+  }
+}
+
+// Example JSON-RPC 2.0 tool output after local in-RAM sanitization:
+// Raw:       "Customer alice@example.com escalated ticket #4021"
+// To Model:  "Customer [EMAIL_1] escalated ticket #4021"
+// Zero external proxy hops · Zero subprocessors · Volatile RAM only`,
+      caption: 'Reference Apache-2.0 server ztds-mcp runs strictly over local stdio pipes. For sector-specific enterprise profiles, see the ZTDS Verified Registry.'
+    },
     related: [REL_MCP, REL_BLUE, REL_SDK, REL_STD]
   },
   {
     slug: 'rag-pipeline-pii-sanitization',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'RAG Pipeline PII Sanitization',
     tag: 'Retrieval-Augmented Generation',
     blurb: 'Places sanitization at ingestion, retrieval, and prompt assembly stages of a RAG pipeline.',
@@ -354,11 +401,32 @@ const PAGES = [
       { q: 'Does sanitizing before embedding hurt retrieval?', a: 'It can for queries that depend on the removed values, for example searching by a specific name. Measure retrieval quality on your own corpus and decide per collection.' },
       { q: 'Can the token map be shared across users?', a: 'It should not be. Scope the mapping to a session or tenant and keep it in volatile memory so one user can never restore another user values.' }
     ],
+    codeExample: {
+      title: 'Dual-Gate RAG Sanitization: Ingestion & Prompt Assembly (Python)',
+      lang: 'python',
+      code: `from ztds import sanitize, restore, zeroize
+
+tenant_sid = "rag-tenant-acme-01"
+
+# Gate 1: Sanitize document chunk BEFORE embedding into the vector store
+raw_chunk = "Account contact: bob@example.org requested Q4 SLA waiver."
+safe_chunk, _ = sanitize(raw_chunk, session_id=tenant_sid)
+# Stored chunk & embedding contain [EMAIL_1] instead of raw PII
+
+# Gate 2: Final prompt-assembly gate BEFORE external LLM dispatch
+assembled_prompt = f"Context: {safe_chunk}\\nQuestion: Summarize escalation."
+safe_prompt, _ = sanitize(assembled_prompt, session_id=tenant_sid)
+
+# Restore locally only for the authorized user, then destroy RAM map
+answer = restore("Follow up with [EMAIL_1] on SLA terms.", session_id=tenant_sid)
+zeroize(tenant_sid)`,
+      caption: 'Sanitizing before chunk embedding keeps raw identifiers out of vector indexes, while the prompt-assembly gate protects legacy collections.'
+    },
     related: [REL_BLUE, REL_SDK, REL_STD, REL_SCAN]
   },
   {
     slug: 'client-side-sanitization-vs-proxy-dlp',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'Client-Side Sanitization vs Proxy DLP',
     tag: 'Architecture Comparison',
     blurb: 'Compares client-side in-memory sanitization with network proxy and cloud DLP approaches.',
@@ -405,11 +473,28 @@ const PAGES = [
       { q: 'How does in-RAM stdio sanitization differ from MCP DLP proxies like Strac?', a: 'Reverse-proxy MCP connectors route raw payloads through an external vendor service, adding a GDPR Article 28 processor or HIPAA BAA dependency while remaining blind to local desktop stdio pipes. Client-side ZTDS tokenizes in host RAM with zero external subprocessors.' },
       { q: 'Why use a deterministic out-of-band code gate instead of prompt-only LLM guardrails?', a: 'Empirical evaluations (including the Harvard/BCG 758-consultant study showing +19% higher error rates when users rely on AI outside its competence boundary) demonstrate that probabilistic prompts fail unpredictably. ZTDS executes deterministically out-of-band in host RAM outside the agent sandbox before any token crosses the wire.' }
     ],
+    codeExample: {
+      title: 'Verify Zero Cleartext Egress Locally vs Cloud Proxy Hop (CLI + Python)',
+      lang: 'bash',
+      code: `# 1. Audit codebase & AI integration paths locally (0.00 B telemetry)
+npx --yes ztds-audit@latest --dir ./src --strict --json > ztds-receipt.json
+
+# 2. Verify protocol invariants on the reference runtime
+python3 -c "
+from ztds import sanitize, restore, zeroize
+out, tmap = sanitize('Contact alice@example.com or bob@example.org', session_id='dlp-check')
+print('Egress payload:', out)     # Surrogates only — raw PII stays in RAM
+assert 'alice@example.com' not in out
+print('Restored local:', restore(out, session_id='dlp-check'))
+zeroize('dlp-check')
+"`,
+      caption: 'Unlike network DLP proxies that must receive cleartext to inspect traffic, local execution strips identifiers before any outbound socket opens.'
+    },
     related: [REL_SCAN, REL_BENCH, REL_WP, REL_CISO, REL_COMP]
   },
   {
     slug: 'ai-agent-credential-leakage-prevention',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'AI Agent Credential Leakage Prevention',
     tag: 'Autonomous Agents & Secrets',
     blurb: 'Controls for preventing API keys, tokens, and session credentials from leaking through AI coding agents, MCP tools, and telemetry traces.',
@@ -457,6 +542,26 @@ const PAGES = [
       { q: 'Does sanitizing tool output break agent debugging or code generation?', a: 'No. Because ZTDS replaces keys with deterministic typed surrogates such as [API_KEY_1] or [DSN_1], the LLM sees valid config structure, line offsets, and variable references without needing the raw secret entropy.' },
       { q: 'Does this control replace secret scanning or IAM policies?', a: 'No. It complements repository secret scanning, short-lived OIDC credentials, and least-privilege IAM by ensuring sensitive values discovered in runtime context never leave the local machine unredacted.' }
     ],
+    codeExample: {
+      title: 'Out-of-Band Agent Secret Isolation & CI Egress Gate (Shell + Python)',
+      lang: 'bash',
+      code: `# CI / Pre-commit check: fail build if cleartext egress vectors appear
+npx --yes ztds-audit@latest --dir ./src --strict
+
+# Runtime host-RAM gate before sending agent tool trace upstream
+python3 -c "
+from ztds import sanitize, zeroize
+trace = 'Owner alice@example.com hit auth error with token DEMO_PLACEHOLDER_TOKEN'
+clean, _ = sanitize(
+    trace,
+    session_id='agent-run-09',
+    explicit_entities=[{'value': 'DEMO_PLACEHOLDER_TOKEN', 'type': 'API_TOKEN'}]
+)
+print('Safe trace:', clean)   # Raw credential never enters model context or logs
+zeroize('agent-run-09')
+"`,
+      caption: 'Combines pre-commit repository auditing with runtime in-RAM explicit entity tokenization so credentials stay out of prompts and trace buckets.'
+    },
     related: [
       { name: 'Cursor Agent Trace & IDE Credential Pivot Post-Mortem', url: '/incidents/cursor-coding-agent-trace-credential-pivot/', note: 'Counterfactual on historical coding-agent trace exposure.' },
       { name: 'WorkOS Escaped AI Agent Boundary Post-Mortem', url: '/incidents/workos-escaped-ai-agent-boundary-failure/', note: 'Counterfactual on autonomous agent boundary containment.' },
@@ -528,7 +633,7 @@ const PAGES = [
   {
     slug: 'pseudonymization-vs-anonymization',
     datePublished: '2026-12-19T00:00:00Z',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'Pseudonymization vs Anonymization',
     tag: 'Privacy Engineering & GDPR',
     blurb: 'Compares reversible GDPR pseudonymization and irreversible anonymization for LLM prompts, RAG pipelines, and Recital 26 boundaries.',
@@ -576,6 +681,27 @@ const PAGES = [
       { q: 'Does reversible in-RAM tokenization mean the AI provider receives anonymous data?', a: 'Under strict GDPR guidance, the data remains pseudonymized from the controller perspective because the controller can restore the mapping locally. However, because raw identifiers and the token dictionary never leave host RAM, the external provider exposure is materially minimized as a Technical Safe Harbor measure.' },
       { q: 'How should teams prove pseudonymization operated before an AI API call?', a: 'Generate a local SHA-256 compliance receipt at sanitization time that records entity categories, rule profile, and counts without recording original values, and retain it alongside your Article 32 security documentation.' }
     ],
+    codeExample: {
+      title: 'Reversible In-RAM Pseudonymization for Live LLM Prompts (Python)',
+      lang: 'python',
+      code: `from ztds import sanitize, restore, zeroize
+
+sid = "llm-session-eu-01"
+raw = "Prepare a summary for alice@example.com comparing invoice terms with bob@example.org."
+
+# Pseudonymize locally: deterministic surrogates keep multi-turn entity links intact
+safe_prompt, mapping = sanitize(raw, session_id=sid)
+print("Outbound:", safe_prompt)
+# -> "Prepare a summary for [EMAIL_1] comparing invoice terms with [EMAIL_2]."
+
+# Restore real identifiers ONLY inside local RAM for the authorized operator
+model_output = "Recommendation: notify [EMAIL_1] before confirming terms with [EMAIL_2]."
+print("Local UI:", restore(model_output, session_id=sid))
+
+# Theorem 2 teardown: destroy the ephemeral mapping table at session close
+zeroize(sid)`,
+      caption: 'Unlike irreversible anonymization (which prevents replying to the real party), in-RAM pseudonymization preserves workflow utility while minimizing external exposure.'
+    },
     related: [
       { name: 'GDPR Articles 25 and 32 for AI Prompts', url: '/frameworks/gdpr-article-25-32-ai-prompts/', note: 'Statutory mapping of pseudonymization for prompts under GDPR.' },
       { name: 'Data Masking vs Tokenization', url: '/frameworks/data-masking-vs-tokenization/', note: 'Compare static masking, dynamic masking, cloud vaults, and in-RAM tokenization.' },
@@ -588,7 +714,7 @@ const PAGES = [
   {
     slug: 'data-masking-vs-tokenization',
     datePublished: '2026-12-19T00:00:00Z',
-    dateModified: '2026-12-19T00:00:00Z',
+    dateModified: '2026-12-20T00:00:00Z',
     crumb: 'Data Masking vs Tokenization',
     tag: 'PII Tokenization & Masking',
     blurb: 'Compares static masking, dynamic masking, cloud vault tokenization, and client-side in-RAM tokenization for PII in LLM and agent workflows.',
@@ -636,6 +762,27 @@ const PAGES = [
       { q: 'Does PII masking work better than tokenization for training datasets?', a: 'Yes, when reversibility is unwanted. Permanent masking or irreversible anonymization prevents training corpora from storing recoverable personal records, whereas reversible in-RAM tokenization is designed for active inference, support, RAG, and agent workflows.' },
       { q: 'How do deterministic surrogates improve multi-turn LLM outputs?', a: 'Assigning stable typed tokens such as [PERSON_1] and [PERSON_2] across a conversation lets the model reason about relationships, comparisons, and drafts accurately without ever processing the underlying real names, emails, or account identifiers.' }
     ],
+    codeExample: {
+      title: 'Generic PII Masking vs Deterministic In-RAM Tokenization (Python)',
+      lang: 'python',
+      code: `from ztds import sanitize, restore, zeroize
+
+text = "Transfer approval from alice@example.com to bob@example.org (cc: alice@example.com)."
+
+# Irreversible generic masking collapses distinct subjects:
+# -> "Transfer approval from [REDACTED] to [REDACTED] (cc: [REDACTED])."
+
+# ZTDS deterministic tokenization preserves identity links in RAM:
+sid = "mask-vs-tok-demo"
+tokenized, _ = sanitize(text, session_id=sid)
+print("Tokenized:", tokenized)
+# -> "Transfer approval from [EMAIL_1] to [EMAIL_2] (cc: [EMAIL_1])."
+
+# Authorized local restoration works without a remote cloud token vault:
+print("Restored: ", restore(tokenized, session_id=sid))
+zeroize(sid)`,
+      caption: 'Deterministic typed tokens let the model distinguish [EMAIL_1] from [EMAIL_2] and repeat references accurately, with zero remote vault persistence.'
+    },
     related: [
       { name: 'Pseudonymization vs Anonymization', url: '/frameworks/pseudonymization-vs-anonymization/', note: 'Statutory GDPR distinction between reversible and irreversible transforms.' },
       { name: 'AI DLP: Client-Side vs Proxy DLP', url: '/frameworks/client-side-sanitization-vs-proxy-dlp/', note: 'Compare raw data paths, latency, and subprocessor footprints.' },
@@ -648,7 +795,7 @@ const PAGES = [
 ];
 
 const HUB = {
-  dateModified: '2026-12-19T00:00:00Z',
+  dateModified: '2026-12-20T00:00:00Z',
   title: 'OWASP LLM02, AI DLP, MCP, RAG & Privacy Mappings | ZTDS.ai',
   desc: 'Control mappings from ZTDS RFC v1.0 to AI DLP, MCP server security, RAG security, pseudonymization, tokenization, OWASP LLM02, NIST AI RMF, GDPR, and HIPAA.',
   keywords: 'ZTDS framework mappings, ai dlp, mcp server security, rag security, pseudonymization vs anonymization, data masking vs tokenization, gdpr pseudonymization, OWASP LLM02, NIST AI RMF',
