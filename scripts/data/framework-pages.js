@@ -490,7 +490,14 @@ zeroize('dlp-check')
 "`,
       caption: 'Unlike network DLP proxies that must receive cleartext to inspect traffic, local execution strips identifiers before any outbound socket opens.'
     },
-    related: [REL_SCAN, REL_BENCH, REL_WP, REL_CISO, REL_COMP]
+    related: [
+      { name: 'Zero Data Retention (ZDR) vs Zero-Egress', url: '/frameworks/zero-data-retention-vs-zero-egress/', note: 'Compare provider ZDR policies against pre-egress in-RAM tokenization and threat limits.' },
+      REL_SCAN,
+      REL_BENCH,
+      REL_WP,
+      REL_CISO,
+      REL_COMP
+    ]
   },
   {
     slug: 'ai-agent-credential-leakage-prevention',
@@ -791,14 +798,105 @@ zeroize(sid)`,
       REL_BENCH,
       REL_SCAN
     ]
+  },
+  {
+    slug: 'zero-data-retention-vs-zero-egress',
+    datePublished: '2026-12-21T00:00:00Z',
+    dateModified: '2026-12-21T00:00:00Z',
+    crumb: 'Zero Data Retention (ZDR) vs Zero-Egress',
+    tag: 'Zero Trust AI · ZDR',
+    blurb: 'Compares provider Zero Data Retention (ZDR) policies against ZTDS client-side zero-egress in RAM, including breach blast radius and honest client-side threat limits.',
+    title: 'Zero Data Retention (ZDR) vs Client-Side Zero-Egress | ZTDS.ai',
+    desc: 'Compare provider Zero Data Retention (ZDR) vs ZTDS client-side zero-egress in RAM: breach blast radius, Zero Trust AI boundaries, and threat limits.',
+    keywords: 'zero data retention, zero data retention ai, zero trust ai, zero data retention llm, client-side sanitization, zero egress, breach blast radius, ZTDS',
+    headline: 'Zero Data Retention (ZDR) vs client-side zero-egress sanitization for Zero Trust AI architectures',
+    badge: 'ZERO DATA RETENTION (ZDR) · ZERO TRUST AI',
+    h1: 'Zero Data Retention (ZDR) vs Zero-Egress: <span class="block text-emerald-700 hero-display-line mt-0.5">Eliminating Server-Side Data Custody in Zero Trust AI</span>',
+    lead: 'Provider Zero Data Retention (ZDR) is a server-side policy applied after transit. ZTDS client-side zero-egress removes raw PII in local RAM first, eliminating server data custody.',
+    summary: [
+      'Zero Data Retention (ZDR) agreements with foundation-model providers are an important contractual guardrail, yet they remain a server-side policy applied <em>after</em> a prompt has already crossed the public network in cleartext. During inference, raw customer identifiers still pass through provider TLS termination, load balancers, volatile GPU memory, and—on many tiers—transient safety or abuse classifiers. Eligibility often depends on enterprise plan negotiation, endpoint flags, and continuous configuration discipline.',
+      'ZTDS RFC v1.0 enforces a physical boundary before transit: direct identifiers and secrets are replaced with deterministic surrogate tokens strictly inside local host memory before any network socket opens. Because the sanitization layer maintains zero server-side database of customer prompts or mapping tables, the breach and subpoena blast radius at the sanitization host drops to zero—even if an upstream provider or static edge host is later compromised, no stored cleartext prompt vault exists to exfiltrate.'
+    ],
+    mapTitle: 'Zero Data Retention (ZDR) vs Client-Side Zero-Egress: Threat & Control Matrix',
+    mapHeaders: ['Dimension', 'Standard Cloud AI', 'Provider Zero Data Retention (ZDR)', 'Client-Side Zero-Egress (ZTDS)'],
+    mapRows: [
+      ['Raw PII network transit', 'Cleartext prompts and documents leave the host boundary to reach the inference API.', 'Cleartext still crosses the network and terminates on provider infrastructure.', 'Direct identifiers are replaced in local volatile RAM before any outbound socket call (Invariant 1).'],
+      ['Server-side breach &amp; subpoena blast radius', 'Stored prompt logs, conversation history, and attachments are exposed if compromised.', 'Post-inference persistence is reduced, yet cleartext still traverses provider RAM and classifiers during execution.', 'Zero server-side prompt or PII database exists at the sanitization layer to dump or subpoena.'],
+      ['Enforcement model', 'Provider defaults and workspace opt-out toggles.', 'Contractual agreement, enterprise tier eligibility, and endpoint-level configuration flags.', 'Deterministic client-side execution verifiable locally via Airplane Mode and browser DevTools Network inspection.'],
+      ['Abuse monitoring &amp; logging windows', 'Prompts may be retained for model safety, trust review, or billing telemetry.', 'Some providers still run transient abuse classifiers or retain operational metadata and audit logs.', 'Upstream systems receive typed surrogates (<code>[EMAIL_1]</code>) rather than raw personal identifiers.'],
+      ['Subprocessor &amp; DPA surface', 'AI vendor processes raw personal data as a subprocessor under a DPA.', 'AI vendor still receives cleartext personal data in transit and RAM during inference.', 'Zero external sanitization subprocessor (Invariant 4); minimizes personal data reaching AI vendors.'],
+      ['Residual attack surface (honest scope)', 'Full server-side and client-side attack surface.', 'Provider configuration drift, transient inference exposure, and full client-side risks.', 'Removes server DB dumps, SQLi, and backend RCE on the sanitization layer; client-side CSP, SRI, CI/CD supply-chain, DNS/registrar MFA, and DOM XSS controls remain mandatory.']
+    ],
+    apply: [
+      'ZTDS reinforces Zero Trust AI architectures through four normative invariants:',
+      INVARIANTS,
+      'Recommended defense-in-depth sequence for security engineering and CISO teams:',
+      [
+        '<strong>Layer ZTDS ahead of provider ZDR:</strong> treat ZDR as a valuable retention control for model outputs and contextual prose, not as your sole privacy boundary for direct identifiers and secrets.',
+        '<strong>Verify zero cleartext egress empirically:</strong> run <code>npx ztds-audit</code> in CI/CD and confirm zero outbound payload bytes during local browser Network and offline (Airplane Mode) checks.',
+        '<strong>Harden static and client-side delivery integrity:</strong> enforce strict Content Security Policy (CSP), Subresource Integrity (SRI) hashes, pinned dependencies, and hardware-token MFA on Git, CI/CD, DNS registrars, and edge hosts.',
+        '<strong>Retain metadata-only compliance evidence:</strong> emit local SHA-256 compliance receipts recording entity categories and counts—with zero cleartext values—for GDPR Art. 32 and SOC 2 evidence binders.'
+      ]
+    ],
+    limits: [
+      '<strong>A zero-backend or client-side architecture is not &ldquo;unhackable&rdquo;:</strong> removing a server database eliminates SQL injection, backend RCE, and server-side prompt dumps, but does <em>not</em> eliminate CI/CD or package supply-chain attacks, compromised third-party scripts, DNS or registrar hijacking, or DOM-based XSS.',
+      'ZTDS does not replace endpoint hardening; local malware or a malicious browser extension running on the user workstation can read volatile memory prior to sanitization.',
+      'Provider ZDR and client-side zero-egress are complementary: ZDR limits provider-side retention of prompts and outputs, while ZTDS prevents direct identifiers from crossing the wire in the first place.',
+      'Unstructured narrative prose can still contain rare contextual quasi-identifiers that no deterministic pattern layer removes automatically.',
+      'Client-side sanitization is a Statutory Risk Minimization and Technical Safe Harbor control (e.g., GDPR Article 32), not automatic legal exemption; lawful-basis, retention, and vendor governance remain controller responsibilities.'
+    ],
+    faq: [
+      { q: 'What is Zero Data Retention (ZDR) in AI, and why is it not the same as zero-egress?', a: 'Zero Data Retention (ZDR) is a provider-side policy committing an AI vendor not to store prompts or completions after processing them. It operates after data has already left your host in cleartext. Client-side zero-egress (ZTDS) sanitizes identifiers in local volatile RAM before network transmission, so the provider only ever receives surrogate tokens.' },
+      { q: 'Does eliminating a backend make a client-side AI privacy tool unhackable?', a: 'No. Eliminating server-side data custody removes entire vulnerability classes—such as SQL injection, backend remote code execution, and central prompt database breaches—so there is no stored vault to dump. However, CISOs must still defend the client delivery chain against package and CI/CD supply-chain attacks, compromised third-party scripts, DNS/registrar hijacking, DOM-based XSS, and endpoint compromise using strict CSP, SRI, dependency audits, and hardware MFA.' },
+      { q: 'How do Zero Data Retention and ZTDS work together in a Zero Trust AI architecture?', a: 'They form complementary defense-in-depth layers. ZTDS ensures direct PII, financial identifiers, and secrets never leave the local host boundary unmasked, while provider ZDR limits post-inference retention of surrogate prompts, contextual free text, and model completions on the vendor side.' },
+      { q: 'How can a security team verify zero server-side data custody without relying on vendor promises?', a: 'Unlike contractual ZDR policies that require trusting provider internals, client-side sanitization can be tested directly: disconnect network access after page load (Airplane Mode), inspect browser DevTools Network logs during execution, and audit source code and CI/CD pipelines with npx ztds-audit.' }
+    ],
+    codeExample: {
+      title: 'Pre-Egress Sanitization + Local Receipt Independent of Provider ZDR (Python)',
+      lang: 'python',
+      code: `import hashlib, json
+from ztds import sanitize, restore, zeroize
+
+sid = "zdr-zero-egress-01"
+raw = "Summarize the escalation from alice@example.com (account acct-9921) for security review."
+
+# Tokenize in local volatile RAM before calling any AI API (ZDR or standard)
+safe_prompt, mapping = sanitize(raw, session_id=sid)
+print("Outbound:", safe_prompt)
+# -> Summarize the escalation from [EMAIL_1] (account acct-9921) for security review.
+
+# Emit metadata-only SHA-256 receipt locally (zero cleartext stored on any server)
+receipt = {
+    "session_ref": hashlib.sha256(sid.encode()).hexdigest()[:16],
+    "token_count": len(mapping),
+    "payload_sha256": hashlib.sha256(safe_prompt.encode()).hexdigest(),
+}
+print("Receipt:", json.dumps(receipt))
+# -> {"session_ref": "8bc3f6fc222de64f", "token_count": 1, "payload_sha256": "e62a1bb538f4bfc815bf3ede577775e8f549678b77ded64671d9a4e796706113"}
+
+# Restore real values solely inside local RAM after the model responds
+model_reply = "Action: send review summary to [EMAIL_1] before closing."
+print("Local UI:", restore(model_reply, session_id=sid))
+# -> Action: send review summary to alice@example.com before closing.
+zeroize(sid)`,
+      caption: 'Even if an upstream API enables Zero Data Retention (ZDR), sanitizing locally removes cleartext emails before network transit—note that non-standard internal IDs like acct-9921 require custom rules or sector profiles.'
+    },
+    related: [
+      { name: 'AI DLP: Client-Side vs Proxy DLP', url: '/frameworks/client-side-sanitization-vs-proxy-dlp/', note: 'Compare raw data paths, latency, and subprocessor footprints.' },
+      { name: 'Pseudonymization vs Anonymization', url: '/frameworks/pseudonymization-vs-anonymization/', note: 'Statutory GDPR distinction between reversible and irreversible transforms.' },
+      REL_STD,
+      REL_CISO,
+      REL_SCAN,
+      REL_SDK
+    ]
   }
 ];
 
 const HUB = {
-  dateModified: '2026-12-20T00:00:00Z',
+  dateModified: '2026-12-21T00:00:00Z',
   title: 'OWASP LLM02, AI DLP, MCP, RAG & Privacy Mappings | ZTDS.ai',
   desc: 'Control mappings from ZTDS RFC v1.0 to AI DLP, MCP server security, RAG security, pseudonymization, tokenization, OWASP LLM02, NIST AI RMF, GDPR, and HIPAA.',
-  keywords: 'ZTDS framework mappings, ai dlp, mcp server security, rag security, pseudonymization vs anonymization, data masking vs tokenization, gdpr pseudonymization, OWASP LLM02, NIST AI RMF',
+  keywords: 'ZTDS framework mappings, zero data retention, zero trust ai, ai dlp, mcp server security, rag security, pseudonymization vs anonymization, data masking vs tokenization, gdpr pseudonymization, OWASP LLM02, NIST AI RMF',
   headline: 'ZTDS Framework Mappings: how a client-side sanitization control maps to published security and privacy frameworks',
   h1: 'AI Security &amp; Privacy Framework Mappings <span class="block text-emerald-700 hero-display-line mt-0.5">AI DLP, MCP, RAG, GDPR &amp; Tokenization</span>',
   lead: 'Audit-ready ZTDS RFC v1.0 control mappings for AI DLP, MCP server security, RAG, pseudonymization, tokenization, OWASP LLM02, NIST AI RMF, GDPR, and HIPAA—with explicit limits.',

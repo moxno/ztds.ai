@@ -515,6 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { title: 'Post-Quantum HNDL & Pre-Transit Sanitization (CNSA 2.0)', cat: 'Framework', url: '/frameworks/post-quantum-hndl-pre-transit-sanitization/', kw: 'post quantum cryptography hndl harvest now decrypt later nsa cnsa 2.0 ml-kem ml-dsa fips 203 204' },
       { title: 'Pseudonymization vs Anonymization for AI & GDPR', cat: 'Framework', url: '/frameworks/pseudonymization-vs-anonymization/', kw: 'pseudonymization vs anonymization gdpr pseudonymization recital 26 llm privacy' },
       { title: 'Data Masking vs Tokenization for PII & LLMs', cat: 'Framework', url: '/frameworks/data-masking-vs-tokenization/', kw: 'data masking vs tokenization pii masking pii tokenization reversible llm' },
+      { title: 'Zero Data Retention (ZDR) vs Zero-Egress', cat: 'Framework', url: '/frameworks/zero-data-retention-vs-zero-egress/', kw: 'zero data retention zdr zero data retention ai zero trust ai zero backend blast radius' },
       { title: 'SOC 2 Control Mapping & Trust Center', cat: 'CISO & GRC', url: '/soc2/', kw: 'soc2 evidence binder controls audit' },
       { title: 'CISO Breach Liability & ROI Calculator', cat: 'CISO & GRC', url: '/roi/', kw: 'calculator savings breach fine cost' },
       { title: 'ZTDS Documentation & Normative Artifact Index', cat: 'Documentation', url: '/docs/', kw: 'docs artifacts ietf security audit binder pdf zip' },

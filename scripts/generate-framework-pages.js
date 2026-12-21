@@ -476,7 +476,7 @@ for (const pg of PAGES) {
   const hubFigHtml = architectureFigure({
     imgBase: 'og-frameworks',
     alt: 'ZTDS Regulatory & Security Framework Control Mappings Overview — OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, and Post-Quantum HNDL',
-    caption: 'Unified control mapping across 12 security, privacy, tokenization, and compliance frameworks governed by ZTDS RFC v1.0 Invariants 1–4.'
+    caption: `Unified control mapping across ${PAGES.length} security, privacy, tokenization, and compliance frameworks governed by ZTDS RFC v1.0 Invariants 1–4.`
   });
   const body =
     hero({
