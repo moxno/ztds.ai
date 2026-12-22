@@ -289,15 +289,35 @@ async function runTests() {
     assert.strictEqual(res.data.domainCertificate, null, '?mint=1 must never forge a ZTDS-CERT-v1 certificate for unverified domains');
   });
 
-  // 15. Anti-SSRF IPv6 Hex-Mapped & NAT64 Regression
-  await test('Anti-SSRF: rejects hex IPv4-mapped IPv6 (::ffff:7f00:1, ::ffff:a9fe:a9fe) and NAT64 (64:ff9b::1)', async () => {
+  // 15. Anti-SSRF IPv6 Hex-Mapped, NAT64, 6to4, Translated & Unallocated Bypass Regression
+  await test('Anti-SSRF: rejects IPv6 SSRF bypass representations and invalid IPs while allowing public IPv6', async () => {
     const { isDisallowedIp } = scanDomainHandler;
-    assert.strictEqual(isDisallowedIp('::ffff:7f00:1'), true, 'Hex IPv4-mapped loopback must be blocked');
-    assert.strictEqual(isDisallowedIp('0:0:0:0:0:ffff:a9fe:a9fe'), true, 'Expanded IPv4-mapped metadata IP must be blocked');
-    assert.strictEqual(isDisallowedIp('64:ff9b::1'), true, 'NAT64 prefix must be blocked');
-    assert.strictEqual(isDisallowedIp('2001:db8::1'), true, 'Documentation IPv6 prefix must be blocked');
-    assert.strictEqual(isDisallowedIp('ff02::1'), true, 'Multicast IPv6 prefix must be blocked');
+    const blocked = [
+      '::ffff:7f00:1',
+      '::ffff:0:127.0.0.1',
+      '::ffff:0:169.254.169.254',
+      '0000:0000:0000:0000:0000:ffff:7f00:0001',
+      '0:0:0:0:0:ffff:a9fe:a9fe',
+      '0:0:0:0:0:0:7f00:1',
+      '::7f00:1',
+      '::a9fe:a9fe',
+      '::0:0:0:1',
+      '0000::1',
+      '0::1',
+      '2002:7f00:0001::',
+      '2002:a9fe:a9fe::',
+      'fe8::1',
+      '64:ff9b::1',
+      '2001:db8::1',
+      'ff02::1',
+      'not-an-ip'
+    ];
+    for (const addr of blocked) {
+      assert.strictEqual(isDisallowedIp(addr), true, `Expected SSRF block for ${addr}`);
+    }
     assert.strictEqual(isDisallowedIp('2606:4700:4700::1111'), false, 'Public IPv6 (1.1.1.1) must remain allowed');
+    assert.strictEqual(isDisallowedIp('2001:4860:4860::8888'), false, 'Public IPv6 (Google DNS) must remain allowed');
+    assert.strictEqual(isDisallowedIp('1.1.1.1'), false, 'Public IPv4 must remain allowed');
   });
 
   // 16. Spoofed X-Forwarded-For Rate-Limit Bypass Regression

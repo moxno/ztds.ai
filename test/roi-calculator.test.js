@@ -203,6 +203,9 @@ console.log('--> Test 7: Shareable Scenario URL & Query Parser');
     assert(roiJs.includes(`url.searchParams.set('${param}'`), `buildScenarioUrl must serialize "${param}"`);
     assert(roiJs.includes(`params.has('${param}')`), `loadScenarioFromUrl must parse "${param}"`);
   });
+  assert(html.includes('value="100000000"'), 'roi/index.html must include $100,000,000 revenue option for Healthcare preset');
+  assert(roiJs.includes('setSelectIfValid'), 'roi.js must validate URL query select options before assigning');
+  assert(roiJs.includes('AGENCY_PROFILE_MAP'), 'roi.js must map ROI industry keys to agency.js INDUSTRY_MAP keys');
 
   console.log('    [PASS] URL scenario serialization and deep-linking parser verified.');
 }

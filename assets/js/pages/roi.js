@@ -96,8 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const vendors = parseFloat(inputVendors.value) || 1;
         const regime = selectRegime.value;
         
-        const selectedOpt = selectIndustry.options[selectIndustry.selectedIndex];
-        const costPerRecord = parseFloat(selectedOpt.getAttribute('data-cost')) || 165;
+        const selectedOpt = selectIndustry.options[selectIndustry.selectedIndex] || selectIndustry.options[0];
+        const costPerRecord = parseFloat(selectedOpt && selectedOpt.getAttribute('data-cost')) || 165;
         const revenue = parseFloat(selectRevenue.value) || 50000000;
         const tco = parseFloat(selectTier.value) || 12000;
 
@@ -172,6 +172,16 @@ document.addEventListener('DOMContentLoaded', () => {
           statutoryDefenseTitle = 'Federal Rule of Evidence 502(b) Statutory Privilege Defense:';
           statutoryDefenseBody = ' Client-side deterministic surrogate tokenization establishes proactive reasonable precautions against inadvertent disclosure. Prevents subject-matter privilege waiver during AI-assisted discovery, litigation review, and M&A due diligence.';
           regimeDescription.textContent = 'Calculates statutory attorney-client privilege protection and work-product doctrine defense under FRE 502.';
+        } else {
+          // Fallback to combined global regime for unrecognized query/state values
+          regimeCode = 'GLOBAL MULTI-REGIME';
+          badgeLabel = 'GLOBAL STATUTORY';
+          statutoryCeiling = (revenue * 0.07) + 2067813;
+          statutoryCeilingNote = `GDPR Art. 83(5) 4% (${fmtCur.format(revenue * 0.04)}) + EU AI Act Art. 99 3% (${fmtCur.format(revenue * 0.03)}) + US HITECH/State Cap`;
+          actuarialFine = (revenue * 0.04 * 0.02) + 35000;
+          statutoryDefenseTitle = 'GDPR Recital 26, EU AI Act Art. 50 & US State Shield:';
+          statutoryDefenseBody = ' Principles of data protection do not apply to anonymous information. By enforcing Invariant 1 (Zero-Egress) client-side in RAM prior to network serialization, external LLM APIs receive only syntactic surrogate tokens. Downstream model vendors are excluded from GDPR Article 28 subprocessor chains and US statutory discovery scope.';
+          regimeDescription.textContent = 'Evaluates combined GDPR Recital 26 de-identification and statutory fine caps across international jurisdictions.';
         }
 
         const regulatoryExposure = Math.round(actuarialFine);
@@ -237,8 +247,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (printParamRevenue) printParamRevenue.textContent = fmtCur.format(revenue);
         if (printParamRegime) printParamRegime.textContent = regimeCode;
 
-        // Update BrandMeWeb Agency Bridge Links
-        const agencyTargetUrl = `/agency/?profile=${encodeURIComponent(selectIndustry.value || 'saas')}&savings=${encodeURIComponent(fmtCur.format(netSavings))}&source=roi_calculator`;
+        // Update BrandMeWeb Agency Bridge Links (map ROI industry keys to agency.js INDUSTRY_MAP keys)
+        const AGENCY_PROFILE_MAP = { fintech: 'finance', healthcare: 'medical', saas: 'saas', legal: 'legal' };
+        const agencyProfile = AGENCY_PROFILE_MAP[selectIndustry.value] || selectIndustry.value || 'saas';
+        const agencyTargetUrl = `/agency/?profile=${encodeURIComponent(agencyProfile)}&savings=${encodeURIComponent(fmtCur.format(netSavings))}&source=roi_calculator`;
         const roiAgencyBridgeBtn = document.getElementById('roiAgencyBridgeBtn');
         if (roiAgencyBridgeBtn) roiAgencyBridgeBtn.href = agencyTargetUrl;
         const heroRoiAgencyLink = document.getElementById('heroRoiAgencyLink');
@@ -683,15 +695,30 @@ Generated via ZTDS CISO Actuarial Engine: https://ztds.ai/roi/
             return true;
           }
 
+          const setSelectIfValid = (selectEl, rawVal) => {
+            if (!selectEl || rawVal === null || rawVal === undefined) return false;
+            const hasOption = Array.from(selectEl.options).some(o => o.value === rawVal);
+            if (!hasOption) return false;
+            selectEl.value = rawVal;
+            return true;
+          };
+          const setNumericIfValid = (inputEl, rawVal) => {
+            if (!inputEl || rawVal === null || rawVal === undefined) return false;
+            const num = parseFloat(rawVal);
+            if (!Number.isFinite(num) || num < 0) return false;
+            inputEl.value = String(num);
+            return true;
+          };
+
           let hasCustom = false;
-          if (params.has('calls')) { inputCalls.value = params.get('calls'); hasCustom = true; }
-          if (params.has('ratio')) { inputRatio.value = params.get('ratio'); hasCustom = true; }
-          if (params.has('records')) { inputRecords.value = params.get('records'); hasCustom = true; }
-          if (params.has('vendors')) { inputVendors.value = params.get('vendors'); hasCustom = true; }
-          if (params.has('regime')) { selectRegime.value = params.get('regime'); hasCustom = true; }
-          if (params.has('industry')) { selectIndustry.value = params.get('industry'); hasCustom = true; }
-          if (params.has('revenue')) { selectRevenue.value = params.get('revenue'); hasCustom = true; }
-          if (params.has('tier')) { selectTier.value = params.get('tier'); hasCustom = true; }
+          if (params.has('calls') && setNumericIfValid(inputCalls, params.get('calls'))) hasCustom = true;
+          if (params.has('ratio') && setNumericIfValid(inputRatio, params.get('ratio'))) hasCustom = true;
+          if (params.has('records') && setNumericIfValid(inputRecords, params.get('records'))) hasCustom = true;
+          if (params.has('vendors') && setNumericIfValid(inputVendors, params.get('vendors'))) hasCustom = true;
+          if (params.has('regime') && setSelectIfValid(selectRegime, params.get('regime'))) hasCustom = true;
+          if (params.has('industry') && setSelectIfValid(selectIndustry, params.get('industry'))) hasCustom = true;
+          if (params.has('revenue') && setSelectIfValid(selectRevenue, params.get('revenue'))) hasCustom = true;
+          if (params.has('tier') && setSelectIfValid(selectTier, params.get('tier'))) hasCustom = true;
 
           if (hasCustom) {
             setActivePresetButton(null);

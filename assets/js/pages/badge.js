@@ -115,10 +115,35 @@
         })
         .catch(() => {});
 
+      const VERIFIED_ALIAS_SLUGS = new Set([
+        'privacyscrubber',
+        'privacyscrubber-web',
+        'privacyscrubber-sdk',
+        'privacyscrubber-mcp',
+        'privacyscrubber-extension',
+        'privacyscrubber-wp-guard',
+        'privacyscrubber-ztds-guard',
+        'reference'
+      ]);
+
+      const RESERVED_STATUS_LABELS = new Set([
+        'VERIFIED',
+        'SOVEREIGN',
+        'NO SUBPROCESSOR',
+        'NO-SUBPROCESSOR',
+        'DPA EXEMPT',
+        'DPA-EXEMPT',
+        'AIR-GAPPED',
+        'AIRGAPPED',
+        'FELLOW',
+        'CERTIFIED',
+        'REVOKED'
+      ]);
+
       function isSlugVerified(slug) {
         if (!slug) return false;
         const s = slug.trim().toLowerCase();
-        return registeredSlugs.has(s) || s.includes('privacyscrubber') || s === 'reference';
+        return registeredSlugs.has(s) || VERIFIED_ALIAS_SLUGS.has(s);
       }
 
       function getTierBadgeColors(tier, theme) {
@@ -177,15 +202,17 @@
           setRegistryStatusPill('bg-amber-500 shrink-0', 'SELF-ATTESTED');
         }
 
-        const customLabel = customLabelInput.value.trim().toUpperCase();
-        if (customLabel) {
+        const rawCustomLabel = customLabelInput.value.trim().toUpperCase().replace(/[^A-Z0-9 ._\-/]/g, '').slice(0, 28);
+        if (customLabelInput.value.trim()) {
           clearCustomLabelBtn.classList.remove('hidden');
         } else {
           clearCustomLabelBtn.classList.add('hidden');
         }
 
-        const effectiveLabel = customLabel || currentTier;
-        const { colorRight, textColorRight, isLight } = getTierBadgeColors(currentTier, currentTheme);
+        const safeCustomLabel = (!verified && RESERVED_STATUS_LABELS.has(rawCustomLabel)) ? '' : rawCustomLabel;
+        const effectiveTier = verified ? currentTier : 'SELF-ATTESTED';
+        const effectiveLabel = safeCustomLabel || effectiveTier;
+        const { colorRight, textColorRight, isLight } = getTierBadgeColors(effectiveTier, currentTheme);
 
         if (window.ztdsCreateBadgeSvg) {
           const svgEl = window.ztdsCreateBadgeSvg(effectiveLabel, colorRight, textColorRight, 'ZTDS', { isLight });
@@ -211,13 +238,15 @@
           queryParams.push('theme=light');
         }
 
-        if (currentTier === 'SOVEREIGN') queryParams.push('status=sovereign');
-        else if (currentTier === 'NO SUBPROCESSOR' || currentTier === 'DPA EXEMPT') queryParams.push('status=dpa');
-        else if (currentTier === 'AIR-GAPPED') queryParams.push('status=air-gapped');
-        else if (currentTier === 'SELF-ATTESTED' && !customLabel) queryParams.push('label=SELF-ATTESTED');
+        if (verified) {
+          if (currentTier === 'SOVEREIGN') queryParams.push('status=sovereign');
+          else if (currentTier === 'NO SUBPROCESSOR' || currentTier === 'DPA EXEMPT') queryParams.push('status=dpa');
+          else if (currentTier === 'AIR-GAPPED') queryParams.push('status=air-gapped');
+          else if (currentTier === 'SELF-ATTESTED' && !safeCustomLabel) queryParams.push('label=SELF-ATTESTED');
+        }
 
-        if (customLabel) {
-          queryParams.push(`label=${encodeURIComponent(customLabel)}`);
+        if (safeCustomLabel) {
+          queryParams.push(`label=${encodeURIComponent(safeCustomLabel)}`);
         }
 
         if (queryParams.length > 0) {

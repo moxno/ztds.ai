@@ -84,6 +84,7 @@ console.log('--> Test 3: Adversarial Leak Detection & Large-Payload Regression C
       '.agents/',
       '.agent/',
       ['keys/ztds_license', 'private'].join('_'),
+      ['keys/*_', 'private.pem'].join(''),
       '*.private.pem',
       '*.key.pem',
       ''
@@ -138,6 +139,26 @@ console.log('--> Test 3: Adversarial Leak Detection & Large-Payload Regression C
     assert(triggeredRules.has('COMMERCIAL_ENGINE_ID'), 'Must detect commercial engine identifier');
     assert(triggeredRules.has('PRIVATE_REPO_URL'), 'Must detect private repository URL');
     assert(triggeredRules.has('UNPUBLISHED_PATENT_DETAIL'), 'Must detect unpublished patent detail');
+    execFileSync('git', ['rm', '-f', '--cached', '-q', 'leaks.js'], { cwd: tmpDir });
+    fs.unlinkSync(path.join(tmpDir, 'leaks.js'));
+
+    // Case D: Underscore-named private key path & ZTDS_ADMIN_MINT_SECRET assignment
+    fs.mkdirSync(path.join(tmpDir, 'keys'), { recursive: true });
+    const certPrivFile = ['keys/ztds_cert', 'private.pem'].join('_');
+    fs.writeFileSync(path.join(tmpDir, certPrivFile), 'dummy\n');
+    execFileSync('git', ['add', '-f', certPrivFile], { cwd: tmpDir });
+    const resCertKey = auditRepository({ rootDir: tmpDir, includeStaged: true });
+    assert(resCertKey.violations.some(v => v.rule === 'BLOCKED_PATH' && v.file === certPrivFile), 'Must block underscore-named *_private.pem key file');
+    execFileSync('git', ['rm', '-f', '--cached', '-q', certPrivFile], { cwd: tmpDir });
+    fs.rmSync(path.join(tmpDir, 'keys'), { recursive: true, force: true });
+
+    const envSecretName = ['ZTDS_ADMIN', 'MINT_SECRET'].join('_');
+    fs.writeFileSync(path.join(tmpDir, 'envleak.js'), `const cfg = "${envSecretName} = 'supersecretvalue'";\n`);
+    execFileSync('git', ['add', 'envleak.js'], { cwd: tmpDir });
+    const resEnv = auditRepository({ rootDir: tmpDir, includeStaged: true });
+    assert(resEnv.violations.some(v => v.rule === 'HARDCODED_ENV_SECRET' && v.file === 'envleak.js'), 'Must detect hardcoded ZTDS_ADMIN_MINT_SECRET');
+    execFileSync('git', ['rm', '-f', '--cached', '-q', 'envleak.js'], { cwd: tmpDir });
+    fs.unlinkSync(path.join(tmpDir, 'envleak.js'));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

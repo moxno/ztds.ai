@@ -343,7 +343,8 @@ https://ztds.ai &middot; Patents Pending &middot; TM #182655957 &middot; CC BY 4
       }
 
       if (form) {
-        form.addEventListener('submit', async (e) => {
+        const formMountedAt = Date.now();
+      form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const email = emailInput ? emailInput.value.trim() : '';
           const role = roleSelect ? roleSelect.value : 'CISO / Security Director';
@@ -369,6 +370,7 @@ https://ztds.ai &middot; Patents Pending &middot; TM #182655957 &middot; CC BY 4
               industryProfile: targetProfile,
               riskScore,
               source,
+              elapsed_ms: Math.max(0, Date.now() - formMountedAt),
               website_url_confirm: hpConfirm ? hpConfirm.value : '',
               org_fax_ext: hpFax ? hpFax.value : '',
               botcheck: hpBotcheck ? hpBotcheck.checked : false

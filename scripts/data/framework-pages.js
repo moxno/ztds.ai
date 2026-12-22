@@ -334,24 +334,17 @@ zeroize(session_id)`,
       { q: 'Does stdio sanitization stop CVE-2026-120779 or Unit 42 cascading-trust attacks?', a: 'CVE-2026-120779 is an IDE command-injection flaw in VS Code 1.145.2 and earlier that requires updating to 1.145.3+. ZTDS addresses the data-exposure side of untrusted or cascading MCP chains (78.3% success across five servers in Unit 42 testing) so external tools and prompts only see surrogate tokens.' }
     ],
     codeExample: {
-      title: 'Local MCP stdio Configuration (Cursor / Claude Desktop) + Sanitized Tool Result',
+      title: 'Local MCP stdio Configuration (Cursor / Claude Desktop)',
       lang: 'json',
-      code: `// 1-command auto-setup: npx ztds-mcp init
-// Manual mcp.json / claude_desktop_config.json entry:
-{
+      code: `{
   "mcpServers": {
     "ztds": {
       "command": "npx",
       "args": ["-y", "ztds-mcp"]
     }
   }
-}
-
-// Example JSON-RPC 2.0 tool output after local in-RAM sanitization:
-// Raw:       "Customer alice@example.com escalated ticket #4021"
-// To Model:  "Customer [EMAIL_1] escalated ticket #4021"
-// Zero external proxy hops · Zero subprocessors · Volatile RAM only`,
-      caption: 'Reference Apache-2.0 server ztds-mcp runs strictly over local stdio pipes. For sector-specific enterprise profiles, see the ZTDS Verified Registry.'
+}`,
+      caption: '1-command auto-setup: npx ztds-mcp init. Reference Apache-2.0 server ztds-mcp runs strictly over local stdio pipes (e.g. "Customer alice@example.com" becomes "Customer [EMAIL_1]" before reaching the model, with zero external proxy hops). For sector-specific enterprise profiles, see the ZTDS Verified Registry.'
     },
     related: [REL_MCP, REL_BLUE, REL_SDK, REL_STD]
   },

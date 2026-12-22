@@ -1211,9 +1211,10 @@
 
       // Auto-load token from URL parameters or hash on page load
       window.addEventListener("DOMContentLoaded", async () => {
+        const safeDecode = (v) => { try { return decodeURIComponent(v); } catch (_) { return null; } };
         const hashMatch = window.location.hash.match(/[#&]cert=([^&]+)/);
         const searchMatch = window.location.search.match(/[?&]cert=([^&]+)/);
-        const tokenFromUrl = hashMatch ? decodeURIComponent(hashMatch[1]) : (searchMatch ? decodeURIComponent(searchMatch[1]) : null);
+        const tokenFromUrl = hashMatch ? safeDecode(hashMatch[1]) : (searchMatch ? safeDecode(searchMatch[1]) : null);
         const urlParams = new URLSearchParams(window.location.search);
         const domainParam = urlParams.get("domain");
         const targetSlug = domainParam || urlParams.get("target") || urlParams.get("company") || urlParams.get("product") || urlParams.get("id");

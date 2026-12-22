@@ -106,13 +106,16 @@
         let codeOutput = '';
 
         if (currentClient === 'cli') {
-          let cmd = `claude mcp add ${serverKey} npx -y ${pkg}`;
+          const envFlags = [];
           if (hasEnv) {
             for (const [k, v] of Object.entries(env)) {
-              cmd += ` -e ${k}=${v}`;
+              const safeVal = String(v).replace(/[<>]/g, '');
+              envFlags.push(`-e ${k}="${safeVal}"`);
             }
           }
-          codeOutput = cmd;
+          codeOutput = envFlags.length
+            ? `claude mcp add ${serverKey} ${envFlags.join(' ')} -- npx -y ${pkg}`
+            : `claude mcp add ${serverKey} -- npx -y ${pkg}`;
         } else if (currentClient === 'antigravity') {
           if (currentEdition === 'commercial') {
             codeOutput = `# 1. Auto-register @privacyscrubber/mcp-server across IDE hosts (incl. Antigravity):\nnpx -y @privacyscrubber/mcp-server install\n\n# 2. Activate signed license key locally (~/.privacyscrubber/license):\nnpx -y @privacyscrubber/mcp-server activate "ZTDS-LIC-v1.<YOUR_SIGNED_KEY>"`;
@@ -356,7 +359,7 @@
         }
 
         // Secrets, Tokens, Keys
-        replacePattern(/(?:AWS_SECRET_KEY=)?[a-zA-Z0-9\/+=]{35,45}|sk-proj-[a-zA-Z0-9_-]{20,}|AKIA[0-9A-Z]{16}|SuperSecretPassw0rd[0-9A-Za-z!@#$%^&*]+/g, "SECRET_KEY");
+        replacePattern(/(?:AWS_SECRET_KEY=)?[a-zA-Z0-9\/+=]{35,45}|sk-proj-[a-zA-Z0-9_-]{20,}|AKIA[0-9A-Z]{16}|SuperSecretPassw0rd[0-9A-Za-z!#$%^&*]+/g, "SECRET_KEY");
         replacePattern(/\bAuthToken[0-9A-Za-z]+\b/g, "SECRET_KEY");
 
         // SSN & Gov IDs

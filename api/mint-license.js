@@ -466,16 +466,19 @@ module.exports = async (req, res) => {
       body = {};
     }
   }
-  body = body || {};
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    body = {};
+  }
 
   // H2 API Poison-Pill Guard: return synthetic 200 OK if bot/escalation trap fields are populated
   if (body.website_url_confirm || body.org_fax_ext || body.botcheck || body.admin_override || body.is_admin) {
     return res.status(200).json({ status: 'minted', licenseId: 'ZTDS-EVAL-SYNTH', token: 'ZTDS-LIC-v1.SYNTH.0000' });
   }
 
-  const customerName = (body.customerName || body.company || '').trim();
-  const email = (body.email || '').trim().toLowerCase();
-  const requestedProfile = (body.profile || 'universal').toLowerCase().trim();
+  const rawName = typeof body.customerName === 'string' ? body.customerName : (typeof body.company === 'string' ? body.company : '');
+  const customerName = rawName.trim();
+  const email = (typeof body.email === 'string' ? body.email : '').trim().toLowerCase();
+  const requestedProfile = (typeof body.profile === 'string' ? body.profile : 'universal').toLowerCase().trim();
 
   if (!customerName || customerName.length < 2) {
     return res.status(400).json({
@@ -541,6 +544,13 @@ module.exports = async (req, res) => {
         expiresAt: result.expiresAt,
         maxNodes: result.maxNodes,
         quickstart: buildQuickstartSnippets('<PASTE_TOKEN_FROM_WORK_EMAIL>')
+      });
+    }
+
+    if (process.env.VERCEL_ENV === 'production' && !isAuthorizedAdmin) {
+      return res.status(503).json({
+        error: 'License email delivery temporarily unavailable',
+        details: 'Evaluation key dispatch requires verified corporate email delivery.'
       });
     }
 

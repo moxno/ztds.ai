@@ -28,8 +28,8 @@ const EXCLUDED_PATTERNS = [
   ':!LICENSE',
   ':!bin/*',
   ':!integrations/*',
-  ':!packages/*',
-  ':!lib/*'
+  ':!packages/*'
+  // Note: lib/* is intentionally NOT excluded because api/*.js serverless functions import ../lib/*
 ];
 
 function checkCommitMessage() {

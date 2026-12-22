@@ -522,6 +522,17 @@
 
       resultBox.textContent = '';
 
+      if (data.status === 'partial_inspection' || data.warning) {
+        const warnBanner = el('div', {
+          role: 'status',
+          className: 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs leading-relaxed space-y-1 mb-3'
+        }, [
+          el('div', { className: 'font-mono font-bold uppercase tracking-wider text-amber-900', textContent: 'Partial Inspection \u2014 Heuristic Baseline' }),
+          el('p', { className: 'text-amber-900', textContent: data.warning || 'Target perimeter blocked automated HTTP inspection; displayed risk indicators reflect default heuristic modeling rather than live DOM telemetry.' })
+        ]);
+        resultBox.appendChild(warnBanner);
+      }
+
       // Header Row
       const topBar = el('div', { className: 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200' }, [
         el('div', null, [

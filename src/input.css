@@ -84,7 +84,6 @@ body {
   background-image: 
     radial-gradient(ellipse 60% 30% at 50% -5%, rgba(5, 150, 105, 0.05), transparent 70%),
     linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
-  background-attachment: fixed;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -163,7 +162,6 @@ main .inline-flex.rounded-full {
 
 .flex-balance {
   flex-wrap: wrap;
-  flex-wrap: balance;
 }
 
 .tablist-scroll {
@@ -701,6 +699,9 @@ main details > summary.flex::-webkit-details-marker {
   .animate-spin {
     animation: none !important;
   }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* High Contrast Mode (forced-colors) */
@@ -1070,6 +1071,14 @@ dialog::backdrop {
   .ztds-card {
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+
+  pre, table {
     break-inside: avoid;
   }
 

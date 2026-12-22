@@ -981,6 +981,7 @@
             industryProfile: currentTrack,
             riskScore: 95,
             source: 'accreditation_wizard',
+            elapsed_ms: Math.max(0, Date.now() - formMountedAt),
             notes: `${receiptId} | ${appName} | ${orgName} | elapsed=${Date.now() - formMountedAt}ms`,
             website_url_confirm: honeypotWebsite,
             org_fax_ext: honeypotFax,
@@ -995,8 +996,13 @@
         if (res.ok) {
           const ref = data.leadId || receiptId;
           if (serverIntakeStatus) {
-            serverIntakeStatus.className = 'p-3 rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-xs text-emerald-200 leading-relaxed';
-            serverIntakeStatus.textContent = `Logged in Consortium Review Queue (${ref}). Confirmation receipt dispatched to ${contactEmail}.`;
+            if (data.emailDelivered === false) {
+              serverIntakeStatus.className = 'p-3 rounded-lg bg-amber-950/60 border border-amber-700/60 text-xs text-amber-200 leading-relaxed';
+              serverIntakeStatus.textContent = `Logged in Consortium Review Queue (${ref}). Email receipt delivery is temporarily unavailable \u2014 use GitHub Intake or Send via Email below as backup.`;
+            } else {
+              serverIntakeStatus.className = 'p-3 rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-xs text-emerald-200 leading-relaxed';
+              serverIntakeStatus.textContent = `Logged in Consortium Review Queue (${ref}). Confirmation receipt dispatched to ${contactEmail}.`;
+            }
           }
           if (successHeading) successHeading.textContent = 'Application Logged & Record Ready';
         } else {

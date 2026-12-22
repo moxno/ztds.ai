@@ -299,6 +299,10 @@ async function runTests() {
   const missingEmailRes = await callHttp({ customerName: "Acme Corp", profile: "all" });
   assert.strictEqual(missingEmailRes.statusCode, 400, "Missing corporate email must return 400");
 
+  // 7a-bis. Non-string customerName/email rejected cleanly (400, never 500 TypeError)
+  const badTypeRes = await callHttp({ customerName: 12345, email: ["bad"], profile: 99 });
+  assert.strictEqual(badTypeRes.statusCode, 400, "Non-string JSON field types must return 400");
+
   // 7b. Consumer webmail rejected (400)
   const gmailRes = await callHttp({ customerName: "Acme Corp", email: "user@gmail.com", profile: "all" });
   assert.strictEqual(gmailRes.statusCode, 400, "Consumer webmail must return 400");
@@ -323,7 +327,27 @@ async function runTests() {
   assert.strictEqual(clampedRes.data.specializedProfiles, false, "Public HTTP mint must set specialized_profiles=false");
   assert.strictEqual(clampedRes.data.maxNodes, 2, "Public HTTP mint must cap nodes to 2");
   assert.ok(!clampedRes.data.quickstart.docker.includes("agent-gateway"), "Docker snippet must not reference nonexistent agent-gateway image");
-  console.log("  PASS: Public HTTP mint escalation guard and valid Docker snippet verified.");
+
+  // 7d. Fail-closed in production when RESEND_API_KEY is missing (never leak raw signed tokens)
+  const savedVercelEnv = process.env.VERCEL_ENV;
+  const savedResendProd = process.env.RESEND_API_KEY;
+  process.env.VERCEL_ENV = "production";
+  delete process.env.RESEND_API_KEY;
+  let prodNoResendRes;
+  try {
+    prodNoResendRes = await callHttp({
+      customerName: "Acme Prod Corp",
+      email: "security@acmeprod.io",
+      profile: "universal"
+    });
+  } finally {
+    if (savedVercelEnv === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = savedVercelEnv;
+    if (savedResendProd) process.env.RESEND_API_KEY = savedResendProd;
+  }
+  assert.strictEqual(prodNoResendRes.statusCode, 503, "Production mint without RESEND_API_KEY must fail closed with HTTP 503");
+  assert.strictEqual(prodNoResendRes.data.token, undefined, "Production 503 response must never include a raw signed token");
+  console.log("  PASS: Public HTTP mint escalation guard, production fail-closed 503, and valid Docker snippet verified.");
 
   // ========================================================
   // Test 8: Funnel Lift, Honeypot Forms, Appendices & JS Safety

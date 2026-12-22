@@ -30,7 +30,16 @@
           const val = (entityEl.textContent || '').trim();
           if (val && val.indexOf('[') !== 0) {
             signHeaderEl.textContent = 'FOR CUSTOMER: ' + val.toUpperCase();
+          } else {
+            signHeaderEl.textContent = 'FOR CUSTOMER:';
           }
+        });
+      }
+
+      if (orderIdEl && orderIdP2El) {
+        orderIdEl.addEventListener('input', function() {
+          const val = (orderIdEl.textContent || '').trim();
+          orderIdP2El.textContent = val ? ('ORDER ID: ' + val) : 'ORDER ID:';
         });
       }
 

@@ -764,11 +764,11 @@ async function ingestDocument(patientDoc: string) {
     }
 
     // Open CISO Executive Compliance Audit Report Modal
-    function openCisoAuditReportModal() {
+    async function openCisoAuditReportModal() {
       if (!modalCisoAuditReport) return;
 
       if (!latestReceiptJson && inputText && inputText.value) {
-        executeVerification();
+        await executeVerification();
       }
 
       const receipt = latestReceiptJson || {
@@ -903,11 +903,16 @@ async function ingestDocument(patientDoc: string) {
     // Code Linter Logic (AST Heuristics)
     function runCodeAnalysis() {
       const code = linterCodeInput.value;
+      // Strip line and block comments so comment words like "Unsanitized" never trigger sanitizer detection
+      const strippedCode = code
+        .replace(/\/\*[\s\S]*?\*\//g, ' ')
+        .replace(/(^|[^:\\])\/\/.*$/gm, '$1')
+        .replace(/^\s*#.*$/gm, '');
       let score = 100;
       const findings = [];
 
       // Check 1: Cleartext PII in string literals
-      if (/(SSN|password|secret|credit_card|patient_name|private_key)\s*[:=]\s*['"][^'"]+['"]/i.test(code)) {
+      if (/(SSN|password|secret|credit_card|patient_name|private_key)\s*[:=]\s*['"][^'"]+['"]/i.test(strippedCode)) {
         score -= 25;
         findings.push({
           type: 'error',
@@ -920,15 +925,15 @@ async function ingestDocument(patientDoc: string) {
         });
       }
 
-      // Check 2: Direct unprotected LLM calls
-      const hasModelCall = /(openai\.chat\.completions\.create|anthropic\.messages\.create|cohere\.generate|genai\.generateContent)/i.test(code);
-      const hasSanitizedWrapper = /(ztds|sanitize|surrogate|pseudonym|anonymize|libztds|enclave)/i.test(code);
+      // Check 2: Direct unprotected LLM or Embedding API calls
+      const hasModelCall = /(openai\.chat\.completions\.create|openai\.embeddings\.create|anthropic\.messages\.create|cohere\.generate|genai\.generateContent|api\.openai\.com\/v1\/|api\.anthropic\.com\/v1\/)/i.test(strippedCode);
+      const hasSanitizedWrapper = /\b(ztds\.\w+|sanitize\s*\(|mask_in_ram\s*\(|surrogate|pseudonymize|libztds|ZTDSNitroEnclaveSession|PrivacyScrubberEngine)\b/i.test(strippedCode);
 
       if (hasModelCall && !hasSanitizedWrapper) {
-        score -= 25;
+        score -= 35;
         findings.push({
           type: 'error',
-          rule: 'Invariant 1 Violation: Direct LLM API call without in-memory sanitization layer (-25 pts)'
+          rule: 'Invariant 1 Violation: Direct LLM API call without in-memory sanitization layer (-35 pts)'
         });
       } else {
         findings.push({
@@ -938,11 +943,11 @@ async function ingestDocument(patientDoc: string) {
       }
 
       // Check 3: Storage persistence
-      if (/(localStorage|sessionStorage|document\.cookie|fs\.writeFileSync|IndexedDB)/i.test(code)) {
-        score -= 25;
+      if (/(localStorage|sessionStorage|document\.cookie|fs\.writeFileSync|IndexedDB)/i.test(strippedCode)) {
+        score -= 30;
         findings.push({
           type: 'error',
-          rule: 'Invariant 3 Violation: Persistent disk/storage write of session data (-25 pts)'
+          rule: 'Invariant 3 Violation: Persistent disk/storage write of session data (-30 pts)'
         });
       } else {
         findings.push({
@@ -952,11 +957,11 @@ async function ingestDocument(patientDoc: string) {
       }
 
       // Check 4: Third-party cloud DLP proxy endpoints
-      if (/(nightfall\.ai|dlp\.googleapis\.com|comprehend|presidio-api)/i.test(code)) {
-        score -= 20;
+      if (/(nightfall\.ai|dlp\.googleapis\.com|comprehend|presidio-api)/i.test(strippedCode)) {
+        score -= 40;
         findings.push({
           type: 'error',
-          rule: 'Invariant 4 Violation: Third-party SaaS DLP proxy creates new subprocessor liability (-20 pts)'
+          rule: 'Invariant 4 Violation: Third-party SaaS DLP proxy creates new subprocessor liability (-40 pts)'
         });
       } else {
         findings.push({
@@ -966,11 +971,11 @@ async function ingestDocument(patientDoc: string) {
       }
 
       // Check 5: Unsanitized Vector DB Egress
-      if (/(pinecone\.index|weaviate\.batch|chroma\.add|qdrant\.upsert)/i.test(code) && !hasSanitizedWrapper) {
-        score -= 20;
+      if (/(pinecone\.index|weaviate\.batch|chroma\.add|qdrant\.upsert)/i.test(strippedCode) && !hasSanitizedWrapper) {
+        score -= 25;
         findings.push({
           type: 'error',
-          rule: 'Vector Hygiene Violation: Raw unmasked embeddings stored in vector database (-20 pts)'
+          rule: 'Vector Hygiene Violation: Raw unmasked embeddings stored in vector database (-25 pts)'
         });
       }
 
@@ -1462,9 +1467,9 @@ fi`
       });
 
       // Receipt Download
-      btnDownloadReceipt.addEventListener('click', () => {
+      btnDownloadReceipt.addEventListener('click', async () => {
         if (!latestReceiptJson && inputText && inputText.value) {
-          executeVerification();
+          await executeVerification();
         }
         if (!latestReceiptJson) return;
 
@@ -1852,6 +1857,14 @@ Public Verification: https://ztds.ai/verify/`;
 
         const m0Frag = document.createDocumentFragment();
 
+        if (data.status === 'partial_inspection' || data.warning) {
+          const warnBanner = mk('div', 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs leading-relaxed space-y-1');
+          warnBanner.setAttribute('role', 'status');
+          warnBanner.appendChild(mk('div', 'font-mono font-bold uppercase tracking-wider text-amber-900', 'Partial Inspection \u2014 Heuristic Baseline'));
+          warnBanner.appendChild(mk('p', 'text-amber-900', data.warning || 'Target perimeter blocked automated HTTP inspection; displayed risk indicators reflect default heuristic modeling rather than live DOM telemetry.'));
+          m0Frag.appendChild(warnBanner);
+        }
+
         // LEVEL 1: VERDICT & PERIMETER SCOPE
         const verdictBar = mk('div', 'p-4 rounded-xl bg-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5');
         const verdictLeft = mk('div');
@@ -2156,7 +2169,7 @@ Public Verification: https://ztds.ai/verify/`;
             const dpaEl = document.getElementById('m0DpaPill');
             if (dpaEl) dpaEl.textContent = targetProf.dpaStatus;
             const citEl = document.getElementById('m0CisoCitation');
-            if (citEl) citEl.textContent = targetProf.cisoCitation;
+            if (citEl && targetProf.cisoCitation) citEl.textContent = targetProf.cisoCitation;
             const entEl = document.getElementById('m0TargetEntities');
             if (entEl) entEl.textContent = (targetProf.targetEntities || []).slice(0, 3).join(', ') + '...';
             const regEl = document.getElementById('m0RegulatoryFocus');

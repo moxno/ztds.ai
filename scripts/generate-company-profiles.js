@@ -10,6 +10,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const companiesData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'companies.json'), 'utf8'));
+const { buildCitationBarHtml, buildPromptForPage } = require('./sync-citation-bar.js');
 
 const MONOGRAMS = {
   'brandmeweb': 'BMW',
@@ -106,11 +107,18 @@ function generateProfileHtml(company) {
             ${escapeHtml(monogram)}
           </div>`;
 
-  const rawTitleCandidate = `${escapeHtml(name)} — ZTDS ${escapeHtml(tier)} &amp; Case Study`;
-  const pageTitle = rawTitleCandidate.length <= 68
-    ? rawTitleCandidate
-    : `${escapeHtml(name)} — ZTDS Verified Case Study`;
-  const metaDesc = `Official ZTDS verification profile for ${escapeHtml(name)}. Verified zero-retention, client-side data sanitization and enterprise AI deployment.`;
+  const rawTitlePlain = `${name} — ZTDS ${tier} & Case Study`;
+  const plainTitle = rawTitlePlain.length <= 68
+    ? rawTitlePlain
+    : `${name} — ZTDS Verified Case Study`;
+  const plainDesc = `Official ZTDS verification profile for ${name}. Verified zero-retention, client-side data sanitization and enterprise AI deployment.`;
+  const pageTitle = escapeHtml(plainTitle);
+  const metaDesc = escapeHtml(plainDesc);
+  const citationBar = buildCitationBarHtml(
+    plainTitle,
+    `https://ztds.ai/companies/${slug}/`,
+    buildPromptForPage(`companies/${slug}/index.html`, `https://ztds.ai/companies/${slug}/`, name)
+  );
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -164,8 +172,8 @@ function generateProfileHtml(company) {
         "@type": "ProfilePage",
         "@id": "https://ztds.ai/companies/${slug}/#profile",
         "url": "https://ztds.ai/companies/${slug}/",
-        "name": "${pageTitle}",
-        "description": "${metaDesc}",
+        "name": ${JSON.stringify(plainTitle)},
+        "description": ${JSON.stringify(plainDesc)},
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://ztds.ai/#website",
@@ -178,7 +186,7 @@ function generateProfileHtml(company) {
         "mainEntity": {
           "@type": "Organization",
           "@id": "https://ztds.ai/companies/${slug}/#organization",
-          "name": "${escapeHtml(name)}",
+          "name": ${JSON.stringify(name)},
           "url": "${websiteUrl}",
           "memberOf": {
             "@type": "Organization",
@@ -187,7 +195,7 @@ function generateProfileHtml(company) {
           },
           "hasCredential": {
             "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "ZTDS ${escapeHtml(tier)}",
+            "credentialCategory": ${JSON.stringify(`ZTDS ${tier}`)},
             "name": "Zero-Trust Data Sanitization Conformance Certificate",
             "recognizedBy": {
               "@type": "Organization",
@@ -630,10 +638,10 @@ function generateProfileHtml(company) {
       <div class="mt-8 p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 leading-relaxed">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200/60">
           <span class="font-bold text-slate-700 uppercase tracking-wider text-xs font-mono">Legal Notice &amp; Intellectual Property Protection</span>
-          <span class="text-slate-400 font-mono text-xs">U.S. &amp; Int'l Patents Pending (Paris Convention Priority) &middot; Trademark ZTDS&trade; #182655957</span>
+          <span class="text-slate-400 font-mono text-xs">U.S. &amp; Int'l Patents Pending (Paris Convention Priority) &middot; Trademark App ZTDS&trade; #397119 / Order #182655957</span>
         </div>
         <p>
-          ZTDS.ai is an independent technical consortium and specification authority. The Zero-Trust Data Sanitization standard is an open specification published under Apache 2.0 and CC BY 4.0. The deterministic in-RAM sanitization methods, reversible surrogate token structures, and local memory verification mechanisms are intellectual property protected under <strong>U.S. &amp; International Patents Pending</strong> (Paris Convention &amp; 35 U.S.C. &sect; 119 Priority). The word mark <strong>ZTDS&trade;</strong> is registered under ILPO Order #182655957 (Classes 9 &amp; 42). The "ZTDS Verified" designation confirms strictly that a software build demonstrated compliance with the four foundational invariants under automated network inspection. Technical verification does not constitute formal legal counsel; consult qualified privacy counsel for jurisdiction-specific compliance determinations.
+          ZTDS.ai is an independent technical consortium and specification authority. The Zero-Trust Data Sanitization standard is an open specification published under Apache 2.0 and CC BY 4.0. The deterministic in-RAM sanitization methods, reversible surrogate token structures, and local memory verification mechanisms are intellectual property protected under <strong>U.S. &amp; International Patents Pending</strong> (Paris Convention &amp; 35 U.S.C. &sect; 119 Priority). The word mark <strong>ZTDS&trade;</strong> is the subject of pending ILPO Trademark Application #397119 (Order #182655957, Classes 9 &amp; 42). The "ZTDS Verified" designation confirms strictly that a software build demonstrated compliance with the four foundational invariants under automated network inspection. Technical verification does not constitute formal legal counsel; consult qualified privacy counsel for jurisdiction-specific compliance determinations.
         </p>
       </div>
 
@@ -655,6 +663,8 @@ function generateProfileHtml(company) {
       </div>
     </div>
   </footer>
+
+${citationBar}
 
   <script src="/nav.js" defer></script>
 </body>

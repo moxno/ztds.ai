@@ -66,8 +66,8 @@ const docs = [
     url: 'https://ztds.ai/whitepaper/'
   },
   {
-    part: 'PART 11: INDEPENDENT THIRD-PARTY SECURITY AUDIT REPORT',
-    title: 'Third-Party Independent In-Memory Cryptographic & AST Audit Report',
+    part: 'PART 11: CONSORTIUM WHITE-BOX SECURITY & CONFORMANCE ASSESSMENT REPORT',
+    title: 'First-Party Consortium White-Box In-Memory Cryptographic & AST Assessment Report',
     relPath: 'docs/security/ZTDS_Independent_Security_Audit_Report.md',
     url: 'https://ztds.ai/security/'
   },

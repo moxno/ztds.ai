@@ -180,6 +180,28 @@ const domainRes3 = testBadgeRequest({ domain: 'https://www.barrelswood.com/conta
 assert.strictEqual(domainRes3.status, 200);
 assert(domainRes3.output.includes('VERIFIED') && domainRes3.output.includes('fill="#059669"'), '?domain= query param must normalize and resolve verified Level 1 domain');
 
+// 7f-bis: Anti-Spoofing & Tier Color Parity Regressions
+const spoofAliasRes = testBadgeRequest({ slug: 'evil-privacyscrubber-scam' });
+assert.strictEqual(spoofAliasRes.status, 200);
+assert(spoofAliasRes.output.includes('SELF-ATTESTED') && spoofAliasRes.output.includes('fill="#d97706"'), 'Substring privacyscrubber must NOT spoof VERIFIED badge');
+assert(!spoofAliasRes.output.includes('VERIFIED') && !spoofAliasRes.output.includes('fill="#059669"'), 'Spoofed slug must not receive emerald VERIFIED fill');
+
+const spoofStatusRes = testBadgeRequest({ slug: 'unverified-corp', status: 'verified' });
+assert.strictEqual(spoofStatusRes.status, 200);
+assert(spoofStatusRes.output.includes('SELF-ATTESTED') && spoofStatusRes.output.includes('fill="#d97706"'), 'Unverified slug must not spoof ?status=verified');
+
+const spoofTierRes = testBadgeRequest({ slug: 'unverified-corp', tier: 'air-gapped' });
+assert.strictEqual(spoofTierRes.status, 200);
+assert(spoofTierRes.output.includes('SELF-ATTESTED') && spoofTierRes.output.includes('fill="#d97706"'), 'Unverified slug must not spoof ?tier=air-gapped');
+
+const spoofLabelRes = testBadgeRequest({ slug: 'unverified-corp', label: 'VERIFIED' });
+assert.strictEqual(spoofLabelRes.status, 200);
+assert(spoofLabelRes.output.includes('SELF-ATTESTED') && !spoofLabelRes.output.includes('>VERIFIED<'), 'Unverified slug must not spoof ?label=VERIFIED');
+
+const verifiedCustomColorRes = testBadgeRequest({ slug: 'privacyscrubber-web', tier: 'dpa', label: 'WASM-ONLY' });
+assert.strictEqual(verifiedCustomColorRes.status, 200);
+assert(verifiedCustomColorRes.output.includes('WASM-ONLY') && verifiedCustomColorRes.output.includes('fill="#0f172a"'), 'Verified custom label must preserve tier color');
+
 // 7g: Shared Navigation Modal/Drawer Scroll-Lock & Escape Guard (nav.js)
 const navJs = fs.readFileSync(path.join(__dirname, '../nav.js'), 'utf8');
 assert(navJs.includes('function getOpenDialogs()'), 'nav.js must define getOpenDialogs() to exclude closed #mobile-drawer');

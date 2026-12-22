@@ -23,6 +23,10 @@ const BLOCKED_PATH_PREFIXES = [
   '.agents/',
   '.agent/',
   ['keys/ztds_license', 'private'].join('_'),
+  ['keys/ztds_cert', 'private'].join('_'),
+  ['keys/ztds_eval_license', 'private'].join('_'),
+  ['keys/ztds_cert_mldsa87', 'private'].join('_'),
+  ['keys/ztds_license_mldsa87', 'private'].join('_'),
   ['keys/ztds_ed25519', 'private'].join('_'),
   ['src/core/pii', 'engine', 'core'].join('-'),
   ['src/core/tree', 'scrubber'].join('-'),
@@ -38,6 +42,7 @@ const REQUIRED_GITIGNORE_ENTRIES = [
   '.agents/',
   '.agent/',
   ['keys/ztds_license', 'private'].join('_'),
+  ['keys/*_', 'private.pem'].join(''),
   '*.private.pem',
   '*.key.pem'
 ];
@@ -148,7 +153,7 @@ const SECRET_RULES = [
   {
     id: 'HARDCODED_ENV_SECRET',
     desc: 'Hardcoded secret assignment to sensitive environment variable',
-    regex: /\b(?:SERPER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|PADDLE_API_KEY|STRIPE_SECRET|RESEND_API_KEY)\s*=\s*["'][^"']+/
+    regex: /\b(?:SERPER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|PADDLE_API_KEY|STRIPE_SECRET|RESEND_API_KEY|ZTDS_ADMIN_MINT_SECRET|ZTDS_CERT_PRIVATE_KEY|ZTDS_LICENSE_PRIVATE_KEY|ZTDS_EVAL_LICENSE_PRIVATE_KEY|ZTDS_MLDSA_PRIVATE_KEY)\s*=\s*["'][^"']+/
   },
   {
     id: 'DB_URI_CREDENTIAL',
@@ -216,8 +221,8 @@ function isBlockedPath(relPath) {
   if ((base === '.env' || base.startsWith('.env.')) && !base.endsWith('.example')) {
     return 'environment file (.env*) must never be committed';
   }
-  if (relPath.endsWith('.private.pem') || relPath.endsWith('.key.pem')) {
-    return 'private PEM key file (*.private.pem / *.key.pem) must never be committed';
+  if (relPath.endsWith('.private.pem') || relPath.endsWith('_private.pem') || relPath.endsWith('.key.pem') || relPath.endsWith('_private.asc')) {
+    return 'private PEM/ASC key file (*.private.pem / *_private.pem / *.key.pem / *_private.asc) must never be committed';
   }
 
   return null;
@@ -365,17 +370,16 @@ function auditRepository(options = {}) {
     const content = buf.toString('utf8');
     const isSyntheticFixture = SYNTHETIC_FIXTURE_PREFIXES.some((p) => relPath.startsWith(p));
 
-    if (!isSyntheticFixture) {
-      for (const rule of SECRET_RULES) {
-        const match = rule.regex.exec(content);
-        if (match) {
-          violations.push({
-            file: relPath,
-            line: findLineNumber(content, match.index),
-            rule: rule.id,
-            message: `${rule.desc} ("${match[0].slice(0, 32)}...")`
-          });
-        }
+    for (const rule of SECRET_RULES) {
+      if (isSyntheticFixture && rule.id !== 'PEM_PRIVATE_KEY') continue;
+      const match = rule.regex.exec(content);
+      if (match) {
+        violations.push({
+          file: relPath,
+          line: findLineNumber(content, match.index),
+          rule: rule.id,
+          message: `${rule.desc} ("${match[0].slice(0, 32)}...")`
+        });
       }
     }
 

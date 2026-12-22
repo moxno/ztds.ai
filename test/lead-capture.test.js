@@ -239,6 +239,15 @@ async function runTests() {
     console.log('    [PASS] Resend internal + prospect email dispatch verified and awaited');
   }
 
+  // Test 9: Non-string field types fail gracefully with HTTP 400 (never 500 TypeError)
+  {
+    const req = { method: 'POST', headers: { 'x-forwarded-for': '198.51.100.77' }, body: { email: 12345 } };
+    const res = createMockRes();
+    await handler(req, res);
+    assert.strictEqual(res._status, 400, 'Non-string email must return HTTP 400 instead of 500 TypeError');
+    console.log('    [PASS] Non-string email rejected cleanly with HTTP 400');
+  }
+
   console.log('\n[SUMMARY] ALL 8 LEAD CAPTURE TESTS PASSED WITH 100% CONFORMANCE.\n');
 }
 

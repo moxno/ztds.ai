@@ -390,25 +390,18 @@
         <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4"><li>Configure the client to launch the gateway as the stdio command, with the original server as its child.</li><li>Keep the token map in the gateway process memory only (Invariant 3).</li><li>Verify no cleartext appears on any network interface using the perimeter scanner.</li><li>Document which tools are wrapped and which are not.</li></ul>
         <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900 overflow-hidden shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700">
-            <span class="text-xs font-mono font-semibold text-slate-200">Local MCP stdio Configuration (Cursor / Claude Desktop) + Sanitized Tool Result</span>
+            <span class="text-xs font-mono font-semibold text-slate-200">Local MCP stdio Configuration (Cursor / Claude Desktop)</span>
             <span class="text-xs font-mono uppercase tracking-wider text-emerald-300">json</span>
           </div>
-          <pre class="p-4 sm:p-5 overflow-x-auto max-w-full text-xs font-mono text-slate-200 leading-relaxed"><code>// 1-command auto-setup: npx ztds-mcp init
-// Manual mcp.json / claude_desktop_config.json entry:
-{
+          <pre class="p-4 sm:p-5 overflow-x-auto max-w-full text-xs font-mono text-slate-200 leading-relaxed"><code>{
   "mcpServers": {
     "ztds": {
       "command": "npx",
       "args": ["-y", "ztds-mcp"]
     }
   }
-}
-
-// Example JSON-RPC 2.0 tool output after local in-RAM sanitization:
-// Raw:       "Customer alice@example.com escalated ticket #4021"
-// To Model:  "Customer [EMAIL_1] escalated ticket #4021"
-// Zero external proxy hops · Zero subprocessors · Volatile RAM only</code></pre>
-          <div class="px-4 py-2.5 bg-slate-950/60 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">Reference Apache-2.0 server ztds-mcp runs strictly over local stdio pipes. For sector-specific enterprise profiles, see the ZTDS Verified Registry.</div>
+}</code></pre>
+          <div class="px-4 py-2.5 bg-slate-950/60 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">1-command auto-setup: npx ztds-mcp init. Reference Apache-2.0 server ztds-mcp runs strictly over local stdio pipes (e.g. "Customer alice@example.com" becomes "Customer [EMAIL_1]" before reaching the model, with zero external proxy hops). For sector-specific enterprise profiles, see the ZTDS Verified Registry.</div>
         </div>
         <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
           <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 mb-1.5">Reference &amp; Verified Implementations</div>
@@ -580,10 +573,10 @@
       <div class="mt-8 p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 leading-relaxed">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200/60">
           <span class="font-bold text-slate-700 uppercase tracking-wider text-xs font-mono">Legal Notice &amp; Intellectual Property Protection</span>
-          <span class="text-slate-400 font-mono text-xs">U.S. &amp; Int'l Patents Pending (Paris Convention Priority) &middot; Trademark ZTDS&trade; #182655957</span>
+          <span class="text-slate-400 font-mono text-xs">U.S. &amp; Int'l Patents Pending (Paris Convention Priority) &middot; Trademark App ZTDS&trade; #397119 / Order #182655957</span>
         </div>
         <p>
-          ZTDS.ai is an independent technical consortium and specification authority. The Zero-Trust Data Sanitization standard is an open specification published under Apache 2.0 and CC BY 4.0. The deterministic in-RAM sanitization methods, reversible surrogate token structures, and local memory verification mechanisms are intellectual property protected under <strong>U.S. &amp; International Patents Pending</strong> (Paris Convention &amp; 35 U.S.C. &sect; 119 Priority). The word mark <strong>ZTDS&trade;</strong> is registered under ILPO Order #182655957 (Classes 9 &amp; 42). The "ZTDS Verified" designation confirms strictly that a software build demonstrated compliance with the four foundational invariants under automated network inspection. Technical verification does not constitute formal legal counsel; consult qualified privacy counsel for jurisdiction-specific compliance determinations.
+          ZTDS.ai is an independent technical consortium and specification authority. The Zero-Trust Data Sanitization standard is an open specification published under Apache 2.0 and CC BY 4.0. The deterministic in-RAM sanitization methods, reversible surrogate token structures, and local memory verification mechanisms are intellectual property protected under <strong>U.S. &amp; International Patents Pending</strong> (Paris Convention &amp; 35 U.S.C. &sect; 119 Priority). The word mark <strong>ZTDS&trade;</strong> is the subject of pending ILPO Trademark Application #397119 (Order #182655957, Classes 9 &amp; 42). The "ZTDS Verified" designation confirms strictly that a software build demonstrated compliance with the four foundational invariants under automated network inspection. Technical verification does not constitute formal legal counsel; consult qualified privacy counsel for jurisdiction-specific compliance determinations.
         </p>
       </div>
 

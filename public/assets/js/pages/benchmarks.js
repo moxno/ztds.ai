@@ -56,8 +56,11 @@
       }
 
       function renderScenarios() {
+        const domainPattern = activeDomain === 'ALL'
+          ? null
+          : new RegExp('\\b' + activeDomain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
         const filtered = allScenarios.filter(sc => {
-          const matchesDomain = activeDomain === 'ALL' || (sc.domain || '').toLowerCase().includes(activeDomain.toLowerCase());
+          const matchesDomain = !domainPattern || domainPattern.test(sc.domain || '');
           const q = searchQuery.trim().toLowerCase();
           const matchesSearch = !q ||
             (sc.id || '').toLowerCase().includes(q) ||

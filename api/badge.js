@@ -2,6 +2,31 @@ const fs = require('fs');
 const path = require('path');
 const { generateSvgBadge } = require('../lib/badge-svg');
 
+const VERIFIED_ALIAS_SLUGS = new Set([
+  'privacyscrubber',
+  'privacyscrubber-web',
+  'privacyscrubber-sdk',
+  'privacyscrubber-mcp',
+  'privacyscrubber-extension',
+  'privacyscrubber-wp-guard',
+  'privacyscrubber-ztds-guard',
+  'reference'
+]);
+
+const RESERVED_STATUS_LABELS = new Set([
+  'VERIFIED',
+  'SOVEREIGN',
+  'NO SUBPROCESSOR',
+  'NO-SUBPROCESSOR',
+  'DPA EXEMPT',
+  'DPA-EXEMPT',
+  'AIR-GAPPED',
+  'AIRGAPPED',
+  'FELLOW',
+  'CERTIFIED',
+  'REVOKED'
+]);
+
 module.exports = (req, res) => {
   const queryDesc = Object.getOwnPropertyDescriptor(req, 'query');
   const plainQuery = (queryDesc && 'value' in queryDesc && queryDesc.value) ? queryDesc.value : {};
@@ -13,9 +38,25 @@ module.exports = (req, res) => {
   slug = String(slug).replace(/^https?:\/\//i, '').replace(/\/.*$/, '').replace(/\.svg$/i, '').trim().toLowerCase();
 
   let isVerified = false;
+  let isRevoked = false;
   let labelRight = 'SELF-ATTESTED';
   let colorRight = '#d97706'; // Amber for self-attested
   let textColorRight = '#ffffff';
+
+  const markRecord = (record, verifiedLabel, verifiedColor) => {
+    if (record && (record.status === 'revoked' || record.revoked === true)) {
+      isRevoked = true;
+      isVerified = false;
+      labelRight = 'REVOKED';
+      colorRight = '#dc2626';
+      textColorRight = '#ffffff';
+      return;
+    }
+    isVerified = true;
+    labelRight = verifiedLabel;
+    colorRight = verifiedColor;
+    textColorRight = '#ffffff';
+  };
 
   // Handle high-prestige enterprise seals directly
   if (slug === 'seal-verified' || slug === 'seal-sovereign' || slug === 'seal-dpa') {
@@ -34,37 +75,25 @@ module.exports = (req, res) => {
     if (fs.existsSync(registryPath)) {
       const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
       const entity = (registry.entities || []).find(e => e.slug === slug || e.id === slug);
-      if (entity) {
-        isVerified = true;
-        labelRight = 'VERIFIED';
-        colorRight = '#059669'; // Emerald
-      }
+      if (entity) markRecord(entity, 'VERIFIED', '#059669');
     }
 
     const companiesPath = path.join(__dirname, '../data/companies.json');
-    if (!isVerified && fs.existsSync(companiesPath)) {
+    if (!isVerified && !isRevoked && fs.existsSync(companiesPath)) {
       const companies = JSON.parse(fs.readFileSync(companiesPath, 'utf8'));
       const comp = (companies.companies || []).find(c => c.slug === slug || c.id === slug);
-      if (comp) {
-        isVerified = true;
-        labelRight = 'VERIFIED';
-        colorRight = '#059669'; // Emerald
-      }
+      if (comp) markRecord(comp, 'VERIFIED', '#059669');
     }
 
     const fellowsPath = path.join(__dirname, '../data/fellows.json');
-    if (!isVerified && fs.existsSync(fellowsPath)) {
+    if (!isVerified && !isRevoked && fs.existsSync(fellowsPath)) {
       const fellows = JSON.parse(fs.readFileSync(fellowsPath, 'utf8'));
       const fel = (fellows.fellows || []).find(f => f.slug === slug || f.id === slug);
-      if (fel) {
-        isVerified = true;
-        labelRight = 'FELLOW';
-        colorRight = '#0284c7'; // Sky blue / Blue
-      }
+      if (fel) markRecord(fel, 'FELLOW', '#0284c7');
     }
 
     const domainsPath = path.join(__dirname, '../data/domains.json');
-    if (!isVerified && fs.existsSync(domainsPath)) {
+    if (!isVerified && !isRevoked && fs.existsSync(domainsPath)) {
       const domainsData = JSON.parse(fs.readFileSync(domainsPath, 'utf8'));
       const cleanHost = slug.replace(/^www\./, '');
       const dom = (domainsData.domains || []).find(d => {
@@ -73,51 +102,68 @@ module.exports = (req, res) => {
         const dId = String(d.id || '').toLowerCase();
         return cleanHost === dHost || slug === dSlug || slug === dId || slug === `${dId}-ztds`;
       });
-      if (dom) {
-        isVerified = true;
-        labelRight = 'VERIFIED';
-        colorRight = '#059669'; // Emerald
-      }
+      if (dom) markRecord(dom, 'VERIFIED', '#059669');
     }
   } catch (err) {
     // Fallback gracefully
   }
 
-  // Pre-approved flagship aliases
-  if (slug.includes('privacyscrubber') || slug === 'reference') {
+  // Exact allowlist for flagship aliases (never substring match — prevents spoofing)
+  if (!isRevoked && !isVerified && VERIFIED_ALIAS_SLUGS.has(slug)) {
     isVerified = true;
     labelRight = 'VERIFIED';
     colorRight = '#059669';
   }
 
   const isLight = (query.theme === 'light');
+  const requestedTier = String(query.status || query.tier || '').trim().toLowerCase();
 
-  // Custom label overrides via query parameters (sanitized against XML/SVG injection)
-  if (query.label) {
-    const cleanLabel = String(query.label).trim().toUpperCase().replace(/[^A-Z0-9 ._\-/]/g, '').slice(0, 28);
-    if (cleanLabel) {
-      labelRight = cleanLabel;
+  // Revoked entities always render authoritative red REVOKED state
+  if (isRevoked) {
+    labelRight = 'REVOKED';
+    colorRight = '#dc2626';
+    textColorRight = '#ffffff';
+  } else if (isVerified) {
+    // Resolve tier styling independently so custom labels preserve tier color
+    if (requestedTier === 'sovereign') {
+      labelRight = 'SOVEREIGN';
+      colorRight = '#2563eb';
+      textColorRight = '#ffffff';
+    } else if (requestedTier === 'dpa' || requestedTier === 'dpa exempt' || requestedTier === 'no subprocessor' || requestedTier === 'no-subprocessor') {
+      labelRight = 'NO SUBPROCESSOR';
+      colorRight = isLight ? '#f8fafc' : '#0f172a';
+      textColorRight = isLight ? '#047857' : '#10b981';
+    } else if (requestedTier === 'air-gapped' || requestedTier === 'airgapped') {
+      labelRight = 'AIR-GAPPED';
+      colorRight = '#4f46e5';
+      textColorRight = '#ffffff';
+    } else if (requestedTier === 'verified') {
+      labelRight = 'VERIFIED';
+      colorRight = '#059669';
+      textColorRight = '#ffffff';
+    } else if (requestedTier === 'self-attested') {
+      labelRight = 'SELF-ATTESTED';
+      colorRight = '#d97706';
+      textColorRight = '#ffffff';
     }
-  } else if (query.status === 'sovereign' || query.tier === 'sovereign' || slug.includes('sovereign')) {
-    labelRight = 'SOVEREIGN';
-    colorRight = '#2563eb';
-    textColorRight = '#ffffff';
-  } else if (query.status === 'dpa' || query.tier === 'dpa' || query.tier === 'dpa exempt' || query.tier === 'no subprocessor' || query.tier === 'no-subprocessor' || slug.includes('dpa')) {
-    labelRight = 'NO SUBPROCESSOR';
-    colorRight = isLight ? '#f8fafc' : '#0f172a';
-    textColorRight = isLight ? '#047857' : '#10b981';
-  } else if (query.status === 'air-gapped' || query.status === 'airgapped' || query.tier === 'air-gapped' || query.tier === 'airgapped' || slug.includes('air-gapped')) {
-    labelRight = 'AIR-GAPPED';
-    colorRight = '#4f46e5';
-    textColorRight = '#ffffff';
-  } else if (query.status === 'verified' || query.tier === 'verified') {
-    labelRight = 'VERIFIED';
-    colorRight = '#059669';
-    textColorRight = '#ffffff';
-  } else if (query.status === 'self-attested' || query.tier === 'self-attested') {
+
+    if (query.label) {
+      const cleanLabel = String(query.label).trim().toUpperCase().replace(/[^A-Z0-9 ._\-/]/g, '').slice(0, 28);
+      if (cleanLabel) {
+        labelRight = cleanLabel;
+      }
+    }
+  } else {
+    // Unverified slugs can never spoof authoritative tiers/statuses or green/blue/indigo colors
     labelRight = 'SELF-ATTESTED';
     colorRight = '#d97706';
     textColorRight = '#ffffff';
+    if (query.label) {
+      const cleanLabel = String(query.label).trim().toUpperCase().replace(/[^A-Z0-9 ._\-/]/g, '').slice(0, 28);
+      if (cleanLabel && !RESERVED_STATUS_LABELS.has(cleanLabel)) {
+        labelRight = cleanLabel;
+      }
+    }
   }
 
   const svg = generateSvgBadge(labelRight, colorRight, textColorRight, { isLight });

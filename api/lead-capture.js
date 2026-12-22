@@ -325,13 +325,17 @@ module.exports = async (req, res) => {
     }
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    body = {};
+  }
+
   // H2 API Poison-Pill & Speed-Trap Guard: return synthetic 200 OK to protect Resend/Webhook quotas from bots
   const isSpeedTrap = typeof body.elapsed_ms === 'number' && body.elapsed_ms > 0 && body.elapsed_ms < 1200;
   if (body.website_url_confirm || body.org_fax_ext || body.botcheck || body.admin_override || isSpeedTrap) {
     return res.status(200).json({ status: 'success', leadId: 'LEAD-2026-SYNTH00', message: 'Memorandum dispatched.' });
   }
 
-  const rawEmail = (body.email || '').trim().toLowerCase();
+  const rawEmail = (typeof body.email === 'string' ? body.email : '').trim().toLowerCase();
   if (!rawEmail || !EMAIL_REGEX.test(rawEmail) || rawEmail.length > 254) {
     return res.status(400).json({
       error: 'Invalid Email',

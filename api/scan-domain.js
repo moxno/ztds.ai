@@ -41,8 +41,7 @@ function ipv4ToInt(ip) {
   return ip.split('.').reduce((acc, octet) => ((acc << 8) + parseInt(octet, 10)) >>> 0, 0);
 }
 
-function isDisallowedIpv4(ipStr) {
-  const ipInt = ipv4ToInt(ipStr);
+function isDisallowedIpv4Int(ipInt) {
   for (const { prefix, mask } of DISALLOWED_IPV4_RANGES) {
     const prefixInt = ipv4ToInt(prefix);
     const maskInt = mask === 0 ? 0 : (~0 << (32 - mask)) >>> 0;
@@ -53,40 +52,121 @@ function isDisallowedIpv4(ipStr) {
   return false;
 }
 
+function parseIpv4Octets(ipStr) {
+  const parts = String(ipStr || '').split('.');
+  if (parts.length !== 4) return null;
+  const nums = [];
+  for (const p of parts) {
+    if (!/^\d{1,3}$/.test(p)) return null;
+    const n = Number(p);
+    if (n < 0 || n > 255) return null;
+    nums.push(n);
+  }
+  return nums;
+}
+
+function isDisallowedIpv4(ipStr) {
+  const octets = parseIpv4Octets(ipStr);
+  if (!octets) return true;
+  const ipInt = (((octets[0] << 24) >>> 0) + (octets[1] << 16) + (octets[2] << 8) + octets[3]) >>> 0;
+  return isDisallowedIpv4Int(ipInt);
+}
+
+function ipv6ToBigInt(ipStr) {
+  const norm = String(ipStr || '').trim().toLowerCase().replace(/%[a-z0-9_.-]+$/i, '').replace(/^\[|\]$/g, '');
+  if (!norm || !norm.includes(':')) return null;
+
+  const doubleColonParts = norm.split('::');
+  if (doubleColonParts.length > 2) return null;
+
+  const expandSide = (side) => {
+    if (!side) return [];
+    const tokens = side.split(':');
+    const out = [];
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      if (!t) return null;
+      if (t.includes('.')) {
+        // Embedded dotted-quad IPv4 must be the final segment of the entire address
+        if (i !== tokens.length - 1) return null;
+        const octets = parseIpv4Octets(t);
+        if (!octets) return null;
+        out.push(((octets[0] << 8) | octets[1]).toString(16));
+        out.push(((octets[2] << 8) | octets[3]).toString(16));
+      } else {
+        if (!/^[0-9a-f]{1,4}$/.test(t)) return null;
+        out.push(t);
+      }
+    }
+    return out;
+  };
+
+  let groups;
+  if (doubleColonParts.length === 2) {
+    // Reject embedded IPv4 in left side of ::
+    if (doubleColonParts[0].includes('.')) return null;
+    const left = expandSide(doubleColonParts[0]);
+    const right = expandSide(doubleColonParts[1]);
+    if (!left || !right) return null;
+    const missing = 8 - (left.length + right.length);
+    if (missing < 1) return null;
+    groups = [...left, ...Array(missing).fill('0'), ...right];
+  } else {
+    groups = expandSide(norm);
+    if (!groups || groups.length !== 8) return null;
+  }
+
+  let val = 0n;
+  for (const g of groups) {
+    val = (val << 16n) | BigInt(parseInt(g, 16));
+  }
+  return val;
+}
+
+function inIpv6Cidr(val, prefixVal, prefixLen) {
+  const shift = 128n - BigInt(prefixLen);
+  return (val >> shift) === (prefixVal >> shift);
+}
+
 function isDisallowedIpv6(ipStr) {
-  const norm = String(ipStr || '').toLowerCase().replace(/%[a-z0-9_.-]+$/i, '').replace(/^\[|\]$/g, '');
-  if (!norm) return true;
+  const val = ipv6ToBigInt(ipStr);
+  if (val === null) return true; // Fail-closed on malformed IPv6
+
+  // IPv4-mapped IPv6 (::ffff:0:0/96): validate embedded IPv4 strictly
+  if (inIpv6Cidr(val, 0x00000000000000000000ffff00000000n, 96)) {
+    const embeddedIpv4 = Number(val & 0xffffffffn) >>> 0;
+    return isDisallowedIpv4Int(embeddedIpv4);
+  }
+
+  // IPv4-translated IPv6 (::ffff:0:0:0/96): validate embedded IPv4 strictly
+  if (inIpv6Cidr(val, 0x0000000000000000ffff000000000000n, 96)) {
+    const embeddedIpv4 = Number(val & 0xffffffffn) >>> 0;
+    return isDisallowedIpv4Int(embeddedIpv4);
+  }
+
+  // Enforce IANA Global Unicast (2000::/3) allowlist — blocks ::/96, ::1, ::, 0::1,
+  // fe8::1, 64:ff9b::/96, 100::/64, fc00::/7, fe80::/10, fec0::/10, ff00::/8, etc.
+  if ((val >> 125n) !== 1n) {
+    return true;
+  }
+
+  // Block special/non-public ranges inside 2000::/3
   if (
-    norm === '::1' ||
-    norm === '::' ||
-    norm === '0:0:0:0:0:0:0:1' ||
-    norm === '0:0:0:0:0:0:0:0' ||
-    /^fe[89ab][0-9a-f]:/.test(norm) ||
-    norm.startsWith('fc') ||
-    norm.startsWith('fd') ||
-    norm.startsWith('ff') ||
-    norm.startsWith('64:ff9b:') ||
-    norm.startsWith('0064:ff9b:') ||
-    norm.startsWith('100::') ||
-    norm.startsWith('0100:') ||
-    norm.startsWith('2001:db8:') ||
-    norm.startsWith('2001:0db8:')
+    inIpv6Cidr(val, 0x20010000000000000000000000000000n, 32) || // Teredo (2001::/32)
+    inIpv6Cidr(val, 0x20010002000000000000000000000000n, 48) || // Benchmarking (2001:2::/48)
+    inIpv6Cidr(val, 0x20010010000000000000000000000000n, 28) || // ORCHID (2001:10::/28)
+    inIpv6Cidr(val, 0x20010020000000000000000000000000n, 28) || // ORCHIDv2 (2001:20::/28)
+    inIpv6Cidr(val, 0x20010db8000000000000000000000000n, 32)    // Documentation (2001:db8::/32)
   ) {
     return true;
   }
-  // Check IPv4-mapped IPv6 in dotted-quad (::ffff:127.0.0.1) or expanded form (0:0:0:0:0:ffff:127.0.0.1)
-  const dottedMapped = norm.match(/^(?:::ffff:|0:0:0:0:0:ffff:|::)(\d{1,3}(?:\.\d{1,3}){3})$/);
-  if (dottedMapped) {
-    return isDisallowedIpv4(dottedMapped[1]);
+
+  // 6to4 (2002::/16): extract embedded IPv4 (bits 80..111) and verify against disallowed IPv4 CIDRs
+  if (inIpv6Cidr(val, 0x20020000000000000000000000000000n, 16)) {
+    const embeddedIpv4 = Number((val >> 80n) & 0xffffffffn) >>> 0;
+    return isDisallowedIpv4Int(embeddedIpv4);
   }
-  // Check IPv4-mapped IPv6 in hex form (::ffff:7f00:1 or 0:0:0:0:0:ffff:a9fe:a9fe)
-  const hexMapped = norm.match(/^(?:::ffff:|0:0:0:0:0:ffff:)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
-  if (hexMapped) {
-    const hi = parseInt(hexMapped[1], 16);
-    const lo = parseInt(hexMapped[2], 16);
-    const ipv4 = `${(hi >> 8) & 0xff}.${hi & 0xff}.${(lo >> 8) & 0xff}.${lo & 0xff}`;
-    return isDisallowedIpv4(ipv4);
-  }
+
   return false;
 }
 
@@ -95,7 +175,7 @@ function isDisallowedIp(ipStr) {
   if (!s) return true;
   if (s.includes(':')) return isDisallowedIpv6(s);
   if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(s)) return isDisallowedIpv4(s);
-  return false;
+  return true; // Fail-closed on unrecognized IP format
 }
 
 function normalizeDomain(input) {
@@ -737,6 +817,7 @@ function evaluateZtdsConformance(findings, domain, requestedProfile = null, dete
           regulatoryFocus: INDUSTRY_PROFILES[k].regulatoryFocus,
           statute: INDUSTRY_PROFILES[k].statute,
           dpaStatus: INDUSTRY_PROFILES[k].dpaStatus,
+          cisoCitation: INDUSTRY_PROFILES[k].cisoCitation,
           targetEntities: INDUSTRY_PROFILES[k].targetEntities,
           sdkProfiles: INDUSTRY_PROFILES[k].sdkProfiles
         };

@@ -38,6 +38,8 @@ function makeImageObject(ogUrl, ogAlt) {
   };
 }
 
+const { buildCitationBarHtml, buildPromptForPage } = require('./sync-citation-bar.js');
+
 const { PAGES, HUB } = require('./data/framework-pages.js');
 
 const shell = fs.readFileSync(path.join(ROOT, 'compliance/index.html'), 'utf8');
@@ -407,6 +409,8 @@ for (const pg of PAGES) {
     caption: `Architectural control diagram: ${pg.headline}. Enforces Invariants 1–4 in volatile client RAM with 0.00 B raw PII network egress.`
   });
 
+  const canonicalUrl = `https://ztds.ai/frameworks/${pg.slug}/`;
+  const citationBar = buildCitationBarHtml(pg.title.replace(/\s*\|\s*ZTDS\.ai.*$/i, ''), canonicalUrl, buildPromptForPage(`frameworks/${pg.slug}/index.html`, canonicalUrl, pg.crumb));
   const body =
     hero({
       crumbs: [
@@ -424,7 +428,9 @@ for (const pg of PAGES) {
     section('limits', 'What This Control Does Not Cover', UL(pg.limits), false) +
     faqSection(pg.faq, true) +
     related(relatedLinks, false) +
-    '  </main>\n\n  ' +
+    '  </main>\n\n' +
+    citationBar +
+    '\n\n  ' +
     footer;
 
   const html =
@@ -478,6 +484,7 @@ for (const pg of PAGES) {
     alt: 'ZTDS Regulatory & Security Framework Control Mappings Overview — OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, and Post-Quantum HNDL',
     caption: `Unified control mapping across ${PAGES.length} security, privacy, tokenization, and compliance frameworks governed by ZTDS RFC v1.0 Invariants 1–4.`
   });
+  const hubCitationBar = buildCitationBarHtml(HUB.title.replace(/\s*\|\s*ZTDS\.ai.*$/i, ''), url, buildPromptForPage('frameworks/index.html', url, 'ZTDS Regulatory & Security Framework Mappings'));
   const body =
     hero({
       crumbs: [
@@ -492,7 +499,9 @@ for (const pg of PAGES) {
     section('method', 'Mapping Method', HUB.method.map((x) => (Array.isArray(x) ? UL(x) : P(x))).join('\n        ') + '\n        ' + SCOPE_NOTICE + '\n        ' + hubFigHtml, false) +
     faqSection(HUB.faq, true) +
     related(HUB.related, false) +
-    '  </main>\n\n  ' +
+    '  </main>\n\n' +
+    hubCitationBar +
+    '\n\n  ' +
     footer;
   const html =
     headBlock({ url, title: HUB.title, desc: HUB.desc, keywords: HUB.keywords, jsonLd, ogUrl: HUB_OG, ogAlt: HUB_OG_ALT }) +

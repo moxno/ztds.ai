@@ -140,7 +140,8 @@ function syncRegistry(options = { checkOnly: false }) {
     } else {
       const verification = verifyCertificate(entity.certificate.token);
       const authStr = (verification && verification.payload && verification.payload.authority) || '';
-      if (!verification.valid || /BrandMeWeb/i.test(authStr)) {
+      const certBadgeUrl = (verification && verification.payload && verification.payload.badge_url) || '';
+      if (!verification.valid || /BrandMeWeb/i.test(authStr) || (entity.badge_url && certBadgeUrl !== entity.badge_url)) {
         needsCert = true;
       }
     }
@@ -161,6 +162,9 @@ function syncRegistry(options = { checkOnly: false }) {
       const minted = mintCertificate({
         applicant: 'ZTDS AI Consortium',
         product: entity.name,
+        slug: entity.slug || entity.id,
+        badgeUrl: entity.badge_url,
+        registryUrl: `https://ztds.ai/registry/#${entity.id}`,
         category: entity.category,
         repository: entity.url,
         auditHash: hash,
@@ -239,6 +243,9 @@ function syncRegistry(options = { checkOnly: false }) {
         const minted = mintCertificate({
           applicant: comp.name,
           product: comp.name,
+          slug: comp.slug || comp.id,
+          badgeUrl: comp.badge_url || `https://ztds.ai/badge/${comp.slug || comp.id}.svg`,
+          registryUrl: `https://ztds.ai/companies/${comp.slug || comp.id}/`,
           category: comp.industry,
           repository: comp.url,
           auditHash: hash,

@@ -82,8 +82,10 @@
         const parts = queryDomain.split('.')[0];
         if (parts) inputCompanyName.value = parts.charAt(0).toUpperCase() + parts.slice(1);
       }
-      if (queryProfile && INDUSTRY_MAP[queryProfile]) {
-        selectIndustry.value = queryProfile;
+      const PROFILE_ALIASES = { fintech: 'finance', healthcare: 'medical', health: 'medical' };
+      const normalizedProfile = queryProfile ? (PROFILE_ALIASES[queryProfile.toLowerCase()] || queryProfile.toLowerCase()) : '';
+      if (normalizedProfile && INDUSTRY_MAP[normalizedProfile]) {
+        selectIndustry.value = normalizedProfile;
       }
       if (querySavings && inputNotes) {
         inputNotes.value = `Identified Risk Mitigation from ROI Calculator: ${querySavings}`;
