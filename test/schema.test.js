@@ -318,6 +318,20 @@ console.log('--> Test 7: Schema.org Strict Type Guard, Article AI Discoverabilit
         if (types.includes('TechArticle') || types.includes('ScholarlyArticle')) {
           assert(types.includes('Article'), `TechArticle/ScholarlyArticle in ${rel} must include "Article" in @type array for AI Discoverability`);
         }
+        const checkNestedOffers = (obj) => {
+          if (!obj || typeof obj !== 'object') return;
+          if (Array.isArray(obj)) {
+            obj.forEach(checkNestedOffers);
+            return;
+          }
+          const subTypes = Array.isArray(obj['@type']) ? obj['@type'] : [obj['@type']];
+          assert(
+            !(subTypes.includes('Offer') && obj.priceCurrency && obj.price === undefined),
+            `Priceless Offer with priceCurrency in ${rel} triggers Google Rich Results validation error (use Service.hasOfferCatalog without priceCurrency)`
+          );
+          Object.values(obj).forEach(checkNestedOffers);
+        };
+        checkNestedOffers(node);
       }
     }
   }

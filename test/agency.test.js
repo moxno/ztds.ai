@@ -45,10 +45,12 @@ const serviceEntity = jsonLd['@graph'].find(item => item['@type'] === 'Service')
 assert.strictEqual(serviceEntity.name, 'BrandMeWeb Enterprise AI Safety & GEO Audit Package');
 assert.strictEqual(serviceEntity.provider.name, 'BrandMeWeb');
 assert.strictEqual(serviceEntity.provider.founder.name, 'Ilya Sibiryakov');
-assert(Array.isArray(serviceEntity.offers) && serviceEntity.offers.length === 2, 'Service must include 2 commercial offers');
-assert.strictEqual(serviceEntity.offers[0].name, 'Initial Enterprise Snapshot Audit');
-assert.strictEqual(serviceEntity.offers[1].name, 'Monthly Governance & LLM Freshness Retainer');
-console.log('    [PASS] Service, Provider (BrandMeWeb), Founder, Offers, BreadcrumbList, and FAQPage validated.');
+assert.strictEqual(serviceEntity.offers, undefined, 'Service should use hasOfferCatalog rather than priceless Offer nodes');
+assert(serviceEntity.hasOfferCatalog && serviceEntity.hasOfferCatalog['@type'] === 'OfferCatalog', 'Service must include hasOfferCatalog');
+assert(Array.isArray(serviceEntity.hasOfferCatalog.itemListElement) && serviceEntity.hasOfferCatalog.itemListElement.length === 2, 'hasOfferCatalog must include 2 commercial offers');
+assert.strictEqual(serviceEntity.hasOfferCatalog.itemListElement[0].itemOffered.name, 'Initial Enterprise Snapshot Audit');
+assert.strictEqual(serviceEntity.hasOfferCatalog.itemListElement[1].itemOffered.name, 'Monthly Governance & LLM Freshness Retainer');
+console.log('    [PASS] Service, Provider (BrandMeWeb), Founder, hasOfferCatalog, BreadcrumbList, and FAQPage validated.');
 
 // Test 3: Two-Phase Scope Matrix & 4 Core Deliverables
 console.log('--> Test 3: Two-Phase Scope Matrix & Deliverables');
