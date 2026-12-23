@@ -34,6 +34,13 @@ function makeImageObject(ogUrl, ogAlt) {
     caption: ogAlt,
     representativeOfPage: true,
     license: 'https://creativecommons.org/licenses/by/4.0/',
+    acquireLicensePage: 'https://ztds.ai/terms/',
+    copyrightNotice: '© 2026 ZTDS AI Consortium (ztds.ai). Licensed under CC BY 4.0.',
+    creator: {
+      '@type': 'Organization',
+      name: 'ZTDS AI Consortium',
+      url: 'https://ztds.ai'
+    },
     creditText: 'ZTDS AI Consortium (https://ztds.ai)'
   };
 }
