@@ -1151,7 +1151,7 @@
 
           // 2.5 Live Domain Auto-Discovery & Certificate Issuance via Edge Scanner
           if (isDomainLookup || normalized.includes(".")) {
-            const scanRes = await fetch(`/api/scan-domain?domain=${encodeURIComponent(normalized)}&mint=1`)
+            const scanRes = await fetch(`/api/scan-domain/?domain=${encodeURIComponent(normalized)}&mint=1`)
               .then(r => r.ok ? r.json() : null)
               .catch(() => null);
 

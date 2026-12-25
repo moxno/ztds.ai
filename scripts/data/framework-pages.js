@@ -288,7 +288,7 @@ zeroize(session_id)`,
   },
   {
     slug: 'mcp-stdio-pii-sanitization',
-    dateModified: '2026-12-20T00:00:00Z',
+    dateModified: '2026-12-25T00:00:00Z',
     crumb: 'MCP stdio PII Sanitization',
     tag: 'Model Context Protocol',
     blurb: 'Describes a local gateway that sanitizes JSON-RPC traffic over the MCP stdio transport.',
@@ -302,7 +302,8 @@ zeroize(session_id)`,
     summary: [
       'With stdio, the MCP client starts the server as a child process and writes JSON-RPC messages to its stdin while reading responses from its stdout. The server may write logs to stderr. Nothing other than valid MCP messages may be written to stdin or stdout.',
       'A ZTDS gateway wraps that boundary. Tool results that flow back toward the model are tokenized before the client forwards them, and tool arguments that come back from the model are restored locally. The model sees surrogates; the local tools operate on real values.',
-      'Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code <= 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.'
+      'Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code <= 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.',
+      'This pattern aligns with the vendor-neutral <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html#13-data-minimization-host-boundary-tokenization" class="text-emerald-700 font-semibold underline underline-offset-2" rel="noopener noreferrer">OWASP MCP Security Cheat Sheet (Section 13: Data Minimization &amp; Host-Boundary Tokenization)</a>, which recommends session-scoped host-side surrogates following NIST SP 800-188 and explicit per-tool, argument, and destination authorization before detokenizing downstream <code>tools/call</code> requests.'
     ],
     mapTitle: 'MCP Server Security & stdio PII Control Map',
     mapHeaders: ['Flow', 'Content', 'Gateway action'],

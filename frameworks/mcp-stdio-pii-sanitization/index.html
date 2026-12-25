@@ -110,7 +110,7 @@
             "url": "https://ztds.ai"
           }
         },
-        "dateModified": "2026-12-20T00:00:00Z"
+        "dateModified": "2026-12-25T00:00:00Z"
       },
       {
         "@type": [
@@ -122,7 +122,7 @@
         "description": "How to secure an MCP server on stdio: wrap JSON-RPC tool calls with an in-RAM PII sanitization gateway so prompts and tool results never leak cleartext.",
         "url": "https://ztds.ai/frameworks/mcp-stdio-pii-sanitization/",
         "datePublished": "2026-11-03T00:00:00Z",
-        "dateModified": "2026-12-20T00:00:00Z",
+        "dateModified": "2026-12-25T00:00:00Z",
         "inLanguage": "en-US",
         "proficiencyLevel": "Expert",
         "author": {
@@ -234,7 +234,7 @@
             "url": "https://ztds.ai"
           }
         },
-        "dateModified": "2026-12-20T00:00:00Z",
+        "dateModified": "2026-12-25T00:00:00Z",
         "publisher": {
           "@id": "https://ztds.ai/#organization"
         }
@@ -368,6 +368,7 @@
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">With stdio, the MCP client starts the server as a child process and writes JSON-RPC messages to its stdin while reading responses from its stdout. The server may write logs to stderr. Nothing other than valid MCP messages may be written to stdin or stdout.</p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">A ZTDS gateway wraps that boundary. Tool results that flow back toward the model are tokenized before the client forwards them, and tool arguments that come back from the model are restored locally. The model sees surrogates; the local tools operate on real values.</p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code <= 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.</p>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">This pattern aligns with the vendor-neutral <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html#13-data-minimization-host-boundary-tokenization" class="text-emerald-700 font-semibold underline underline-offset-2" rel="noopener noreferrer">OWASP MCP Security Cheat Sheet (Section 13: Data Minimization &amp; Host-Boundary Tokenization)</a>, which recommends session-scoped host-side surrogates following NIST SP 800-188 and explicit per-tool, argument, and destination authorization before detokenizing downstream <code>tools/call</code> requests.</p>
         <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 leading-relaxed">
           <strong>Scope notice.</strong> This page maps a technical control to a published framework as a Statutory Risk Minimization and Defense-in-Depth measure. It is not legal advice, not a certification by the framework owner, and not a statement that any regulation is fully satisfied. Consult qualified counsel for jurisdiction-specific determinations.
         </div>
