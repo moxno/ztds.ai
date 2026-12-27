@@ -60,6 +60,7 @@ const mirrorPairs = [
   ['docs/legal/order-form/index.html', 'public/docs/legal/order-form/index.html'],
   ['docs/legal/order-form/index.html', 'public/docs/legal/order-form.html'],
   ['docs/enterprise/ZTDS_Enterprise_Security_Pack.zip', 'public/docs/ZTDS_Enterprise_Security_Pack.zip'],
+  ['docs/security/ZTDS_Independent_Security_Audit_Report.md', 'public/docs/security/ZTDS_Independent_Security_Audit_Report.md'],
   ['schemas/network-attestation/v1.json', 'public/schemas/network-attestation/v1.json']
 ];
 

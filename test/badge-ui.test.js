@@ -157,6 +157,26 @@ const dpaLightRes = testBadgeRequest({ slug: 'privacyscrubber-web', tier: 'dpa',
 assert.strictEqual(dpaLightRes.status, 200);
 assert(dpaLightRes.output.includes('NO SUBPROCESSOR'), 'Must display NO SUBPROCESSOR');
 assert(dpaLightRes.output.includes('fill="#047857"'), 'DPA light theme must have emerald text');
+assert.strictEqual(dpaLightRes.headers['Content-Type'], 'image/svg+xml; charset=utf-8', 'Badge Content-Type must specify utf-8 charset');
+
+// 7d-bis: HTTP method validation (OPTIONS -> 204, POST -> 405)
+{
+  let optStatus = 0;
+  let optEnded = false;
+  badgeApi({ method: 'OPTIONS', query: {} }, {
+    setHeader: () => {},
+    status: (s) => { optStatus = s; return { end: () => { optEnded = true; }, send: () => {}, json: () => {} }; }
+  });
+  assert.strictEqual(optStatus, 204, 'OPTIONS preflight must return 204');
+  assert.strictEqual(optEnded, true, 'OPTIONS preflight must end response');
+
+  let postStatus = 0;
+  badgeApi({ method: 'POST', query: {} }, {
+    setHeader: () => {},
+    status: (s) => { postStatus = s; return { json: () => {}, send: () => {}, end: () => {} }; }
+  });
+  assert.strictEqual(postStatus, 405, 'POST to badge endpoint must return 405');
+}
 
 // 7e: Custom Label & SVG XSS Sanitization
 const customRes = testBadgeRequest({ slug: 'my-app', label: 'WASM-ONLY' });

@@ -1,7 +1,7 @@
 # ZTDS.ai — Consortium White-Box Security & Conformance Assessment Report
 ## First-Party Reference Implementation Verification: Invariant Conformance & Threat Simulation
 
-**Target System:** ZTDS Reference Architecture & `@privacyscrubber/sdk` Engine (v1.0.0)  
+**Target System:** ZTDS Reference Architecture (RFC v1.0 baseline, v1.0.0–v1.2.2) & `@privacyscrubber/sdk` Engine  
 **Assessment Authority:** ZTDS AI Consortium & Standards Authority (First-Party Engineering Review)  
 **Lead Architect:** Ilya Sibiryakov (ORCID: [0009-0002-0642-5985](https://orcid.org/0009-0002-0642-5985))  
 **Document ID:** ZTDS-AUDIT-2026-REP-001  

@@ -28,6 +28,18 @@ const RESERVED_STATUS_LABELS = new Set([
 ]);
 
 module.exports = (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+
+  const method = String((req && req.method) || 'GET').toUpperCase();
+  if (method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD, OPTIONS');
+    return res.status(405).json({ error: 'Method Not Allowed', allowed: ['GET', 'HEAD', 'OPTIONS'] });
+  }
+
   const queryDesc = Object.getOwnPropertyDescriptor(req, 'query');
   const plainQuery = (queryDesc && 'value' in queryDesc && queryDesc.value) ? queryDesc.value : {};
   const parsedUrl = new URL(req.url || '/', 'https://ztds.ai');
@@ -63,7 +75,7 @@ module.exports = (req, res) => {
     const sealPath = path.join(__dirname, `../public/badge/${slug}.svg`);
     if (fs.existsSync(sealPath)) {
       const sealSvg = fs.readFileSync(sealPath, 'utf8');
-      res.setHeader('Content-Type', 'image/svg+xml');
+      res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
       return res.status(200).send(sealSvg);
@@ -182,7 +194,7 @@ module.exports = (req, res) => {
 
   const svg = generateSvgBadge(labelRight, colorRight, textColorRight, { isLight });
 
-  res.setHeader('Content-Type', 'image/svg+xml');
+  res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
   return res.status(200).send(svg);

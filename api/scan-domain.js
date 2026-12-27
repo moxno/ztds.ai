@@ -1099,7 +1099,7 @@ module.exports = async (req, res) => {
       status: 'partial_inspection',
       domain: normalized.hostname,
       scanDurationMs: durationMs,
-      warning: `Live socket connection incomplete (${err.message}). Defaulting to standard perimeter heuristics.`,
+      warning: 'Live socket connection incomplete (target unreachable or timed out). Defaulting to standard perimeter heuristics.',
       telemetry: {
         rawWanEgress: '0.00 Bytes',
         executionPerimeter: 'Volatile Edge Memory (Zero Persistence)',

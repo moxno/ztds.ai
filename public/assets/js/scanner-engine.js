@@ -91,23 +91,31 @@
      * Generates framework code snippet based on active profile and target domain.
      */
     generateFrameworkSnippet(framework, domain, profileInfo, profileKey = 'general') {
-      const profName = profileInfo?.name || 'General Enterprise';
-      const statute = profileInfo?.statute || 'GDPR Art. 28 & Art. 32 Technical Safe Harbor';
-      const targetEntities = profileInfo?.targetEntities || ['Email', 'Phone', 'IP Address'];
-      const profArrayLiteral = (profileInfo?.sdkProfiles || [profileKey]).map(p => `'${p}'`).join(', ');
+      const safeDomain = String(domain || 'example.com').replace(/[\r\n]/g, '').replace(/[^a-zA-Z0-9.-]/g, '').slice(0, 253) || 'example.com';
+      const profName = String(profileInfo?.name || 'General Enterprise').replace(/[\r\n]+/g, ' ').trim();
+      const statute = String(profileInfo?.statute || 'GDPR Art. 28 & Art. 32 Technical Safe Harbor').replace(/[\r\n]+/g, ' ').trim();
+      const rawEntity = profileInfo?.targetEntities?.[0] || 'PII';
+      const primaryEntity = String(rawEntity).replace(/[\r\n]+/g, ' ').trim() || 'PII';
+      const rawProfiles = Array.isArray(profileInfo?.sdkProfiles) && profileInfo.sdkProfiles.length > 0
+        ? profileInfo.sdkProfiles
+        : [profileKey];
+      const cleanProfiles = rawProfiles
+        .map(p => String(p).replace(/[^a-zA-Z0-9_-]/g, ''))
+        .filter(Boolean);
+      const profArrayLiteral = (cleanProfiles.length > 0 ? cleanProfiles : ['universal']).map(p => `'${p}'`).join(', ');
 
       switch (framework) {
         case 'nextjs':
-          return `// middleware.ts — ZTDS Zero-Trust Enclave for ${domain}\n// Profile: ${profName} (${statute})\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk';\n\nconst ztds = new PrivacyScrubberEngine({\n  profiles: [${profArrayLiteral}],\n  licenseKey: process.env.PRIVACYSCRUBBER_KEY\n});\n\nexport async function middleware(req: NextRequest) {\n  if (req.nextUrl.pathname.startsWith('/api/chat') && req.method === 'POST') {\n    const rawBody = await req.json();\n    const { scrubbedText: safePrompt } = ztds.sanitize(rawBody.prompt);\n    return NextResponse.next({\n      request: new Request(req.url, { method: req.method, headers: req.headers, body: JSON.stringify({ ...rawBody, prompt: safePrompt }) })\n    });\n  }\n}`;
+          return `// middleware.ts — ZTDS Zero-Trust Enclave for ${safeDomain}\n// Profile: ${profName} (${statute})\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk';\n\nconst ztds = new PrivacyScrubberEngine({\n  profiles: [${profArrayLiteral}],\n  licenseKey: process.env.PRIVACYSCRUBBER_KEY\n});\n\nexport async function middleware(req: NextRequest) {\n  if (req.nextUrl.pathname.startsWith('/api/chat') && req.method === 'POST') {\n    const rawBody = await req.json();\n    const { scrubbedText: safePrompt } = ztds.sanitize(rawBody.prompt);\n    return NextResponse.next({\n      request: new Request(req.url, { method: req.method, headers: req.headers, body: JSON.stringify({ ...rawBody, prompt: safePrompt }) })\n    });\n  }\n}`;
         case 'cloudflare':
-          return `// worker.js — Cloudflare Zero-Trust Reverse Proxy for ${domain}\n// Profile: ${profName} (${statute})\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk';\n\nexport default {\n  async fetch(request, env) {\n    const ztds = new PrivacyScrubberEngine({ profiles: [${profArrayLiteral}], licenseKey: env.PRIVACYSCRUBBER_KEY });\n    // In-RAM de-identification of ${targetEntities[0] || 'PII'}\n    return fetch(request);\n  }\n};`;
+          return `// worker.js — Cloudflare Zero-Trust Reverse Proxy for ${safeDomain}\n// Profile: ${profName} (${statute})\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk';\n\nexport default {\n  async fetch(request, env) {\n    const ztds = new PrivacyScrubberEngine({ profiles: [${profArrayLiteral}], licenseKey: env.PRIVACYSCRUBBER_KEY });\n    // In-RAM de-identification of ${primaryEntity}\n    return fetch(request);\n  }\n};`;
         case 'python':
-          return `# main.py — FastAPI In-Memory Zero-Trust Enclave for ${domain}\n# Profile: ${profName} (${statute})\nfrom fastapi import FastAPI\nfrom ztds import NativeZtdsEngine\n\nztds = NativeZtdsEngine(profiles=[${profArrayLiteral}])\n\n@app.post("/api/ai")\nasync def secure_chat(req: ChatRequest):\n    safe, token_map = ztds.sanitize(req.prompt)\n    return {"reply": ztds.restore(await call_llm(safe), token_map)}`;
+          return `# main.py — FastAPI In-Memory Zero-Trust Enclave for ${safeDomain}\n# Profile: ${profName} (${statute})\nfrom fastapi import FastAPI\nfrom ztds import NativeZtdsEngine\n\nztds = NativeZtdsEngine(profiles=[${profArrayLiteral}])\n\n@app.post("/api/ai")\nasync def secure_chat(req: ChatRequest):\n    safe, token_map = ztds.sanitize(req.prompt)\n    return {"reply": ztds.restore(await call_llm(safe), token_map)}`;
         case 'wordpress':
-          return `# Official WordPress.org Plugin: privacyscrubber-ztds-guard\n# Target Domain: ${domain} | Sector: ${profName} (${statute})\n# Directory: https://wordpress.org/plugins/privacyscrubber-ztds-guard/\n\nwp plugin install privacyscrubber-ztds-guard --activate\n# Masks ${targetEntities[0] || 'PII'} in visitor browser RAM (<0.40 ms) before form POST; Zero-PII MySQL + #ztds_seal staff delivery.`;
+          return `# Official WordPress.org Plugin: privacyscrubber-ztds-guard\n# Target Domain: ${safeDomain} | Sector: ${profName} (${statute})\n# Directory: https://wordpress.org/plugins/privacyscrubber-ztds-guard/\n\nwp plugin install privacyscrubber-ztds-guard --activate\n# Masks ${primaryEntity} in visitor browser RAM (<0.40 ms) before form POST; Zero-PII MySQL + #ztds_seal staff delivery.`;
         case 'client':
         default:
-          return `// enclave.ts — Bundled Client-RAM Enclave for ${domain} (${profName})\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk/browser';\n\nconst ztds = new PrivacyScrubberEngine({ profiles: [${profArrayLiteral}] });\n// In-RAM local sanitization of ${targetEntities[0] || 'PII'}`;
+          return `// enclave.ts — Bundled Client-RAM Enclave for ${safeDomain} (${profName})\nimport { PrivacyScrubberEngine } from '@privacyscrubber/sdk/browser';\n\nconst ztds = new PrivacyScrubberEngine({ profiles: [${profArrayLiteral}] });\n// In-RAM local sanitization of ${primaryEntity}`;
       }
     },
 

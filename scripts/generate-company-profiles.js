@@ -178,7 +178,7 @@ function generateProfileHtml(company) {
           "@type": "WebSite",
           "@id": "https://ztds.ai/#website",
           "name": "ZTDS.ai",
-          "url": "https://ztds.ai"
+          "url": "https://ztds.ai/"
         },
         "breadcrumb": {
           "@id": "https://ztds.ai/companies/${slug}/#breadcrumb"
