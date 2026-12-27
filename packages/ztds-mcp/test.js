@@ -344,7 +344,89 @@ async function runTests() {
   assert(auditRes.result.structuredContent && auditRes.result.structuredContent.totalEntitiesFound === 2);
   console.log('    [PASS] All 5 tools define annotations, outputSchema, and structuredContent.');
 
-  console.log('\n[SUMMARY] ALL 20 ZTDS MCP SERVER TESTS PASSED (100% CONFORMANCE).\n');
+  // 21. Multi-turn literal token collision & double-sanitize idempotency (P0-4)
+  console.log('--> Test 21: Multi-turn literal surrogate-token collision & idempotency');
+  resetSessionStore('sess-mt-a');
+  sanitizeText('alice@example.com', 'sess-mt-a');
+  const mtTextA = 'Literal [EMAIL_TOKEN_1] and real alice@example.com';
+  const mtResA = sanitizeText(mtTextA, 'sess-mt-a');
+  assert.strictEqual(restoreText(mtResA.sanitizedText, 'sess-mt-a').restoredText, mtTextA);
+
+  resetSessionStore('sess-mt-b');
+  sanitizeText('bob@example.com', 'sess-mt-b');
+  const mtTextB = 'Doc mentions [EMAIL_TOKEN_1] and alice@example.com';
+  const mtResB = sanitizeText(mtTextB, 'sess-mt-b');
+  assert.strictEqual(restoreText(mtResB.sanitizedText, 'sess-mt-b').restoredText, mtTextB);
+  assert.strictEqual(sanitizeText(mtResB.sanitizedText, 'sess-mt-b').sanitizedText, mtResB.sanitizedText);
+  resetSessionStore('sess-mt-a');
+  resetSessionStore('sess-mt-b');
+  console.log('    [PASS] Multi-turn literal token collisions escaped & idempotency preserved.');
+
+  // 22. Linear-time pathological input check (P0-2)
+  console.log('--> Test 22: Linear-time pathological input check (<50ms)');
+  for (const payload of [
+    'a.'.repeat(10000) + '@',
+    '1-'.repeat(10000) + '@',
+    '1.'.repeat(6000)
+  ]) {
+    const t0 = Date.now();
+    sanitizeText(payload, 'sess-perf');
+    const elapsed = Date.now() - t0;
+    assert(elapsed < 50, `Pathological input exceeded 50ms budget: ${elapsed}ms`);
+  }
+  resetSessionStore('sess-perf');
+  console.log('    [PASS] All pathological inputs finished under 50ms.');
+
+  // 23. Cross-line non-bleeding, IBAN country validation & extended secrets (P1-2 / P1-5)
+  console.log('--> Test 23: Cross-line non-bleeding, IBAN validation & AWS/DB URI secrets');
+  const multilineSafe = '4111\n1111\n1111\n1111 | 555\n123\n4567 | REF: AB123456789012345';
+  const mlRes = sanitizeText(multilineSafe, 'sess-ml');
+  assert.strictEqual(mlRes.sanitizedText, multilineSafe, 'Cross-line digits & fake IBAN must not be masked');
+  const extAws = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
+  const extDb = ['postgres', '://user:pass@10.0.0.1:5432/db'].join('');
+  const extRes = sanitizeText(`${extAws} ${extDb}`, 'sess-ext');
+  assert(!extRes.sanitizedText.includes(extAws), 'AWS key must be masked');
+  assert(!extRes.sanitizedText.includes('pass'), 'DB URI password must be masked');
+  assert.strictEqual(restoreText(extRes.sanitizedText, 'sess-ext').restoredText, `${extAws} ${extDb}`);
+  resetSessionStore('sess-ml');
+  resetSessionStore('sess-ext');
+  console.log('    [PASS] Cross-line non-bleeding and extended secret detection verified.');
+
+  // 24. Zero-width shadow scanning round-trip (P1-4)
+  console.log('--> Test 24: Zero-width shadow scanning round-trip');
+  const zwInput = 'ali\u200Bce@example.com and 10.\u200B0.0.1';
+  const zwRes = sanitizeText(zwInput, 'sess-zw');
+  assert(!zwRes.sanitizedText.includes('example.com'), 'Zero-width email must be masked');
+  assert(!zwRes.sanitizedText.includes('10.'), 'Zero-width IP must be masked');
+  assert.strictEqual(restoreText(zwRes.sanitizedText, 'sess-zw').restoredText, zwInput);
+  resetSessionStore('sess-zw');
+  console.log('    [PASS] Zero-width evasion masked and restored verbatim.');
+
+  // 25. Fail-closed MAX_TOKENS_PER_SESSION enforcement (P1-3)
+  console.log('--> Test 25: Fail-closed MAX_TOKENS_PER_SESSION enforcement');
+  const bulkEmails = Array.from({ length: 5002 }, (_, i) => `u${i}@example.com`).join(' ');
+  let capThrew = false;
+  try {
+    sanitizeText(bulkEmails, 'sess-cap');
+  } catch (err) {
+    capThrew = err.message.includes('capacity');
+  }
+  assert.strictEqual(capThrew, true, 'Exceeding MAX_TOKENS_PER_SESSION must fail closed instead of leaking cleartext');
+  resetSessionStore('sess-cap');
+  console.log('    [PASS] MAX_TOKENS_PER_SESSION fails closed with explicit error.');
+
+  // 26. handleMessage returns JSON-RPC -32602 on oversized payload instead of throwing (P1-3)
+  console.log('--> Test 26: handleMessage error boundary for oversized payload');
+  const oversizedRpc = await handleMessage({
+    jsonrpc: '2.0',
+    id: 99,
+    method: 'tools/call',
+    params: { name: 'ztds_sanitize', arguments: { text: 'x'.repeat(500001), sessionId: 'sess-rpc-ovf' } }
+  });
+  assert(oversizedRpc.error && oversizedRpc.error.code === -32602, 'Oversized payload must return JSON-RPC -32602');
+  console.log('    [PASS] handleMessage returns clean JSON-RPC error on oversized input.');
+
+  console.log('\n[SUMMARY] ALL 26 ZTDS MCP SERVER TESTS PASSED (100% CONFORMANCE).\n');
 }
 
 runTests().catch((err) => {

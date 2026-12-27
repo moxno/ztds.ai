@@ -295,7 +295,7 @@ function mintToken({
   const now = new Date();
   const expiresDate = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
   const tierPrefix = String(effectiveTier || '').includes('eval') ? 'EVAL' : (effectiveTier === 'teams' ? 'TEAMS' : 'DEV');
-  const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+  const randomSuffix = crypto.randomBytes(4).toString('hex').toUpperCase();
   const licenseId = `ZTDS-2026-${tierPrefix}-${randomSuffix}`;
 
   // Configure profile authorization (eval scope is restricted to universal baseline)
@@ -480,10 +480,17 @@ module.exports = async (req, res) => {
   const email = (typeof body.email === 'string' ? body.email : '').trim().toLowerCase();
   const requestedProfile = (typeof body.profile === 'string' ? body.profile : 'universal').toLowerCase().trim();
 
-  if (!customerName || customerName.length < 2) {
+  if (!customerName || customerName.length < 2 || customerName.length > 120) {
     return res.status(400).json({
       error: 'Invalid customer name',
-      details: 'Please provide a valid company or developer name (minimum 2 characters).'
+      details: 'Please provide a valid company or developer name (2 to 120 characters).'
+    });
+  }
+
+  if (requestedProfile.length > 48 || !/^[a-z0-9_-]{1,48}$/.test(requestedProfile)) {
+    return res.status(400).json({
+      error: 'Invalid profile parameter',
+      details: 'Profile identifier must be 1 to 48 lowercase alphanumeric, underscore, or hyphen characters.'
     });
   }
 
@@ -500,12 +507,35 @@ module.exports = async (req, res) => {
   const authHeader = (req.headers && req.headers.authorization) || '';
   const isAuthorizedAdmin = Boolean(adminSecret && timingSafeCompare(authHeader, `Bearer ${adminSecret}`));
 
+  let issuedDays = 14;
+  let issuedNodes = 2;
+  if (isAuthorizedAdmin) {
+    if (body.days !== undefined) {
+      const parsedDays = Number(body.days);
+      if (!Number.isFinite(parsedDays) || !Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 365) {
+        return res.status(400).json({
+          error: 'Invalid days parameter',
+          details: 'days must be an integer between 1 and 365.'
+        });
+      }
+      issuedDays = parsedDays;
+    }
+    if (body.nodes !== undefined) {
+      const parsedNodes = Number(body.nodes);
+      if (!Number.isFinite(parsedNodes) || !Number.isInteger(parsedNodes) || parsedNodes < 1 || parsedNodes > 50) {
+        return res.status(400).json({
+          error: 'Invalid nodes parameter',
+          details: 'nodes must be an integer between 1 and 50.'
+        });
+      }
+      issuedNodes = parsedNodes;
+    }
+  }
+
   try {
     // Public self-serve HTTP endpoint is hard-locked to 14-day Universal PII evaluation scope
     const issuedTier = isAuthorizedAdmin ? (body.tier || 'developer_eval') : 'developer_eval';
     const issuedProfile = isAuthorizedAdmin ? requestedProfile : 'universal';
-    const issuedDays = isAuthorizedAdmin ? Math.min(365, Math.max(1, parseInt(body.days || 14, 10))) : 14;
-    const issuedNodes = isAuthorizedAdmin ? Math.min(50, Math.max(1, parseInt(body.nodes || 2, 10))) : 2;
     const issuedGrace = isAuthorizedAdmin ? 30 : 0;
 
     const result = mintToken({

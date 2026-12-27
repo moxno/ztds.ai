@@ -347,7 +347,53 @@ async function runTests() {
   }
   assert.strictEqual(prodNoResendRes.statusCode, 503, "Production mint without RESEND_API_KEY must fail closed with HTTP 503");
   assert.strictEqual(prodNoResendRes.data.token, undefined, "Production 503 response must never include a raw signed token");
-  console.log("  PASS: Public HTTP mint escalation guard, production fail-closed 503, and valid Docker snippet verified.");
+
+  // 7e. Upper bounds on customerName/requestedProfile & strict admin days validation
+  const oversizedNameRes = await callHttp({
+    customerName: "A".repeat(121),
+    email: "security@acmecorp.io",
+    profile: "universal"
+  });
+  assert.strictEqual(oversizedNameRes.statusCode, 400, "Oversized customerName (>120 chars) must return 400");
+
+  const oversizedProfileRes = await callHttp({
+    customerName: "Acme Corp",
+    email: "security@acmecorp.io",
+    profile: "custom-" + "x".repeat(50)
+  });
+  assert.strictEqual(oversizedProfileRes.statusCode, 400, "Oversized profile must return 400");
+
+  const badCharProfileRes = await callHttp({
+    customerName: "Acme Corp",
+    email: "security@acmecorp.io",
+    profile: "universal;rm"
+  });
+  assert.strictEqual(badCharProfileRes.statusCode, 400, "Invalid characters in profile must return 400");
+
+  const savedAdminSecret = process.env.ZTDS_ADMIN_MINT_SECRET;
+  const ephemeralAdminToken = require("crypto").randomBytes(16).toString("hex");
+  process.env.ZTDS_ADMIN_MINT_SECRET = ephemeralAdminToken;
+  const badDaysRes = await new Promise((resolve) => {
+    const res = {
+      statusCode: 200,
+      headers: {},
+      setHeader(k, v) { this.headers[k] = v; },
+      status(c) { this.statusCode = c; return this; },
+      json(d) { resolve({ statusCode: this.statusCode, data: d }); return this; },
+      end() { resolve({ statusCode: this.statusCode, data: null }); return this; }
+    };
+    mintHandler({
+      method: "POST",
+      headers: { authorization: `Bearer ${ephemeralAdminToken}` },
+      socket: { remoteAddress: "test-runner" },
+      body: { customerName: "Acme Admin", email: "admin@acmecorp.io", profile: "universal", days: "abc" }
+    }, res);
+  });
+  if (savedAdminSecret === undefined) delete process.env.ZTDS_ADMIN_MINT_SECRET;
+  else process.env.ZTDS_ADMIN_MINT_SECRET = savedAdminSecret;
+  assert.strictEqual(badDaysRes.statusCode, 400, "Non-integer admin days must return 400 instead of 500");
+
+  console.log("  PASS: Public HTTP mint escalation guard, input bounds, admin validation, production fail-closed 503, and valid Docker snippet verified.");
 
   // ========================================================
   // Test 8: Funnel Lift, Honeypot Forms, Appendices & JS Safety

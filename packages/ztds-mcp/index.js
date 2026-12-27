@@ -20,6 +20,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
+import { fileURLToPath } from 'url';
 
 const SERVER_NAME = 'ztds-mcp';
 const SERVER_VERSION = '1.2.2';
@@ -29,18 +30,72 @@ const PROTOCOL_VERSION = '2024-11-05';
 const MAX_INPUT_LENGTH = 500000; // 500 KB per turn
 const MAX_SESSIONS = 500;        // Maximum concurrent active sessions
 const MAX_TOKENS_PER_SESSION = 5000;
+const MAX_EMITTED_HASHES = 64;
 
-// Universal PII & Secrets Regex Patterns (Free Baseline per RFC v1.0)
+const IBAN_COUNTRY_CODES = new Set([
+  'AD','AE','AL','AT','AZ','BA','BE','BG','BH','BR','BY','CH','CR','CY','CZ',
+  'DE','DK','DO','EE','EG','ES','FI','FO','FR','GB','GE','GI','GL','GR','GT',
+  'HR','HU','IE','IL','IQ','IS','IT','JO','KW','KZ','LB','LC','LI','LT','LU',
+  'LV','LY','MC','MD','ME','MK','MR','MT','MU','NL','NO','PK','PL','PS','PT',
+  'QA','RO','RS','SA','SC','SD','SE','SI','SK','SM','ST','SV','TL','TN','TR',
+  'UA','VA','VG','XK'
+]);
+
+const ZERO_WIDTH_CHARS = new Set(['\u200B', '\u200C', '\u200D', '\uFEFF', '\u2060']);
+
+// Universal PII & Secrets Patterns (Free Baseline per RFC v1.0)
 // Ordered strictly by pattern specificity to prevent false-positive masking
 const PATTERNS = {
-  API_SECRET: /\b(?:sk-(?:ant-|proj-)?[a-zA-Z0-9_-]{20,64}|ghp_[a-zA-Z0-9]{36}|AIza[0-9A-Za-z-_]{35}|eyJ[a-zA-Z0-9_-]{20,}\.[a-zA-Z0-9_-]{20,}\.[a-zA-Z0-9_-]{20,})\b/g,
-  EMAIL: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}\b/g,
-  CREDIT_CARD: /(?<!\d)(?:4\d{3}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}|5[1-5]\d{2}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}|3[47]\d{2}[-\s]?\d{6}[-\s]?\d{5}|6(?:011|5\d{2})[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4})(?!\d)/g,
-  IBAN: /\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,26}\b/g,
-  SSN: /\b\d{3}-\d{2}-\d{4}\b/g,
-  IPV4: /\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b/g,
-  PHONE: /(?<!\w)(?:\+\d{1,3}[-.\s]?)?(?:\(\d{2,4}\)[-.\s]?|\d{2,4}[-.\s])\d{2,4}[-.\s]?\d{3,4}(?: *(?:ext|x|ext\.) *\d{1,5})?(?!\w)/g
+  API_SECRET: /(?<![A-Za-z0-9_-])(?:AKIA[0-9A-Z]{16}|sk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,64}|ghp_[A-Za-z0-9]{36}|AIza[0-9A-Za-z_-]{35}|eyJ[A-Za-z0-9_-]{10,512}\.eyJ[A-Za-z0-9_-]{10,2048}\.[A-Za-z0-9_-]{10,512}|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s:@"'<>]{1,128}:[^\s:@"'<>]{1,128}@[^\s:@"'<>]{1,256})(?![A-Za-z0-9_-])/g,
+  EMAIL: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,128}@[A-Za-z0-9-]{1,128}(?:\.[A-Za-z0-9-]{1,128}){0,10}\.[A-Za-z]{2,24}(?![A-Za-z0-9.-])/g,
+  CREDIT_CARD: /(?<!\d)(?:4\d{3}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}|5[1-5]\d{2}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}|3[47]\d{2}[- ]?\d{6}[- ]?\d{5}|6(?:011|5\d{2})[- ]?\d{4}[- ]?\d{4}[- ]?\d{4})(?!\d)/g,
+  IBAN: /(?<![A-Za-z0-9])[A-Z]{2}\d{2}[A-Z0-9]{11,30}(?![A-Za-z0-9])/g,
+  SSN: /(?<![A-Za-z0-9-])(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}(?![A-Za-z0-9-])/g,
+  IPV4: /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)(?![\d.])/g,
+  PHONE: /(?<![\w+-])(?:\+\d{1,3}[-. ]?)(?:\(\d{2,4}\)[-. ]?|\d{2,4}[-. ])\d{2,4}[-. ]\d{3,4}(?: (?:ext\.?|x) ?\d{1,5})?(?![\w-])|(?<![\w+-])(?:\(\d{2,4}\)[-. ]?\d{3,4}[-. ]\d{3,4}|\d{3}[-. ]\d{3}[-. ]\d{4}|\d{3}[-. ]\d{7})(?: (?:ext\.?|x) ?\d{1,5})?(?![\w-])/g
 };
+
+function buildShadowText(text) {
+  let shadow = '';
+  const indexMap = [];
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ZERO_WIDTH_CHARS.has(ch)) continue;
+    const code = ch.charCodeAt(0);
+    if (code >= 0xFF01 && code <= 0xFF5E) {
+      shadow += String.fromCharCode(code - 0xFEE0);
+    } else {
+      shadow += ch;
+    }
+    indexMap.push(i);
+  }
+  return { shadow, indexMap };
+}
+
+function sha256Hex(str) {
+  return crypto.createHash('sha256').update(str).digest('hex');
+}
+
+function spansOverlap(aStart, aEnd, bStart, bEnd) {
+  return aStart < bEnd && bStart < aEnd;
+}
+
+function isValidPatternMatch(category, match) {
+  if (category === 'IBAN') {
+    return IBAN_COUNTRY_CODES.has(match.slice(0, 2));
+  }
+  return true;
+}
+
+function recordEmittedHash(store, text) {
+  const h = sha256Hex(text);
+  store.emittedHashes.delete(h);
+  store.emittedHashes.add(h);
+  if (store.emittedHashes.size > MAX_EMITTED_HASHES) {
+    const oldest = store.emittedHashes.values().next().value;
+    store.emittedHashes.delete(oldest);
+  }
+}
 
 // Volatile in-memory token storage (Theorem 2 Ephemeral RAM Isolation)
 // Format: sessionId -> { tokenToCleartext: Map, cleartextToToken: Map, counters: Object, lastAccessed: number }
@@ -72,6 +127,7 @@ function getSessionStore(sessionId = 'default') {
     tokenToCleartext: new Map(),
     cleartextToToken: new Map(),
     counters: {},
+    emittedHashes: new Set(),
     lastAccessed: Date.now()
   };
   sessionStores.set(sessionId, newStore);
@@ -84,12 +140,14 @@ function resetSessionStore(sessionId) {
       const store = sessionStores.get(sessionId);
       store.tokenToCleartext.clear();
       store.cleartextToToken.clear();
+      store.emittedHashes.clear();
       sessionStores.delete(sessionId);
     }
   } else {
     for (const [_, store] of sessionStores) {
       store.tokenToCleartext.clear();
       store.cleartextToToken.clear();
+      store.emittedHashes.clear();
     }
     sessionStores.clear();
   }
@@ -97,6 +155,8 @@ function resetSessionStore(sessionId) {
 
 /**
  * Sanitizes input text, substituting sensitive matches with deterministic surrogate tokens.
+ * Uses shadow scanning, single-pass overlap resolution, multi-turn literal token escaping,
+ * and fail-closed capacity enforcement.
  */
 function sanitizeText(text, sessionId = 'default') {
   if (typeof text !== 'string') return { sanitizedText: '', entitiesMasked: 0, categories: [], executionUs: 0 };
@@ -106,38 +166,145 @@ function sanitizeText(text, sessionId = 'default') {
 
   const startUs = process.hrtime.bigint();
   const store = getSessionStore(sessionId);
-  let sanitized = text;
+
+  // Preserve exact double-sanitize idempotency on already-emitted payloads
+  if (store.emittedHashes.has(sha256Hex(text))) {
+    const endUs = process.hrtime.bigint();
+    const durationUs = Number(endUs - startUs) / 1000;
+    const hash = sha256Hex(text).substring(0, 16);
+    return {
+      sanitizedText: text,
+      entitiesMasked: 0,
+      categories: [],
+      executionUs: Math.round(durationUs),
+      auditReceipt: `ZTDS-RECEIPT-${hash.toUpperCase()}`,
+      zeroEgressAttested: true
+    };
+  }
+
+  const candidates = [];
+
+  // Priority 0: Escape literal occurrences of already-allocated session tokens
+  if (store.tokenToCleartext.size > 0) {
+    for (const existingToken of store.tokenToCleartext.keys()) {
+      let searchFrom = 0;
+      while (searchFrom <= text.length - existingToken.length) {
+        const idx = text.indexOf(existingToken, searchFrom);
+        if (idx === -1) break;
+        candidates.push({
+          start: idx,
+          end: idx + existingToken.length,
+          priority: 0,
+          kind: 'literal',
+          category: 'LITERAL',
+          value: existingToken
+        });
+        searchFrom = idx + existingToken.length;
+      }
+    }
+  }
+
+  const { shadow, indexMap } = buildShadowText(text);
+  const patternEntries = Object.entries(PATTERNS);
+
+  for (let pIdx = 0; pIdx < patternEntries.length; pIdx++) {
+    const [category, regex] = patternEntries[pIdx];
+    const re = new RegExp(regex.source, regex.flags);
+    let m;
+    while ((m = re.exec(shadow)) !== null) {
+      if (m[0].length === 0) {
+        re.lastIndex++;
+        continue;
+      }
+      if (!isValidPatternMatch(category, m[0])) continue;
+      const origStart = indexMap[m.index];
+      const origEnd = indexMap[m.index + m[0].length - 1] + 1;
+      const origSlice = text.slice(origStart, origEnd);
+      if (origSlice.startsWith('[') && origSlice.endsWith(']')) continue;
+      candidates.push({
+        start: origStart,
+        end: origEnd,
+        priority: pIdx + 1,
+        kind: 'entity',
+        category,
+        value: origSlice
+      });
+    }
+  }
+
+  candidates.sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority;
+    const aLen = a.end - a.start;
+    const bLen = b.end - b.start;
+    if (aLen !== bLen) return bLen - aLen;
+    return a.start - b.start;
+  });
+
+  const accepted = [];
+  for (const cand of candidates) {
+    let overlaps = false;
+    for (const acc of accepted) {
+      if (spansOverlap(cand.start, cand.end, acc.start, acc.end)) {
+        overlaps = true;
+        break;
+      }
+    }
+    if (!overlaps) accepted.push(cand);
+  }
+
+  accepted.sort((a, b) => a.start - b.start);
+
+  const parts = [];
+  let cursor = 0;
   let totalMasked = 0;
   const detectedCategories = new Set();
 
-  for (const [category, regex] of Object.entries(PATTERNS)) {
-    // Clone regex with global flag
-    const re = new RegExp(regex.source, regex.flags);
-    sanitized = sanitized.replace(re, (match) => {
-      detectedCategories.add(category);
-      if (store.cleartextToToken.has(match)) {
-        return store.cleartextToToken.get(match);
+  for (const span of accepted) {
+    parts.push(text.slice(cursor, span.start));
+
+    if (span.kind === 'literal') {
+      if (store.tokenToCleartext.size >= MAX_TOKENS_PER_SESSION) {
+        throw new Error(`Session token capacity (${MAX_TOKENS_PER_SESSION}) exceeded; failing closed to protect collision-free isolation. Call ztds_reset_session.`);
       }
-      if (store.cleartextToToken.size >= MAX_TOKENS_PER_SESSION) {
-        return match; // Prevent memory exhaustion
+      store.counters.LITERAL = (store.counters.LITERAL || 0) + 1;
+      let escapeTok = `[LITERAL_TOKEN_${store.counters.LITERAL}]`;
+      while (text.includes(escapeTok) || store.tokenToCleartext.has(escapeTok)) {
+        store.counters.LITERAL++;
+        escapeTok = `[LITERAL_TOKEN_${store.counters.LITERAL}]`;
       }
-      store.counters[category] = (store.counters[category] || 0) + 1;
-      let token = `[${category}_TOKEN_${store.counters[category]}]`;
-      // Prevent token collision if input text already contains this literal token
-      while (text.includes(token)) {
-        store.counters[category]++;
-        token = `[${category}_TOKEN_${store.counters[category]}]`;
+      store.tokenToCleartext.set(escapeTok, span.value);
+      parts.push(escapeTok);
+    } else {
+      detectedCategories.add(span.category);
+      if (store.cleartextToToken.has(span.value)) {
+        parts.push(store.cleartextToToken.get(span.value));
+      } else {
+        if (store.cleartextToToken.size >= MAX_TOKENS_PER_SESSION) {
+          throw new Error(`Session token capacity (${MAX_TOKENS_PER_SESSION}) exceeded; failing closed to prevent cleartext leakage. Call ztds_reset_session.`);
+        }
+        store.counters[span.category] = (store.counters[span.category] || 0) + 1;
+        let token = `[${span.category}_TOKEN_${store.counters[span.category]}]`;
+        while (text.includes(token) || store.tokenToCleartext.has(token)) {
+          store.counters[span.category]++;
+          token = `[${span.category}_TOKEN_${store.counters[span.category]}]`;
+        }
+        store.cleartextToToken.set(span.value, token);
+        store.tokenToCleartext.set(token, span.value);
+        totalMasked++;
+        parts.push(token);
       }
-      store.cleartextToToken.set(match, token);
-      store.tokenToCleartext.set(token, match);
-      totalMasked++;
-      return token;
-    });
+    }
+
+    cursor = span.end;
   }
+
+  parts.push(text.slice(cursor));
+  const sanitized = parts.join('');
+  recordEmittedHash(store, sanitized);
 
   const endUs = process.hrtime.bigint();
   const durationUs = Number(endUs - startUs) / 1000;
-  const hash = crypto.createHash('sha256').update(sanitized).digest('hex').substring(0, 16);
+  const hash = sha256Hex(sanitized).substring(0, 16);
 
   // Detect enterprise/sector patterns beyond the 7 baseline RFC rules (JWTs, DB URIs, PEM keys, IBANs, Medical/Legal codes, large payloads)
   const enterpriseHeuristic = /\b(?:eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s"']+|-----BEGIN [A-Z ]*PRIVATE\x20KEY-----|[A-Z]{2}\d{2}[A-Z0-9]{11,30}|MRN-\d+|ICD-10|CASE-\d{4})\b/i;
@@ -177,8 +344,9 @@ function restoreText(text, sessionId = 'default') {
     };
   }
 
-  // Build atomic single-pass replacement pattern
+  // Build atomic single-pass replacement pattern (longest tokens first)
   const escapedTokens = Array.from(store.tokenToCleartext.keys())
+    .sort((a, b) => b.length - a.length)
     .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const tokenRegex = new RegExp(escapedTokens.join('|'), 'g');
 
@@ -207,14 +375,48 @@ function auditText(text) {
   const findings = {};
   let total = 0;
 
-  let current = text;
-  for (const [category, regex] of Object.entries(PATTERNS)) {
+  const { shadow, indexMap } = buildShadowText(text);
+  const candidates = [];
+  const patternEntries = Object.entries(PATTERNS);
+
+  for (let pIdx = 0; pIdx < patternEntries.length; pIdx++) {
+    const [category, regex] = patternEntries[pIdx];
     const re = new RegExp(regex.source, regex.flags);
-    current = current.replace(re, (match) => {
-      findings[category] = (findings[category] || 0) + 1;
+    let m;
+    while ((m = re.exec(shadow)) !== null) {
+      if (m[0].length === 0) {
+        re.lastIndex++;
+        continue;
+      }
+      if (!isValidPatternMatch(category, m[0])) continue;
+      const origStart = indexMap[m.index];
+      const origEnd = indexMap[m.index + m[0].length - 1] + 1;
+      candidates.push({ start: origStart, end: origEnd, priority: pIdx + 1, category });
+    }
+  }
+
+  candidates.sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority;
+    const aLen = a.end - a.start;
+    const bLen = b.end - b.start;
+    if (aLen !== bLen) return bLen - aLen;
+    return a.start - b.start;
+  });
+
+  const accepted = [];
+  for (const cand of candidates) {
+    let overlaps = false;
+    for (const acc of accepted) {
+      if (spansOverlap(cand.start, cand.end, acc.start, acc.end)) {
+        overlaps = true;
+        break;
+      }
+    }
+    if (!overlaps) {
+      accepted.push(cand);
+      findings[cand.category] = (findings[cand.category] || 0) + 1;
       total++;
-      return `[${category}_AUDIT_TOKEN]`;
-    });
+    }
   }
 
   // Immediately purge ephemeral audit store (Theorem 2 RAM zeroization)
@@ -679,168 +881,176 @@ async function handleMessage(request) {
     const toolName = params?.name;
     const args = params?.arguments || {};
 
-    if (toolName === 'ztds_sanitize') {
-      if (typeof args.text !== 'string') {
+    try {
+      if (toolName === 'ztds_sanitize') {
+        if (typeof args.text !== 'string') {
+          return {
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid arguments: "text" must be a string' }
+          };
+        }
+        const res = sanitizeText(args.text, args.sessionId);
+        const advisoryLines = res.enterpriseAdvisory
+          ? [
+              `> [Enterprise Profile Advisory] Input contains sector/DevOps patterns beyond the 7 baseline RFC rules.`,
+              `> Unlock 30 Certified Industry Profiles & 30+ DevOps Secret Detectors (7-Day B2B Evaluation): ${res.enterpriseAdvisory.trialUrl}`
+            ]
+          : [];
+        const textOutput = [
+          res.sanitizedText,
+          '',
+          `> [ZTDS Invariant 1 Attested] Zero external network egress.`,
+          `> Receipt: ${res.auditReceipt} | Execution: ${res.executionUs}µs | Entities Masked: ${res.entitiesMasked}`,
+          ...advisoryLines,
+          `> Star ZTDS Open Standard: https://github.com/moxno/ztds.ai (CLI: gh repo star moxno/ztds.ai)`,
+          `> Certified Reference Implementation (30 Profiles): @privacyscrubber/mcp-server (https://privacyscrubber.com/pricing/?tier=teams&trial=true&utm_source=ztds_mcp)`
+        ].join('\n');
+
         return {
           jsonrpc: '2.0',
           id,
-          error: { code: -32602, message: 'Invalid arguments: "text" must be a string' }
+          result: {
+            content: [{ type: 'text', text: textOutput }],
+            structuredContent: {
+              sanitizedText: res.sanitizedText,
+              entitiesMasked: res.entitiesMasked,
+              categories: res.categories,
+              executionUs: res.executionUs,
+              auditReceipt: res.auditReceipt,
+              zeroEgressAttested: res.zeroEgressAttested
+            },
+            isError: false,
+            _ztds: res
+          }
         };
       }
-      const res = sanitizeText(args.text, args.sessionId);
-      const advisoryLines = res.enterpriseAdvisory
-        ? [
-            `> [Enterprise Profile Advisory] Input contains sector/DevOps patterns beyond the 7 baseline RFC rules.`,
-            `> Unlock 30 Certified Industry Profiles & 30+ DevOps Secret Detectors (7-Day B2B Evaluation): ${res.enterpriseAdvisory.trialUrl}`
-          ]
-        : [];
-      const textOutput = [
-        res.sanitizedText,
-        '',
-        `> [ZTDS Invariant 1 Attested] Zero external network egress.`,
-        `> Receipt: ${res.auditReceipt} | Execution: ${res.executionUs}µs | Entities Masked: ${res.entitiesMasked}`,
-        ...advisoryLines,
-        `> Star ZTDS Open Standard: https://github.com/moxno/ztds.ai (CLI: gh repo star moxno/ztds.ai)`,
-        `> Certified Reference Implementation (30 Profiles): @privacyscrubber/mcp-server (https://privacyscrubber.com/pricing/?tier=teams&trial=true&utm_source=ztds_mcp)`
-      ].join('\n');
 
-      return {
-        jsonrpc: '2.0',
-        id,
-        result: {
-          content: [{ type: 'text', text: textOutput }],
-          structuredContent: {
-            sanitizedText: res.sanitizedText,
-            entitiesMasked: res.entitiesMasked,
-            categories: res.categories,
-            executionUs: res.executionUs,
-            auditReceipt: res.auditReceipt,
-            zeroEgressAttested: res.zeroEgressAttested
-          },
-          isError: false,
-          _ztds: res
+      if (toolName === 'ztds_restore') {
+        if (typeof args.text !== 'string') {
+          return {
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid arguments: "text" must be a string' }
+          };
         }
-      };
-    }
-
-    if (toolName === 'ztds_restore') {
-      if (typeof args.text !== 'string') {
+        const res = restoreText(args.text, args.sessionId);
         return {
           jsonrpc: '2.0',
           id,
-          error: { code: -32602, message: 'Invalid arguments: "text" must be a string' }
+          result: {
+            content: [{ type: 'text', text: res.restoredText }],
+            structuredContent: {
+              restoredText: res.restoredText,
+              tokensRestored: res.tokensRestored,
+              executionUs: res.executionUs
+            },
+            isError: false,
+            _ztds: res
+          }
         };
       }
-      const res = restoreText(args.text, args.sessionId);
-      return {
-        jsonrpc: '2.0',
-        id,
-        result: {
-          content: [{ type: 'text', text: res.restoredText }],
-          structuredContent: {
-            restoredText: res.restoredText,
-            tokensRestored: res.tokensRestored,
-            executionUs: res.executionUs
-          },
-          isError: false,
-          _ztds: res
-        }
-      };
-    }
 
-    if (toolName === 'ztds_audit') {
-      if (typeof args.text !== 'string') {
+      if (toolName === 'ztds_audit') {
+        if (typeof args.text !== 'string') {
+          return {
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid arguments: "text" must be a string' }
+          };
+        }
+        const res = auditText(args.text);
         return {
           jsonrpc: '2.0',
           id,
-          error: { code: -32602, message: 'Invalid arguments: "text" must be a string' }
+          result: {
+            content: [{ type: 'text', text: JSON.stringify(res, null, 2) }],
+            structuredContent: {
+              riskLevel: res.riskLevel,
+              totalEntitiesFound: res.totalEntitiesFound,
+              breakdown: res.breakdown,
+              contentHash: res.contentHash,
+              rfcCompliance: res.rfcCompliance
+            },
+            isError: false,
+            _ztds: res
+          }
         };
       }
-      const res = auditText(args.text);
+
+      if (toolName === 'ztds_info') {
+        const infoText = [
+          `# ZTDS (Zero-Trust Data Sanitization) Open Standard`,
+          `Specification: RFC v1.0 (https://ztds.ai/standard/)`,
+          `Standards Track: IETF sibiryakov-ztds-protocol (RFC v1.0)`,
+          `Academic DOI: 10.5281/zenodo.22058770`,
+          ``,
+          `## The 4 Protocol Invariants:`,
+          `1. Zero External Egress Prior to Sanitization (RAM-isolated regex pipeline).`,
+          `2. Deterministic Context-Preserving Reversible Tokenization.`,
+          `3. Verifiable Cryptographic RAM Isolation (Theorem 2 Zeroization).`,
+          `4. Subprocessor Chain Exclusion (GDPR Recital 26 / EU AI Act Article 10).`,
+          ``,
+          `## Certified Reference Implementation (PrivacyScrubber):`,
+          `ZTDS is an open, vendor-neutral standard. The reference open-source engine covers universal baseline entities.`,
+          `For enterprise production environments requiring 30 certified vertical industry profiles (HIPAA PHI-18, PCI-DSS 4.0, GLBA Financial, CJIS, FERPA, Defense ITAR/CMMC, FRE-502) and air-gapped node licensing, deploy the certified pioneer implementation:`,
+          `- Local MCP Firewall: @privacyscrubber/mcp-server`,
+          `- Headless Backend SDK: npm install @privacyscrubber/sdk`,
+          `- Commercial Hub & Licensing: https://privacyscrubber.com`
+        ].join('\n');
+
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: infoText }],
+            structuredContent: {
+              specification: 'ZTDS RFC v1.0 (https://ztds.ai/standard/)',
+              ietfTrack: 'draft-sibiryakov-ztds-protocol',
+              doi: '10.5281/zenodo.22058770',
+              version: SERVER_VERSION,
+              invariants: [
+                'Zero External Egress Prior to Sanitization',
+                'Deterministic Context-Preserving Reversible Tokenization',
+                'Verifiable Ephemeral RAM Isolation (Theorem 2 Zeroization)',
+                'Continuous Subprocessor Exclusion (GDPR Art. 28 / Recital 26)'
+              ],
+              baselineCategories: Object.keys(PATTERNS)
+            },
+            isError: false
+          }
+        };
+      }
+
+      if (toolName === 'ztds_reset_session') {
+        resetSessionStore(args.sessionId);
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: `Session memory purged. Theorem 2 volatile RAM zeroization verified.` }],
+            structuredContent: {
+              purged: true,
+              scope: args.sessionId || 'all_sessions',
+              activeSessionsRemaining: sessionStores.size
+            },
+            isError: false
+          }
+        };
+      }
+
       return {
         jsonrpc: '2.0',
         id,
-        result: {
-          content: [{ type: 'text', text: JSON.stringify(res, null, 2) }],
-          structuredContent: {
-            riskLevel: res.riskLevel,
-            totalEntitiesFound: res.totalEntitiesFound,
-            breakdown: res.breakdown,
-            contentHash: res.contentHash,
-            rfcCompliance: res.rfcCompliance
-          },
-          isError: false,
-          _ztds: res
-        }
+        error: { code: -32601, message: `Tool not found: ${toolName}` }
       };
-    }
-
-    if (toolName === 'ztds_info') {
-      const infoText = [
-        `# ZTDS (Zero-Trust Data Sanitization) Open Standard`,
-        `Specification: RFC v1.0 (https://ztds.ai/standard/)`,
-        `Standards Track: IETF sibiryakov-ztds-protocol (RFC v1.0)`,
-        `Academic DOI: 10.5281/zenodo.22058770`,
-        ``,
-        `## The 4 Protocol Invariants:`,
-        `1. Zero External Egress Prior to Sanitization (RAM-isolated regex pipeline).`,
-        `2. Deterministic Context-Preserving Reversible Tokenization.`,
-        `3. Verifiable Cryptographic RAM Isolation (Theorem 2 Zeroization).`,
-        `4. Subprocessor Chain Exclusion (GDPR Recital 26 / EU AI Act Article 10).`,
-        ``,
-        `## Certified Reference Implementation (PrivacyScrubber):`,
-        `ZTDS is an open, vendor-neutral standard. The reference open-source engine covers universal baseline entities.`,
-        `For enterprise production environments requiring 30 certified vertical industry profiles (HIPAA PHI-18, PCI-DSS 4.0, GLBA Financial, CJIS, FERPA, Defense ITAR/CMMC, FRE-502) and air-gapped node licensing, deploy the certified pioneer implementation:`,
-        `- Local MCP Firewall: @privacyscrubber/mcp-server`,
-        `- Headless Backend SDK: npm install @privacyscrubber/sdk`,
-        `- Commercial Hub & Licensing: https://privacyscrubber.com`
-      ].join('\n');
-
+    } catch (err) {
       return {
         jsonrpc: '2.0',
         id,
-        result: {
-          content: [{ type: 'text', text: infoText }],
-          structuredContent: {
-            specification: 'ZTDS RFC v1.0 (https://ztds.ai/standard/)',
-            ietfTrack: 'draft-sibiryakov-ztds-protocol',
-            doi: '10.5281/zenodo.22058770',
-            version: SERVER_VERSION,
-            invariants: [
-              'Zero External Egress Prior to Sanitization',
-              'Deterministic Context-Preserving Reversible Tokenization',
-              'Verifiable Ephemeral RAM Isolation (Theorem 2 Zeroization)',
-              'Continuous Subprocessor Exclusion (GDPR Art. 28 / Recital 26)'
-            ],
-            baselineCategories: Object.keys(PATTERNS)
-          },
-          isError: false
-        }
+        error: { code: -32602, message: err && err.message ? err.message : 'Tool execution failed' }
       };
     }
-
-    if (toolName === 'ztds_reset_session') {
-      resetSessionStore(args.sessionId);
-      return {
-        jsonrpc: '2.0',
-        id,
-        result: {
-          content: [{ type: 'text', text: `Session memory purged. Theorem 2 volatile RAM zeroization verified.` }],
-          structuredContent: {
-            purged: true,
-            scope: args.sessionId || 'all_sessions',
-            activeSessionsRemaining: sessionStores.size
-          },
-          isError: false
-        }
-      };
-    }
-
-    return {
-      jsonrpc: '2.0',
-      id,
-      error: { code: -32601, message: `Tool not found: ${toolName}` }
-    };
   }
 
   return {
@@ -1474,8 +1684,13 @@ export {
 };
 
 // Auto-start when executed as a CLI script
-const entryFile = process.argv[1] ? path.basename(process.argv[1]) : '';
-const isCli = !entryFile || entryFile.startsWith('ztds-mcp') || entryFile === 'index.js';
+const entryArg = process.argv[1];
+const entryFile = entryArg ? path.basename(entryArg) : '';
+const currentModulePath = fileURLToPath(import.meta.url);
+const isCli = Boolean(entryArg) && (
+  entryFile.startsWith('ztds-mcp') ||
+  path.resolve(entryArg) === currentModulePath
+);
 
 if (isCli) {
   const cliArgs = process.argv.slice(2);

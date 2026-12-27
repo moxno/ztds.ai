@@ -335,6 +335,36 @@ async function runTests() {
     assert.strictEqual(lastStatusCode, 429, 'Spoofed X-Forwarded-For: test-runner must NEVER bypass rate limiting');
   });
 
+  // 17. Stringified JSON H2 Poison-Pill Guard Regression
+  await test('H2 poison-pill returns synthetic 200 OK for stringified JSON body with trap fields', async () => {
+    const { req, res } = createMockReqRes({
+      method: 'POST',
+      headers: { 'content-type': 'text/plain', 'x-forwarded-for': '198.51.100.201' },
+      body: JSON.stringify({ domain: '127.0.0.1', website_url_confirm: 'http://spam.example' })
+    });
+    await scanDomainHandler(req, res);
+    assert.strictEqual(res.statusCode, 200, 'Stringified JSON trap body must receive synthetic 200 OK');
+    assert.strictEqual(res.data.status, 'success');
+    assert.strictEqual(res.data.domain, 'example.com');
+
+    const isAdminReq = createMockReqRes({
+      method: 'POST',
+      headers: { 'content-type': 'text/plain', 'x-forwarded-for': '198.51.100.202' },
+      body: JSON.stringify({ domain: '127.0.0.1', is_admin: true })
+    });
+    await scanDomainHandler(isAdminReq.req, isAdminReq.res);
+    assert.strictEqual(isAdminReq.res.statusCode, 200, 'Stringified JSON is_admin trap must receive synthetic 200 OK');
+  });
+
+  // 18. HTTP Method Validation Regression
+  await test('Unsupported HTTP methods (DELETE/PUT) return 405 Method Not Allowed', async () => {
+    for (const method of ['DELETE', 'PUT', 'PATCH']) {
+      const { req, res } = createMockReqRes({ method, query: { domain: '127.0.0.1' } });
+      await scanDomainHandler(req, res);
+      assert.strictEqual(res.statusCode, 405, `Expected 405 for ${method}`);
+    }
+  });
+
   console.log(`\n[TEST SUMMARY] ${passed} passed, ${failed} failed.`);
 
   if (failed > 0) {

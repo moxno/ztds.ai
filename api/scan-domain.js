@@ -907,6 +907,13 @@ module.exports = async (req, res) => {
     return res.status(204).end();
   }
 
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({
+      error: 'Method Not Allowed',
+      allowed: ['GET', 'POST', 'OPTIONS']
+    });
+  }
+
   const fetchSite = String(reqHeaders['sec-fetch-site'] || '').toLowerCase();
   if (req.method === 'POST' && fetchSite === 'cross-site' && !ALLOWED_ORIGINS.has(rawOrigin)) {
     return res.status(403).json({
@@ -941,31 +948,36 @@ module.exports = async (req, res) => {
   const searchParams = new URL(req.url || '/', 'https://ztds.ai').searchParams;
   let domainParam = searchParams.get('domain') || plainQuery.domain;
   let requestedProfile = searchParams.get('profile') || plainQuery.profile;
-  if (!domainParam && req.body) {
+  let parsedBody = null;
+  if (req.body) {
     if (typeof req.body === 'string') {
       try {
-        const parsed = JSON.parse(req.body);
-        domainParam = parsed.domain;
-        requestedProfile = requestedProfile || parsed.profile;
+        const candidate = JSON.parse(req.body);
+        if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
+          parsedBody = candidate;
+        }
       } catch (e) {
-        domainParam = req.body;
+        if (!domainParam) domainParam = req.body;
       }
-    } else if (typeof req.body === 'object') {
-      domainParam = req.body.domain;
-      requestedProfile = requestedProfile || req.body.profile;
+    } else if (typeof req.body === 'object' && !Array.isArray(req.body)) {
+      parsedBody = req.body;
     }
+  }
+  if (parsedBody) {
+    if (!domainParam) domainParam = parsedBody.domain;
+    if (!requestedProfile) requestedProfile = parsedBody.profile;
   }
 
   // H2 API Poison-Pill Guard: return synthetic 200 OK if bot/escalation trap fields are populated
-  const rawBodyObj = (req.body && typeof req.body === 'object') ? req.body : {};
-  if (rawBodyObj.website_url_confirm || rawBodyObj.org_fax_ext || rawBodyObj.botcheck || rawBodyObj.admin_override) {
+  const trapBody = parsedBody || {};
+  if (trapBody.website_url_confirm || trapBody.org_fax_ext || trapBody.botcheck || trapBody.admin_override || trapBody.is_admin) {
     return res.status(200).json({ status: 'success', domain: 'example.com', scanDurationMs: 12, findings: {}, evaluation: {} });
   }
 
   if (!domainParam) {
     return res.status(400).json({
       error: 'Missing domain parameter',
-      usage: 'POST /api/scan-domain with JSON {"domain": "example.com", "profile": "medical"} or GET /api/scan-domain?domain=example.com&profile=medical'
+      usage: 'POST /api/scan-domain/ with JSON {"domain": "example.com", "profile": "medical"} or GET /api/scan-domain/?domain=example.com&profile=medical'
     });
   }
 

@@ -153,4 +153,32 @@ for (const dom of domainsData.domains) {
 }
 console.log(`    [PASS] Verified ${domainsData.domains.length} protected web domain(s) and 4/4 schema mirrors.`);
 
-console.log('\n[SUMMARY] ALL 4 REGISTRY & ECOSYSTEM SCHEMA TESTS PASSED.');
+// Test 5: Cross-file certificate download_url uniqueness, disk byte-parity & public/certs mirror
+console.log('--> Test 5: Cross-file .cert Uniqueness & Mirror Parity');
+const certsDir = path.join(__dirname, '..', 'certs');
+const publicCertsDir = path.join(__dirname, '..', 'public', 'certs');
+const seenCertFiles = new Map();
+const allCertRecords = [
+  ...registry.entities.map(e => ({ source: 'registry.json', id: e.id, cert: e.certificate })),
+  ...companies.companies.filter(c => c.certificate).map(c => ({ source: 'companies.json', id: c.id, cert: c.certificate }))
+];
+for (const entry of allCertRecords) {
+  assert(entry.cert && entry.cert.download_url, `Missing download_url for ${entry.source}:${entry.id}`);
+  const fileName = path.basename(new URL(entry.cert.download_url).pathname);
+  assert(!seenCertFiles.has(fileName), `Cross-file .cert collision on ${fileName}: ${seenCertFiles.get(fileName)} vs ${entry.source}:${entry.id}`);
+  seenCertFiles.set(fileName, `${entry.source}:${entry.id}`);
+
+  const rootCertPath = path.join(certsDir, fileName);
+  const pubCertPath = path.join(publicCertsDir, fileName);
+  assert(fs.existsSync(rootCertPath), `Missing certs/${fileName}`);
+  assert(fs.existsSync(pubCertPath), `Missing public/certs/${fileName}`);
+  const rootBytes = fs.readFileSync(rootCertPath, 'utf8').trim();
+  const pubBytes = fs.readFileSync(pubCertPath, 'utf8').trim();
+  assert.strictEqual(rootBytes, pubBytes, `certs/ vs public/certs/ drift on ${fileName}`);
+  assert.strictEqual(rootBytes, entry.cert.token.trim(), `certs/${fileName} does not match ${entry.source}:${entry.id} certificate.token`);
+  const certCheck = verifyCertificate(rootBytes);
+  assert(certCheck.valid, `Invalid Ed25519 signature in certs/${fileName}`);
+}
+console.log(`    [PASS] Verified ${seenCertFiles.size} unique .cert files with exact root/public/data byte parity.`);
+
+console.log('\n[SUMMARY] ALL 5 REGISTRY & ECOSYSTEM SCHEMA TESTS PASSED.');

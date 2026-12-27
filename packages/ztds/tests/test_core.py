@@ -79,6 +79,73 @@ class TestZtdsCore(unittest.TestCase):
             self.assertEqual(minted["[IPV4_1]"], "198.51.100.42")
             self.assertEqual(s.reveal(sanitized), text)
 
+    def test_single_turn_literal_token_collision(self):
+        text = '[EMAIL_1] alice@example.com {"note": "[EMAIL_2]", "mail": "bob@example.com"}'
+        with self.engine.session() as s:
+            sanitized, _ = s.sanitize(text)
+            self.assertNotIn("alice@example.com", sanitized)
+            self.assertNotIn("bob@example.com", sanitized)
+            self.assertEqual(s.restore(sanitized), text)
+
+    def test_multi_turn_literal_token_collision_and_idempotency(self):
+        with self.engine.session() as s:
+            s.sanitize("alice@example.com")
+            turn2 = "Literal [EMAIL_1] and real alice@example.com"
+            san2, _ = s.sanitize(turn2)
+            self.assertEqual(s.restore(san2), turn2)
+            self.assertEqual(s.sanitize(san2)[0], san2)
+
+        with self.engine.session() as s:
+            s.sanitize("bob@example.com")
+            turn2 = "Doc mentions [EMAIL_1] and alice@example.com"
+            san2, _ = s.sanitize(turn2)
+            self.assertEqual(s.restore(san2), turn2)
+
+    def test_explicit_entities_token_isolation_and_lowercase_type(self):
+        with self.engine.session() as s:
+            text = "SON met John"
+            san, _ = s.sanitize(
+                text,
+                explicit_entities=[
+                    {"type": "PERSON", "value": "John"},
+                    {"type": "PERSON", "value": "SON"},
+                ],
+            )
+            self.assertNotIn("[PER[", san)
+            self.assertEqual(s.restore(san), text)
+
+        with self.engine.session() as s:
+            san_lc, _ = s.sanitize("Alice is here", explicit_entities=[{"type": "person", "value": "Alice"}])
+            self.assertEqual(san_lc, "[person_1] is here")
+            self.assertEqual(s.restore(san_lc), "Alice is here")
+
+    def test_non_pii_nfkc_preservation_and_zero_width_roundtrip(self):
+        text = "ﬁ ² ™ \xa0 ＡＢＣ ① ½ ali\u200bce@example.com 10.\u200b0.0.1 ａｌｉｃｅ＠ｅｘａｍｐｌｅ．ｃｏｍ"
+        with self.engine.session() as s:
+            san, _ = s.sanitize(text)
+            self.assertNotIn("example.com", san)
+            self.assertNotIn("10.", san)
+            self.assertNotIn("ｅｘａｍｐｌｅ", san)
+            self.assertEqual(s.restore(san), text)
+
+    def test_cross_line_and_false_positive_rejection(self):
+        safe = (
+            "4111\n1111\n1111\n1111 | "
+            "555\n123\n4567 | "
+            "UUID: 550e8400-e29b-41d4-a716-446655440000 | "
+            "Order ID: 1234567890 | "
+            "Invoice: 1234567890123456 | "
+            "REF: AB123456789012345"
+        )
+        with self.engine.session() as s:
+            san, minted = s.sanitize(safe)
+            self.assertEqual(san, safe)
+            self.assertEqual(minted, {})
+
+    def test_second_order_restore_isolation(self):
+        restored = self.engine.restore("[A_1]", {"[A_1]": "[B_2]", "[B_2]": "REAL_SECRET_B"})
+        self.assertEqual(restored, "[B_2]")
+
 
 if __name__ == "__main__":
     unittest.main()

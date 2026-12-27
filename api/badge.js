@@ -71,38 +71,52 @@ module.exports = (req, res) => {
   }
 
   try {
+    const checkRecords = (items, verifiedLabel, verifiedColor) => {
+      for (const rec of items || []) {
+        if (!rec) continue;
+        if (rec.status === 'revoked' || rec.revoked === true) {
+          markRecord(rec, verifiedLabel, verifiedColor);
+          return true;
+        }
+        if (!isVerified && !isRevoked) {
+          markRecord(rec, verifiedLabel, verifiedColor);
+        }
+      }
+      return false;
+    };
+
     const registryPath = path.join(__dirname, '../data/registry.json');
     if (fs.existsSync(registryPath)) {
       const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
-      const entity = (registry.entities || []).find(e => e.slug === slug || e.id === slug);
-      if (entity) markRecord(entity, 'VERIFIED', '#059669');
+      const matches = (registry.entities || []).filter(e => e.slug === slug || e.id === slug);
+      checkRecords(matches, 'VERIFIED', '#059669');
     }
 
     const companiesPath = path.join(__dirname, '../data/companies.json');
-    if (!isVerified && !isRevoked && fs.existsSync(companiesPath)) {
+    if (!isRevoked && fs.existsSync(companiesPath)) {
       const companies = JSON.parse(fs.readFileSync(companiesPath, 'utf8'));
-      const comp = (companies.companies || []).find(c => c.slug === slug || c.id === slug);
-      if (comp) markRecord(comp, 'VERIFIED', '#059669');
+      const matches = (companies.companies || []).filter(c => c.slug === slug || c.id === slug);
+      checkRecords(matches, 'VERIFIED', '#059669');
     }
 
     const fellowsPath = path.join(__dirname, '../data/fellows.json');
-    if (!isVerified && !isRevoked && fs.existsSync(fellowsPath)) {
+    if (!isRevoked && fs.existsSync(fellowsPath)) {
       const fellows = JSON.parse(fs.readFileSync(fellowsPath, 'utf8'));
-      const fel = (fellows.fellows || []).find(f => f.slug === slug || f.id === slug);
-      if (fel) markRecord(fel, 'FELLOW', '#0284c7');
+      const matches = (fellows.fellows || []).filter(f => f.slug === slug || f.id === slug);
+      checkRecords(matches, 'FELLOW', '#0284c7');
     }
 
     const domainsPath = path.join(__dirname, '../data/domains.json');
-    if (!isVerified && !isRevoked && fs.existsSync(domainsPath)) {
+    if (!isRevoked && fs.existsSync(domainsPath)) {
       const domainsData = JSON.parse(fs.readFileSync(domainsPath, 'utf8'));
       const cleanHost = slug.replace(/^www\./, '');
-      const dom = (domainsData.domains || []).find(d => {
+      const matches = (domainsData.domains || []).filter(d => {
         const dHost = String(d.domain || '').toLowerCase().replace(/^www\./, '');
         const dSlug = String(d.slug || '').toLowerCase();
         const dId = String(d.id || '').toLowerCase();
         return cleanHost === dHost || slug === dSlug || slug === dId || slug === `${dId}-ztds`;
       });
-      if (dom) markRecord(dom, 'VERIFIED', '#059669');
+      checkRecords(matches, 'VERIFIED', '#059669');
     }
   } catch (err) {
     // Fallback gracefully
