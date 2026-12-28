@@ -21,7 +21,6 @@ from collections import OrderedDict
 from types import MappingProxyType
 from typing import Any, Dict, List, Optional, Tuple
 
-
 MAX_EMITTED_HASHES = 64
 
 ZERO_WIDTH_CHARS = frozenset({"\u200b", "\u200c", "\u200d", "\ufeff", "\u2060"})
