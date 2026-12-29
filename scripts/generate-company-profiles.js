@@ -149,7 +149,7 @@ function generateProfileHtml(company) {
   <meta property="og:url" content="https://ztds.ai/companies/${slug}/">
   <meta property="og:title" content="${pageTitle}">
   <meta property="og:description" content="${metaDesc}">
-  <meta property="og:image" content="https://ztds.ai/assets/img/og/og-registry.png">
+  <meta property="og:image" content="https://ztds.ai/assets/img/og/og-companies.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -157,7 +157,7 @@ function generateProfileHtml(company) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${pageTitle}">
   <meta name="twitter:description" content="${metaDesc}">
-  <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-registry.png">
+  <meta name="twitter:image" content="https://ztds.ai/assets/img/og/og-companies.png">
   <meta name="twitter:image:alt" content="${pageTitle}">
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>

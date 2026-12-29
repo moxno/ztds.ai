@@ -20,7 +20,7 @@
         if (entityEl) entityEl.textContent = org;
         if (signHeaderEl) signHeaderEl.textContent = 'FOR CUSTOMER: ' + org.toUpperCase();
         const code = org.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CORP';
-        const generatedId = 'ZTDS-2026-OF-' + code;
+        const generatedId = 'ZTDS-' + new Date().getFullYear() + '-OF-' + code;
         if (orderIdEl) orderIdEl.textContent = generatedId;
         if (orderIdP2El) orderIdP2El.textContent = 'ORDER ID: ' + generatedId;
       }

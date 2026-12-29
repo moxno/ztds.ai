@@ -51,7 +51,7 @@ const CARDS = [
     metrics: [
       { value: '0.00 B', label: 'Raw PII Network Egress' },
       { value: '42.8 µs', label: 'Median p50 RAM Latency' },
-      { value: '4 Invariants', label: 'GDPR Art. 28 Safe Harbor' }
+      { value: '4 Invariants', label: 'GDPR Art. 28 & 32 Aligned' }
     ],
     diagramTitle: 'CLIENT VOLATILE RAM BOUNDARY // RFC V1.0',
     diagramRows: [
@@ -204,7 +204,7 @@ const CARDS = [
     subtitle: 'Principal Protocol Architects, Empirical Benchmarking Researchers & Regulatory Governance Contributors Advancing ZTDS RFC v1.0.',
     metrics: [
       { value: 'Draft-02', label: 'IETF Internet-Draft Track' },
-      { value: '3 DOIs', label: 'Zenodo · OSF · SSRN' },
+      { value: '5 DOIs', label: 'Zenodo · OSF · SSRN · RS' },
       { value: 'ORCID', label: 'Verified Academic Lineage' }
     ],
     diagramTitle: 'CONSORTIUM PUBLICATIONS & AUTHORSHIP // SSOT',
@@ -270,15 +270,15 @@ const CARDS = [
     subtitle: 'Vendor-Neutral Wire & Boundary Protocol Standardizing Client-Side Pre-Egress Sanitization Across Browser DOM, Headless SDK, MCP Stdio & Edge Surfaces.',
     metrics: [
       { value: 'Draft-02', label: 'Active IETF Datatracker' },
-      { value: '4 Surfaces', label: 'DOM · SDK · MCP · Edge' },
+      { value: '5 Surfaces', label: 'Web · DOM · SDK · MCP · Enclave' },
       { value: 'Apache-2.0', label: 'Open Reference Spec' }
     ],
-    diagramTitle: 'IETF FOUR-SURFACE DEPLOYMENT MODEL // DRAFT-02',
+    diagramTitle: 'IETF FIVE-SURFACE DEPLOYMENT MODEL // DRAFT-02',
     diagramRows: [
-      { badge: 'SURF-1', code: 'Client Browser DOM & Volatile Extension RAM', status: '< 0.4 ms', statusColor: '#10b981' },
-      { badge: 'SURF-2', code: 'Headless RAG & LLM Pipeline SDK Connectors', status: 'IN-PROCESS', statusColor: '#10b981' },
-      { badge: 'SURF-3', code: 'MCP Stdio JSON-RPC 2.0 Stream Proxy', status: 'AGENT GUARD', statusColor: '#38bdf8' },
-      { badge: 'SURF-4', code: 'Zero-Trust Edge & Hybrid Enclave Boundary', status: 'ATTESTED', statusColor: '#a78bfa' },
+      { badge: 'S1–S2', code: 'Web App & Browser DOM Volatile RAM', status: '< 0.4 ms', statusColor: '#10b981' },
+      { badge: 'SURF-3', code: 'Headless RAG & LLM Pipeline SDK / CLI', status: 'IN-PROCESS', statusColor: '#10b981' },
+      { badge: 'SURF-4', code: 'MCP Stdio JSON-RPC 2.0 Stream Proxy', status: 'AGENT GUARD', statusColor: '#38bdf8' },
+      { badge: 'SURF-5', code: 'Air-Gapped & Hybrid Enclave Boundary', status: 'ATTESTED', statusColor: '#a78bfa' },
       { badge: 'TRACK', code: 'datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol', status: 'PUBLISHED', statusColor: '#10b981' }
     ]
   },
@@ -341,7 +341,7 @@ const CARDS = [
     ],
     diagramTitle: 'IN-PROCESS SDK EXECUTION LIFECYCLE // LOCAL RAM',
     diagramRows: [
-      { badge: 'PYTHON', code: 'pip install ztds · with engine.session() as s:', status: 'PYPI v1.1.3', statusColor: '#38bdf8' },
+      { badge: 'PYTHON', code: 'pip install ztds · with engine.session() as s:', status: 'PYPI v1.2.0', statusColor: '#38bdf8' },
       { badge: 'NODE.JS', code: 'npx ztds-audit ./src --strict --json', status: 'NPM v1.2.0', statusColor: '#10b981' },
       { badge: 'MASK', code: 's.sanitize(prompt) -> [EMAIL_1], [IBAN_1]', status: 'IN-RAM ONLY', statusColor: '#10b981' },
       { badge: 'REVEAL', code: 's.reveal(llm_response) -> Bijective Restore', status: 'EXACT MATCH', statusColor: '#10b981' },
@@ -372,14 +372,14 @@ const CARDS = [
   },
   {
     filename: 'og-frameworks.png',
-    kicker: 'TECHNICAL CONTROL CROSSWALKS · 10 STANDARDS',
+    kicker: 'TECHNICAL CONTROL CROSSWALKS · 13 STANDARDS',
     routeLabel: 'ztds.ai/frameworks',
     accent: '#10b981',
     accentSecondary: '#38bdf8',
     title: 'ZTDS Regulatory & Security Framework Maps',
     subtitle: 'Article-by-Article Control Mappings Connecting ZTDS Pre-Egress Sanitization to OWASP LLM02, NIST AI RMF, EU AI Act, GDPR, HIPAA, MCP, RAG & PQC.',
     metrics: [
-      { value: '10 Guides', label: 'Framework Crosswalks' },
+      { value: '13 Guides', label: 'Framework Crosswalks' },
       { value: 'Honest Scope', label: 'Explicit Coverage Limits' },
       { value: 'JSON-LD', label: 'FAQ & TechArticle Graph' }
     ],
@@ -390,6 +390,358 @@ const CARDS = [
       { badge: 'EU / UK', code: 'EU AI Act Art. 10 & GDPR Art. 25/32', status: 'SAFE HARBOR', statusColor: '#10b981' },
       { badge: 'HIPAA', code: '45 CFR §164.514(b)(2) 18 PHI Identifiers', status: 'DE-IDENTIFIED', statusColor: '#10b981' },
       { badge: 'PQC', code: 'NSA CNSA 2.0 HNDL Pre-Transit Elimination', status: 'QUANTUM SAFE', statusColor: '#a78bfa' }
+    ]
+  },
+  {
+    filename: 'og-governance.png',
+    kicker: 'OPEN STANDARDS CONSORTIUM · CHARTER & VOTING',
+    routeLabel: 'ztds.ai/governance',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'Consortium Governance & Working Groups',
+    subtitle: 'Vendor-Neutral GitOps Consensus Charter, Four Domain Working Groups, 2/3 Supermajority Specification Voting & RAND-Z Patent Policy.',
+    metrics: [
+      { value: '4 WGs', label: 'Active Domain Groups' },
+      { value: '2/3 Vote', label: 'Supermajority Standard' },
+      { value: 'RAND-Z', label: 'Royalty-Free Covenant' }
+    ],
+    diagramTitle: 'ZTDS GOVERNANCE STRUCTURE // RFC V1.0 CHARTER',
+    diagramRows: [
+      { badge: 'WG-1', code: 'Core Protocol & Invariant Verification', status: 'ACTIVE', statusColor: '#10b981' },
+      { badge: 'WG-2', code: 'MCP, Agent & Tooling Security Boundary', status: 'ACTIVE', statusColor: '#10b981' },
+      { badge: 'WG-3', code: 'Regulatory Crosswalk & Safe Harbor Law', status: 'ACTIVE', statusColor: '#38bdf8' },
+      { badge: 'WG-4', code: 'Industry Profiles & Entity Taxonomy', status: 'ACTIVE', statusColor: '#a78bfa' },
+      { badge: 'GITOPS', code: 'Public PR Review & Consensus Ledger', status: 'OPEN TRACK', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-security.png',
+    kicker: 'RFC 9116 · COORDINATED VULNERABILITY DISCLOSURE',
+    routeLabel: 'ztds.ai/security',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'Security Policy & Coordinated CVD',
+    subtitle: 'RFC 9116 security.txt Endpoint, 4096-Bit Armored PGP Verification, 24-Hour Triage SLA & CVSS v3.1 Severity Recognition Matrix.',
+    metrics: [
+      { value: 'RFC 9116', label: 'Standard security.txt' },
+      { value: '24h SLA', label: 'Initial Triage Response' },
+      { value: '4096-bit', label: 'Armored PGP Key' }
+    ],
+    diagramTitle: 'COORDINATED DISCLOSURE LIFECYCLE // CVD',
+    diagramRows: [
+      { badge: 'REPORT', code: 'security@ztds.ai · PGP Encrypted Intake', status: 'ZERO LEAK', statusColor: '#10b981' },
+      { badge: 'TRIAGE', code: 'Reproducible PoC & Invariant Impact', status: '24H SLA', statusColor: '#38bdf8' },
+      { badge: 'PATCH', code: 'Fix Verification & Regression Suite', status: 'CVSS v3.1', statusColor: '#10b981' },
+      { badge: 'ADVISORY', code: 'Coordinated Public Notice & Credit', status: 'TRANSPARENT', statusColor: '#a78bfa' },
+      { badge: 'VERIFY', code: '/.well-known/security.txt & pgp-key.txt', status: 'PUBLISHED', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-privacy.png',
+    kicker: 'ZERO-TELEMETRY MANIFEST · CLIENT-RAM DESIGN',
+    routeLabel: 'ztds.ai/privacy',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'Zero-Telemetry Privacy Declaration',
+    subtitle: 'Zero Advertising Cookies, Zero Analytics Trackers, Strict Content Security Policy & Volatile Local Browser Execution by Architectural Design.',
+    metrics: [
+      { value: '0 Cookies', label: 'No Tracking Storage' },
+      { value: '0 Trackers', label: 'Zero 3rd-Party Pixels' },
+      { value: '0.00 B', label: 'Payload Cloud Egress' }
+    ],
+    diagramTitle: 'PRIVACY BY ARCHITECTURE // CLIENT PERIMETER',
+    diagramRows: [
+      { badge: 'COOKIES', code: 'document.cookie & Tracking LocalStorage', status: 'NONE SET', statusColor: '#10b981' },
+      { badge: 'CSP', code: "script-src 'self' 'report-sample'", status: 'ENFORCED', statusColor: '#38bdf8' },
+      { badge: 'TOOLS', code: 'Scanner & Inspector Run Locally in RAM', status: '0.00 B SENT', statusColor: '#10b981' },
+      { badge: 'GDPR', code: 'Art. 25 Design & Art. 32 Risk Reduction', status: 'ALIGNED', statusColor: '#10b981' },
+      { badge: 'TRUSTED', code: 'require-trusted-types-for DOM Safety', status: 'ACTIVE', statusColor: '#a78bfa' }
+    ]
+  },
+  {
+    filename: 'og-terms.png',
+    kicker: 'STANDARDS LICENSING · RAND-Z PATENT POLICY',
+    routeLabel: 'ztds.ai/terms',
+    accent: '#a78bfa',
+    accentSecondary: '#10b981',
+    title: 'Patent Policy, Licensing & Terms',
+    subtitle: 'Open Specification Terms Under Creative Commons CC BY 4.0, Irrevocable RAND-Z Royalty-Free Patent Covenant & ZTDS™ Trust Mark Governance.',
+    metrics: [
+      { value: 'CC BY 4.0', label: 'Open Spec License' },
+      { value: 'RAND-Z', label: 'Zero-Royalty Covenant' },
+      { value: 'ZTDS™', label: 'Mark Usage Charter' }
+    ],
+    diagramTitle: 'INTELLECTUAL PROPERTY & CONFORMANCE TERMS',
+    diagramRows: [
+      { badge: 'SPEC', code: 'RFC v1.0 & Public Drafts (CC BY 4.0)', status: 'OPEN ACCESS', statusColor: '#10b981' },
+      { badge: 'CODE', code: 'Reference CLI & Core Implementations', status: 'PERMISSIVE', statusColor: '#38bdf8' },
+      { badge: 'PATENT', code: 'RAND-Z Non-Assertion for Conforming Use', status: 'ROYALTY-FREE', statusColor: '#10b981' },
+      { badge: 'MARK', code: 'ZTDS Verified™ Requires Passing Tests', status: 'PROTECTED', statusColor: '#a78bfa' },
+      { badge: 'NEUTRAL', code: 'No Commercial Fees Charged on ztds.ai', status: 'CONSORTIUM', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-accessibility.png',
+    kicker: 'WCAG 2.2 LEVEL AA · ISRAELI STANDARD IS 5568',
+    routeLabel: 'ztds.ai/accessibility',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'Accessibility Statement & Conformance',
+    subtitle: 'Engineered for W3C WCAG 2.2 Level AA, Israeli Standard IS 5568 & Regulations 35A/35B/35E With Full Keyboard Navigation and Semantic ARIA.',
+    metrics: [
+      { value: 'WCAG 2.2', label: 'Level AA Target' },
+      { value: 'IS 5568', label: 'Israeli Standard' },
+      { value: '100% KBD', label: 'Skip Links & Focus' }
+    ],
+    diagramTitle: 'VERIFIED ACCESSIBILITY CONTROLS // A11Y',
+    diagramRows: [
+      { badge: 'NAV', code: 'Skip-to-Content & Breadcrumb Landmarks', status: 'ALL ROUTES', statusColor: '#10b981' },
+      { badge: 'TABLES', code: 'tabindex="0" role="region" & th scope', status: 'VERIFIED', statusColor: '#10b981' },
+      { badge: 'CONTRAST', code: 'High-Contrast Palette & Min 12px Type', status: 'ENFORCED', statusColor: '#38bdf8' },
+      { badge: 'FOCUS', code: 'Visible Focus Rings & 44px Touch Target', status: 'MOBILE READY', statusColor: '#10b981' },
+      { badge: 'ARIA', code: 'Explicit Button Types & Status Live', status: 'TESTED', statusColor: '#a78bfa' }
+    ]
+  },
+  {
+    filename: 'og-apply.png',
+    kicker: 'ACCREDITATION GATEWAY · GITOPS PEER REVIEW',
+    routeLabel: 'ztds.ai/apply',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'Apply for ZTDS Verified Accreditation',
+    subtitle: 'Submit Software Implementations, Corporate Adoption Records or Research Fellow Nominations for Vendor-Neutral RFC v1.0 Verification.',
+    metrics: [
+      { value: '3 Tracks', label: 'Product · Corp · Fellow' },
+      { value: '48h SLA', label: 'Async Review Turnaround' },
+      { value: 'Ed25519', label: 'Signed Registry Seal' }
+    ],
+    diagramTitle: 'ACCREDITATION INTAKE WORKFLOW // GITOPS',
+    diagramRows: [
+      { badge: 'TRACK-1', code: 'Software & Library (CLI Audit Receipt)', status: 'VERIFIED SEAL', statusColor: '#10b981' },
+      { badge: 'TRACK-2', code: 'Corporate Adopter & Safe Harbor Profile', status: 'DIRECTORY', statusColor: '#38bdf8' },
+      { badge: 'TRACK-3', code: 'Academic & Security Research Fellow', status: 'PEER REVIEW', statusColor: '#a78bfa' },
+      { badge: 'INTAKE', code: 'Web Form, GitHub Issue or Direct Email', status: 'ASYNC ONLY', statusColor: '#10b981' },
+      { badge: 'OUTPUT', code: 'Public Registry Card + Dynamic SVG', status: 'ATTESTED', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-badge.png',
+    kicker: 'TRUST SEAL GENERATOR · DYNAMIC SVG EMBEDS',
+    routeLabel: 'ztds.ai/badge',
+    accent: '#10b981',
+    accentSecondary: '#a78bfa',
+    title: 'ZTDS Verified Trust Badge Generator',
+    subtitle: 'Embed Live Cryptographically Backed SVG Conformance Seals in GitHub READMEs, Documentation Portals & Enterprise Procurement Briefs.',
+    metrics: [
+      { value: 'Live SVG', label: 'Edge-Cached Badges' },
+      { value: 'RFC v1.0', label: 'Invariant-Linked Proof' },
+      { value: 'Zero JS', label: 'Markdown & HTML Ready' }
+    ],
+    diagramTitle: 'EMBEDDABLE TRUST BADGE API // /API/BADGE',
+    diagramRows: [
+      { badge: 'SEAL', code: 'ZTDS Verified™ RFC v1.0 Compliant', status: 'ACTIVE', statusColor: '#10b981' },
+      { badge: 'ART-32', code: 'GDPR Art. 32 Risk-Minimization Aligned', status: 'BADGE READY', statusColor: '#38bdf8' },
+      { badge: 'EGRESS', code: '0.00 B Raw PII Pre-Sanitization Proof', status: 'ATTESTED', statusColor: '#10b981' },
+      { badge: 'REVOKE', code: 'Registry Status & Cert Lookup Sync', status: 'REAL-TIME', statusColor: '#a78bfa' },
+      { badge: 'EMBED', code: '![ZTDS](https://ztds.ai/badge/<slug>.svg)', status: 'COPY SNIPPET', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-docs.png',
+    kicker: 'NORMATIVE ARTIFACT INDEX · SINGLE SOURCE OF TRUTH',
+    routeLabel: 'ztds.ai/docs',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'ZTDS Documentation & Artifact Hub',
+    subtitle: 'Central Index of IETF Internet-Drafts, Independent Security Audit Reports, Conformity Assessment Specs, Legal Templates & Test Vectors.',
+    metrics: [
+      { value: 'RFC v1.0', label: 'Normative Baseline' },
+      { value: 'Draft-02', label: 'IETF TXT & XML Specs' },
+      { value: 'CC BY 4.0', label: 'Open Mirror Access' }
+    ],
+    diagramTitle: 'NORMATIVE DOCUMENTATION REPOSITORY // /DOCS',
+    diagramRows: [
+      { badge: 'IETF', code: 'draft-sibiryakov-ztds-protocol-02', status: 'TXT / XML', statusColor: '#38bdf8' },
+      { badge: 'AUDIT', code: 'Independent Security Audit Report', status: 'MARKDOWN', statusColor: '#10b981' },
+      { badge: 'LEGAL', code: 'Statutory & Conformity Specifications', status: '/DOCS/LEGAL', statusColor: '#a78bfa' },
+      { badge: 'SCHEMA', code: 'Network Attestation Receipt v1.0 JSON', status: 'SCHEMASTORE', statusColor: '#10b981' },
+      { badge: 'CORPUS', code: 'llms.txt & llms-full.txt Knowledge', status: '2027 SYNC', statusColor: '#38bdf8' }
+    ]
+  },
+  {
+    filename: 'og-agency.png',
+    kicker: 'ENTERPRISE IMPLEMENTATION · BRANDMEWEB R&D LAB',
+    routeLabel: 'ztds.ai/agency',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'BrandMeWeb AI Safety & GEO Snapshot',
+    subtitle: 'Structured Enterprise Implementation Delivering ZTDS Perimeter Audits, CISO Safe Harbor Memos, Custom llms.txt Corpora & CI/CD Gates.',
+    metrics: [
+      { value: '30 Min', label: 'Async Snapshot Setup' },
+      { value: 'CI/CD', label: 'Automated Egress Gate' },
+      { value: 'GEO + AI', label: 'llms.txt & Schema Graph' }
+    ],
+    diagramTitle: 'ENTERPRISE SNAPSHOT DELIVERABLES // BRANDMEWEB',
+    diagramRows: [
+      { badge: 'AUDIT', code: 'Perimeter Scan & Leakage Baseline', status: 'DELIVERED', statusColor: '#10b981' },
+      { badge: 'MEMO', code: 'CISO Statutory Safe Harbor Briefing', status: 'GDPR / HIPAA', statusColor: '#38bdf8' },
+      { badge: 'GEO', code: 'Machine-Readable llms.txt & JSON-LD', status: 'AI READY', statusColor: '#10b981' },
+      { badge: 'GATE', code: 'GitHub Actions npx ztds-audit Check', status: 'CONTINUOUS', statusColor: '#a78bfa' },
+      { badge: 'MODEL', code: 'Async-First Enterprise Onboarding', status: 'ZERO CALLS', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-inspector.png',
+    kicker: 'INTERACTIVE SANDBOX · 4-STAGE RAM DAG SIMULATOR',
+    routeLabel: 'ztds.ai/inspector',
+    accent: '#10b981',
+    accentSecondary: '#f59e0b',
+    title: 'ZTDS Live Pipeline Inspector',
+    subtitle: 'Step Through All Four In-Memory Stages: Egress Interception, Deterministic Tokenization, Volatile RAM Isolation & Local Loopback Reveal.',
+    metrics: [
+      { value: '4 Stages', label: 'Interactive RAM DAG' },
+      { value: '0.00 B', label: 'Cleartext WAN Dispatch' },
+      { value: 'Theorem 2', label: 'One-Click RAM Wipe' }
+    ],
+    diagramTitle: 'LIVE EXECUTION DAG // CLIENT VOLATILE RAM',
+    diagramRows: [
+      { badge: 'STAGE 1', code: 'Egress Interception & Trap Barrier', status: 'QUARANTINED', statusColor: '#f59e0b' },
+      { badge: 'STAGE 2', code: '1-to-1 Deterministic Token Minting', status: '0 COLLISIONS', statusColor: '#10b981' },
+      { badge: 'STAGE 3', code: 'Volatile RAM Enclave Isolation', status: '0 DISK KEYS', statusColor: '#38bdf8' },
+      { badge: 'STAGE 4', code: 'Simulated LLM Reply & Local Reveal', status: 'REVERSIBLE', statusColor: '#10b981' },
+      { badge: 'WIPE', code: 'Wipe RAM -> M_map Zeroized to Empty', status: 'VERIFIED', statusColor: '#a78bfa' }
+    ]
+  },
+  {
+    filename: 'og-roi.png',
+    kicker: 'CISO ACTUARIAL MODEL · RISK EXPOSURE CALCULATOR',
+    routeLabel: 'ztds.ai/roi',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'CISO ROI & AI Breach Exposure Model',
+    subtitle: 'Quantify Annual Enterprise AI Data Leakage Exposure, Vendor DPA Review Savings & Client-Side Pre-Egress Risk Minimization.',
+    metrics: [
+      { value: 'Actuarial', label: 'IBM Breach Cost Inputs' },
+      { value: 'Zero-DPA', label: 'Procurement Time Saved' },
+      { value: '100% RAM', label: 'Private Client Compute' }
+    ],
+    diagramTitle: 'EXPOSURE REDUCTION COMPONENTS // /ROI',
+    diagramRows: [
+      { badge: 'BREACH', code: 'Expected Annual AI Data Leak Loss', status: 'MODELED', statusColor: '#f59e0b' },
+      { badge: 'DPA', code: 'Subprocessor Legal Review Reduction', status: 'ART. 28', statusColor: '#38bdf8' },
+      { badge: 'EGRESS', code: 'Pre-Transit Raw PII Elimination', status: '0.00 B RAW', statusColor: '#10b981' },
+      { badge: 'AUDIT', code: 'Board-Ready Print & PDF Export', status: 'CISO PACK', statusColor: '#a78bfa' },
+      { badge: 'PRIVACY', code: 'Inputs Stay Strictly in Browser RAM', status: 'NO UPLOAD', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-soc2.png',
+    kicker: 'TRUST CENTER · AICPA SOC 2 & ISO 27001 CONTROLS',
+    routeLabel: 'ztds.ai/soc2',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'Trust Center & Security Controls',
+    subtitle: 'Continuous Control Mapping for AICPA SOC 2 Trust Services Criteria (CC6/CC7) and ISO/IEC 27001 With Verifiable Cryptographic Evidence.',
+    metrics: [
+      { value: 'CC6 / CC7', label: 'SOC 2 Control Map' },
+      { value: 'ISO 27001', label: 'Annex A Alignment' },
+      { value: 'SHA-256', label: 'Tamper-Evident Logs' }
+    ],
+    diagramTitle: 'CONTINUOUS CONTROL EVIDENCE // TRUST CENTER',
+    diagramRows: [
+      { badge: 'CC6.1', code: 'Logical Access & Local Key Isolation', status: 'IN-RAM ONLY', statusColor: '#10b981' },
+      { badge: 'CC6.6', code: 'Outbound Network Boundary Controls', status: '0.00 B RAW', statusColor: '#10b981' },
+      { badge: 'CC6.7', code: 'Data Transmission Integrity Protection', status: 'TOKENIZED', statusColor: '#38bdf8' },
+      { badge: 'CC7.2', code: 'Anomaly & CI/CD Egress Monitoring', status: 'CLI GATE', statusColor: '#a78bfa' },
+      { badge: 'EXPORT', code: 'Machine-Readable Evidence Artifacts', status: 'AUDITOR READY', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-evidentiary-sovereignty.png',
+    kicker: 'FORENSIC ARCHITECTURE · FRE 902 & BSA ALIGNED',
+    routeLabel: 'ztds.ai/evidentiary-sovereignty',
+    accent: '#a78bfa',
+    accentSecondary: '#38bdf8',
+    title: 'Evidentiary Sovereignty & Custody',
+    subtitle: 'Cryptographic Chain-of-Custody Specification for Crypto Investigations, Blockchain Forensics & AI-Assisted Legal Workflows Under FRE 902.',
+    metrics: [
+      { value: 'FRE 902', label: 'Self-Authentication Aid' },
+      { value: 'BSA / AML', label: 'Investigation Scope' },
+      { value: 'RFC 8785', label: 'Canonical Hash Chain' }
+    ],
+    diagramTitle: 'FORENSIC CHAIN OF CUSTODY // ATTESTATION',
+    diagramRows: [
+      { badge: 'INGEST', code: 'Local Evidence Intake in Volatile RAM', status: 'AIR-GAPPED', statusColor: '#10b981' },
+      { badge: 'MASK', code: 'Subject & Wallet Identifier Surrogates', status: 'REVERSIBLE', statusColor: '#38bdf8' },
+      { badge: 'HASH', code: 'SHA-256 Digest Over Canonical Payload', status: 'IMMUTABLE', statusColor: '#10b981' },
+      { badge: 'SIGN', code: 'Ed25519 + ML-DSA-87 Receipt Signing', status: 'TAMPER-PROOF', statusColor: '#a78bfa' },
+      { badge: 'COURT', code: 'FRE 902(13)/(14) & FRE 502(b) Support', status: 'VERIFIABLE', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-certification.png',
+    kicker: 'CONFORMITY AUTHORITY · RFC V1.0 TESTING',
+    routeLabel: 'ztds.ai/certification',
+    accent: '#10b981',
+    accentSecondary: '#a78bfa',
+    title: 'Standardization & Certification Lab',
+    subtitle: 'Vendor-Neutral Conformity Assessment Authority Testing AI Tools Against All Four ZTDS RFC v1.0 Invariants Before Issuing Trust Marks.',
+    metrics: [
+      { value: '4 Gates', label: 'Normative Invariant QA' },
+      { value: 'Ed25519', label: 'Signed Conformance Seal' },
+      { value: 'Public', label: 'Revocable Trust Ledger' }
+    ],
+    diagramTitle: 'CONFORMITY ASSESSMENT LIFECYCLE // ZTDS',
+    diagramRows: [
+      { badge: 'TEST-1', code: 'Airplane Mode Zero-Egress Verification', status: 'MANDATORY', statusColor: '#10b981' },
+      { badge: 'TEST-2', code: 'Deterministic Surrogate Roundtrip QA', status: 'CONFORMANCE', statusColor: '#10b981' },
+      { badge: 'TEST-3', code: 'Volatile RAM Scope & Disk Absence', status: 'VERIFIED', statusColor: '#38bdf8' },
+      { badge: 'TEST-4', code: 'Subprocessor & Telemetry Elimination', status: 'ZERO CHAIN', statusColor: '#a78bfa' },
+      { badge: 'ISSUE', code: 'ZTDS Verified™ Certificate + SVG Seal', status: 'SIGNED', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-case-studies.png',
+    kicker: 'FIELD REPORTS · PRODUCTION AI EVALUATIONS',
+    routeLabel: 'ztds.ai/case-studies',
+    accent: '#10b981',
+    accentSecondary: '#38bdf8',
+    title: 'ZTDS Case Studies & Field Reports',
+    subtitle: 'Verified Production Evaluations of Client-Side Zero-Trust Data Sanitization Across Voice Telephony, Legal RAG & Enterprise Engineering.',
+    metrics: [
+      { value: 'Real Only', label: 'No Synthetic Cases' },
+      { value: '0.00 B', label: 'Raw PII Exposure' },
+      { value: 'Verified', label: 'Signed Field Receipts' }
+    ],
+    diagramTitle: 'DOCUMENTED PRODUCTION DEPLOYMENTS // 2027',
+    diagramRows: [
+      { badge: 'VOICE', code: 'LearningCenterUsa.net · PSTN Voice AI', status: 'VERIFIED', statusColor: '#10b981' },
+      { badge: 'REF', code: 'PrivacyScrubber · Web, SDK & MCP', status: 'PIONEER', statusColor: '#10b981' },
+      { badge: 'LAB', code: 'BrandMeWeb · Agency & GEO Pipelines', status: 'FOUNDING', statusColor: '#38bdf8' },
+      { badge: 'AUDIT', code: 'Independent CLI & Airplane Mode Proof', status: 'SIGNED', statusColor: '#a78bfa' },
+      { badge: 'APPLY', code: 'Submit Your Production Field Report', status: 'OPEN TRACK', statusColor: '#10b981' }
+    ]
+  },
+  {
+    filename: 'og-companies.png',
+    kicker: 'CORPORATE ADOPTERS · ENTERPRISE DIRECTORY',
+    routeLabel: 'ztds.ai/companies',
+    accent: '#38bdf8',
+    accentSecondary: '#10b981',
+    title: 'Corporate Adopters & Founding Members',
+    subtitle: 'Verified Enterprises & Engineering Studios Enforcing Client-Side In-RAM PII Sanitization Across Production AI, Voice & RAG Workflows.',
+    metrics: [
+      { value: 'Ed25519', label: 'Attested Member Seals' },
+      { value: 'Zero-DPA', label: 'Client-RAM Boundary' },
+      { value: 'Open List', label: 'GitOps Verified Index' }
+    ],
+    diagramTitle: 'VERIFIED CORPORATE MEMBERS // /COMPANIES',
+    diagramRows: [
+      { badge: 'FOUNDER', code: 'BrandMeWeb Digital Engineering Studio', status: 'VERIFIED', statusColor: '#38bdf8' },
+      { badge: 'PIONEER', code: 'PrivacyScrubber Commercial Engine', status: 'CERTIFIED', statusColor: '#10b981' },
+      { badge: 'ADOPTER', code: 'LearningCenterUsa.net Voice AI', status: 'VERIFIED', statusColor: '#10b981' },
+      { badge: 'SEAL', code: 'Signed Conformance Certificate (.cert)', status: 'PUBLIC KEY', statusColor: '#a78bfa' },
+      { badge: 'JOIN', code: 'Register Corporate Adoption at /apply', status: 'OPEN TRACK', statusColor: '#10b981' }
     ]
   }
 ];
@@ -791,12 +1143,7 @@ function resolveOgImageForFile(relPath) {
   if (p.startsWith('whitepaper/')) return 'https://ztds.ai/assets/img/og/og-whitepaper.png';
   if (p.startsWith('verify/')) return 'https://ztds.ai/assets/img/og/og-verify.png';
   if (p.startsWith('sdk/')) return 'https://ztds.ai/assets/img/og/og-sdk.png';
-  if (
-    p.startsWith('ciso/') ||
-    p.startsWith('soc2/') ||
-    p.startsWith('evidentiary-sovereignty/') ||
-    p.startsWith('roi/')
-  ) {
+  if (p.startsWith('ciso/')) {
     return 'https://ztds.ai/assets/img/og/og-ciso.png';
   }
   if (p === 'frameworks/index.html') return 'https://ztds.ai/assets/img/og/og-frameworks.png';
@@ -823,15 +1170,24 @@ function resolveOgImageForFile(relPath) {
   }
   if (p.startsWith('benchmarks/')) return 'https://ztds.ai/assets/img/og/og-benchmarks.png';
   if (p.startsWith('mcp/')) return 'https://ztds.ai/assets/img/og/og-mcp.png';
-  if (p.startsWith('scanner/') || p.startsWith('inspector/')) return 'https://ztds.ai/assets/img/og/og-scanner.png';
-  if (
-    p.startsWith('registry/') ||
-    p.startsWith('companies/') ||
-    p.startsWith('case-studies/') ||
-    p.startsWith('certification/')
-  ) {
-    return 'https://ztds.ai/assets/img/og/og-registry.png';
-  }
+  if (p.startsWith('scanner/')) return 'https://ztds.ai/assets/img/og/og-scanner.png';
+  if (p.startsWith('inspector/')) return 'https://ztds.ai/assets/img/og/og-inspector.png';
+  if (p.startsWith('governance/')) return 'https://ztds.ai/assets/img/og/og-governance.png';
+  if (p.startsWith('security/')) return 'https://ztds.ai/assets/img/og/og-security.png';
+  if (p.startsWith('privacy/')) return 'https://ztds.ai/assets/img/og/og-privacy.png';
+  if (p.startsWith('terms/')) return 'https://ztds.ai/assets/img/og/og-terms.png';
+  if (p.startsWith('accessibility/')) return 'https://ztds.ai/assets/img/og/og-accessibility.png';
+  if (p.startsWith('apply/')) return 'https://ztds.ai/assets/img/og/og-apply.png';
+  if (p.startsWith('badge/')) return 'https://ztds.ai/assets/img/og/og-badge.png';
+  if (p === 'docs/index.html') return 'https://ztds.ai/assets/img/og/og-docs.png';
+  if (p.startsWith('agency/')) return 'https://ztds.ai/assets/img/og/og-agency.png';
+  if (p.startsWith('roi/')) return 'https://ztds.ai/assets/img/og/og-roi.png';
+  if (p.startsWith('soc2/')) return 'https://ztds.ai/assets/img/og/og-soc2.png';
+  if (p.startsWith('evidentiary-sovereignty/')) return 'https://ztds.ai/assets/img/og/og-evidentiary-sovereignty.png';
+  if (p.startsWith('certification/')) return 'https://ztds.ai/assets/img/og/og-certification.png';
+  if (p.startsWith('case-studies/')) return 'https://ztds.ai/assets/img/og/og-case-studies.png';
+  if (p.startsWith('companies/')) return 'https://ztds.ai/assets/img/og/og-companies.png';
+  if (p.startsWith('registry/')) return 'https://ztds.ai/assets/img/og/og-registry.png';
   if (p.startsWith('fellows/')) return 'https://ztds.ai/assets/img/og/og-fellows.png';
   return 'https://ztds.ai/assets/img/og/og-default.png';
 }
@@ -1005,7 +1361,7 @@ function syncHtmlOgMeta() {
           representativeOfPage: true,
           license: 'https://creativecommons.org/licenses/by/4.0/',
           acquireLicensePage: 'https://ztds.ai/terms/',
-          copyrightNotice: '© 2026 ZTDS AI Consortium (ztds.ai). Licensed under CC BY 4.0.',
+          copyrightNotice: '© 2027 ZTDS AI Consortium (ztds.ai). Licensed under CC BY 4.0.',
           creator: {
             '@type': 'Organization',
             name: 'ZTDS AI Consortium',
