@@ -4,7 +4,7 @@
  * Shared client-side runtime for domain perimeter scanning, progressive disclosure,
  * multi-framework blueprint synthesis, and CISO compliance memorandum generation.
  * 
- * Complies with ZTDS RFC v1.0, U.S. &amp; Int'l Patents Pending, and Trademark #182655957.
+ * Complies with ZTDS RFC v1.0, U.S. & Int'l Patents Pending, and Trademark App ZTDS™ #397119 / Order #182655957.
  * Brand: BrandMeWeb (strictly single word).
  */
 
@@ -230,7 +230,7 @@ Deploying the **ZTDS In-RAM Enclave** at the **${bp.framework || 'Edge'}** bound
    ${citation}
 
 2. **GDPR Recital 26 (Anonymous Data Threshold):**
-   When client data is deterministically de-identified inside volatile process RAM prior to socket transmission, recipient cloud services receive purely surrogate context-preserving tokens. Because the reverse mapping table auto-destructs and never leaves local memory, the data is non-attributable and legally outside the material scope of GDPR.
+   When client data is deterministically de-identified inside volatile process RAM prior to socket transmission, recipient cloud services receive purely surrogate context-preserving tokens. Because the reverse mapping table auto-destructs and never leaves local memory, the data is non-attributable and reduces GDPR exposure by keeping the reverse token table strictly in local RAM (pseudonymization vs. anonymization scope remains subject to Recital 26 / CJEU SRB counsel assessment).
 
 3. **GDPR Article 28 Subprocessor Exclusion Path:**
    Because zero cleartext personal data crosses the client network perimeter to the software vendor, the vendor is architecturally positioned outside the "data processor" definition when all 4 ZTDS invariants are satisfied. This provides an architectural basis for DPA and BAA scope exclusion analysis.
@@ -268,7 +268,7 @@ ${bp.codeSnippet || '// ZTDS Enclave snippet'}
 
 *Signed,*
 **ZTDS AI Consortium & Standards Governance Council**
-https://ztds.ai &middot; Patents Pending &middot; TM #182655957 &middot; CC BY 4.0`;
+https://ztds.ai · Patents Pending · Trademark App ZTDS™ #397119 / Order #182655957 · CC BY 4.0`;
     },
 
     /**

@@ -626,7 +626,7 @@
           statusTitle.textContent = "Ed25519 Layer Verified - CLI Required for ML-DSA-87";
           statusPill.className = "text-xs font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-800 border-amber-300";
           statusPill.textContent = "HYBRID PQC v2 (BROWSER PARTIAL)";
-          statusDescription.textContent = "ED25519 LAYER VERIFIED - VERIFY ML-DSA-87 OFFLINE VIA CLI (npx ztds-verify on Node 24+). Browser WebCrypto does not yet expose NIST FIPS 204 ML-DSA-87 verification.";
+          statusDescription.textContent = "Ed25519 layer verified — verify the ML-DSA-87 post-quantum layer offline via CLI (npx ztds-verify on Node 24+). Browser WebCrypto does not yet expose NIST FIPS 204 ML-DSA-87 verification.";
         } else if (result.isExpired) {
           hidePrestigeSeals();
           if (badgeShowcaseCard) badgeShowcaseCard.classList.add("hidden");

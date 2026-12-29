@@ -925,7 +925,7 @@
           `*Submitted via ZTDS.ai Accreditation Gateway*`;
       }
 
-      const receiptId = `ZTDS-GITOPS-REC-2026-${slug.toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+      const receiptId = `ZTDS-GITOPS-REC-${new Date().getFullYear()}-${slug.toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
       const fastTrackVal = (document.getElementById('fastTrackLicense')?.value || '').trim();
 
       if (fastTrackVal) {

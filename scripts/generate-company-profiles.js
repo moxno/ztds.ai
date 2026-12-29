@@ -21,7 +21,7 @@ const MONOGRAMS = {
 const CERT_IDS = {
   'brandmeweb': 'ZTDS-CORP-2026-BMW-01',
   'privacyscrubber': 'ZTDS-CANONICAL-2026-PS-01',
-  'learningcenterusa': 'ZTDS-CERT-2026-LEARNINGCENTERUSA-38DDD1'
+  'learningcenterusa': 'ZTDS-CERT-2026-LEARNINGCENTERUSA-NE-40B22D'
 };
 
 const HASHES = {
@@ -648,7 +648,7 @@ function generateProfileHtml(company) {
       <!-- Bottom Meta Bar -->
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 border-t border-slate-100 pt-6">
         <div class="flex items-center gap-3">
-          <span>&copy; 2026 ZTDS AI Consortium.</span>
+          <span>&copy; <span data-ztds-year>2027</span> ZTDS AI Consortium.</span>
           <span>&middot;</span>
           <span>Open Specification under Apache 2.0 &amp; CC BY 4.0.</span>
         </div>

@@ -180,7 +180,7 @@
             "name": "Can reversible surrogates be used under Safe Harbor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A code that permits re-identification is allowed under 164.514(c) if it is not derived from or related to information about the individual, is not otherwise capable of being translated to identify the individual, the code is not used or disclosed for other purposes, and the covered entity does not disclose the mechanism for re-identification. Random session surrogates whose mapping stays only on the covered entity side meet that design constraint."
+              "text": "A code that permits re-identification is allowed under 164.514(c) if it is not derived from or related to information about the individual, is not otherwise capable of being translated to identify the individual, the code is not used or disclosed for other purposes, and the covered entity does not disclose the mechanism for re-identification. Random session surrogates whose mapping stays only on the covered entity's side meet that design constraint."
             }
           },
           {
@@ -276,8 +276,8 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Certified</a>
-        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Leak Audit &rarr;</a>
+        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Verified</a>
+        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Free Leak Audit &rarr;</a>
         <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden touch-target p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -318,7 +318,7 @@
       <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI Agent Credential Hygiene</a>
 
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
-      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">Framework Mappings (OWASP, AI Act, GDPR)</a>
+      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, AI Act, GDPR)</a>
       <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Post-Quantum HNDL &amp; CNSA 2.0</a>
       <a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>
       <a href="/ciso/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Shadow AI Governance &amp; CISO Pack</a>
@@ -403,7 +403,7 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="how-ztds-applies" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">How ZTDS Applies</h2>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">To keep the re-identification code consistent with Section 164.514(c):</p>
-        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4"><li>Generate surrogates as session counters, not as hashes or transforms of the original values.</li><li>Keep the mapping on the covered entity side in volatile memory and never transmit it.</li><li>Zeroize the mapping when the session ends unless the covered entity has a documented reason to retain it.</li><li>Retain a local receipt of entity categories and counts as evidence of the step.</li></ul>
+        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed mb-4"><li>Generate surrogates as session counters, not as hashes or transforms of the original values.</li><li>Keep the mapping on the covered entity's side in volatile memory and never transmit it.</li><li>Zeroize the mapping when the session ends unless the covered entity has a documented reason to retain it.</li><li>Retain a local receipt of entity categories and counts as evidence of the step.</li></ul>
         <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
           <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 mb-1.5">Reference &amp; Verified Implementations</div>
           <p class="text-sm text-slate-700 leading-relaxed mb-3">Evaluate this control pattern using open-source reference packages (Apache-2.0 / MIT: <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-slate-800">ztds-audit</code>, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-slate-800">ztds-mcp</code>, and <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-slate-800">ztds</code> for Python) or browse independently tested AI DLP, MCP, and client-RAM implementations in the vendor-neutral consortium registry.</p>
@@ -436,7 +436,7 @@
             <span>Can reversible surrogates be used under Safe Harbor?</span>
             <span aria-hidden="true" class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 font-mono text-xs">&darr;</span>
           </summary>
-          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">A code that permits re-identification is allowed under 164.514(c) if it is not derived from or related to information about the individual, is not otherwise capable of being translated to identify the individual, the code is not used or disclosed for other purposes, and the covered entity does not disclose the mechanism for re-identification. Random session surrogates whose mapping stays only on the covered entity side meet that design constraint.</p>
+          <p class="mt-3 text-sm text-slate-700 leading-relaxed border-t border-slate-100 pt-3">A code that permits re-identification is allowed under 164.514(c) if it is not derived from or related to information about the individual, is not otherwise capable of being translated to identify the individual, the code is not used or disclosed for other purposes, and the covered entity does not disclose the mechanism for re-identification. Random session surrogates whose mapping stays only on the covered entity's side meet that design constraint.</p>
         </details>
         <details id="faq-3" class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5 mb-3 shadow-xs">
           <summary class="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900">
@@ -461,8 +461,7 @@
       </div>
     </section>
   </main>
-
-    <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
+  <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
     <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
       <div class="space-y-1 min-w-0">
@@ -475,7 +474,7 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
-        <button type="button" data-ztds-copy-llm="# HIPAA Safe Harbor for LLM Prompts: 18 Identifier Removal&#10;Canonical URL: https://ztds.ai/frameworks/hipaa-safe-harbor-llm-prompts/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# HIPAA Safe Harbor for LLM Prompts: 18 Identifier Removal&#10;Canonical URL: https://ztds.ai/frameworks/hipaa-safe-harbor-llm-prompts/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;0.8ms RAM), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>
@@ -492,7 +491,7 @@
           <span aria-hidden="true">&nearr;</span>
         </a>
         <a href="/llms-full.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-colors">
-          <span>llms-full.txt (200 KB)</span>
+          <span>llms-full.txt (~240 KB)</span>
         </a>
       </div>
     </div>
@@ -515,7 +514,7 @@
             <span class="font-bold text-slate-900 text-lg font-sans">ZTDS<span class="text-emerald-600">.ai</span></span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            The open industry standard and conformance authority for zero-trust data sanitization in enterprise AI pipelines.
+            The open industry standard and specification maintainer and open-standards consortium for zero-trust data sanitization in enterprise AI pipelines.
           </p>
           <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-700">
             <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">0.00 B Egress</span>
@@ -565,7 +564,7 @@
             <li><a href="/registry/" class="hover:text-slate-900 transition-colors">Verified Implementations</a></li>
             <li><a href="/companies/" class="hover:text-slate-900 transition-colors">Corporate Adopters</a></li>
             <li><a href="/fellows/" class="hover:text-slate-900 transition-colors">Research Fellows</a></li>
-            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Seal &rarr;</a></li>
+            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Verified&trade; Seal &rarr;</a></li>
           </ul>
         </nav>
       </div>
@@ -584,7 +583,7 @@
       <!-- Bottom Legal & Accessibility Bar -->
       <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-100 pt-6">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>&copy; 2026 ZTDS AI Consortium.</span>
+          <span>&copy; <span data-ztds-year>2027</span> ZTDS AI Consortium.</span>
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>

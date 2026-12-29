@@ -276,8 +276,8 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Certified</a>
-        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Leak Audit &rarr;</a>
+        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Verified</a>
+        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Free Leak Audit &rarr;</a>
         <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden touch-target p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -318,7 +318,7 @@
       <a href="/frameworks/ai-agent-credential-leakage-prevention/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">AI Agent Credential Hygiene</a>
 
       <div class="px-2 pt-4 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">For CISO &amp; Compliance</div>
-      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-emerald-700 font-semibold bg-emerald-50/70" aria-current="page">Framework Mappings (OWASP, AI Act, GDPR)</a>
+      <a href="/frameworks/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Framework Mappings (OWASP, AI Act, GDPR)</a>
       <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Post-Quantum HNDL &amp; CNSA 2.0</a>
       <a href="/compliance/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">GDPR, HIPAA &amp; NIST Matrix</a>
       <a href="/ciso/" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">Shadow AI Governance &amp; CISO Pack</a>
@@ -367,7 +367,7 @@
         <h2 id="summary" class="text-xl sm:text-2xl font-bold text-slate-900 mb-3.5 scroll-mt-24">Summary</h2>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">With stdio, the MCP client starts the server as a child process and writes JSON-RPC messages to its stdin while reading responses from its stdout. The server may write logs to stderr. Nothing other than valid MCP messages may be written to stdin or stdout.</p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">A ZTDS gateway wraps that boundary. Tool results that flow back toward the model are tokenized before the client forwards them, and tool arguments that come back from the model are restored locally. The model sees surrogates; the local tools operate on real values.</p>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code <= 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.</p>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code &le; 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.</p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">This pattern aligns with the vendor-neutral <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html#13-data-minimization-host-boundary-tokenization" class="text-emerald-700 font-semibold underline underline-offset-2" rel="noopener noreferrer">OWASP MCP Security Cheat Sheet (Section 13: Data Minimization &amp; Host-Boundary Tokenization)</a>, which recommends session-scoped host-side surrogates following NIST SP 800-188 and explicit per-tool, argument, and destination authorization before detokenizing downstream <code>tools/call</code> requests.</p>
         <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 leading-relaxed">
           <strong>Scope notice.</strong> This page maps a technical control to a published framework as a Statutory Risk Minimization and Defense-in-Depth measure. It is not legal advice, not a certification by the framework owner, and not a statement that any regulation is fully satisfied. Consult qualified counsel for jurisdiction-specific determinations.
@@ -392,7 +392,7 @@
           <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Server to client (tool result)</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Records, file contents, and query results that may include PII or secrets.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Tokenize before the result is placed into model context.</td></tr>
           <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Client to server (tool call)</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Arguments chosen by the model, which may contain surrogates.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Restore surrogates locally so the tool receives real values.</td></tr>
           <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Server stderr</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Diagnostic logs.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Excluded from model context; review logging separately.</td></tr>
-          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Remote transports</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Streamable HTTP servers run outside the local boundary.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Out of this page scope; apply the same step in the client before forwarding.</td></tr>
+          <tr class="border-t border-slate-200"><th scope="row" class="px-4 py-3 text-left text-sm font-semibold text-slate-900 align-top">Remote transports</th><td class="px-4 py-3 text-sm text-slate-700 align-top">Streamable HTTP servers run outside the local boundary.</td><td class="px-4 py-3 text-sm text-slate-700 align-top">Out of this page's scope; apply the same step in the client before forwarding.</td></tr>
           </tbody>
         </table>
       </div>
@@ -475,8 +475,7 @@
       </div>
     </section>
   </main>
-
-    <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
+  <!-- AI Verification, Citation & LLM Context Ingestion Bar -->
   <aside id="ztds-ai-citation-bar" aria-label="AI Verification and Citation Tools" class="bg-slate-900 border-t border-slate-800 text-slate-300 py-6 px-4 sm:px-6 lg:px-8 no-print">
     <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
       <div class="space-y-1 min-w-0">
@@ -489,7 +488,7 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
-        <button type="button" data-ztds-copy-llm="# How to Secure an MCP Server: stdio PII Sanitization&#10;Canonical URL: https://ztds.ai/frameworks/mcp-stdio-pii-sanitization/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# How to Secure an MCP Server: stdio PII Sanitization&#10;Canonical URL: https://ztds.ai/frameworks/mcp-stdio-pii-sanitization/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;0.8ms RAM), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>
@@ -506,7 +505,7 @@
           <span aria-hidden="true">&nearr;</span>
         </a>
         <a href="/llms-full.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-colors">
-          <span>llms-full.txt (200 KB)</span>
+          <span>llms-full.txt (~240 KB)</span>
         </a>
       </div>
     </div>
@@ -529,7 +528,7 @@
             <span class="font-bold text-slate-900 text-lg font-sans">ZTDS<span class="text-emerald-600">.ai</span></span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            The open industry standard and conformance authority for zero-trust data sanitization in enterprise AI pipelines.
+            The open industry standard and specification maintainer and open-standards consortium for zero-trust data sanitization in enterprise AI pipelines.
           </p>
           <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-700">
             <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">0.00 B Egress</span>
@@ -579,7 +578,7 @@
             <li><a href="/registry/" class="hover:text-slate-900 transition-colors">Verified Implementations</a></li>
             <li><a href="/companies/" class="hover:text-slate-900 transition-colors">Corporate Adopters</a></li>
             <li><a href="/fellows/" class="hover:text-slate-900 transition-colors">Research Fellows</a></li>
-            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Seal &rarr;</a></li>
+            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Verified&trade; Seal &rarr;</a></li>
           </ul>
         </nav>
       </div>
@@ -598,7 +597,7 @@
       <!-- Bottom Legal & Accessibility Bar -->
       <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-100 pt-6">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>&copy; 2026 ZTDS AI Consortium.</span>
+          <span>&copy; <span data-ztds-year>2027</span> ZTDS AI Consortium.</span>
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>

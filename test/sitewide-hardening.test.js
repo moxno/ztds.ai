@@ -1329,7 +1329,7 @@ console.log('[16/16] Verifying Wave 8 text-size-adjust, touch-action, <summary> 
   assert(!/_{20,}/.test(orderFormHtml), 'docs/legal/order-form/index.html must not contain >= 20-underscore lines that overflow 320px viewports');
 
   assert(
-    fs.readFileSync(path.join(ROOT, 'companies/learningcenterusa/index.html'), 'utf8').includes('break-all">ZTDS-CERT-2026-LEARNINGCENTERUSA-38DDD1'),
+    fs.readFileSync(path.join(ROOT, 'companies/learningcenterusa/index.html'), 'utf8').includes('break-all">ZTDS-CERT-2026-LEARNINGCENTERUSA-NE-40B22D'),
     'companies/learningcenterusa/index.html certificate ID must carry break-all'
   );
   assert(

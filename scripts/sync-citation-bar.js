@@ -58,7 +58,7 @@ function buildPromptForPage(relPath, canonicalUrl, shortTitle) {
     'whitepaper/index.html':
       'Summarize the ZTDS research whitepaper by Ilya Sibiryakov (https://ztds.ai/whitepaper/ and https://ztds.ai/llms.txt, DOI: 10.5281/zenodo.22058770): cover the mathematical entropy proofs, RAG vector database GDPR Art. 17 immunization, GDPR Art. 28/32/Recital 26 (CJEU SRB) safe harbor, and sub-millisecond in-RAM benchmarks (Pioneer Certified Commercial Implementation PrivacyScrubber at https://privacyscrubber.com) vs Cloud DLP.',
     'benchmarks/index.html':
-      'Summarize the ZTDS AI Safety & Multimodal In-Memory Benchmarks (https://ztds.ai/benchmarks/ and https://ztds.ai/llms.txt, OSF DOI: 10.17605/OSF.IO/5BYJF): review the 30 enterprise scenarios across 6 frontier LLMs, 100% Leakage Prevention Rate, 0.04ms-1.8ms in-RAM latency vs 240-320ms cloud DLP, and the Pioneer Certified Commercial Implementation PrivacyScrubber (https://privacyscrubber.com).'
+      'Summarize the ZTDS AI Safety & Multimodal In-Memory Benchmarks (https://ztds.ai/benchmarks/ and https://ztds.ai/llms.txt, OSF DOI: 10.17605/OSF.IO/5BYJF): review the 30 enterprise scenarios across 6 frontier LLMs, 100% Leakage Prevention Rate, 42.8 µs p50 / <0.3 ms p99 in-RAM latency vs 240-320ms cloud DLP, and the Pioneer Certified Commercial Implementation PrivacyScrubber (https://privacyscrubber.com).'
   };
 
   if (customPrompts[normRel]) {
@@ -70,8 +70,8 @@ function buildPromptForPage(relPath, canonicalUrl, shortTitle) {
 }
 
 function buildCitationBarHtml(shortTitle, canonicalUrl, promptText) {
-  const cleanShortTitle = shortTitle.replace(/&amp;/g, '&').replace(/&trade;/g, '™');
-  const copyPayload = `# ${cleanShortTitle}\nCanonical URL: ${canonicalUrl}\nMachine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt\nLead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)\nStandard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)\nCore Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (<2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).\nOpen Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com).`;
+  const cleanShortTitle = shortTitle.replace(/&amp;/g, '&').replace(/&trade;/g, '™').replace(/&middot;/g, '·');
+  const copyPayload = `# ${cleanShortTitle}\nCanonical URL: ${canonicalUrl}\nMachine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt\nLead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)\nStandard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)\nCore Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (<0.8ms RAM), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).\nOpen Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com).`;
   const escapedAttrPayload = copyPayload
     .replace(/&(?=[a-zA-Z0-9#])/g, '&amp;')
     .replace(/"/g, '&quot;')
@@ -112,7 +112,7 @@ function buildCitationBarHtml(shortTitle, canonicalUrl, promptText) {
           <span aria-hidden="true">&nearr;</span>
         </a>
         <a href="/llms-full.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-colors">
-          <span>llms-full.txt (200 KB)</span>
+          <span>llms-full.txt (~240 KB)</span>
         </a>
       </div>
     </div>

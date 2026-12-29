@@ -266,7 +266,7 @@ zeroize(session_id)`,
       'To keep the re-identification code consistent with Section 164.514(c):',
       [
         'Generate surrogates as session counters, not as hashes or transforms of the original values.',
-        'Keep the mapping on the covered entity side in volatile memory and never transmit it.',
+        'Keep the mapping on the covered entity's side in volatile memory and never transmit it.',
         'Zeroize the mapping when the session ends unless the covered entity has a documented reason to retain it.',
         'Retain a local receipt of entity categories and counts as evidence of the step.'
       ]
@@ -280,7 +280,7 @@ zeroize(session_id)`,
     ],
     faq: [
       { q: 'What does the HIPAA Safe Harbor method require?', a: 'Under 45 CFR 164.514(b)(2), the covered entity removes 18 listed categories of identifiers and has no actual knowledge that the remaining information could identify an individual. If both hold, the information is treated as de-identified.' },
-      { q: 'Can reversible surrogates be used under Safe Harbor?', a: 'A code that permits re-identification is allowed under 164.514(c) if it is not derived from or related to information about the individual, is not otherwise capable of being translated to identify the individual, the code is not used or disclosed for other purposes, and the covered entity does not disclose the mechanism for re-identification. Random session surrogates whose mapping stays only on the covered entity side meet that design constraint.' },
+      { q: 'Can reversible surrogates be used under Safe Harbor?', a: 'A code that permits re-identification is allowed under 164.514(c) if it is not derived from or related to information about the individual, is not otherwise capable of being translated to identify the individual, the code is not used or disclosed for other purposes, and the covered entity does not disclose the mechanism for re-identification. Random session surrogates whose mapping stays only on the covered entity's side meet that design constraint.' },
       { q: 'Is Safe Harbor enough for free-text clinical notes?', a: 'Not always. Free text can carry identifying details beyond the listed categories. Where residual risk remains, the expert determination method or additional review is the appropriate route.' },
       { q: 'Why does pre-egress Safe Harbor matter for desktop agents like Claude Cowork?', a: 'Standard enterprise AI BAAs cover core web chat while excluding agentic desktop or connector modes such as Claude Cowork. Removing all 18 identifiers in local memory keeps raw ePHI out of non-BAA channels, backed by a local SHA-256 execution receipt.' }
     ],
@@ -302,7 +302,7 @@ zeroize(session_id)`,
     summary: [
       'With stdio, the MCP client starts the server as a child process and writes JSON-RPC messages to its stdin while reading responses from its stdout. The server may write logs to stderr. Nothing other than valid MCP messages may be written to stdin or stdout.',
       'A ZTDS gateway wraps that boundary. Tool results that flow back toward the model are tokenized before the client forwards them, and tool arguments that come back from the model are restored locally. The model sees surrogates; the local tools operate on real values.',
-      'Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code <= 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.',
+      'Empirical 2026 disclosures reinforce this boundary: Unit 42 recorded a 78.3% cascading-trust attack success rate across five connected MCP servers, and CVE-2026-120779 (CVSS 9.6 in VS Code &le; 1.145.2) demonstrated untrusted server risk. While IDE RCE requires patching VS Code 1.145.3+, stdio tokenization keeps raw secrets out of MCP, goose, and A2A payloads.',
       'This pattern aligns with the vendor-neutral <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html#13-data-minimization-host-boundary-tokenization" class="text-emerald-700 font-semibold underline underline-offset-2" rel="noopener noreferrer">OWASP MCP Security Cheat Sheet (Section 13: Data Minimization &amp; Host-Boundary Tokenization)</a>, which recommends session-scoped host-side surrogates following NIST SP 800-188 and explicit per-tool, argument, and destination authorization before detokenizing downstream <code>tools/call</code> requests.'
     ],
     mapTitle: 'MCP Server Security & stdio PII Control Map',
@@ -311,7 +311,7 @@ zeroize(session_id)`,
       ['Server to client (tool result)', 'Records, file contents, and query results that may include PII or secrets.', 'Tokenize before the result is placed into model context.'],
       ['Client to server (tool call)', 'Arguments chosen by the model, which may contain surrogates.', 'Restore surrogates locally so the tool receives real values.'],
       ['Server stderr', 'Diagnostic logs.', 'Excluded from model context; review logging separately.'],
-      ['Remote transports', 'Streamable HTTP servers run outside the local boundary.', 'Out of this page scope; apply the same step in the client before forwarding.']
+      ['Remote transports', 'Streamable HTTP servers run outside the local boundary.', 'Out of this page's scope; apply the same step in the client before forwarding.']
     ],
     apply: [
       'Deployment pattern for a local agent client:',
@@ -393,7 +393,7 @@ zeroize(session_id)`,
     faq: [
       { q: 'Should PII be removed before or after embedding?', a: 'Before, when possible. Tokenizing at ingestion keeps raw identifiers out of both the stored chunks and the embeddings. A gate at prompt assembly is still useful as a final check.' },
       { q: 'Does sanitizing before embedding hurt retrieval?', a: 'It can for queries that depend on the removed values, for example searching by a specific name. Measure retrieval quality on your own corpus and decide per collection.' },
-      { q: 'Can the token map be shared across users?', a: 'It should not be. Scope the mapping to a session or tenant and keep it in volatile memory so one user can never restore another user values.' }
+      { q: 'Can the token map be shared across users?', a: 'It should not be. Scope the mapping to a session or tenant and keep it in volatile memory so one user can never restore another user's values.' }
     ],
     codeExample: {
       title: 'Dual-Gate RAG Sanitization: Ingestion & Prompt Assembly (Python)',
@@ -465,7 +465,7 @@ zeroize(tenant_sid)`,
       { q: 'Why does a proxy add a processing party?', a: 'To inspect content it must receive the cleartext. The operator of that proxy or redaction service then handles the raw data, which a client-side step avoids.' },
       { q: 'What is the main failure mode of client-side sanitization?', a: 'A client that does not run the step sends raw data. Deployment coverage and network-level detection of bypass are the compensating controls.' },
       { q: 'How does in-RAM stdio sanitization differ from MCP DLP proxies like Strac?', a: 'Reverse-proxy MCP connectors route raw payloads through an external vendor service, adding a GDPR Article 28 processor or HIPAA BAA dependency while remaining blind to local desktop stdio pipes. Client-side ZTDS tokenizes in host RAM with zero external subprocessors.' },
-      { q: 'Why use a deterministic out-of-band code gate instead of prompt-only LLM guardrails?', a: 'Empirical evaluations (including the Harvard/BCG 758-consultant study showing +19% higher error rates when users rely on AI outside its competence boundary) demonstrate that probabilistic prompts fail unpredictably. ZTDS executes deterministically out-of-band in host RAM outside the agent sandbox before any token crosses the wire.' }
+      { q: 'Why use a deterministic out-of-band code gate instead of prompt-only LLM guardrails?', a: 'Empirical evaluations show probabilistic system prompts cannot enforce hard egress boundaries under indirect prompt injection. ZTDS executes deterministically out-of-band in host RAM before any socket write. ZTDS executes deterministically out-of-band in host RAM outside the agent sandbox before any token crosses the wire.' }
     ],
     codeExample: {
       title: 'Verify Zero Cleartext Egress Locally vs Cloud Proxy Hop (CLI + Python)',
@@ -679,7 +679,7 @@ zeroize('agent-run-09')
     faq: [
       { q: 'What is the core difference between pseudonymization and anonymization under GDPR?', a: 'Anonymization irreversibly removes the ability to link data back to a person so GDPR Recital 26 no longer treats it as personal data. Pseudonymization replaces direct identifiers with surrogates while keeping additional re-linking information separate; it remains personal data under Article 4(5) but strengthens security under Articles 25 and 32.' },
       { q: 'Which approach is better for LLM prompts and AI agents?', a: 'Live LLM prompts, RAG queries, and agent tool calls usually require reversible pseudonymization so deterministic surrogates keep entity relationships intact and authorized local software can restore real values in the final output. Irreversible anonymization fits static analytics and training datasets.' },
-      { q: 'Does reversible in-RAM tokenization mean the AI provider receives anonymous data?', a: 'Under strict GDPR guidance, the data remains pseudonymized from the controller perspective because the controller can restore the mapping locally. However, because raw identifiers and the token dictionary never leave host RAM, the external provider exposure is materially minimized as a Technical Safe Harbor measure.' },
+      { q: 'Does reversible in-RAM tokenization mean the AI provider receives anonymous data?', a: 'Under strict GDPR guidance, the data remains pseudonymized from the controller's perspective because the controller can restore the mapping locally. However, because raw identifiers and the token dictionary never leave host RAM, the external provider exposure is materially minimized as a Technical Safe Harbor measure.' },
       { q: 'How should teams prove pseudonymization operated before an AI API call?', a: 'Generate a local SHA-256 compliance receipt at sanitization time that records entity categories, rule profile, and counts without recording original values, and retain it alongside your Article 32 security documentation.' }
     ],
     codeExample: {
@@ -834,7 +834,7 @@ zeroize(sid)`,
     ],
     limits: [
       '<strong>A zero-backend or client-side architecture is not &ldquo;unhackable&rdquo;:</strong> removing a server database eliminates SQL injection, backend RCE, and server-side prompt dumps, but does <em>not</em> eliminate CI/CD or package supply-chain attacks, compromised third-party scripts, DNS or registrar hijacking, or DOM-based XSS.',
-      'ZTDS does not replace endpoint hardening; local malware or a malicious browser extension running on the user workstation can read volatile memory prior to sanitization.',
+      'ZTDS does not replace endpoint hardening; local malware or a malicious browser extension running on the user's workstation can read volatile memory prior to sanitization.',
       'Provider ZDR and client-side zero-egress are complementary: ZDR limits provider-side retention of prompts and outputs, while ZTDS prevents direct identifiers from crossing the wire in the first place.',
       'Unstructured narrative prose can still contain rare contextual quasi-identifiers that no deterministic pattern layer removes automatically.',
       'Client-side sanitization is a Statutory Risk Minimization and Technical Safe Harbor control (e.g., GDPR Article 32), not automatic legal exemption; lawful-basis, retention, and vendor governance remain controller responsibilities.'

@@ -66,7 +66,7 @@ console.log('\n--> Test 4: Quick Preset Label Chips');
 const requiredPresets = [
   'WASM-ONLY',
   'AIR-GAPPED',
-  'GDPR-SAFE',
+  'ART-32-ALIGNED',
   'PCI-DSS',
   'ZERO-EGRESS',
   'SOC-2-READY',

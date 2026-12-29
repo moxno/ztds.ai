@@ -266,7 +266,7 @@
               "name": "What is the difference between the open-source ZTDS reference baseline and the commercial @privacyscrubber/sdk engine?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The open-source ztds-mcp, ztds-audit, and ztds Python packages provide the reference baseline for universal consumer PII and RFC v1.0 invariant verification. Enterprise production workloads requiring 30 specialized industry profiles (HIPAA Safe Harbor, SWIFT/IBAN FinTech, FRE 502 Legal, Multimodal Burn-In) and air-gapped Ed25519 node licensing deploy @privacyscrubber/sdk."
+                "text": "The open-source ztds-mcp, ztds-audit, and ztds Python packages provide the reference baseline for universal consumer PII and RFC v1.0 invariant verification. Enterprise production workloads requiring 30 specialized industry profiles (HIPAA Safe Harbor, SWIFT/IBAN FinTech, FRE 502 Legal, Multimodal Burn-In) and offline hybrid Ed25519 + ML-DSA-87 node licensing deploy @privacyscrubber/sdk."
               }
             }
           ],
@@ -342,8 +342,8 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Certified</a>
-        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Leak Audit &rarr;</a>
+        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Verified</a>
+        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Free Leak Audit &rarr;</a>
         <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden touch-target p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -565,7 +565,7 @@ def zero_trust_rag_query(query_engine, raw_query: str, nodes: list) -> str:
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
             <span>Statute: HIPAA Safe Harbor 45 CFR § 164.514(b)</span>
-            <span class="text-emerald-700 font-bold">Zero BAA Exposure</span>
+            <span class="text-emerald-700 font-bold">Reduced Non-BAA PHI Surface</span>
           </div>
         </article>
 
@@ -578,7 +578,7 @@ def zero_trust_rag_query(query_engine, raw_query: str, nodes: list) -> str:
             </div>
             <h3 id="model-context-protocol-mcp-local-stdio-security" class="text-lg font-bold text-slate-900 mb-2 scroll-mt-24">Model Context Protocol (MCP) Local Stdio Security Gateway</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">
-              Executes as an air-gapped local child process over <code class="font-mono bg-slate-100 px-1 rounded">stdin/stdout</code>. Exposes <code class="font-mono bg-slate-100 px-1 rounded">ztds_sanitize</code>, <code class="font-mono bg-slate-100 px-1 rounded">ztds_restore</code>, and <code class="font-mono bg-slate-100 px-1 rounded">ztds_audit</code> to IDE agents so production secrets and database dumps never leak into cloud LLM context windows.
+              Executes as a local child process over <code class="font-mono bg-slate-100 px-1 rounded">stdin/stdout</code> with zero outbound sockets from the server itself. Exposes <code class="font-mono bg-slate-100 px-1 rounded">ztds_sanitize</code>, <code class="font-mono bg-slate-100 px-1 rounded">ztds_restore</code>, and <code class="font-mono bg-slate-100 px-1 rounded">ztds_audit</code> to IDE agents so production secrets and database dumps never leak into cloud LLM context windows.
             </p>
             <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
               <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
@@ -634,7 +634,7 @@ await pineconeIndex.upsert([{
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
-            <span>Defense: Embedding Inversion Immunity</span>
+            <span>Defense: Pre-Embedding PII Minimization</span>
             <span class="text-emerald-700 font-bold">GDPR Art. 32 Safe Harbor &amp; Zero DLP Subprocessors (Art. 28)</span>
           </div>
         </article>
@@ -663,7 +663,7 @@ with ZtdsSession(profile="legal") as crew_session:
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
-            <span>Coreference Consistency: 100.00%</span>
+            <span>Session-Scoped Coreference Consistency</span>
             <span class="text-emerald-700 font-bold">FRE Rule 502(b) Safe</span>
           </div>
         </article>
@@ -789,7 +789,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
-            <span>Benchmark: BENCH-MM-01..05 (100% LPR)</span>
+            <span>Synthetic Benchmark: BENCH-MM-01..05 (100% LPR on tested fixtures)</span>
             <a href="/benchmarks/#scenario-explorer" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-emerald-700 font-bold hover:underline">View Vision Benchmarks &rarr;</a>
           </div>
         </article>
@@ -807,12 +807,13 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             </p>
             <div class="relative rounded-xl bg-slate-950 border border-slate-800 p-4 pt-12 sm:pt-11 font-mono text-xs text-slate-200 overflow-hidden">
               <button type="button" class="bp-copy-btn absolute top-2.5 right-2.5 z-10 px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Copy</button>
-              <pre class="overflow-x-auto max-w-full pr-16"><code>document.addEventListener("keydown", (event) => {
+              <pre class="overflow-x-auto max-w-full pr-16"><code>let activeTokenMap = null;
+document.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
     const promptEl = document.querySelector("textarea, [contenteditable='true']");
     if (!promptEl) return;
     const { sanitizedText, tokenMap } = engine.sanitize(promptEl.value || promptEl.innerText);
-    window.__ztdsActiveTokenMap = tokenMap;
+    activeTokenMap = tokenMap; // Keep strictly inside closure scope, never on window
     if (promptEl.value !== undefined) promptEl.value = sanitizedText;
     else promptEl.innerText = sanitizedText;
     promptEl.dispatchEvent(new Event("input", { bubbles: true }));
@@ -849,7 +850,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
               Deploy Ready-to-Run Certified Engines with 30 Industry Profiles
             </h2>
             <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed max-w-3xl">
-              While the open-source <code class="font-mono text-emerald-300">ztds-mcp</code>, <code class="font-mono text-emerald-300">ztds-audit</code>, and Python <code class="font-mono text-emerald-300">ztds</code> packages provide the reference baseline for universal consumer PII, enterprise engineering teams deploy <strong>PrivacyScrubber</strong> (<code class="font-mono text-emerald-300">@privacyscrubber/sdk</code> &amp; <code class="font-mono text-emerald-300">@privacyscrubber/mcp-server</code>) for 30 specialized vertical profiles and offline Ed25519 node licensing.
+              While the open-source <code class="font-mono text-emerald-300">ztds-mcp</code>, <code class="font-mono text-emerald-300">ztds-audit</code>, and Python <code class="font-mono text-emerald-300">ztds</code> packages provide the reference baseline for universal consumer PII, enterprise engineering teams deploy <strong>PrivacyScrubber</strong> (<code class="font-mono text-emerald-300">@privacyscrubber/sdk</code> &amp; <code class="font-mono text-emerald-300">@privacyscrubber/mcp-server</code>) for 30 specialized vertical profiles and offline hybrid Ed25519 + ML-DSA-87 node licensing.
             </p>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -923,7 +924,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-open:rotate-180 transition-transform shrink-0 ml-4 font-mono text-xs">&darr;</span>
           </summary>
           <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-            The open-source <code class="font-mono bg-slate-100 px-1 rounded">ztds-mcp</code>, <code class="font-mono bg-slate-100 px-1 rounded">ztds-audit</code>, and <code class="font-mono bg-slate-100 px-1 rounded">ztds</code> Python packages provide the reference baseline for universal consumer PII and RFC v1.0 invariant verification. Enterprise production workloads requiring 30 specialized industry profiles (HIPAA Safe Harbor, SWIFT/IBAN FinTech, FRE 502 Legal, Multimodal Burn-In) and air-gapped Ed25519 node licensing deploy <code class="font-mono bg-slate-100 px-1 rounded">@privacyscrubber/sdk</code>.
+            The open-source <code class="font-mono bg-slate-100 px-1 rounded">ztds-mcp</code>, <code class="font-mono bg-slate-100 px-1 rounded">ztds-audit</code>, and <code class="font-mono bg-slate-100 px-1 rounded">ztds</code> Python packages provide the reference baseline for universal consumer PII and RFC v1.0 invariant verification. Enterprise production workloads requiring 30 specialized industry profiles (HIPAA Safe Harbor, SWIFT/IBAN FinTech, FRE 502 Legal, Multimodal Burn-In) and offline hybrid Ed25519 + ML-DSA-87 node licensing deploy <code class="font-mono bg-slate-100 px-1 rounded">@privacyscrubber/sdk</code>.
           </div>
         </details>
       </div>
@@ -937,7 +938,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <span class="text-xs font-mono uppercase tracking-wider text-emerald-700 font-bold">Implementation &amp; Audit Guides</span>
             <h2 id="normative-framework-control-mappings" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight scroll-mt-24">Normative Framework &amp; Pipeline Control Mappings</h2>
           </div>
-          <a href="/frameworks/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">View All 9 Control Mappings &rarr;</a>
+          <a href="/frameworks/" class="inline-flex items-center min-h-[44px] sm:min-h-0 text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2">View All 13 Control Mappings &rarr;</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           <a href="/frameworks/owasp-llm02-sensitive-information-disclosure/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
@@ -976,6 +977,22 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <div class="font-mono font-bold text-emerald-800 mb-1">Agent Secret Hygiene</div>
             <div class="font-semibold text-slate-900">AI Agent Credential Leakage Prevention</div>
           </a>
+          <a href="/frameworks/post-quantum-hndl-pre-transit-sanitization/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
+            <div class="font-mono font-bold text-emerald-800 mb-1">Post-Quantum HNDL</div>
+            <div class="font-semibold text-slate-900">Pre-Transit Sanitization &amp; ML-DSA-87</div>
+          </a>
+          <a href="/frameworks/pseudonymization-vs-anonymization/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
+            <div class="font-mono font-bold text-emerald-800 mb-1">GDPR Recital 26</div>
+            <div class="font-semibold text-slate-900">Pseudonymization vs. Anonymization</div>
+          </a>
+          <a href="/frameworks/data-masking-vs-tokenization/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
+            <div class="font-mono font-bold text-emerald-800 mb-1">Design Comparison</div>
+            <div class="font-semibold text-slate-900">Data Masking vs. Tokenization</div>
+          </a>
+          <a href="/frameworks/zero-data-retention-vs-zero-egress/" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/50 hover:border-emerald-300 transition-colors">
+            <div class="font-mono font-bold text-emerald-800 mb-1">Boundary Model</div>
+            <div class="font-semibold text-slate-900">Zero Data Retention vs. Zero Egress</div>
+          </a>
         </div>
       </div>
     </section>
@@ -995,7 +1012,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
         </p>
       </div>
       <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
-        <button type="button" data-ztds-copy-llm="# LangChain, MCP & RAG PII Redaction Blueprints&#10;Canonical URL: https://ztds.ai/blueprints/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# LangChain, MCP & RAG PII Redaction Blueprints&#10;Canonical URL: https://ztds.ai/blueprints/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;0.8ms RAM), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>
@@ -1012,7 +1029,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
           <span aria-hidden="true">&nearr;</span>
         </a>
         <a href="/llms-full.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-colors">
-          <span>llms-full.txt (200 KB)</span>
+          <span>llms-full.txt (~240 KB)</span>
         </a>
       </div>
     </div>
@@ -1035,7 +1052,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <span class="font-bold text-slate-900 text-lg font-sans">ZTDS<span class="text-emerald-600">.ai</span></span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            The open industry standard and conformance authority for zero-trust data sanitization in enterprise AI pipelines.
+            The open industry standard and specification maintainer and open-standards consortium for zero-trust data sanitization in enterprise AI pipelines.
           </p>
           <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-700">
             <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">0.00 B Egress</span>
@@ -1085,7 +1102,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
             <li><a href="/registry/" class="hover:text-slate-900 transition-colors">Verified Implementations</a></li>
             <li><a href="/companies/" class="hover:text-slate-900 transition-colors">Corporate Adopters</a></li>
             <li><a href="/fellows/" class="hover:text-slate-900 transition-colors">Research Fellows</a></li>
-            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Seal &rarr;</a></li>
+            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Verified&trade; Seal &rarr;</a></li>
           </ul>
         </nav>
       </div>
@@ -1104,7 +1121,7 @@ return new Response(upstreamResponse.body.pipeThrough(ztdsStream), {
       <!-- Bottom Legal & Accessibility Bar -->
       <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-100 pt-6">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>&copy; 2026 ZTDS AI Consortium.</span>
+          <span>&copy; <span data-ztds-year>2027</span> ZTDS AI Consortium.</span>
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>

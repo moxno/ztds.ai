@@ -245,7 +245,7 @@
             })
           );
           if (latencyMetric) latencyMetric.textContent = '0.00 ms';
-          if (inputCharCount) inputCharCount.textContent = '0 entities in RAM';
+          if (inputCharCount) inputCharCount.textContent = 'tokenMap cleared · 0 entities in RAM';
           if (simulationBox) simulationBox.classList.add('hidden');
         });
       }

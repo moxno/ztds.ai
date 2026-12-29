@@ -243,7 +243,11 @@
 
         const sampleTokens = Object.keys(tokenMap);
         let reply = "Confirmed: Medical records processed for [PERSON_1] ([SSN_1]). Verification dispatched to [EMAIL_1].";
-        if (sampleTokens.some(t => t.includes("IBAN"))) {
+        if (sampleTokens.some(t => t.includes("ETH_ADDR"))) {
+          reply = "Vault recovery logged for [ETH_ADDR_1] ([KEY_SLOT_1]). Signer [PERSON_1] notified at [EMAIL_1].";
+        } else if (sampleTokens.some(t => t.includes("POLICY_NUM"))) {
+          reply = "Claim file [POLICY_NUM_1] ([DEAL_VALUE_1]) assigned to adjuster [PERSON_1] ([ADJUSTER_ID_1]). Confirmation queued for [EMAIL_1].";
+        } else if (sampleTokens.some(t => t.includes("IBAN"))) {
           reply = "Instruction logged: Wire execution queued for [DEAL_VALUE_1] to beneficiary [PERSON_1] via account [IBAN_1].";
         } else if (sampleTokens.some(t => t.includes("SECRET_KEY"))) {
           reply = "Deployment credentials authenticated: Verified service host [IP_ADDR_1] using access token [SECRET_KEY_1].";
@@ -251,6 +255,8 @@
           reply = "Privileged transaction acknowledged: [DEAL_CODENAME_1] for [DEAL_VALUE_1] recorded. Retained by counsel [PERSON_1].";
         } else if (sampleTokens.some(t => t.includes("GOV_ID"))) {
           reply = "Payroll compensation record approved for Director [PERSON_1] ([DEAL_VALUE_1]). Account sort code verified.";
+        } else if (!sampleTokens.some(t => t.includes("SSN"))) {
+          reply = `Processed sanitized request containing ${sampleTokens.slice(0, 3).join(', ') || 'masked tokens'} with zero raw PII exposed.`;
         }
 
         let revealed = reply;
@@ -287,9 +293,12 @@
       // Memory Zeroization (Theorem 2)
       document.getElementById('btnWipeRAM').addEventListener('click', () => {
         tokenMap = {};
+        currentStage = 0;
+        stepBtnText.textContent = "Step-Through (Stage 1 \u2192)";
         setMonoNotice(outputArea, 'text-slate-500 font-mono', '// Theorem 2 Enforced: Memory wiped. lim_{t \u2192 t_destroy} M_map = \u2205. Zero residual forensic artifacts.');
         setVolatileMapPlaceholder('{ /* Volatile memory zeroized */ }');
         statTokensMasked.textContent = '0 tokens';
+        if (typeof statLatency !== 'undefined' && statLatency) statLatency.textContent = '0.00 ms';
         liveLatencyBadge.textContent = 'Latency: 0.00ms';
         tokenRateCount.textContent = '0%';
         llmSimulationBox.classList.add('hidden');

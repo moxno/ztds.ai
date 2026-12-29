@@ -24,8 +24,8 @@ Consequently, ZTDS-conforming architectures eliminate the third-party Data Proce
 
 ## 3. Statutory Grounds for Exemption & Regulatory Alignment
 - EU GDPR Article 28: Zero external data processing occurs. Conforming tools do not act as data processors under EDPB Guidelines 07/2020.
-- EU GDPR Recital 26: Anonymous data doctrine applies to masked prompts sent downstream to AI models.
-- EU GDPR Article 17: Right to Erasure guaranteed without vector DB re-indexing by preventing PII ingestion into RAG embeddings.
+- EU GDPR Recital 26 & Art. 32: Direct identifiers are tokenized in RAM; because free-text may retain contextual quasi-identifiers, downstream prompts are framed under Art. 32 technical safeguards rather than unconditional anonymization.
+- EU GDPR Article 17: Reduces vector-DB erasure burden by preventing detected direct PII from being embedded into RAG indexes.
 - EU AI Act Phase 2 & Article 10: Enforces client-side pre-egress data governance for autonomous agentic workflows and tool-use loops.
 - NIST AI RMF 600-1: Mitigates Generative AI Risk 12 (Sensitive Data Disclosure) via RAM-only execution and context-preserving tokenization.
 - ISO/IEC 42001:2023 & ISO 27001 A.8.11: Fulfills AI Management System controls for data provenance, security, and presentation-layer masking.
@@ -120,7 +120,7 @@ Licensee is expressly authorized to deploy the engine in 100% disconnected, Sens
 Software validation operates via offline Ed25519 asymmetric cryptographic tokens. Conforming engines verify digital signatures locally in volatile memory (<0.2ms) without external socket calls, including a built-in 60-day operational grace period.
 
 ## 4. Proprietary IP Reservation
-All rights under U.S. & International Patents Pending (Paris Convention Priority) and Trademark ZTDS™ #182655957 remain the sole intellectual property of Ilya Sibiryakov / BrandMeWeb. Conforming implementations are authorized under enterprise license schedules.`;
+All rights under U.S. & International Patents Pending (Paris Convention Priority) and Trademark App ZTDS™ #397119 / Order #182655957 remain the sole intellectual property of Ilya Sibiryakov / BrandMeWeb. Conforming implementations are authorized under enterprise license schedules.`;
 
     // Copy & Markdown download triggers for Hero Header
     const copyMemoBtn = document.getElementById('copyMemoBtn');
@@ -616,7 +616,7 @@ ${licenseContent}`;
                 industryDlpBaselineUsd: 12000
               },
               statutoryExemptionGrounds: [
-                "EU GDPR Article 28: Zero external data custody; DPA disengaged",
+                "EU GDPR Article 28: Zero vendor data custody for local sanitization utility; downstream LLM agreements remain controller scope",
                 "EDPB Guidelines 07/2020: Pure client-side computational utility",
                 "HIPAA Safe Harbor 45 CFR § 164.514: 18 PHI identifiers removed prior to egress",
                 "FRE 502(b): Reasonable steps taken against privilege waiver"

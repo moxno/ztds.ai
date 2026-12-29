@@ -1494,3 +1494,10 @@ function fallbackCopy(text, onSuccess, onError) {
     if (onError) onError(err);
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll('[data-ztds-year]').forEach((el) => {
+    el.textContent = year;
+  });
+});

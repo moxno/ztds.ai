@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 **DOCUMENT ID:** ${memoRefId}
 **TO:** Chief Information Security Officer (CISO), Chief Legal Officer (CLO), Board Risk Committee
 **FROM:** Enterprise Information Security & AI Governance
-**DATE:** September 2026
+**DATE:** ${new Date().toISOString().slice(0, 10)}
 **SUBJECT:** Enterprise Generative AI Actuarial Risk, Statutory Regulatory Caps & Zero-Trust Sanitization ROI
 **SPECIFICATION:** ZTDS RFC v1.0 (Zenodo DOI: 10.5281/zenodo.22058770)
 **BENCHMARKS:** IBM Cost of a Data Breach 2025 | GDPR Art. 83 | EU AI Act Art. 99 | HIPAA Safe Harbor | FRE 502
@@ -334,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## 4. Statutory Safe Harbor & Technical Grounds for Defense
 - **EU GDPR Article 32 Safe Harbor & Article 28 Subprocessor Scope Exclusion:** By enforcing Invariant 1 (Zero-Egress) client-side in RAM prior to network serialization, external LLM APIs receive only syntactic surrogate tokens. Downstream model vendors are excluded from intermediary sanitization subprocessor chains under GDPR Article 28 while documenting proactive technical due diligence under GDPR Article 32 and Israel Amendment 13 Sec. 17.
-- **EU AI Act Article 10 & 50:** Mathematical zero-entropy leakage ($I(X; T) = 0.00\\text{ bits}$) satisfies mandatory transparency and data governance obligations for high-risk AI workflows.
+- **EU AI Act Article 10 & 50:** Zero-entropy leakage between surrogates and replaced values (I(X; T) = 0.00 bits) supports transparency and data governance controls for high-risk AI workflows.
 - **US HIPAA Safe Harbor (45 CFR § 164.514(b)):** Local workstation RAM sanitization strips the 18 designated identifiers prior to egress so the local sanitization utility does not require a BAA (downstream host BAA scope remains subject to counsel confirmation).
 - **US Federal Rule of Evidence 502(b):** In-memory deterministic pseudonymization supports reasonable precautions against inadvertent disclosure during AI contract review and M&A discovery.
 

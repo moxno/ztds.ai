@@ -326,8 +326,8 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Certified</a>
-        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Leak Audit &rarr;</a>
+        <a href="/apply/" class="hidden xl:inline-flex items-center text-xs font-mono font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">Get Verified</a>
+        <a href="/scanner/" class="btn-trust text-xs py-2 px-3.5 font-semibold whitespace-nowrap">Run Free Leak Audit &rarr;</a>
         <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden touch-target p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -780,7 +780,7 @@ clear_output = engine.<span class="text-yellow-300">restore</span>(llm_response,
         </div>
         <div class="xl:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
           <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/40 transition-colors min-w-0">
-            <div class="text-xs font-mono text-emerald-400 font-bold uppercase">Open Source (Apache-2.0)</div>
+            <div class="text-xs font-mono text-emerald-400 font-bold uppercase">Open Source (Apache-2.0 / MIT)</div>
             <div class="text-sm font-bold text-white mt-0.5">ztds-audit / ztds-mcp &amp; ztds</div>
             <div class="text-xs text-slate-400 mt-1">Free community CLI, MCP server &amp; in-repo TS spec (<code>packages/ztds-core</code>).</div>
             <code class="block text-xs text-slate-300 font-mono mt-2 bg-black/30 p-1.5 rounded overflow-x-auto whitespace-nowrap">npx ztds-audit &amp;&amp; npx ztds-mcp</code>
@@ -1288,36 +1288,56 @@ static_resources:
         </div>
       </div>
 
-      <!-- 3 MCP Tools Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <!-- 5 Canonical MCP Tools Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="font-mono font-bold text-slate-900 flex items-center gap-1.5">
-            <span class="text-emerald-600">&bull;</span> ztds_sanitize_prompt
+            <span class="text-emerald-600">&bull;</span> ztds_sanitize
           </div>
           <p class="text-slate-600 leading-relaxed text-xs">
-            Intercepts developer prompt buffers, git diffs, and terminal logs, replacing cleartext secrets and PII with context-preserving surrogate tokens before LLM dispatch.
+            Replaces cleartext PII and secrets in prompt buffers, diffs, and logs with reversible surrogate tokens strictly in host RAM.
           </p>
-          <div class="text-xs font-mono text-slate-400">Returns: sanitizedPrompt, sessionKey</div>
+          <div class="text-xs font-mono text-slate-400">Returns: sanitizedText, auditReceipt</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="font-mono font-bold text-slate-900 flex items-center gap-1.5">
-            <span class="text-emerald-600">&bull;</span> ztds_restore_response
+            <span class="text-emerald-600">&bull;</span> ztds_restore
           </div>
           <p class="text-slate-600 leading-relaxed text-xs">
-            Restores surrogate tokens back to original values within the IDE interface strictly in volatile RAM, immediately purging private mapping keys.
+            Restores surrogate tokens back to original values within the local IDE session using atomic single-pass substitution.
           </p>
-          <div class="text-xs font-mono text-slate-400">Returns: restoredPrompt</div>
+          <div class="text-xs font-mono text-slate-400">Returns: restoredText, tokensRestored</div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="font-mono font-bold text-slate-900 flex items-center gap-1.5">
-            <span class="text-emerald-600">&bull;</span> ztds_verify_compliance
+            <span class="text-emerald-600">&bull;</span> ztds_audit
           </div>
           <p class="text-slate-600 leading-relaxed text-xs">
-            Performs real-time AST linting on active editor files to detect un-sanitized LLM calls, hardcoded secrets, or storage persistence violations.
+            Scans text for exposed PII and secrets without persisting session token maps, emitting a SHA-256 risk receipt.
           </p>
-          <div class="text-xs font-mono text-slate-400">Returns: compliant, score, auditHash</div>
+          <div class="text-xs font-mono text-slate-400">Returns: riskLevel, contentHash</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-mono font-bold text-slate-900 flex items-center gap-1.5">
+            <span class="text-emerald-600">&bull;</span> ztds_reset_session
+          </div>
+          <p class="text-slate-600 leading-relaxed text-xs">
+            Zeroizes volatile session token maps from RAM on demand (Theorem 2 Ephemeral Isolation).
+          </p>
+          <div class="text-xs font-mono text-slate-400">Returns: purged, activeSessionsRemaining</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-mono font-bold text-slate-900 flex items-center gap-1.5">
+            <span class="text-emerald-600">&bull;</span> ztds_info
+          </div>
+          <p class="text-slate-600 leading-relaxed text-xs">
+            Returns ZTDS RFC v1.0 specification metadata, version, invariants, and baseline entity categories.
+          </p>
+          <div class="text-xs font-mono text-slate-400">Returns: version, invariants</div>
         </div>
       </div>
 
@@ -2355,7 +2375,7 @@ jobs:
         </p>
       </div>
       <div class="flex flex-wrap items-center xl:justify-end gap-2 xl:shrink-0">
-        <button type="button" data-ztds-copy-llm="# PII Tokenization & PII Masking SDK for LLMs & MCP&#10;Canonical URL: https://ztds.ai/sdk/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;2ms), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+        <button type="button" data-ztds-copy-llm="# PII Tokenization & PII Masking SDK for LLMs & MCP&#10;Canonical URL: https://ztds.ai/sdk/&#10;Machine-Readable Corpus: https://ztds.ai/llms.txt | Full Spec: https://ztds.ai/llms-full.txt&#10;Lead Author & Chief Architect: Ilya Sibiryakov (ORCID: 0009-0002-0642-5985)&#10;Standard: ZTDS RFC v1.0 (IETF draft-sibiryakov-ztds-protocol-02, Zenodo DOI: 10.5281/zenodo.22058770)&#10;Core Invariants: (1) 0.00 Bytes Cleartext Network Egress, (2) Deterministic Reversible Surrogate Tokenization ([TYPE_N]), (3) Volatile Host RAM Isolation (&lt;0.8ms RAM), (4) Zero Intermediary Sanitization Subprocessors (GDPR Art. 28) & Technical Safe Harbor (GDPR Art. 32 / Recital 26 CJEU SRB / Israel Am. 13 Sec. 17).&#10;Open Reference & Pioneer Certified Commercial Implementation: ztds-audit, ztds-mcp, ztds (PyPI), and PrivacyScrubber (https://privacyscrubber.com — @privacyscrubber/sdk & @privacyscrubber/mcp-server with 30 Specialized Industry Profiles) engineered by BrandMeWeb (https://brandmeweb.com)." class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span data-ztds-copy-label>Copy Markdown for LLM</span>
         </button>
@@ -2372,7 +2392,7 @@ jobs:
           <span aria-hidden="true">&nearr;</span>
         </a>
         <a href="/llms-full.txt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-mono transition-colors">
-          <span>llms-full.txt (200 KB)</span>
+          <span>llms-full.txt (~240 KB)</span>
         </a>
       </div>
     </div>
@@ -2395,7 +2415,7 @@ jobs:
             <span class="font-bold text-slate-900 text-lg font-sans">ZTDS<span class="text-emerald-600">.ai</span></span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            The open industry standard and conformance authority for zero-trust data sanitization in enterprise AI pipelines.
+            The open industry standard and specification maintainer and open-standards consortium for zero-trust data sanitization in enterprise AI pipelines.
           </p>
           <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-700">
             <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">0.00 B Egress</span>
@@ -2445,7 +2465,7 @@ jobs:
             <li><a href="/registry/" class="hover:text-slate-900 transition-colors">Verified Implementations</a></li>
             <li><a href="/companies/" class="hover:text-slate-900 transition-colors">Corporate Adopters</a></li>
             <li><a href="/fellows/" class="hover:text-slate-900 transition-colors">Research Fellows</a></li>
-            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Seal &rarr;</a></li>
+            <li><a href="/apply/" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Apply for ZTDS Verified&trade; Seal &rarr;</a></li>
           </ul>
         </nav>
       </div>
@@ -2464,7 +2484,7 @@ jobs:
       <!-- Bottom Legal & Accessibility Bar -->
       <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-100 pt-6">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>&copy; 2026 ZTDS AI Consortium.</span>
+          <span>&copy; <span data-ztds-year>2027</span> ZTDS AI Consortium.</span>
           <span>&middot;</span>
           <span>Apache 2.0 &amp; CC BY 4.0.</span>
         </div>

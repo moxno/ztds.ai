@@ -39,7 +39,7 @@ assert(html.includes('INVARIANT_1_ENFORCED // 0.00 BYTES LEAKED'), 'Must include
 assert(html.includes('404: Route Sanitized in Volatile RAM'), 'Must include primary heading');
 assert(html.includes('[SURROGATE_URI_TOKEN_0x404]'), 'Must include synthetic surrogate token representation');
 assert(html.includes('0.00 Bytes (0 Packets Egressed)'), 'Must include zero-byte egress verification');
-assert(html.includes('0 Subprocessors Incurred (GDPR Art. 28 Disapplied)'), 'Must include GDPR subprocessor exemption humor');
+assert(html.includes('0 Sanitization Subprocessors (GDPR Art. 28)'), 'Must include GDPR subprocessor scope telemetry');
 assert(html.includes('Notice for Automated Vulnerability Scanners'), 'Must include notice for vulnerability scanners');
 assert(html.includes('/wp-admin') && html.includes('/.env'), 'Must mention common scanner traversal probes');
 console.log('    [PASS] Infosec humor, zero-egress metrics, and scanner notice verified.');

@@ -32,7 +32,7 @@
           lead: 'Core Argument:',
           paragraphs: [
             '"Highlight the 4 statutory chokepoints, especially Vector Database Poisoning. In traditional RAG, when PII is embedded into high-dimensional vector space, deleting it under GDPR Art. 17 requires rebuilding the entire index at high operational cost.',
-            'ZTDS strips PII into surrogate tokens before vector embedding, permanently immunizing the vector database."'
+            'ZTDS strips PII into surrogate tokens before vector embedding, reducing Art. 17 vector-DB erasure exposure."'
           ]
         },
         {
