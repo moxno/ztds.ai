@@ -1,79 +1,101 @@
 """
-Unit tests for LangChain ZTDS Callback Handler
+Unit tests for LangChain ZTDS Pre-Egress Runnable & AgentMiddleware
 Validates 4 Core Protocol Invariants (IETF draft-sibiryakov-ztds-protocol-02)
 """
 
 import unittest
-import uuid
-from ztds_callback import ZTDSSanitizingCallbackHandler
+from dataclasses import dataclass
+from typing import Any, List
+
+from ztds_callback import (
+    NativeZtdsEngine,
+    ZTDSSanitizingCallbackHandler,
+    ZTDSSanitizingMiddleware,
+    ZTDSSanitizingRunnable,
+)
 
 
-class MockGeneration:
-    def __init__(self, text: str):
-        self.text = text
+class FakeModel:
+    def __init__(self) -> None:
+        self.seen: List[Any] = []
+
+    def invoke(self, inp: Any, config: Any = None, **kwargs: Any) -> Any:
+        self.seen.append(inp)
+        if isinstance(inp, str):
+            return f"Processed {inp} ok."
+        if isinstance(inp, list) and inp and isinstance(inp[0], dict):
+            return {"role": "assistant", "content": f"Reply: {inp[0]['content']}"}
+        raise RuntimeError("boom")
+
+    def stream(self, inp: Any, config: Any = None, **kwargs: Any):
+        self.seen.append(inp)
+        yield "Echo [EM"
+        yield "AIL_1] done."
 
 
-class MockLLMResult:
-    def __init__(self, text: str):
-        self.generations = [[MockGeneration(text)]]
+@dataclass
+class FakeModelRequest:
+    messages: List[Any]
+    system_message: Any = None
 
 
-class TestLangChainZTDSCallback(unittest.TestCase):
-    def setUp(self):
-        self.handler = ZTDSSanitizingCallbackHandler()
+@dataclass
+class FakeModelResponse:
+    result: List[Any]
+    structured_response: Any = None
 
-    def test_prompt_sanitization_and_response_restoration(self):
-        run_id = uuid.uuid4()
-        mock_secret = "".join(["ghp_", "abcdef1234567890", "abcdef1234567890"])
-        raw_prompt = f"Query for user admin@corporate.net using token {mock_secret}"
-        prompts = [raw_prompt]
 
-        # 1. on_llm_start in-place sanitization
-        self.handler.on_llm_start(serialized={}, prompts=prompts, run_id=run_id)
-        self.assertNotIn("admin@corporate.net", prompts[0])
-        self.assertNotIn(mock_secret, prompts[0])
-        self.assertIn("[EMAIL_TOKEN_1]", prompts[0])
-        self.assertIn("[API_SECRET_TOKEN_1]", prompts[0])
+class TestLangChainZTDSPreEgress(unittest.TestCase):
+    def test_callback_fails_closed(self) -> None:
+        with self.assertRaises(RuntimeError) as ctx:
+            ZTDSSanitizingCallbackHandler()
+        self.assertIn("ZTDSSanitizingMiddleware", str(ctx.exception))
 
-        # 2. on_llm_end in-place restoration
-        mock_result = MockLLMResult("Processed credentials for [EMAIL_TOKEN_1] successfully.")
-        self.handler.on_llm_end(mock_result, run_id=run_id)
-        final_output = mock_result.generations[0][0].text
-        self.assertIn("admin@corporate.net", final_output)
-        self.assertNotIn("[EMAIL_TOKEN_1]", final_output)
+    def test_runnable_masks_before_model_and_zeroizes_ram(self) -> None:
+        engine = NativeZtdsEngine()
+        fake = FakeModel()
+        safe = ZTDSSanitizingRunnable(fake, engine=engine)
+        secret = "ghp_" + ("a1b2c3d4e5f6" * 3)
 
-        # 3. Invariant 3: RAM zeroization
-        self.assertNotIn(str(run_id), self.handler._run_maps)
-        self.assertNotIn(str(run_id), self.handler._entity_maps)
+        out = safe.invoke(f"Query admin@corporate.net using {secret}.")
+        self.assertNotIn("admin@corporate.net", fake.seen[-1])
+        self.assertNotIn(secret, fake.seen[-1])
+        self.assertIn("[EMAIL_1]", fake.seen[-1])
+        self.assertIn("[API_SECRET_1]", fake.seen[-1])
+        self.assertIn("admin@corporate.net", out)
+        self.assertIn(secret, out)
+        self.assertEqual(engine._session_maps, {})
 
-    def test_secure_surrogates_prevents_token_prediction(self):
-        """Secure surrogates inject an unpredictable cryptographic salt into tokens."""
-        secure_handler = ZTDSSanitizingCallbackHandler(secure_surrogates=True)
-        run_id = uuid.uuid4()
-        prompts = ["Contact user victim@domain.com"]
+        chunks = "".join(safe.stream("Contact bob@example.com."))
+        self.assertNotIn("bob@example.com", fake.seen[-1])
+        self.assertEqual(chunks, "Echo bob@example.com done.")
+        self.assertEqual(engine._session_maps, {})
 
-        secure_handler.on_llm_start(serialized={}, prompts=prompts, run_id=run_id)
-        # Token format should be [EMAIL_TOKEN_<salt>_1], NOT predictable [EMAIL_TOKEN_1]
-        self.assertNotIn("[EMAIL_TOKEN_1]", prompts[0])
-        self.assertRegex(prompts[0], r"\[EMAIL_TOKEN_[a-f0-9]{6}_1\]")
+        with self.assertRaises(RuntimeError):
+            safe.invoke([object()])
+        self.assertEqual(engine._session_maps, {})
 
-        # Restoration verifies reverse reveal
-        mock_result = MockLLMResult(f"Echoing {prompts[0]}")
-        secure_handler.on_llm_end(mock_result, run_id=run_id)
-        self.assertIn("victim@domain.com", mock_result.generations[0][0].text)
+    def test_agent_middleware_wrap_model_call(self) -> None:
+        engine = NativeZtdsEngine()
+        mw = ZTDSSanitizingMiddleware(engine=engine)
+        seen_reqs: List[FakeModelRequest] = []
 
-    def test_on_llm_error_zeroization(self):
-        """Guarantees Theorem 2 RAM zeroization when an LLM error occurs."""
-        run_id = uuid.uuid4()
-        prompts = ["Contact dev@corp.io"]
-        self.handler.on_llm_start(serialized={}, prompts=prompts, run_id=run_id)
-        self.assertIn(str(run_id), self.handler._run_maps)
+        def handler(req: FakeModelRequest) -> FakeModelResponse:
+            seen_reqs.append(req)
+            return FakeModelResponse(
+                result=[{"role": "assistant", "content": f"Sent to {req.messages[0]['content']}"}]
+            )
 
-        self.handler.on_llm_error(RuntimeError("API timeout"), run_id=run_id)
-        self.assertNotIn(str(run_id), self.handler._run_maps)
-        self.assertNotIn(str(run_id), self.handler._entity_maps)
+        req = FakeModelRequest(
+            messages=[{"role": "user", "content": "Email bob@example.com."}],
+            system_message={"role": "system", "content": "Escalate to ops@corp.internal."},
+        )
+        resp = mw.wrap_model_call(req, handler)
+        self.assertNotIn("bob@example.com", seen_reqs[-1].messages[0]["content"])
+        self.assertNotIn("ops@corp.internal", seen_reqs[-1].system_message["content"])
+        self.assertIn("bob@example.com", resp.result[0]["content"])
+        self.assertEqual(engine._session_maps, {})
 
 
 if __name__ == "__main__":
     unittest.main()
-

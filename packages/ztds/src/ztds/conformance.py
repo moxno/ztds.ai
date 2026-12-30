@@ -27,7 +27,7 @@ def run_conformance_suite(
     """
     test_vectors = vectors or CANONICAL_TEST_VECTORS
     engine = NativeZtdsEngine()
-    
+
     results = []
     total_latency_ms = 0.0
     passed_count = 0

@@ -53,15 +53,15 @@ console.log('--> Test 4: LlamaIndex Postprocessor Invariants');
   console.log('    [PASS] LlamaIndex postprocessor verified (Node content sanitization, restore, RAM zeroization).');
 }
 
-// Test 5: LangChain Callback Invariants
-console.log('--> Test 5: LangChain Callback Invariants');
+// Test 5: LangChain Pre-Egress Middleware & Runnable Invariants
+console.log('--> Test 5: LangChain Pre-Egress Middleware & Runnable Invariants');
 {
   const testLangChainPath = path.join(__dirname, '..', 'integrations', 'langchain', 'test_langchain_ztds.py');
-  const output = execSync(`python3 -m unittest "${testLangChainPath}"`, {
+  execSync(`python3 -m unittest "${testLangChainPath}"`, {
     encoding: 'utf8',
     env: { ...process.env, PYTHONPATH: path.join(__dirname, '..', 'integrations', 'langchain') }
   });
-  console.log('    [PASS] LangChain callback verified (on_llm_start, on_llm_end, RAM zeroization).');
+  console.log('    [PASS] LangChain pre-egress Runnable & AgentMiddleware verified (input masking, streaming restore, RAM zeroization).');
 }
 
 // Test 6: ZTDS Open Reference MCP Server Invariants

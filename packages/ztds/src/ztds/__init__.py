@@ -14,11 +14,16 @@ from .conformance import run_conformance_suite
 from .core import (
     NativeZtdsEngine,
     SessionContext,
-    reveal,
     restore,
+    reveal,
     sanitize,
     session,
     zeroize,
+)
+from .integrations.langchain import (
+    ZTDSSanitizingMiddleware,
+    ZTDSSanitizingRunnable,
+    wrap_langchain_model,
 )
 
 __version__ = "1.2.0"
@@ -28,6 +33,9 @@ __license__ = "MIT"
 __all__ = [
     "NativeZtdsEngine",
     "SessionContext",
+    "ZTDSSanitizingMiddleware",
+    "ZTDSSanitizingRunnable",
+    "wrap_langchain_model",
     "sanitize",
     "reveal",
     "restore",

@@ -56,7 +56,7 @@ def audit_directory(target_dir: str, strict: bool = False, json_output: bool = F
                                     "type": entity_type,
                                     "sample": m[:12] + "..." if len(m) > 12 else m
                                 })
-        except Exception:
+        except (OSError, UnicodeDecodeError):
             continue
 
     passed = len(findings) == 0

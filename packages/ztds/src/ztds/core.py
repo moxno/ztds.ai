@@ -12,7 +12,6 @@ Invariants Formally Enforced:
 
 from __future__ import annotations
 
-import gc
 import hashlib
 import re
 import threading
@@ -48,7 +47,7 @@ BASELINE_PATTERNS: MappingProxyType = MappingProxyType({
         r")(?![A-Za-z0-9_-])"
     ),
     "EMAIL": re.compile(
-        r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,128}@[A-Za-z0-9-]{1,128}(?:\.[A-Za-z0-9-]{1,128}){0,10}\.[A-Za-z]{2,24}(?![A-Za-z0-9.-])"
+        r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,128}@[A-Za-z0-9-]{1,128}(?:\.[A-Za-z0-9-]{1,128}){0,10}\.[A-Za-z]{2,24}(?![A-Za-z0-9-]|\.[A-Za-z0-9])"
     ),
     "CREDIT_CARD": re.compile(
         r"(?<!\d)(?:"
@@ -369,7 +368,6 @@ class NativeZtdsEngine:
                 self._emitted_hashes[session_id].clear()
                 del self._emitted_hashes[session_id]
 
-        gc.collect()
         return True
 
     def session(self, session_id: Optional[str] = None) -> SessionContext:

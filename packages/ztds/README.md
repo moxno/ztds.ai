@@ -5,6 +5,7 @@
 [![PyPI downloads](https://img.shields.io/pypi/dm/ztds.svg)](https://pypi.org/project/ztds/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![ZTDS Verified](https://ztds.ai/badge/ztds-core.svg)](https://ztds.ai/registry/)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17286/badge)](https://www.bestpractices.dev/projects/17286)
 
 Canonical Python Reference Implementation of the **Zero-Trust Data Sanitization (ZTDS) Protocol** ([IETF `draft-sibiryakov-ztds-protocol-02`](https://datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol/), RFC v1.0).
 
@@ -12,7 +13,7 @@ ZTDS physically prevents PII, PHI, API tokens, and corporate secrets from crossi
 
 ---
 
-## 🏛️ Invariants Enforced (RFC v1.0)
+## Invariants Enforced (RFC v1.0)
 
 1. **Invariant 1: Zero External Egress Prior to Sanitization**
    Every byte of prompt data is inspected and sanitized locally in volatile memory. Zero unmasked data touches network interfaces.
@@ -21,11 +22,11 @@ ZTDS physically prevents PII, PHI, API tokens, and corporate secrets from crossi
 3. **Invariant 3: Ephemeral In-RAM Session Isolation & Zeroization (Theorem 2)**
    Cryptographic mapping tables reside strictly in volatile RAM, isolated per session, and are destructively overwritten upon session completion.
 4. **Invariant 4: Zero Subprocessors & Zero Telemetry**
-   No SaaS calls, no cloud APIs, and no telemetry side-channels. Avoids adding a third-party GDPR Article 28 sanitization subprocessor DPA.
+   No SaaS calls, no cloud APIs, and no telemetry side-channels. Eliminates GDPR Article 28 data processing agreements and vendor risk reviews.
 
 ---
 
-## ⚡ Quickstart
+## Quickstart
 
 Install the zero-dependency Python package:
 
@@ -61,7 +62,7 @@ with ztds.session() as s:
 
 ---
 
-## 🔌 Framework Integrations
+## Framework Integrations
 
 ### LiteLLM Proxy / SDK
 
@@ -86,15 +87,48 @@ response = litellm.completion(
 # Your application receives restored output automatically
 ```
 
-### LangChain
+### LangChain (Agent Middleware & Runnable Wrapper)
 
+Install with LangChain support:
+```bash
+pip install "ztds[langchain]"
+```
+
+`ztds` provides two pre-egress LangChain primitives that mask PII and secrets **before**
+provider dispatch and restore surrogate tokens strictly in local RAM (`ZTDSSanitizingCallbackHandler`
+is disabled fail-closed in `ztds>=1.2.0` because LangChain `BaseCallbackHandler` hooks are read-only observers):
+
+1. **`ZTDSSanitizingMiddleware`** — native LangChain v1 `AgentMiddleware` for `create_agent(...)`:
 ```python
-from langchain_openai import ChatOpenAI
-from ztds.integrations import ZTDSSanitizingCallbackHandler
+from langchain.agents import create_agent
+from ztds.integrations import ZTDSSanitizingMiddleware
 
-llm = ChatOpenAI(
-    callbacks=[ZTDSSanitizingCallbackHandler()]
+agent = create_agent(
+    "openai:gpt-4o",
+    middleware=[ZTDSSanitizingMiddleware()],
 )
+
+# Upstream model receives only [EMAIL_1] / [API_SECRET_1]; caller receives restored reply
+result = agent.invoke({
+    "messages": [{"role": "user", "content": "Email bob@example.com with key sk-proj-example12345678901234"}]
+})
+```
+
+2. **`ZTDSSanitizingRunnable`** — `Runnable` wrapper for `BaseChatModel`, `BaseLLM`, and LCEL chains (including `.stream()` and `.astream()` chunk-boundary token restoration):
+```python
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+from ztds.integrations import ZTDSSanitizingRunnable
+
+safe_llm = ZTDSSanitizingRunnable(ChatOpenAI(model="gpt-4o"))
+
+# Direct invocation (upstream sees only [EMAIL_1] / [API_SECRET_1])
+reply = safe_llm.invoke("Email bob@example.com with key sk-proj-example12345678901234")
+
+# LCEL pipeline
+prompt = ChatPromptTemplate.from_messages([("human", "Summarize request for {addr}")])
+chain = prompt | safe_llm
+result = chain.invoke({"addr": "bob@example.com"})
 ```
 
 ### CrewAI Multi-Agent Workflows
@@ -123,7 +157,7 @@ query_engine = index.as_query_engine(
 
 ---
 
-## 🛠️ CLI Tools
+## CLI Tools
 
 ```bash
 # Verify compliance with RFC v1.0 canonical test vectors
@@ -141,7 +175,7 @@ ztds sanitize "Contact alice@example.com with key sk-proj-12345678901234567890"
 
 ---
 
-## 📊 Conformance & Performance
+## Conformance & Performance
 
 All 8 canonical RFC v1.0 test vectors pass with 100% Invariant fidelity:
 
@@ -162,7 +196,7 @@ Average latency per prompt: **~0.031 ms** (31 microseconds).
 
 ---
 
-## 🏢 Certified Commercial Implementation (Enterprise & High ACV)
+## Certified Commercial Implementation (Enterprise & High ACV)
 
 The open reference implementation (`ztds`) provides the universal baseline engine under the MIT License. For production corporate pipelines, regulatory safe harbors, and air-gapped enterprise workloads, refer to the Pioneer Certified Commercial Implementation:
 
@@ -177,7 +211,7 @@ The open reference implementation (`ztds`) provides the universal baseline engin
 
 ---
 
-## 📜 Intellectual Property & Standards
+## Intellectual Property & Standards
 
 - **Documentation (Read the Docs)**: [https://ztds.readthedocs.io/en/latest/](https://ztds.readthedocs.io/en/latest/)
 - **IETF Specification**: [draft-sibiryakov-ztds-protocol-02](https://datatracker.ietf.org/doc/draft-sibiryakov-ztds-protocol/)
@@ -185,6 +219,6 @@ The open reference implementation (`ztds`) provides the universal baseline engin
 - **IPR Disclosure**: Filed under IETF RFC 8179 rules (Royalty-Free grant for Open-Source implementations with Defensive Termination).
 - **Commercial Certified Reference Implementation**: [PrivacyScrubber](https://privacyscrubber.com) (30 specialized industry profiles, HIPAA/FRE 502/SOC 2 compliance packs, enterprise air-gapped on-premise engines).
 
-## 📄 License
+## License
 
 MIT License. Copyright (c) 2026 Ilya Sibiryakov & ZTDS AI Consortium.

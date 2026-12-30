@@ -31,6 +31,12 @@ class TestZtdsCore(unittest.TestCase):
         restored = self.engine.restore(sanitized, sess_id)
         self.assertEqual(restored, text)
 
+        # Sentence-ending punctuation after email must not block masking
+        punct_text = "Please email bob@example.com."
+        san_punct, _ = self.engine.sanitize(punct_text, "test-sess-punct")
+        self.assertEqual(san_punct, "Please email [EMAIL_1].")
+        self.assertEqual(self.engine.restore(san_punct, "test-sess-punct"), punct_text)
+
     def test_coreference_determinism(self):
         text = "User marcus@corp.com met with client. Later marcus@corp.com confirmed the meeting."
         sess_id = "test-sess-coref"
