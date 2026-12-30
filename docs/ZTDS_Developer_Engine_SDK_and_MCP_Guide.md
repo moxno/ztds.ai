@@ -88,7 +88,7 @@ For modern AI IDEs (Cursor, Windsurf) and desktop agents (Claude Desktop), ZTDS 
 ### Available MCP Tools (Progressive Toolsets)
 1. **Simple default (`--toolset=simple`, 3 tools):** `mask_text`, `restore_text`, `mask_path`.
 2. **Coding agents & Antigravity/Claude/Codex plugins (`--toolset=agent`, 12 tools):** `sanitize_text`, `reveal_text`, `audit_context`, `guard_read_file`, `guard_exec`, `guard_git_diff`, `guard_apply_patch`, `guard_session_info`, `guard_session_reset`, `mark_false_positive`, `sanitize_file`, and `check_status` (opens interactive MCP App dashboard `ui://ztds/dashboard.html`).
-3. **Full compliance suite (`--toolset=full`, 30 tools):** adds `export_audit_log` (SHA-256 `CEF`/`Syslog`/`JSONL`/`PSR-2`), `audit_directory_for_pii`, `redact_file`, `generate_compliance_report`, `guard_rag_chunk`, `guard_rag_restore`, and `ztds_*` protocol aliases.
+3. **Full compliance suite (`--toolset=full`, 30 tools):** adds `export_audit_log` (SHA-256 `CEF`/`Syslog`/`JSONL`/`JSON`/`Markdown` with PSR-2 receipts), `audit_directory_for_pii`, `redact_file`, `generate_compliance_report`, `guard_rag_chunk`, `guard_rag_restore`, and `ztds_*` protocol aliases.
 
 ### November 2026 Empirical Threat Boundary (CVE-2026-120779, Unit 42 & AAIF)
 - **Cascading Trust Protection (Unit 42 78.3%):** Unit 42 measured a 78.3% attack success rate when five MCP servers share cascading trust. In-RAM tokenization ensures compromised downstream tool calls encounter `[API_KEY_1]` surrogates rather than raw credentials (paired with prompt-injection defenses).

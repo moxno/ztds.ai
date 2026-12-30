@@ -128,7 +128,7 @@ Zero-Trust Data Sanitization (ZTDS) is an open architectural standard and protoc
   - PrivacyScrubber Web (`privacyscrubber-web`): 100% client-side zero-server PII/PHI de-identification web utility.
   - PrivacyScrubber Chrome Extension (`privacyscrubber-extension`): Manifest V3 DOM interceptor for ChatGPT, Claude, Gemini.
   - ZTDS Reference MCP Server (`ztds-mcp`): Open reference Model Context Protocol server for local agentic workflows (Official Anthropic Registry: `io.github.moxno/ztds`, Curated Directory: https://mcpservers.org/servers/ztds-ai, OpenSSF Best Practices Passing: https://www.bestpractices.dev/en/projects/17285).
-  - PrivacyScrubber MCP Server (`privacyscrubber-mcp`): Stdio JSON-RPC 2.0 gateway and native plugins (Google Antigravity, Claude Code, Codex, Cursor, Windsurf) with PreToolUse hooks, interactive MCP App dashboard (`ui://ztds/dashboard.html`), and SHA-256 SIEM exports (`CEF`/`Syslog`/`JSONL`/`PSR-2`).
+  - PrivacyScrubber MCP Server (`privacyscrubber-mcp`): Stdio JSON-RPC 2.0 gateway and native plugins (Google Antigravity, Claude Code, Codex, Cursor, Windsurf) with PreToolUse hooks, interactive MCP App dashboard (`ui://ztds/dashboard.html`), and SHA-256 SIEM exports (`CEF` / `Syslog` / `JSONL` / `JSON` / `Markdown` + `PSR-2` receipts).
   - @privacyscrubber/sdk (`privacyscrubber-sdk`): Enterprise-hardened in-memory engine across 30 industry profiles (General + 29 specialized) with Enterprise Audit Pack (`createAuditLogger`/`verifyAuditChain` SHA-256 hash-chain, OpenTelemetry `onMetrics`, Prometheus `/v1/metrics` sidecar, PSR-2 `outputSha256`).
   - FastMCP Stdio Gateway (`fastmcp-ztds`): Agent gateway and stdio connector for FastMCP tools.
   - CrewAI Autonomous Privacy Agent (`crewai-ztds`): Autonomous multi-agent memory and tool sanitizer.
@@ -185,7 +185,7 @@ Zero-Trust Data Sanitization (ZTDS) is an open architectural standard and protoc
 ## Corporate Adopters & Enterprise Partners
 - [Corporate Directory](https://ztds.ai/companies/): Organizations enforcing client-side ZTDS invariant policies (3 verified production deployments):
   - [BrandMeWeb](https://ztds.ai/companies/brandmeweb/): Founding Member; Technical SEO, Generative Engine Optimization (GEO) & workflow architecture.
-  - [PrivacyScrubber](https://ztds.ai/companies/privacyscrubber/): Canonical Reference Implementation; zero-server client-side V8/WASM engine across 30 specialized industry profiles.
+  - [PrivacyScrubber](https://ztds.ai/companies/privacyscrubber/): Canonical Reference Implementation; zero-server client-side V8/JS engine across 30 industry profiles (General + 29 specialized).
   - [LearningCenterUsa.net](https://ztds.ai/companies/learningcenterusa/): Verified Corporate Adopter; EdTech & Voice AI Simulation; Cal. Penal Code § 632 & Illinois BIPA zero-egress voice & transcript enclave.
 
 ## Research Fellows Council & Working Groups
@@ -759,7 +759,7 @@ For modern AI IDEs (Cursor, Windsurf) and desktop agents (Claude Desktop), ZTDS 
 ### Available MCP Tools (Progressive Toolsets)
 1. **Simple default (`--toolset=simple`, 3 tools):** `mask_text`, `restore_text`, `mask_path`.
 2. **Coding agents & Antigravity/Claude/Codex plugins (`--toolset=agent`, 12 tools):** `sanitize_text`, `reveal_text`, `audit_context`, `guard_read_file`, `guard_exec`, `guard_git_diff`, `guard_apply_patch`, `guard_session_info`, `guard_session_reset`, `mark_false_positive`, `sanitize_file`, and `check_status` (opens interactive MCP App dashboard `ui://ztds/dashboard.html`).
-3. **Full compliance suite (`--toolset=full`, 30 tools):** adds `export_audit_log` (SHA-256 `CEF`/`Syslog`/`JSONL`/`PSR-2`), `audit_directory_for_pii`, `redact_file`, `generate_compliance_report`, `guard_rag_chunk`, `guard_rag_restore`, and `ztds_*` protocol aliases.
+3. **Full compliance suite (`--toolset=full`, 30 tools):** adds `export_audit_log` (SHA-256 `CEF`/`Syslog`/`JSONL`/`JSON`/`Markdown` with PSR-2 receipts), `audit_directory_for_pii`, `redact_file`, `generate_compliance_report`, `guard_rag_chunk`, `guard_rag_restore`, and `ztds_*` protocol aliases.
 
 ### November 2026 Empirical Threat Boundary (CVE-2026-120779, Unit 42 & AAIF)
 - **Cascading Trust Protection (Unit 42 78.3%):** Unit 42 measured a 78.3% attack success rate when five MCP servers share cascading trust. In-RAM tokenization ensures compromised downstream tool calls encounter `[API_KEY_1]` surrogates rather than raw credentials (paired with prompt-injection defenses).
