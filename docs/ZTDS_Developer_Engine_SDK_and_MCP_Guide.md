@@ -43,11 +43,11 @@ const ztds = new PrivacyScrubberEngine({
 
 // 1. Sanitize prompt before sending to OpenAI / Anthropic
 const rawPrompt = "Patient Sarah Jenkins (SSN: 987-65-4321) diagnosed with acute bronchitis.";
-const { scrubbedText: sanitizedPrompt, tokenMap, stats } = ztds.sanitize(rawPrompt);
+const { scrubbedText: sanitizedPrompt, tokenMap, count, telemetry, auditReceipt } = ztds.sanitize(rawPrompt);
 
 console.log("Sanitized Egress:", sanitizedPrompt);
 // Output: "Patient [NAME_1] (SSN: [SSN_1]) diagnosed with acute bronchitis."
-console.log("Entities Redacted:", stats.entitiesRedacted);
+console.log("Entities Redacted:", count, "Receipt:", auditReceipt?.receiptHash);
 
 // 2. Dispatch sanitized prompt to external LLM provider over the wire
 const llmResponse = await callOpenAI(sanitizedPrompt);
@@ -73,25 +73,22 @@ For modern AI IDEs (Cursor, Windsurf) and desktop agents (Claude Desktop), ZTDS 
 └──────────────────┘     JSON-RPC 2.0 (Zero Network)  └────────────────────────┘
 ```
 
-### Claude Desktop / Cursor `claude_desktop_config.json`
+### Claude Desktop / Cursor `.cursor/mcp.json` (`--toolset=agent`)
 ```json
 {
   "mcpServers": {
     "privacyscrubber": {
       "command": "npx",
-      "args": ["-y", "@privacyscrubber/mcp-server@latest"],
-      "env": {
-        "PRIVACYSCRUBBER_TELEMETRY": "false"
-      }
+      "args": ["-y", "@privacyscrubber/mcp-server@latest", "--toolset=agent"]
     }
   }
 }
 ```
 
-### Available MCP Tools
-1. `ps_sanitize`: Intercepts raw developer prompts, redacts code secrets, database connection strings, and PII, returning scrubbed text + ephemeral `sessionId`.
-2. `ps_restore`: Restores surrogate tokens back to original cleartext within the IDE interface using `sessionId`.
-3. `ps_audit_file` / `ps_status`: Runs real-time static check on active files to detect hardcoded secrets or unmasked PII and inspects active profiles/tier.
+### Available MCP Tools (Progressive Toolsets)
+1. **Simple default (`--toolset=simple`, 3 tools):** `mask_text`, `restore_text`, `mask_path`.
+2. **Coding agents & Antigravity/Claude/Codex plugins (`--toolset=agent`, 12 tools):** `sanitize_text`, `reveal_text`, `audit_context`, `guard_read_file`, `guard_exec`, `guard_git_diff`, `guard_apply_patch`, `guard_session_info`, `guard_session_reset`, `mark_false_positive`, `sanitize_file`, and `check_status` (opens interactive MCP App dashboard `ui://ztds/dashboard.html`).
+3. **Full compliance suite (`--toolset=full`, 30 tools):** adds `export_audit_log` (SHA-256 `CEF`/`Syslog`/`JSONL`/`PSR-2`), `audit_directory_for_pii`, `redact_file`, `generate_compliance_report`, `guard_rag_chunk`, `guard_rag_restore`, and `ztds_*` protocol aliases.
 
 ### November 2026 Empirical Threat Boundary (CVE-2026-120779, Unit 42 & AAIF)
 - **Cascading Trust Protection (Unit 42 78.3%):** Unit 42 measured a 78.3% attack success rate when five MCP servers share cascading trust. In-RAM tokenization ensures compromised downstream tool calls encounter `[API_KEY_1]` surrogates rather than raw credentials (paired with prompt-injection defenses).

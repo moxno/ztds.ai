@@ -30,12 +30,9 @@ export interface TokenMap {
 export interface SanitizeResult {
   scrubbedText: string;
   tokenMap: TokenMap;
-  stats: {
-    entitiesRedacted: number;
-    profile: string;
-    tier: string;
-  };
-  receipt?: AuditReceipt;
+  count: number;
+  telemetry?: { totalCount: number; riskLevel: string; entities: Record<string, number> };
+  auditReceipt?: AuditReceipt;
 }
 
 export interface RestoreResult {
@@ -58,7 +55,7 @@ export class PrivacyScrubberEngine {
   constructor(config?: PrivacyScrubberConfig);
 
   // 1. Forward In-Memory Sanitization (Egress: 0 bytes, Latency: <2ms)
-  public sanitize(rawText: string, options?: { profile?: IndustryProfile; emitReceipt?: boolean }): SanitizeResult;
+  public sanitize(rawText: string, options?: { profile?: IndustryProfile; detectSecrets?: boolean }): SanitizeResult;
 
   // 2. Reverse Lossless De-tokenization (Restores cleartext in local RAM)
   public restore(scrubbedText: string, tokenMap: TokenMap): RestoreResult;
@@ -140,44 +137,33 @@ jobs:
 
 The official MCP server (`@privacyscrubber/mcp-server`) communicates over stdio via JSON-RPC 2.0 for Cursor, Windsurf, and Claude Desktop.
 
-### Tool 1: `sanitize_prompt`
+### Tool 1: `mask_text` / `sanitize_text`
 - **Input Schema:**
   ```json
   {
     "type": "object",
     "properties": {
-      "prompt": { "type": "string", "description": "Raw prompt text containing potential PII or code secrets" },
-      "profile": { "type": "string", "enum": ["general", "devops", "healthcare", "financial", "legal"], "default": "general" }
+      "text": { "type": "string", "description": "Raw prompt text containing potential PII or code secrets" },
+      "profile": { "type": "string", "enum": ["General", "Dev", "Medical", "Finance", "Legal", "auto"], "default": "General" },
+      "session_id": { "type": "string", "description": "Optional agent session scope identifier" }
     },
-    "required": ["prompt"]
+    "required": ["text"]
   }
   ```
-- **Output Schema:**
-  ```json
-  {
-    "sanitized_prompt": "string",
-    "token_count": 4,
-    "session_token_map": { "[NAME_1]": "John Doe", "[SECRET_1]": "sk-proj-..." },
-    "latency_ms": 0.82
-  }
-  ```
+- **Output:** Tokenized text (`[NAME_1]`, `[EMAIL_1]`, `[SECRET_1]`) with a one-line SHA-256 receipt; originals stay in local volatile process memory.
 
-### Tool 2: `reveal_response`
+### Tool 2: `restore_text` / `reveal_text`
 - **Input Schema:**
   ```json
   {
     "type": "object",
     "properties": {
-      "response_text": { "type": "string", "description": "AI completion containing surrogate tokens" },
-      "session_token_map": { "type": "object", "description": "Mapping dictionary from sanitize_prompt" }
+      "text": { "type": "string", "description": "AI completion containing surrogate tokens" },
+      "session_id": { "type": "string", "description": "Matching session identifier" }
     },
-    "required": ["response_text", "session_token_map"]
+    "required": ["text"]
   }
   ```
-- **Output Schema:**
-  ```json
-  {
-    "restored_text": "string",
-    "tokens_restored": 4
-  }
-  ```
+- **Output:** Restored plaintext in local memory with zero network egress.
+
+Additional tools include `mask_path`, `guard_read_file`, `guard_exec`, `guard_git_diff`, `guard_apply_patch`, `check_status` (renders `ui://ztds/dashboard.html`), and `export_audit_log` (under `--toolset=full`).

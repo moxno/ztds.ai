@@ -97,8 +97,7 @@
         if (enableDebug) env.DEBUG = 'true';
         if (enableTimeout) env.ZTDS_SESSION_TIMEOUT_MS = '1800000';
         if (currentEdition === 'commercial') {
-          env.PRIVACYSCRUBBER_KEY = 'ZTDS-LIC-v1.<YOUR_SIGNED_KEY>';
-          env.ZTDS_PROFILES = 'financial,healthcare,dev_secrets';
+          env.PRIVACYSCRUBBER_KEY = 'ZTDS-LIC-v2.<YOUR_SIGNED_KEY>';
         }
 
         const hasEnv = Object.keys(env).length > 0;
@@ -118,7 +117,7 @@
             : `claude mcp add ${serverKey} -- npx -y ${pkg}`;
         } else if (currentClient === 'antigravity') {
           if (currentEdition === 'commercial') {
-            codeOutput = `# 1. Auto-register @privacyscrubber/mcp-server across IDE hosts (incl. Antigravity):\nnpx -y @privacyscrubber/mcp-server install\n\n# 2. Activate signed license key locally (~/.privacyscrubber/license):\nnpx -y @privacyscrubber/mcp-server activate "ZTDS-LIC-v1.<YOUR_SIGNED_KEY>"`;
+            codeOutput = `# 1. Install native Google Antigravity plugin (PreToolUse hook + MCP App dashboard):\nnpx -y @privacyscrubber/mcp-server install --antigravity\n\n# 2. Verify environment & hooks:\nnpx -y @privacyscrubber/mcp-server doctor\n\n# 3. Activate signed license key offline (~/.privacyscrubber/license, zero restart):\nnpx -y @privacyscrubber/mcp-server activate "ZTDS-LIC-v2.<YOUR_SIGNED_KEY>"`;
           } else {
             codeOutput = `# Install directly in Google Antigravity:\nagy plugin install https://github.com/moxno/ztds.ai\n\n# Or auto-configure locally in 1 click:\nnpx ztds-mcp init --antigravity`;
           }
@@ -150,7 +149,9 @@
         if (codeDisplay) codeDisplay.textContent = codeOutput;
 
         const pathInfo = PATHS[currentClient] || PATHS.cursor;
-        const currentPath = pathInfo[currentOS] || pathInfo.macos;
+        const currentPath = (currentClient === 'antigravity' && currentEdition === 'commercial')
+          ? (currentOS === 'windows' ? '%USERPROFILE%\\.gemini\\config\\plugins\\privacyscrubber' : '~/.gemini/config/plugins/privacyscrubber')
+          : (pathInfo[currentOS] || pathInfo.macos);
         const currentOpen = (pathInfo.openCmd && pathInfo.openCmd[currentOS]) || `open ${currentPath}`;
 
         if (pathDisplay) pathDisplay.textContent = currentPath;
@@ -162,7 +163,7 @@
             terminalHint.textContent = 'Run directly in terminal where claude CLI is authenticated';
           } else if (currentClient === 'antigravity') {
             terminalHint.textContent = currentEdition === 'commercial'
-              ? 'Run in terminal to configure Antigravity ztds-guard with @privacyscrubber/mcp-server'
+              ? 'Installs ~/.gemini/config/plugins/privacyscrubber with PreToolUse hooks & ui://ztds/dashboard.html'
               : 'Run in terminal to install plugin or run "npx ztds-mcp init --antigravity"';
           } else {
             terminalHint.textContent = `Terminal Open: ${currentOpen}`;

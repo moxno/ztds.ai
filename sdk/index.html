@@ -792,7 +792,7 @@ clear_output = engine.<span class="text-yellow-300">restore</span>(llm_response,
           <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/40 transition-colors min-w-0">
             <div class="text-xs font-mono text-blue-400 font-bold uppercase">Enterprise Engine</div>
             <div class="text-sm font-bold text-white mt-0.5">@privacyscrubber/sdk</div>
-            <div class="text-xs text-slate-400 mt-1">SIMD WebAssembly, 30 sector profiles, offline air-gap node licensing.</div>
+            <div class="text-xs text-slate-400 mt-1">30 industry profiles, SHA-256 hash-chain audit logger, OTel onMetrics, Prometheus /v1/metrics sidecar, offline ZTDS-LIC-v2 verification.</div>
             <code class="block text-xs text-slate-300 font-mono mt-2 bg-black/30 p-1.5 rounded overflow-x-auto whitespace-nowrap">npm i @privacyscrubber/sdk</code>
           </div>
         </div>
@@ -1174,7 +1174,7 @@ static_resources:
       endpoints:
       - lb_endpoints:
         - endpoint:
-            address: { socket_address: { address: 127.0.0.1, port_value: 9090 } } <span class="text-slate-500"># Local @privacyscrubber/sdk daemon</span></code></pre>
+            address: { socket_address: { address: 127.0.0.1, port_value: 3100 } } <span class="text-slate-500"># npx @privacyscrubber/sdk sidecar --port 3100 (/v1/scrub, /v1/metrics)</span></code></pre>
         </div>
 
         <!-- PANE 9: Kafka Stream -->
@@ -1371,11 +1371,7 @@ static_resources:
     },
     "privacyscrubber": {
       "command": "npx",
-      "args": ["-y", "@privacyscrubber/mcp-server@latest"],
-      "env": {
-        "ZTDS_PROFILE": "dev",
-        "ZTDS_LOCAL_ONLY": "true"
-      }
+      "args": ["-y", "@privacyscrubber/mcp-server@latest", "--toolset=agent"]
     }
   }
 }</code></pre>

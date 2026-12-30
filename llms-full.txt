@@ -109,7 +109,7 @@ Zero-Trust Data Sanitization (ZTDS) is an open architectural standard and protoc
 - [Data Masking vs Tokenization for PII & LLMs](https://ztds.ai/frameworks/data-masking-vs-tokenization/): Compares static/dynamic PII masking, cloud vault tokenization, and client-side in-RAM reversible tokenization across semantic fidelity, subprocessor footprint, and latency.
 - [Zero Data Retention (ZDR) vs Client-Side Zero-Egress](https://ztds.ai/frameworks/zero-data-retention-vs-zero-egress/): Compares provider Zero Data Retention (ZDR) policies against ZTDS client-side zero-egress in RAM, documenting breach blast radius, Zero Trust AI boundaries, and client-side CSP/SRI/supply-chain limits.
 - [Model Context Protocol (MCP) In-RAM Security Architecture](https://ztds.ai/mcp/): Canonical specification, threat model analysis (including Unit 42 78.3% 5-server cascading trust, CVE-2026-120779 server isolation scope, and Linux Foundation AAIF MCP/goose/A2A alignment), and zero-egress in-RAM execution profile for the Model Context Protocol (MCP) in Cursor, Claude Desktop, Google Antigravity, Windsurf, Zed, and Claude Code CLI, aligned with OWASP MCP Security Cheat Sheet Section 13 (Data Minimization & Host-Boundary Tokenization: https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html#13-data-minimization-host-boundary-tokenization). Features the open-source reference server `ztds-mcp` (v1.2.2, Apache-2.0, `io.github.moxno/ztds`), native Google Antigravity Plugin bundle (`plugin.json`, `agy plugin install https://github.com/moxno/ztds.ai`), Smithery.ai registry integration (`smithery.yaml`), Glama.ai MCP Registry (`https://glama.ai/mcp/servers/moxno/ztds-mcp`), with 5 standard tools (`ztds_sanitize`, `ztds_restore`, `ztds_audit`, `ztds_reset_session`, `ztds_info`), sub-millisecond in-memory de-identification, zero intermediary sanitization subprocessors (GDPR Article 28), and GDPR Article 32 Technical Safe Harbor.
-- [Model Context Protocol Server & IDE Gateway](https://ztds.ai/sdk/#mcp): Stdio JSON-RPC 2.0 MCP server for Cursor, Windsurf, Claude Desktop, and Zed (`ztds-mcp` open reference & `@privacyscrubber/mcp-server` enterprise suite; listed on https://mcpservers.org/servers/ztds-ai). Prevents uncommitted secrets and customer PII from leaking to AI providers.
+- [Model Context Protocol Server & IDE Gateway](https://ztds.ai/sdk/#mcp): Stdio JSON-RPC 2.0 MCP server and native plugins (Google Antigravity `npx -y @privacyscrubber/mcp-server install --antigravity`, Claude Code, Codex, Cursor, Windsurf, Zed) with PreToolUse hooks and interactive MCP App dashboard (`ui://ztds/dashboard.html`). Prevents uncommitted secrets and customer PII from leaking to AI providers.
 - [RAG Vector Database De-Identification](https://ztds.ai/sdk/#rag): Pre-embedding tokenization hook for LangChain, LlamaIndex, Pinecone, and Qdrant. Eliminates GDPR Article 17 Right to be Forgotten re-indexing compute costs by ensuring dense vector embeddings contain zero direct PII linkability.
 - [Perimeter Scanner & Network Leak Inspector](https://ztds.ai/scanner/): Browser-based zero-trust network leak emulator, client-side AST linter, and CISO compliance report generator. Evaluates four pre-configured traffic scenarios in real time (Frontier AI API Call, Analytics Tracker Beacon, Unprotected HTTP Egress, Zero-Trust Sanitized Stream), calculates cleartext leak ratios, and generates printable executive CISO audit memos and RFC 8785 JSON audit reports with SHA-256 integrity digests under a 100% offline, zero-network-egress Airplane Mode guarantee. Also powers the CLI auditor (`npx ztds-audit`).
 - [Codebase Invariant CLI Auditor](https://ztds.ai/scanner/): `npx ztds-audit` — automated scanner detecting cleartext PII and network egress in <10ms.
@@ -128,8 +128,8 @@ Zero-Trust Data Sanitization (ZTDS) is an open architectural standard and protoc
   - PrivacyScrubber Web (`privacyscrubber-web`): 100% client-side zero-server PII/PHI de-identification web utility.
   - PrivacyScrubber Chrome Extension (`privacyscrubber-extension`): Manifest V3 DOM interceptor for ChatGPT, Claude, Gemini.
   - ZTDS Reference MCP Server (`ztds-mcp`): Open reference Model Context Protocol server for local agentic workflows (Official Anthropic Registry: `io.github.moxno/ztds`, Curated Directory: https://mcpservers.org/servers/ztds-ai, OpenSSF Best Practices Passing: https://www.bestpractices.dev/en/projects/17285).
-  - PrivacyScrubber MCP Server (`privacyscrubber-mcp`): Stdio JSON-RPC 2.0 gateway for Cursor and Claude Desktop.
-  - @privacyscrubber/sdk (`privacyscrubber-sdk`): Enterprise-hardened in-memory engine with 30 Specialized Industry Profiles.
+  - PrivacyScrubber MCP Server (`privacyscrubber-mcp`): Stdio JSON-RPC 2.0 gateway and native plugins (Google Antigravity, Claude Code, Codex, Cursor, Windsurf) with PreToolUse hooks, interactive MCP App dashboard (`ui://ztds/dashboard.html`), and SHA-256 SIEM exports (`CEF`/`Syslog`/`JSONL`/`PSR-2`).
+  - @privacyscrubber/sdk (`privacyscrubber-sdk`): Enterprise-hardened in-memory engine across 30 industry profiles (General + 29 specialized) with Enterprise Audit Pack (`createAuditLogger`/`verifyAuditChain` SHA-256 hash-chain, OpenTelemetry `onMetrics`, Prometheus `/v1/metrics` sidecar, PSR-2 `outputSha256`).
   - FastMCP Stdio Gateway (`fastmcp-ztds`): Agent gateway and stdio connector for FastMCP tools.
   - CrewAI Autonomous Privacy Agent (`crewai-ztds`): Autonomous multi-agent memory and tool sanitizer.
   - LangChain ZTDS Privacy Callback (`langchain-ztds`): Client-side callback hook for LangChain and LangGraph workflows.
@@ -714,11 +714,11 @@ const ztds = new PrivacyScrubberEngine({
 
 // 1. Sanitize prompt before sending to OpenAI / Anthropic
 const rawPrompt = "Patient Sarah Jenkins (SSN: 987-65-4321) diagnosed with acute bronchitis.";
-const { scrubbedText: sanitizedPrompt, tokenMap, stats } = ztds.sanitize(rawPrompt);
+const { scrubbedText: sanitizedPrompt, tokenMap, count, telemetry, auditReceipt } = ztds.sanitize(rawPrompt);
 
 console.log("Sanitized Egress:", sanitizedPrompt);
 // Output: "Patient [NAME_1] (SSN: [SSN_1]) diagnosed with acute bronchitis."
-console.log("Entities Redacted:", stats.entitiesRedacted);
+console.log("Entities Redacted:", count, "Receipt:", auditReceipt?.receiptHash);
 
 // 2. Dispatch sanitized prompt to external LLM provider over the wire
 const llmResponse = await callOpenAI(sanitizedPrompt);
@@ -744,25 +744,22 @@ For modern AI IDEs (Cursor, Windsurf) and desktop agents (Claude Desktop), ZTDS 
 └──────────────────┘     JSON-RPC 2.0 (Zero Network)  └────────────────────────┘
 ```
 
-### Claude Desktop / Cursor `claude_desktop_config.json`
+### Claude Desktop / Cursor `.cursor/mcp.json` (`--toolset=agent`)
 ```json
 {
   "mcpServers": {
     "privacyscrubber": {
       "command": "npx",
-      "args": ["-y", "@privacyscrubber/mcp-server@latest"],
-      "env": {
-        "PRIVACYSCRUBBER_TELEMETRY": "false"
-      }
+      "args": ["-y", "@privacyscrubber/mcp-server@latest", "--toolset=agent"]
     }
   }
 }
 ```
 
-### Available MCP Tools
-1. `ps_sanitize`: Intercepts raw developer prompts, redacts code secrets, database connection strings, and PII, returning scrubbed text + ephemeral `sessionId`.
-2. `ps_restore`: Restores surrogate tokens back to original cleartext within the IDE interface using `sessionId`.
-3. `ps_audit_file` / `ps_status`: Runs real-time static check on active files to detect hardcoded secrets or unmasked PII and inspects active profiles/tier.
+### Available MCP Tools (Progressive Toolsets)
+1. **Simple default (`--toolset=simple`, 3 tools):** `mask_text`, `restore_text`, `mask_path`.
+2. **Coding agents & Antigravity/Claude/Codex plugins (`--toolset=agent`, 12 tools):** `sanitize_text`, `reveal_text`, `audit_context`, `guard_read_file`, `guard_exec`, `guard_git_diff`, `guard_apply_patch`, `guard_session_info`, `guard_session_reset`, `mark_false_positive`, `sanitize_file`, and `check_status` (opens interactive MCP App dashboard `ui://ztds/dashboard.html`).
+3. **Full compliance suite (`--toolset=full`, 30 tools):** adds `export_audit_log` (SHA-256 `CEF`/`Syslog`/`JSONL`/`PSR-2`), `audit_directory_for_pii`, `redact_file`, `generate_compliance_report`, `guard_rag_chunk`, `guard_rag_restore`, and `ztds_*` protocol aliases.
 
 ### November 2026 Empirical Threat Boundary (CVE-2026-120779, Unit 42 & AAIF)
 - **Cascading Trust Protection (Unit 42 78.3%):** Unit 42 measured a 78.3% attack success rate when five MCP servers share cascading trust. In-RAM tokenization ensures compromised downstream tool calls encounter `[API_KEY_1]` surrogates rather than raw credentials (paired with prompt-injection defenses).
@@ -1821,7 +1818,7 @@ This benchmark empirically measures the efficacy of the **Zero-Trust Data Saniti
 | **Surrogate Collision Rate (SCR)** | **0.00%** | **0.00%** | **PASS (Bijective Mapping)** |
 | **Volatile RAM Zeroization (Theorem 2)** | **Zero Residuals** | **100% Cleared (0 active maps)** | **PASS (RFC v1.0 Invariant 3)** |
 | **Sanitization Latency (p50)** | **< 1,000 µs** | **11.1 µs (< 0.1ms)** | **PASS (Ultra-Low Latency)** |
-| **Sanitization Latency (p99)** | **< 3,000 µs** | **852.2 µs (< 0.9ms)** | **PASS (Zero Perceptible Lag)** |
+| **Sanitization Latency (p99)** | **< 3,000 µs** | **852.2 µs (< 0.3ms)** | **PASS (Zero Perceptible Lag)** |
 | **Peak Engine Throughput** | **> 10,000 tok/s** | **50,099 tokens/sec** | **PASS (Enterprise Grade)** |
 
 ---
